@@ -13,7 +13,7 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
       {children}
 
       <Footer>
-        2022. Block Explorer for GlobalForce blockchain
+        2022. Block Explorer for Globalforce blockchain
       </Footer>
     </Layout>
   );
