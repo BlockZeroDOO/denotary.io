@@ -2,7 +2,7 @@ import { Footer } from "components/Footer";
 import { Header } from "components/Header";
 import { Layout } from "components/Layout";
 import { FDate } from "library/FDate";
-import { FC, ReactNode } from "react";
+import { createElement, FC, ReactNode } from "react";
 
 export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
   return (
@@ -17,3 +17,11 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
     </Layout>
   );
 };
+
+export function makeApp<T extends FC>(C: T): FC {
+  return () => (
+    <App>
+      {createElement(C, {})}
+    </App>
+  );
+}

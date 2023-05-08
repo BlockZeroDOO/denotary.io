@@ -1,17 +1,19 @@
-import { App } from "App";
+import { makeApp } from "App";
 import { Blocks } from "widgets/Blocks";
 import { NetworkStats } from "widgets/NetworkStats";
 import { Producers } from "widgets/Producers";
 import { Transactions } from "widgets/Transactions";
 
-export const Main = () => {
+export const Main = makeApp(
+  () => {
 
-  return (
-    <App>
-      <NetworkStats />
-      <Blocks />
-      <Producers />
-      <Transactions />
-    </App>
-  );
-};
+    return (
+      <>
+        <NetworkStats />
+        <Blocks />
+        <Producers />
+        <Transactions />
+      </>
+    );
+  }
+);
