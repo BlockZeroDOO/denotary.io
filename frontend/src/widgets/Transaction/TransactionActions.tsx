@@ -36,7 +36,7 @@ export const TransactionActions: FC<{ transaction: ITransaction; }> = ({ transac
   return (
     <>
       <Block title="Actions">
-        <Card>
+        <Card className={styles.table}>
           <ActionsTable items={transaction.actions} />
         </Card>
       </Block>
