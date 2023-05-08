@@ -21,7 +21,7 @@ const corsOptions = {
 };
 
 const app = express();
-const port = process.env.API_PORT;
+const port = process.env.API_PORT ?? 3001;
 app.use(cors(corsOptions));
 //app.use(cors());
 app.use(bodyParser.json());
