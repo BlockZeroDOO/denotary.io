@@ -1,8 +1,8 @@
 import { clsx } from "library/clsx";
 import { createElement, forwardRef, Fragment, useState } from "react";
 
+import { ReactComponent as IconArrow } from "./img/iconArrow.svg";
 import styles from "./Object.module.sass";
-
 
 export type TObjectProps = TForwardProps<{
   name?: string | number;
@@ -22,7 +22,7 @@ export const ObjectViewer = forwardRef<HTMLDivElement, TObjectProps>(
     ref
   ) => {
     const [open, setOpen] = useState(defaultOpen.indexOf('open') == 0 ? true : false);
-    const isArray = Array.isArray(data);
+    const chars = ['{}', '[]'][+Array.isArray(data)];
     const items = Array.isArray(data) ? (
       data.map((e, i) => [i, e] as [string | number, any])
     ) : (
@@ -37,7 +37,7 @@ export const ObjectViewer = forwardRef<HTMLDivElement, TObjectProps>(
           {
             items.length ? (
               <span data-arrow>
-                {open ? 'ᐯ' : 'ᐳ'}
+                <IconArrow data-open={open || undefined} />
               </span>
             ) : null
           }
@@ -46,11 +46,11 @@ export const ObjectViewer = forwardRef<HTMLDivElement, TObjectProps>(
           {
             items.length ? (
               <>
-                <span data-op>{isArray ? '[' : '{'}</span>
+                <span data-op>{chars[0]}</span>
                 {!open ? (
                   <>
                     <span data-ops>{'. . .'}</span>
-                    <span data-op>{isArray ? ']' : '}'}</span>
+                    <span data-op>{chars[1]}</span>
                   </>
                 ) : null}
                 <span data-comment>{items.length} items</span>
@@ -67,28 +67,20 @@ export const ObjectViewer = forwardRef<HTMLDivElement, TObjectProps>(
         {
           items.length ? (
             open ? (
-              <div data-content>
-                {createElement(Fragment, {}, ...items.map(([name, data]) => (
-                  <ObjectViewer defaultOpen={defaultOpen === 'open-all' ? "open-all" : 'close'} {...{ name, data }} />
-                )))}
-              </div>
+              <>
+                <div data-content>
+                  {createElement(Fragment, {}, ...items.map(([name, data]) => (
+                    <ObjectViewer defaultOpen={defaultOpen === 'open-all' ? "open-all" : 'close'} {...{ name, data }} />
+                  )))}
+                </div>
+                <p>
+                  <span data-op />
+                  <span data-op>{chars[1]}</span>
+                </p>
+              </>
             ) : null
           ) : null
         }
-
-        <p>
-          {
-            items.length ? (
-              <>
-                {open ? (
-                  <>
-                    <span data-op>{isArray ? ']' : '}'}</span>
-                  </>
-                ) : null}
-              </>
-            ) : null
-          }
-        </p>
       </div>
     );
   }

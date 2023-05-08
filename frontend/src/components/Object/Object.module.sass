@@ -8,15 +8,26 @@
   [data-content]
     padding-left: 40px
     border-left: 1px solid #999
+    margin-left: 5px
+    margin-bottom: 5px
 
   p
     display: flex
-    gap: 5px
+    gap: 1px
     flex-wrap: nowrap
 
     span
-
       white-space: nowrap
+
+      svg
+        width: 20px
+        height: 20px
+        margin-left: -6px
+        margin-top: -3px
+        transition: transform 0.2s
+
+        &[data-open]
+          transform: rotate(90deg)
 
     &[data-select]
       cursor: pointer
