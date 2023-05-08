@@ -4,6 +4,7 @@ import { clsx } from "library/clsx";
 import { FDate } from "library/FDate";
 import { forwardRef } from "react";
 import { infoStorage } from "storage/info";
+import { formatter } from "utils";
 
 import styles from "./Blocks.module.sass";
 import iconBox from "./img/iconBox.svg";
@@ -11,8 +12,6 @@ import iconBox from "./img/iconBox.svg";
 export type TBlockProps = TForwardProps<{
 
 }, 'div', 'children' | 'title'>;
-
-const formatter = FDate.makeFormatter(import.meta.env.REACT_APP_DATE_FORMAT ?? 'YYYY-MM-DD hh:mm');
 
 export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
   (
