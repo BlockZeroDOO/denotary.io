@@ -21,7 +21,7 @@ export const NumberValue = forwardRef<HTMLDivElement, NumberValueProps>(
       precision = 0,
       prefix,
       sufix,
-      speed = 100,
+      speed,
       className
     },
     ref

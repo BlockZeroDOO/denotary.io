@@ -64,6 +64,8 @@ export const Number: FC<TNumber> =
     }, [speed]);
 
     useEffect(() => {
+      const { current: el } = ref;
+      valueState.currentValue = +(el?.innerText ?? 0);
       valueState.lastTime = performance.now();
       valueState.needValue = value;
     }, [value]);
