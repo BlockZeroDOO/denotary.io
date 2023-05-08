@@ -5,10 +5,12 @@ import { ObjectViewer } from "components/Object";
 import { makeTable } from "components/Table";
 import { createElement, FC, Fragment } from "react";
 
+import styles from "./Transaction.module.sass";
+
 export const ActionsTable = makeTable<ITransaction['actions'][0]>([
   {
     head: () => 'Action',
-    value: (v) => v.act.name
+    value: (v) => <span className={styles.span}>{v.act.name}</span>
   },
   {
     head: () => 'Account',
@@ -24,7 +26,7 @@ export const ActionsTable = makeTable<ITransaction['actions'][0]>([
   },
   {
     head: () => 'Notify',
-    value: (v) => createElement(Fragment, {}, ...v.notified.map(n => <span>{n}</span>))
+    value: (v) => createElement(Fragment, {}, ...v.notified.map(n => <span className={styles.span}>{n}</span>))
   }
 ]);
 
