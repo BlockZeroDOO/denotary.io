@@ -1,0 +1,14 @@
+export const createElement = document.createElement.bind(document);
+export const createElementNS = document.createElementNS.bind(document);
+export const createTextNode = document.createTextNode.bind(document);
+export const cloneNode = document.cloneNode.bind(document);
+export const getElementById = document.getElementById.bind(document);
+export const getElementsByTagName = document.getElementsByTagName.bind(document);
+export const getAnimations = document.getAnimations.bind(document);
+export const getElementsByClassName = document.getElementsByClassName.bind(document);
+export const getElementsByName = document.getElementsByName.bind(document);
+export const getElementsByTagNameNS = document.getElementsByTagNameNS.bind(document);
+export const getRootNode = document.getRootNode.bind(document);
+export const getSelection = document.getSelection.bind(document);
+export const querySelector = document.querySelector.bind(document);
+export const querySelectorAll = document.querySelectorAll.bind(document);

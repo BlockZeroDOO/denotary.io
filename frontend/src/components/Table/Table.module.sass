@@ -1,0 +1,56 @@
+@import '/src/media'
+
+.table
+  width: 100%
+
+  [data-nodata]
+    text-align: center
+    padding: 10px
+
+  th
+    border-bottom: 1px solid rgba(27, 29, 31, 0.1)
+
+    .cont
+      opacity: .5
+      width: 100%
+      height: 100%
+
+  td:not(:last-child)
+    td
+      border-bottom: 1px solid rgba(27, 29, 31, 0.1)
+
+@media screen and (min-width: #{$bigWidth + 1})
+  .table
+    td, th
+      font-family: Gilroy
+      font-size: 18px
+      font-weight: 500
+      line-height: 18px
+      letter-spacing: -0.05em
+      text-align: left
+
+      padding: 14px 30px
+
+@media screen and (max-width: $bigWidth)
+  .table
+    td, th
+      font-family: Gilroy
+      font-size: 16px
+      font-weight: 500
+      line-height: 16px
+      letter-spacing: -0.05em
+      text-align: left
+
+      padding: 14px 30px
+
+@media screen and (max-width: $midWidth)
+  .table
+    td, th
+      font-family: Gilroy
+      font-size: 16px
+      font-weight: 500
+      line-height: 16px
+      letter-spacing: -0.05em
+      text-align: left
+
+      padding: 14px 30px

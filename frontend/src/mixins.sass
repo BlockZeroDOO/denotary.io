@@ -1,0 +1,6 @@
+@mixin limit($count)
+  display: none!important
+
+  @for $i from 1 through $count
+    &:nth-child(#{$i})
+      display: inherit!important

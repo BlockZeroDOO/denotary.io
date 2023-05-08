@@ -1,0 +1,220 @@
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-ExtraBold.eot');
+    src: local('Gilroy ExtraBold'), local('Gilroy-ExtraBold'),
+        url('./data/Gilroy-ExtraBold.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-ExtraBold.woff') format('woff'),
+        url('./data/Gilroy-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-Heavy.eot');
+    src: local('Gilroy Heavy'), local('Gilroy-Heavy'),
+        url('./data/Gilroy-Heavy.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-Heavy.woff') format('woff'),
+        url('./data/Gilroy-Heavy.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-LightItalic.eot');
+    src: local('Gilroy Light Italic'), local('Gilroy-LightItalic'),
+        url('./data/Gilroy-LightItalic.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-LightItalic.woff') format('woff'),
+        url('./data/Gilroy-LightItalic.ttf') format('truetype');
+    font-weight: 300;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-ThinItalic.eot');
+    src: local('Gilroy Thin Italic'), local('Gilroy-ThinItalic'),
+        url('./data/Gilroy-ThinItalic.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-ThinItalic.woff') format('woff'),
+        url('./data/Gilroy-ThinItalic.ttf') format('truetype');
+    font-weight: 100;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-BlackItalic.eot');
+    src: local('Gilroy Black Italic'), local('Gilroy-BlackItalic'),
+        url('./data/Gilroy-BlackItalic.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-BlackItalic.woff') format('woff'),
+        url('./data/Gilroy-BlackItalic.ttf') format('truetype');
+    font-weight: 900;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-BoldItalic.eot');
+    src: local('Gilroy Bold Italic'), local('Gilroy-BoldItalic'),
+        url('./data/Gilroy-BoldItalic.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-BoldItalic.woff') format('woff'),
+        url('./data/Gilroy-BoldItalic.ttf') format('truetype');
+    font-weight: bold;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-SemiBold.eot');
+    src: local('Gilroy SemiBold'), local('Gilroy-SemiBold'),
+        url('./data/Gilroy-SemiBold.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-SemiBold.woff') format('woff'),
+        url('./data/Gilroy-SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-UltraLightItalic.eot');
+    src: local('Gilroy UltraLight Italic'), local('Gilroy-UltraLightItalic'),
+        url('./data/Gilroy-UltraLightItalic.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-UltraLightItalic.woff') format('woff'),
+        url('./data/Gilroy-UltraLightItalic.ttf') format('truetype');
+    font-weight: 200;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-SemiBoldItalic.eot');
+    src: local('Gilroy SemiBold Italic'), local('Gilroy-SemiBoldItalic'),
+        url('./data/Gilroy-SemiBoldItalic.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-SemiBoldItalic.woff') format('woff'),
+        url('./data/Gilroy-SemiBoldItalic.ttf') format('truetype');
+    font-weight: 600;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-Light.eot');
+    src: local('Gilroy Light'), local('Gilroy-Light'),
+        url('./data/Gilroy-Light.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-Light.woff') format('woff'),
+        url('./data/Gilroy-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-MediumItalic.eot');
+    src: local('Gilroy Medium Italic'), local('Gilroy-MediumItalic'),
+        url('./data/Gilroy-MediumItalic.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-MediumItalic.woff') format('woff'),
+        url('./data/Gilroy-MediumItalic.ttf') format('truetype');
+    font-weight: 500;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-ExtraBoldItalic.eot');
+    src: local('Gilroy ExtraBold Italic'), local('Gilroy-ExtraBoldItalic'),
+        url('./data/Gilroy-ExtraBoldItalic.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-ExtraBoldItalic.woff') format('woff'),
+        url('./data/Gilroy-ExtraBoldItalic.ttf') format('truetype');
+    font-weight: 800;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-Regular.eot');
+    src: local('Gilroy Regular'), local('Gilroy-Regular'),
+        url('./data/Gilroy-Regular.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-Regular.woff') format('woff'),
+        url('./data/Gilroy-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-HeavyItalic.eot');
+    src: local('Gilroy Heavy Italic'), local('Gilroy-HeavyItalic'),
+        url('./data/Gilroy-HeavyItalic.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-HeavyItalic.woff') format('woff'),
+        url('./data/Gilroy-HeavyItalic.ttf') format('truetype');
+    font-weight: 900;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-Medium.eot');
+    src: local('Gilroy Medium'), local('Gilroy-Medium'),
+        url('./data/Gilroy-Medium.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-Medium.woff') format('woff'),
+        url('./data/Gilroy-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-RegularItalic.eot');
+    src: local('Gilroy Regular Italic'), local('Gilroy-RegularItalic'),
+        url('./data/Gilroy-RegularItalic.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-RegularItalic.woff') format('woff'),
+        url('./data/Gilroy-RegularItalic.ttf') format('truetype');
+    font-weight: normal;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-UltraLight.eot');
+    src: local('Gilroy UltraLight'), local('Gilroy-UltraLight'),
+        url('./data/Gilroy-UltraLight.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-UltraLight.woff') format('woff'),
+        url('./data/Gilroy-UltraLight.ttf') format('truetype');
+    font-weight: 200;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-Bold.eot');
+    src: local('Gilroy Bold'), local('Gilroy-Bold'),
+        url('./data/Gilroy-Bold.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-Bold.woff') format('woff'),
+        url('./data/Gilroy-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-Thin.eot');
+    src: local('Gilroy Thin'), local('Gilroy-Thin'),
+        url('./data/Gilroy-Thin.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-Thin.woff') format('woff'),
+        url('./data/Gilroy-Thin.ttf') format('truetype');
+    font-weight: 100;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Gilroy';
+    src: url('./data/Gilroy-Black.eot');
+    src: local('Gilroy Black'), local('Gilroy-Black'),
+        url('./data/Gilroy-Black.eot?#iefix') format('embedded-opentype'),
+        url('./data/Gilroy-Black.woff') format('woff'),
+        url('./data/Gilroy-Black.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+}
+

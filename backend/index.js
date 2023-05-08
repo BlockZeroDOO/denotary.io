@@ -1,0 +1,94 @@
+import "babel-polyfill";
+
+import bodyParser from "body-parser";
+import colors from "colors";
+import cors from "cors";
+import express from "express";
+import fs from "fs";
+import http from "http";
+import path from "path";
+import request from "request";
+
+import { getAccount, getActions, getBlock, getToken, getTokens, getTransaction, getVoters } from "./actions.js";
+import { getInfo, startInfoDaemon, startMarketDaemon, startSlowDaemon } from "./daemons/index.js";
+
+
+//import https from "https";
+var host = "0.0.0.0";
+const corsOptions = {
+  origin: '*',
+  optionsSuccessStatus: 200
+};
+
+const app = express();
+const port = process.env.API_PORT;
+app.use(cors(corsOptions));
+//app.use(cors());
+app.use(bodyParser.json());
+
+var options = {
+  //key: fs.readFileSync(path.join('/var/cff_server/ssl/coffe.io/', 'privkey.pem')),
+  //cert: fs.readFileSync(path.join('/var/cff_server/ssl/coffe.io/', 'cert.pem')),
+  requestCert: false,
+  rejectUnauthorized: false
+};
+//var server = https.createServer(options);
+var server = http.createServer();
+server.listen(port, host, function () {
+  console.log('Listening Block Explorer on '.bgGreen.white.bold, host + ':' + port);
+});
+server.on('request', app);
+
+app.get('/api/getInfo', async (req, res) => {
+  res.json(getInfo());
+});
+
+app.get('/api/getTokens/:id', async (req, res) => {
+  res.json(await getTokens(req.params.id));
+});
+
+app.get('/api/getBlock/:id', async (req, res) => {
+  res.json(await getBlock(req.params.id));
+});
+
+app.get('/api/getTransaction/:id', async (req, res) => {
+  res.json(await getTransaction(req.params.id));
+});
+
+app.get('/api/getAccount/:id', async (req, res) => {
+  res.json(await getAccount(req.params.id));
+});
+
+app.get('/api/getActions/:id', async (req, res) => {
+  res.json(await getActions(req.params.id));
+});
+
+app.get('/api/getActions/:id/:position', async (req, res) => {
+  res.json(await getActions(req.params.id, req.params.position));
+});
+
+app.get('/api/getVotersInfo', async (req, res) => {
+  res.json(await getVoters());
+});
+
+// app.get('/api/getPrices', async (req, res) => {
+//   res.json(await getPrices());
+// });
+
+// app.get('/api/getEmission', async (req, res) => {
+//   res.json(await getEmission());
+// });
+
+// app.get('/api/getUsers', async (req, res) => {
+//   res.json(await getUsers());
+// });
+
+app.get('/api/getToken/:name/:symbol', async (req, res) => {
+  res.json(await getToken(req.params.name, req.params.symbol));
+});
+
+//app.listen(port, () => console.log('Block explorer server on explorer.coffe.io:'+port) );
+
+startMarketDaemon();
+startInfoDaemon();
+startSlowDaemon();

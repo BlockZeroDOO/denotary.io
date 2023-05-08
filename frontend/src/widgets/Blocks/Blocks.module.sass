@@ -1,0 +1,106 @@
+@import '/src/media'
+@import '/src/mixins'
+
+.grid
+  display: grid
+
+  .child
+    display: flex
+    flex-direction: column
+
+    .row
+      padding: 10px 20px
+      display: flex
+      &:not(:last-child)
+        border-bottom: 1px solid #E8E8E9
+
+    .content
+      @extend .text
+      flex-direction: column
+
+.link
+  @extend .text
+  gap: 10px
+  align-items: center
+  color: var(--activeColor)
+  cursor: pointer
+
+.count
+  @extend .text
+  opacity: .5
+
+@media screen and (min-width: #{$bigWidth + 1})
+  .grid
+    grid-template-columns: 1fr 1fr 1fr 1fr
+    gap: 10px
+
+  .content
+    gap: 16px
+
+  .text
+    font-family: Gilroy
+    font-size: 20px
+    font-weight: 500
+    line-height: 20px
+    letter-spacing: -0.05em
+    text-align: left
+
+  .date
+    font-family: Gilroy
+    font-size: 16px
+    font-weight: 500
+    line-height: 16px
+    letter-spacing: -0.05em
+    text-align: left
+    margin-top: -6px
+
+@media screen and (max-width: #{$bigWidth})
+  .grid
+    grid-template-columns: 1fr 1fr
+    gap: 10px
+
+  .content
+    gap: 6px
+
+  .text
+    font-family: Gilroy
+    font-size: 18px
+    font-weight: 500
+    line-height: 18px
+    letter-spacing: -0.05em
+    text-align: left
+
+  .date
+    font-family: Gilroy
+    font-size: 14px
+    font-weight: 500
+    line-height: 14px
+    letter-spacing: -0.05em
+    text-align: left
+
+@media screen and (max-width: #{$midWidth})
+  .grid
+    grid-template-columns: 1fr
+    gap: 5px
+
+  .child
+    @include limit(5)
+
+  .content
+    gap: 6px
+
+  .text
+    font-family: Gilroy
+    font-size: 16px
+    font-weight: 500
+    line-height: 16px
+    letter-spacing: -0.05em
+    text-align: left
+
+  .date
+    font-family: Gilroy
+    font-size: 14px
+    font-weight: 500
+    line-height: 14px
+    letter-spacing: -0.05em
+    text-align: left

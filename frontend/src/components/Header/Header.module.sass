@@ -1,0 +1,35 @@
+@import '/src/media'
+
+.header
+  background: var(--primeColor)
+  color: var(--whiteColor)
+  border-radius: 20px
+  position: sticky
+  top: 0px
+  margin-bottom: 80px
+  z-index: 10
+
+@media screen and (min-width: #{$bigWidth + 1})
+
+  .container
+    padding: 27px 0px!important
+
+@media screen and (max-width: $bigWidth)
+  .logo
+    width: 115px
+
+  .container
+    padding: 16px 14px!important
+
+  .header
+    border-radius: 14px
+
+@media screen and (max-width: $midWidth)
+  .logo
+    width: 100px
+
+  .container
+    padding: 16px 10px!important
+
+  .header
+    border-radius: 10px

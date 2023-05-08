@@ -1,0 +1,17 @@
+@import '/src/media'
+
+.card
+  border-radius: 14px
+  background-color: var(--whiteColor)
+  color: var(--primeColor)
+  border: 1px solid rgba(27, 29, 31, 0.1)
+  overflow: hidden
+
+  &.dark
+    background-color: var(--primeColor)
+    color: var(--whiteColor)
+    border: none
+
+@media screen and (max-width: $midWidth)
+  .card
+    border-radius: 10px

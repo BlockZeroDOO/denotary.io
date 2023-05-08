@@ -1,0 +1,26 @@
+services:
+  back:
+    build: ./backend
+    environment:
+      API_PORT: 14701
+      REACT_APP_SYSTEM_ACCOUNT: eosio
+      REACT_APP_VOTER_ACCOUNT: eosio
+      REACT_APP_SYSTEM_TOKEN_ACCOUNT: eosio.token
+      REACT_APP_SYSTEM_TOKEN_DECIMAL: 10000.
+      REACT_APP_SYSTEM_TOKEN_NAME: CFF
+      REACT_APP_NODE_API_URI: https://history.coffe.io
+      REACT_APP_MARKET_CHART: https://api.pancakeswap.info/api/v2/tokens/0xd7e1a99f1e0794195a532cb0cb641ddf51ddaf51
+      REACT_APP_MARKET_CHART_COFFE: https://history.coffe.io/v1/chain/get_table_rows?code=swap.price&scope=swap.price&table=prices&index_position=1&json=true&limit=1&lower_bound=eosio.token&upper_bound=eosio.token
+
+    ports:
+      - 14701:14701
+
+  front:
+    build: ./frontend
+    environment:
+      PORT: 14700
+      REACT_APP_API_HOST: http://back:14701/
+      REACT_APP_DATE_FORMAT: YYYY-MM-DD hh:mm
+
+    ports:
+      - 14700:14700
