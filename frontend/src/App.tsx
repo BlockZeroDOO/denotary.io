@@ -2,8 +2,6 @@ import { Footer } from "components/Footer";
 import { Header } from "components/Header";
 import { Layout } from "components/Layout";
 import { FC, ReactNode } from "react";
-import { RouterProvider } from "react-router-dom";
-import { router } from "router";
 
 export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
   return (
@@ -13,7 +11,7 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
       {children}
 
       <Footer>
-        2022. Block Explorer for Globalforce blockchain
+        2022. Block Explorer for globalforce blockchain
       </Footer>
     </Layout>
   );
