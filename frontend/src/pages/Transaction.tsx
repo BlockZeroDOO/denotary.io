@@ -1,4 +1,5 @@
 import { getTransaction } from "api/getTransaction";
+import { App } from "App";
 import { Block } from "components/Block";
 import { useAsync } from "hooks/useAsync";
 import { useParams } from "react-router-dom";
@@ -35,10 +36,10 @@ export const Transaction = () => {
     );
 
   return (
-    <>
+    <App>
       <TransactionSummary {...{ transaction }} />
       <TransactionActions {...{ transaction }} />
       <TransactionRawData {...{ transaction }} />
-    </>
+    </App>
   );
 };
