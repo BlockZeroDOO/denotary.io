@@ -1,0 +1,2 @@
+#!/bin/bash
+watch -n 60 "git checkout && git status | grep 'git pull' && git pull && docker-compose build && docker-compose up -d"
