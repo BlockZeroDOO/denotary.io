@@ -7,11 +7,14 @@ on:
 
 jobs:
   deploy:
-    name: executing remote ssh commands using ssh key
-    uses: appleboy/ssh-action@v0.1.10
-    with:
-      host: 212.8.252.205
-      username: root
-      key: ${{ secrets.SSH_KEY }}
-      port: 22
-      script: cd new.resurces.com && ./deploy
+    name: Deploy
+    runs-on: ubuntu-latest
+    steps:
+    - name: executing remote ssh commands using ssh key
+      uses: appleboy/ssh-action@v0.1.10
+      with:
+        host: 212.8.252.205
+        username: root
+        key: ${{ secrets.SSH_KEY }}
+        port: 22
+        script: cd new.resurces.com && ./deploy
