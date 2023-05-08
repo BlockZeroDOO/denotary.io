@@ -1,6 +1,7 @@
 import { Container } from "components/Container";
 import { clsx } from "library/clsx";
 import { forwardRef } from "react";
+import { useNavigate } from "react-router-dom";
 
 import styles from "./Header.module.sass";
 import logo from "./img/logo.svg";
@@ -18,6 +19,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
     },
     ref
   ) => {
+    const navigate = useNavigate();
 
     return (
       <div
@@ -26,7 +28,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
         {...props}
       >
         <Container className={styles.container}>
-          <img className={styles.logo} src={logo} />
+          <img data-click onClick={() => navigate('/')} className={styles.logo} src={logo} />
 
           {children}
         </Container>
