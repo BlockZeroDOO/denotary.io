@@ -20,7 +20,7 @@ export const SummaryTable = makeTable<{ key: string, value: ReactNode; }>([
 export const TransactionSummary: FC<{ transaction: ITransaction; }> = ({ transaction }) => {
   return (
     <Block title="TX" subTitle={transaction.trx_id}>
-      <Card>
+      <Card overflow={{ x: 'auto' }}>
         <SummaryTable items={[
           { key: 'Block Number', value: <>{transaction.lib}</> },
           { key: 'Produced by', value: <>{transaction.actions[0]?.producer}</> },

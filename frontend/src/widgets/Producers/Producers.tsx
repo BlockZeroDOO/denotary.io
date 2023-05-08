@@ -68,7 +68,7 @@ export const Producers = forwardRef<HTMLDivElement, TProducersProps>(
 
     return (
       <Block ref={ref} title="Producers" {...props}>
-        <Card className={styles.table}>
+        <Card overflow={{ x: 'auto' }}>
           <ProducersTable items={info.producers.slice(0, 10).map(prod => ({
             id: prod.index,
             name: prod.owner,

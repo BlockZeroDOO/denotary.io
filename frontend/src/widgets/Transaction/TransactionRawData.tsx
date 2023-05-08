@@ -8,7 +8,7 @@ export const TransactionRawData: FC<{ transaction: ITransaction; }> = ({ transac
 
   return (
     <Block title="TX Raw Data">
-      <Card>
+      <Card overflow={{ x: 'auto' }}>
         <ObjectViewer defaultOpen='open' data={transaction} />
       </Card>
     </Block>

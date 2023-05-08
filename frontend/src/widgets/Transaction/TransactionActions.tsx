@@ -36,7 +36,7 @@ export const TransactionActions: FC<{ transaction: ITransaction; }> = ({ transac
   return (
     <>
       <Block title="Actions">
-        <Card className={styles.table}>
+        <Card overflow={{ x: 'auto' }}>
           <ActionsTable items={transaction.actions} />
         </Card>
       </Block>
