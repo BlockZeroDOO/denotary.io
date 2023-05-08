@@ -1,10 +1,20 @@
 @import '/src/media'
 
+.title
+  display: flex
+  gap: 5px
+
+  span
+    overflow: hidden
+    text-overflow: ellipsis
+    white-space: nowrap
+    opacity: .5
+
 @media screen and (min-width: #{$bigWidth + 1})
   .block
     margin-bottom: 140px
 
-  .title
+  .title, .title span
     font-family: Gilroy
     font-size: 36px
     font-weight: 500
@@ -17,7 +27,7 @@
   .block
     margin-bottom: 60px
 
-  .title
+  .title, .title span
     font-family: Gilroy
     font-size: 32px
     font-weight: 600
@@ -26,14 +36,11 @@
     text-align: left
     margin-bottom: 10px
 
-    span
-      opacity: .5
-
 @media screen and (max-width: $midWidth)
   .block
     margin-bottom: 40px
 
-  .title
+  .title, .title span
     font-family: Gilroy
     font-size: 24px
     font-weight: 600
