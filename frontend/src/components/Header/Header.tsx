@@ -4,7 +4,7 @@ import { forwardRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 import styles from "./Header.module.sass";
-import logo from "./img/logo.svg";
+import { ReactComponent as IconLogo } from "./img/logo.svg";
 
 export type THeaderProps = TForwardProps<{
 
@@ -28,7 +28,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
         {...props}
       >
         <Container className={styles.container}>
-          <img data-click onClick={() => navigate('/')} className={styles.logo} src={logo} />
+          <IconLogo data-click onClick={() => navigate('/')} className={styles.logo} />
 
           {children}
         </Container>

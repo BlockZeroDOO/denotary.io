@@ -16,7 +16,8 @@
       "ESNext.WeakRef"
     ],
     "types": [
-      "vite/client"
+      "vite/client",
+      "vite-plugin-svgr/client"
     ],
     "allowJs": false,
     "skipLibCheck": true,

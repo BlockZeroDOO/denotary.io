@@ -1,13 +1,12 @@
 import { Block } from "components/Block";
 import { Card } from "components/Card";
 import { clsx } from "library/clsx";
-import { FDate } from "library/FDate";
 import { forwardRef } from "react";
 import { infoStorage } from "storage/info";
 import { formatter } from "utils";
 
 import styles from "./Blocks.module.sass";
-import iconBox from "./img/iconBox.svg";
+import { ReactComponent as IconBox } from "./img/iconBox.svg";
 
 export type TBlockProps = TForwardProps<{
 
@@ -26,7 +25,7 @@ export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
           {info.blocks.map((block, i) => (
             <Card key={block.id} className={styles.child}>
               <a className={clsx(styles.row, styles.link)} >
-                <img src={iconBox} />
+                <IconBox />
                 <span>{block.block_num}</span>
               </a>
               <div className={clsx(styles.row, styles.content)}>

@@ -5,10 +5,10 @@ import { clsx } from "library/clsx";
 import { forwardRef } from "react";
 import { infoStorage } from "storage/info";
 
-import iconBox from "./img/iconBox.svg";
-import iconTick from "./img/iconTick.svg";
-import iconUser from "./img/iconUser.svg";
-import iconWallet from "./img/iconWallet.svg";
+import { ReactComponent as IconBox } from "./img/iconBox.svg";
+import { ReactComponent as IconTick } from "./img/iconTick.svg";
+import { ReactComponent as IconUser } from "./img/iconUser.svg";
+import { ReactComponent as IconWallet } from "./img/iconWallet.svg";
 import styles from "./NetworkStats.module.sass";
 
 export type TNetworkStatsProps = TForwardProps<{
@@ -49,7 +49,7 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
 
           <Card className={styles.child}>
             <div className={styles.item}>
-              <img src={iconBox} />
+              <IconBox />
               <NumberValue
                 title="Total Blocks [Max trx:26]"
                 className={styles.number}
@@ -59,7 +59,7 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
 
           <Card className={styles.child}>
             <div className={styles.item}>
-              <img src={iconWallet} />
+              <IconWallet />
               <NumberValue
                 title="HOLD"
                 className={styles.number}
@@ -71,7 +71,7 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
 
           <Card className={styles.child}>
             <div className={styles.item}>
-              <img src={iconUser} />
+              <IconUser />
               <NumberValue
                 title="Total Producers"
                 className={styles.number}
@@ -81,7 +81,7 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
 
           <Card className={styles.child}>
             <div className={styles.item}>
-              <img src={iconTick} />
+              <IconTick />
               <NumberValue
                 title="Total Addresses"
                 className={styles.number}

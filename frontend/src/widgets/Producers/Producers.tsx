@@ -6,7 +6,7 @@ import { clsx } from "library/clsx";
 import { forwardRef } from "react";
 import { infoStorage } from "storage/info";
 
-import iconLink from "./img/iconLink.svg";
+import { ReactComponent as IconLink } from "./img/iconLink.svg";
 import styles from "./Producers.module.sass";
 
 export type TProducersProps = TForwardProps<{
@@ -36,7 +36,7 @@ const ProducersTable = makeTable<IProducerItem>([
   },
   {
     head: 'Link',
-    value: e => <a href={e.link} ><img src={iconLink} /></a>
+    value: e => <a href={e.link} ><IconLink /></a>
   },
   {
     head: 'Status',

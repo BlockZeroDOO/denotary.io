@@ -3,7 +3,7 @@ import { clsx } from "library/clsx";
 import { forwardRef } from "react";
 
 import styles from "./Footer.module.sass";
-import iconLogo from "./img/iconLogo.svg";
+import { ReactComponent as IconLogo } from "./img/iconLogo.svg";
 
 export type TFooterProps = TForwardProps<{
 
@@ -30,7 +30,7 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
             {children}
           </div>
 
-          <img src={iconLogo} />
+          <IconLogo />
         </Container>
       </div>
     );
