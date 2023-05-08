@@ -20,8 +20,6 @@ services:
 
   front:
     build: ./frontend
-    depends_on: 
-     - back
     environment:
       HOST: front
       PORT: 14700
@@ -29,5 +27,4 @@ services:
       REACT_APP_DATE_FORMAT: YYYY-MM-DD hh:mm
 
     ports:
-      - 14701:14701
       - 14700:14700
