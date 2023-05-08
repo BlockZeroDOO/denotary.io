@@ -2,6 +2,7 @@ version: '3'
 
 services:
   back:
+    restart: unless-stoped
     build: ./backend
     environment:
       API_HOST: back
@@ -19,6 +20,7 @@ services:
       - 14701:14701
 
   front:
+    restart: unless-stoped
     build: ./frontend
     depends_on:
       - back
