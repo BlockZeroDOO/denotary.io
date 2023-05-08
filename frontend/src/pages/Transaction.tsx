@@ -3,8 +3,7 @@ import { App } from "App";
 import { Block } from "components/Block";
 import { useAsync } from "hooks/useAsync";
 import { useParams } from "react-router-dom";
-import { TransactionActions, TransactionSummary } from "widgets/Transaction";
-import { TransactionRawData } from "widgets/Transaction/TransactionRawData";
+import { TransactionActions, TransactionRawData, TransactionSummary } from "widgets/Transaction";
 
 export const Transaction = () => {
   const { id } = useParams();
