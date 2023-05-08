@@ -1,6 +1,7 @@
 import { Footer } from "components/Footer";
 import { Header } from "components/Header";
 import { Layout } from "components/Layout";
+import { FDate } from "library/FDate";
 import { FC, ReactNode } from "react";
 
 export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
@@ -11,7 +12,7 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
       {children}
 
       <Footer>
-        2022. Block Explorer for globalforce blockchain
+        {new FDate().format('YYYY')}. Block Explorer for GlobalForce blockchain
       </Footer>
     </Layout>
   );
