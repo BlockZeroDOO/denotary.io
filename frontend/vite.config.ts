@@ -15,14 +15,14 @@ export default defineConfig({
     "USER"
   ],
   preview: {
-    host: '0.0.0.0',
+    host: process.env.HOST ?? '0.0.0.0',
     port: +(process.env.PORT) ?? 3000,
     proxy: {
       '/api': process.env.REACT_APP_API_HOST ?? 'http://localhost:14701'
     }
   },
   server: {
-    host: '0.0.0.0',
+    host: process.env.HOST ?? '0.0.0.0',
     port: +(process.env.PORT) ?? 3000,
     proxy: {
       '/api': process.env.REACT_APP_API_HOST ?? 'http://localhost:14701'

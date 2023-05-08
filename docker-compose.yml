@@ -2,6 +2,7 @@ services:
   back:
     build: ./backend
     environment:
+      API_HOST: back
       API_PORT: 14701
       REACT_APP_SYSTEM_ACCOUNT: eosio
       REACT_APP_VOTER_ACCOUNT: eosio
@@ -18,6 +19,7 @@ services:
   front:
     build: ./frontend
     environment:
+      HOST: front
       PORT: 14700
       REACT_APP_API_HOST: http://back:14701/
       REACT_APP_DATE_FORMAT: YYYY-MM-DD hh:mm

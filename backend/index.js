@@ -14,7 +14,7 @@ import { getInfo, startInfoDaemon, startMarketDaemon, startSlowDaemon } from "./
 
 
 //import https from "https";
-var host = "0.0.0.0";
+var host = process.env.API_HOST ?? '0.0.0.0';
 const corsOptions = {
   origin: '*',
   optionsSuccessStatus: 200
