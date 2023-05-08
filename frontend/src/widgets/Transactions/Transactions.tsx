@@ -2,6 +2,7 @@ import { Block } from "components/Block";
 import { Card } from "components/Card";
 import { clsx } from "library/clsx";
 import { forwardRef } from "react";
+import { useNavigate } from "react-router-dom";
 import { infoStorage } from "storage/info";
 
 import styles from "./Transactions.module.sass";
@@ -16,6 +17,7 @@ export const Transactions = forwardRef<HTMLDivElement, TTransactionsProps>(
     ref
   ) => {
     const [info] = infoStorage.useState();
+    const navigate = useNavigate();
 
     return (
       <Block ref={ref} title="Transactions" {...props}>
@@ -27,7 +29,7 @@ export const Transactions = forwardRef<HTMLDivElement, TTransactionsProps>(
           })).map((item, i) => (
             <Card key={item.name} className={styles.child}>
               <span>Name</span>
-              <span>{item.name}</span>
+              <span data-click onClick={() => navigate(`/transaction/${item.name}`)}>{item.name}</span>
 
               <span>Action Name</span>
               <span data-status>
