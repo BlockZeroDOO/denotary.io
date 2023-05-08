@@ -7,21 +7,21 @@ import styles from "./Object.module.sass";
 export type TObjectProps = TForwardProps<{
   name?: string | number;
   data: any;
-  defaultOpen?: boolean;
+  defaultOpen?: 'open' | 'open-all' | 'close';
 }, 'div'>;
 export const ObjectViewer = forwardRef<HTMLDivElement, TObjectProps>(
   (
     {
       name = 'root',
       data,
-      defaultOpen = false,
+      defaultOpen = 'close',
       className,
       children,
       ...props
     },
     ref
   ) => {
-    const [open, setOpen] = useState(defaultOpen);
+    const [open, setOpen] = useState(defaultOpen.indexOf('open') == 0 ? true : false);
     const isArray = Array.isArray(data);
     const items = Array.isArray(data) ? (
       data.map((e, i) => [i, e] as [string | number, any])
@@ -68,7 +68,9 @@ export const ObjectViewer = forwardRef<HTMLDivElement, TObjectProps>(
           items.length ? (
             open ? (
               <div data-content>
-                {createElement(Fragment, {}, ...items.map(([name, data]) => <ObjectViewer {...{ name, data }} />))}
+                {createElement(Fragment, {}, ...items.map(([name, data]) => (
+                  <ObjectViewer defaultOpen={defaultOpen === 'open-all' ? "open-all" : 'close'} {...{ name, data }} />
+                )))}
               </div>
             ) : null
           ) : null
