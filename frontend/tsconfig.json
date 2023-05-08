@@ -5,7 +5,15 @@
     "lib": [
       "DOM",
       "DOM.Iterable",
-      "ESNext"
+      "ESNext",
+      "ESNext.Array",
+      "ESNext.BigInt",
+      "ESNext.Promise",
+      "ESNext.AsyncIterable",
+      "ESNext.String",
+      "ESNext.Intl",
+      "ESNext.Symbol",
+      "ESNext.WeakRef"
     ],
     "types": [
       "vite/client"
