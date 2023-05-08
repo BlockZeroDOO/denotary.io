@@ -29,4 +29,5 @@ services:
       REACT_APP_DATE_FORMAT: YYYY-MM-DD hh:mm
 
     ports:
+      - 14701:14701
       - 14700:14700
