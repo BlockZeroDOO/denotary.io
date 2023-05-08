@@ -6,12 +6,14 @@ import styles from "./Block.module.sass";
 
 export type TBlockProps = TForwardProps<{
   title?: string;
+  subTitle?: string;
 }, 'div'>;
 
 export const Block = forwardRef<HTMLDivElement, TBlockProps>(
   (
     {
       title,
+      subTitle,
       className,
       children,
       ...props
@@ -28,7 +30,7 @@ export const Block = forwardRef<HTMLDivElement, TBlockProps>(
         >
           {
             title ? (
-              <h3 className={styles.title}>{title}</h3>
+              <h3 className={styles.title}>{title}{subTitle ? <>{` `}<span>{subTitle}</span></> : null}</h3>
             ) : (
               null
             )
