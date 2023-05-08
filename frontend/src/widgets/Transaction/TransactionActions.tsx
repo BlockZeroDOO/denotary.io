@@ -22,6 +22,7 @@ export const ActionsTable = makeTable<ITransaction['actions'][0]>([
   },
   {
     head: () => 'Data',
+    className: styles.datarow,
     value: (v) => <ObjectViewer data={v.act.data} />
   },
   {
