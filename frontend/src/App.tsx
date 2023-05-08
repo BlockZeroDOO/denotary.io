@@ -19,7 +19,7 @@ export const App = () => {
         <Transactions />
 
         <Footer>
-          2022. Block Explorer for COFFE blockchain
+          2022. Block Explorer for GlobalForce blockchain
         </Footer>
       </Layout>
     </>

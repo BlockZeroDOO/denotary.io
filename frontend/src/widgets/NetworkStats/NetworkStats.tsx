@@ -61,7 +61,7 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
             <div className={styles.item}>
               <img src={iconWallet} />
               <NumberValue
-                title="COFFE HOLD"
+                title="HOLD"
                 className={styles.number}
                 value={+((info.coffe_hold.total_staked ?? '').split(/\s+/)[0] ?? 0)}
                 precision={4}
