@@ -58,7 +58,7 @@ export const ObjectViewer = forwardRef<HTMLDivElement, TObjectProps>(
             ) : (
               <>
                 <span data-comment>{typeof data}</span>
-                <span data-value data-type={typeof data}>{JSON.stringify(data)}</span>
+                <span data-type={typeof data}>{JSON.stringify(data)}</span>
               </>
             )
           }
