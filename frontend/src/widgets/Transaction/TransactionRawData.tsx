@@ -9,7 +9,7 @@ export const TransactionRawData: FC<{ transaction: ITransaction; }> = ({ transac
   return (
     <Block title="TX Raw Data">
       <Card>
-        <ObjectViewer data={transaction} />
+        <ObjectViewer defaultOpen='open' data={transaction} />
       </Card>
     </Block>
   );
