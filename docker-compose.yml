@@ -2,6 +2,7 @@ version: '3'
 
 services:
   back:
+    restart: unless-stopped
     build: ./backend
     environment:
       API_HOST: back
