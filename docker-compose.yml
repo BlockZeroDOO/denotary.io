@@ -20,6 +20,8 @@ services:
 
   front:
     build: ./frontend
+    depends_on:
+      - back
     environment:
       HOST: front
       PORT: 14700
