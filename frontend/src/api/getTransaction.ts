@@ -50,5 +50,10 @@ export interface ITransaction {
 
 export const getTransaction = async (id: string) => {
   return fetch(`/api/getTransaction/${id}`)
-    .then(r => r.json() as Promise<ITransaction>);
+    .then(r => r.json())
+    .then(r => {
+      if ('statusCode' in r)
+        throw r;
+      return r as ITransaction;
+    });
 };

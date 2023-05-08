@@ -145,5 +145,10 @@ export interface IInfo {
 
 export const getInfo = async () => {
   return await fetch('/api/getInfo')
-    .then(r => r.json() as Promise<IInfo>);
+    .then(r => r.json())
+    .then(r => {
+      if ('statusCode' in r)
+        throw r;
+      return r as IInfo;
+    });
 };
