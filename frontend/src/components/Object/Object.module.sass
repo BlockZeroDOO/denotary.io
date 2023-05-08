@@ -1,0 +1,35 @@
+.object
+  padding: 10px
+
+  .object
+    padding: 0px
+    padding-top: 5px
+
+  [data-content]
+    padding-left: 20px
+    border-left: 1px solid #999
+
+  p
+    display: flex
+    gap: 5px
+
+    &[data-select]
+      cursor: pointer
+
+    [data-arrow]
+      transform: scale(.6)
+      color: var(--primeColor)
+
+    [data-name]
+      color: var(--activeColor)
+
+    [data-op]
+      color: var(--primeColor)
+      margin-left: 4px
+    [data-ops]
+      color: var(--primeColor)
+      font-weight: 600
+
+    [data-comment]
+      color: var(--primeColor)
+      opacity: .5
