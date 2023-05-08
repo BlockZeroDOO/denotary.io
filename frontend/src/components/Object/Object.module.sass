@@ -16,6 +16,15 @@
     &[data-select]
       cursor: pointer
 
+    [data-type="string"]
+      color: rgb(133, 153, 0)
+
+    [data-type="number"]
+      color: rgb(38, 139, 210)
+
+    [data-type="boolean"]
+      color: rgb(42, 161, 152)
+
     [data-arrow]
       transform: scale(.6)
       color: var(--primeColor)
@@ -25,11 +34,14 @@
 
     [data-op]
       color: var(--primeColor)
-      margin-left: 4px
+      padding-right: 3px
+
     [data-ops]
       color: var(--primeColor)
       font-weight: 600
+      padding-right: 3px
 
     [data-comment]
       color: var(--primeColor)
+      transform: scale(.8)
       opacity: .5
