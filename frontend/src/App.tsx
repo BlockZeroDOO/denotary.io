@@ -1,10 +1,8 @@
 import { Footer } from "components/Footer";
 import { Header } from "components/Header";
 import { Layout } from "components/Layout";
-import { Blocks } from "widgets/Blocks";
-import { NetworkStats } from "widgets/NetworkStats";
-import { Producers } from "widgets/Producers";
-import { Transactions } from "widgets/Transactions";
+import { RouterProvider } from "react-router-dom";
+import { router } from "router";
 
 export const App = () => {
 
@@ -13,11 +11,7 @@ export const App = () => {
       <Layout>
         <Header />
 
-        <NetworkStats />
-        <Blocks />
-        <Producers />
-        <Transactions />
-
+        <RouterProvider {...{ router }} />
         <Footer>
           2022. Block Explorer for GlobalForce blockchain
         </Footer>
