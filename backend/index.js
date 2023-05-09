@@ -27,8 +27,8 @@ app.use(cors(corsOptions));
 app.use(bodyParser.json());
 
 var options = {
-  //key: fs.readFileSync(path.join('/var/cff_server/ssl/coffe.io/', 'privkey.pem')),
-  //cert: fs.readFileSync(path.join('/var/cff_server/ssl/coffe.io/', 'cert.pem')),
+  //key: fs.readFileSync(path.join('/var/cff_server/ssl/globalforce.io/', 'privkey.pem')),
+  //cert: fs.readFileSync(path.join('/var/cff_server/ssl/globalforce.io/', 'cert.pem')),
   requestCert: false,
   rejectUnauthorized: false
 };
@@ -87,7 +87,7 @@ app.get('/api/getToken/:name/:symbol', async (req, res) => {
   res.json(await getToken(req.params.name, req.params.symbol));
 });
 
-//app.listen(port, () => console.log('Block explorer server on explorer.coffe.io:'+port) );
+//app.listen(port, () => console.log('Block explorer server on explorer.globalforce.io:'+port) );
 
 startMarketDaemon();
 startInfoDaemon();

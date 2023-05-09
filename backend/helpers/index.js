@@ -49,13 +49,13 @@ export const api = async (method, type, action, body, version) => {
 export const getCoffeHold = async () => {
 	let CoffeHold = {
 		total_accounts : 0,
-		total_staked : '0.0000 CFF',
+		total_staked : '0.0000 NCH',
 		total_rewards : [],
 		total_claimed : []
 	}
 	var options = {
 		method: 'GET',
-		url: 'https://history.coffe.io/v1/chain/get_table_rows?code=coffe.hold&scope=coffe.hold&table=stakeconfig&index_position=1&json=true&limit=1',
+		url: 'https://history.globalforce.io/v1/chain/get_table_rows?code=nch.hold&scope=nch.hold&table=stakeconfig&index_position=1&json=true&limit=1',
 		timeout: 3000
 	};
 	try {
@@ -78,7 +78,7 @@ export const getNetworkStats = async () => {
 	}
 	var options = {
 		method: 'GET',
-		url: 'https://history.coffe.io/api/usercount/coffe',
+		url: 'https://history.globalforce.io/api/usercount/nch',
 		timeout: 3000
 	};
 	try {
@@ -90,12 +90,12 @@ export const getNetworkStats = async () => {
 	//{"CFF":{"supply":"1628245835.7558 CFF","max_supply":"19998848467.7819 CFF","issuer":"eosio"}}
 	var options = {
 		method: 'GET',
-		url: 'https://history.coffe.io/v1/chain/get_currency_stats?code=eosio.token&symbol=CFF',
+		url: 'https://history.globalforce.io/v1/chain/get_currency_stats?code=eosio.token&symbol=NCH',
 		timeout: 3000
 	};
 	try {
 		var res = await asyncRequest(options);
-		NetworkStat.supply = parseFloat( res['CFF'].supply.split(' ')[0] ).toFixed(4);
+		NetworkStat.supply = parseFloat( res['NCH'].supply.split(' ')[0] ).toFixed(4);
 	} catch (e) {
 		console.log('[server/helpers getNetworkStats supply] CATCH: ', e.message);
 	}
