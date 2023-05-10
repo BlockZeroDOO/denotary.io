@@ -1,1 +1,0 @@
-export const TOKEN_NAME = import.meta.env.REACT_APP_SYSTEM_TOKEN_NAME ?? 'NN';

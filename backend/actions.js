@@ -1,4 +1,3 @@
-import { TOKEN_NAME } from "./config.js";
 import { getInfo } from "./daemons/index.js";
 import { getVoterInfo } from "./daemons/voters.daemon.js";
 import { api, producerInfo } from "./helpers/index.js";
@@ -179,11 +178,11 @@ export const getToken = async (name, symbol) => {
     tokenInfo.token_symbol = symbol;
     const account = await api(`POST`, `chain`, `get_account`, `{"account_name":"${name}"}`);
     tokenInfo.account = account.account_name ? normalizeAccount(account) : false;
-    const balanceInfo = await api(`POST`, `chain`, `get_currency_balance`, `{"code":"${process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT}", "symbol":${JSON.stringify(TOKEN_NAME)}, "account":"${name}"}`);
+    const balanceInfo = await api(`POST`, `chain`, `get_currency_balance`, `{"code":"${process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT}", "symbol":"NCH", "account":"${name}"}`);
     tokenInfo.balance = calcBalance(tokenInfo.account, balanceInfo);
     tokenInfo.balance.total_usd_value = parseFloat(parseFloat(tokenInfo.balance.total_balance) * parseFloat(market.price)).toFixed(4);
     let topHolders = [];
-    topHolders = await api(`GET`, `topholders`, `${TOKEN_NAME.toLowerCase()}/${name}/${symbol}/100`, `{}`, `api`);
+    topHolders = await api(`GET`, `topholders`, `nch/${name}/${symbol}/100`, `{}`, `api`);
     tokenInfo.holders = topHolders ? topHolders : [];
     let address = await api(`GET`, `chain`, `get_table_rows?code=swap.address&scope=${tokenInfo.account.account_name}&table=address&index_position=1&json=true&limit=1`, `{}`, `v1`);
     tokenInfo.address = address.rows ? address.rows[0] : {};
