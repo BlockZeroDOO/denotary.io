@@ -80,7 +80,7 @@ export const TransactionPage = makeApp(
         <Block title="TX" subTitle={transaction.trx_id}>
           <Card overflow={{ x: 'auto' }}>
             <SummaryTable items={[
-              { key: 'Block Number', value: <>{transaction.lib}</> },
+              { key: 'Block Number', value: <>{transaction.actions[0]?.block_num}</> },
               { key: 'Produced by', value: <>{transaction.actions[0]?.producer}</> },
               { key: 'Hash', value: <>{transaction.trx_id}</> },
               { key: 'Block Time', value: <>{formatter(transaction.actions[0]?.timestamp)}</> },
