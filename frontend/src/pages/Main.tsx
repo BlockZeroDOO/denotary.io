@@ -4,7 +4,7 @@ import { NetworkStats } from "widgets/NetworkStats";
 import { Producers } from "widgets/Producers";
 import { Transactions } from "widgets/Transactions";
 
-export const Main = makeApp(
+export const MainPage = makeApp(
   () => {
 
     return (

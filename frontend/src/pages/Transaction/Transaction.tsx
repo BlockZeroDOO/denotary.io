@@ -45,7 +45,7 @@ const ActionsTable = makeTable<ITransaction['actions'][0]>([
   }
 ]);
 
-export const Transaction = makeApp(
+export const TransactionPage = makeApp(
   () => {
     const { id } = useParams();
     const [transaction, isLoading, error] = useAsync(async () => (
