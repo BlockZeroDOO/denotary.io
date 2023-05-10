@@ -1,6 +1,7 @@
 import { Block } from "components/Block";
 import { Card } from "components/Card";
 import { NumberValue } from "components/NumberValue";
+import { TOKEN_NAME } from "config";
 import { clsx } from "library/clsx";
 import { forwardRef } from "react";
 import { infoStorage } from "storage/info";
@@ -65,7 +66,7 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
                 className={styles.number}
                 value={+((info.coffe_hold.total_staked ?? '').split(/\s+/)[0] ?? 0)}
                 precision={4}
-                sufix="NCH" />
+                sufix={TOKEN_NAME} />
             </div>
           </Card>
 

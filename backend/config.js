@@ -1,0 +1,1 @@
+export const TOKEN_NAME = process.env.REACT_APP_SYSTEM_TOKEN_NAME ?? 'NN';
