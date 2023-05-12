@@ -1,4 +1,5 @@
 import { clsx } from "library/clsx";
+import { type } from "library/type";
 import { createElement, forwardRef, Fragment, useState } from "react";
 
 import { ReactComponent as IconArrow } from "./img/iconArrow.svg";
@@ -9,6 +10,7 @@ export type TObjectProps = TForwardProps<{
   data: any;
   defaultOpen?: 'open' | 'open-all' | 'close';
 }, 'div'>;
+
 export const ObjectViewer = forwardRef<HTMLDivElement, TObjectProps>(
   (
     {
@@ -43,6 +45,7 @@ export const ObjectViewer = forwardRef<HTMLDivElement, TObjectProps>(
           }
           <span data-name>{JSON.stringify(name)}</span>
           <span data-op>:</span>
+          <span data-comment>{type(data)}</span>
           {
             items.length ? (
               <>
@@ -57,7 +60,6 @@ export const ObjectViewer = forwardRef<HTMLDivElement, TObjectProps>(
               </>
             ) : (
               <>
-                <span data-comment>{typeof data}</span>
                 <span data-type={typeof data}>{JSON.stringify(data)}</span>
               </>
             )
