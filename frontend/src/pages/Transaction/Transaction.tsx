@@ -6,7 +6,7 @@ import { ObjectViewer } from "components/Object";
 import { makeTable } from "components/Table";
 import { useAsync } from "hooks/useAsync";
 import { createElement, Fragment, ReactNode } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { formatter } from "utils";
 
 import styles from "./Transaction.module.sass";
@@ -17,6 +17,7 @@ const SummaryTable = makeTable<{ key: string, value: ReactNode; }>([
     value: e => e.key
   },
   {
+    className: styles.datarow,
     value: e => e.value
   }
 ]);
@@ -48,6 +49,7 @@ const ActionsTable = makeTable<ITransaction['actions'][0]>([
 export const TransactionPage = makeApp(
   () => {
     const { id } = useParams();
+    const navigate = useNavigate();
     const [transaction, isLoading, error] = useAsync(async () => (
       id ? getTransaction(id) : null
     ), [id]);
@@ -80,7 +82,15 @@ export const TransactionPage = makeApp(
         <Block title="TX" subTitle={transaction.trx_id}>
           <Card overflow={{ x: 'auto' }}>
             <SummaryTable items={[
-              { key: 'Block Number', value: <>{transaction.actions[0]?.block_num}</> },
+              {
+                key: 'Block Number', value: (
+                  <span>
+                    <a data-link onClick={() => navigate(`/block/${transaction.actions[0]?.block_num}`)}>
+                      {transaction.actions[0]?.block_num}
+                    </a>
+                  </span>
+                )
+              },
               { key: 'Produced by', value: <>{transaction.actions[0]?.producer}</> },
               { key: 'Hash', value: <>{transaction.trx_id}</> },
               { key: 'Block Time', value: <>{formatter(transaction.actions[0]?.timestamp)}</> },

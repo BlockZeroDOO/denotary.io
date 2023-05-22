@@ -1,4 +1,4 @@
-import { getBlock } from "api/getBlock";
+import { getBlock, IBlock } from "api/getBlock";
 import { makeApp } from "App";
 import { Block } from "components/Block";
 import { Card } from "components/Card";
@@ -6,7 +6,7 @@ import { ObjectViewer } from "components/Object";
 import { makeTable } from "components/Table";
 import { useAsync } from "hooks/useAsync";
 import { ReactNode } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { formatter } from "utils";
 
 import styles from "./Block.module.sass";
@@ -18,6 +18,40 @@ const SummaryTable = makeTable<{ key: string, value: ReactNode; }>([
   },
   {
     value: e => e.value
+  }
+]);
+
+const TransactionsTable = makeTable<IBlock['transactions'][0]>([
+  {
+    head: 'TX ID',
+    className: styles.firstColumn,
+    value: e => {
+      const navigate = useNavigate();
+
+      return (
+        <span className={styles.split}>
+          <a data-link onClick={() => navigate(`/transaction/${e.trx.id}`)}>
+            {e.trx.id}
+          </a>
+        </span>
+      );
+    }
+  },
+  {
+    head: 'Expiration',
+    value: e => formatter(e.trx.transaction.expiration)
+  },
+  {
+    head: 'CPU',
+    value: e => e.cpu_usage_us
+  },
+  {
+    head: 'NET',
+    value: e => e.net_usage_words
+  },
+  {
+    head: 'Actions',
+    value: e => e.trx.transaction.actions[0]?.name
   }
 ]);
 
@@ -65,6 +99,12 @@ export const BlockPage = makeApp(
               { key: 'Time', value: <>{formatter(block.timestamp)}</> },
               { key: 'Transactions', value: <>{block.transactions.length}</> }
             ]} />
+          </Card>
+        </Block>
+
+        <Block title="Transactions">
+          <Card overflow={{ x: 'auto' }}>
+            <TransactionsTable items={block.transactions} />
           </Card>
         </Block>
 
