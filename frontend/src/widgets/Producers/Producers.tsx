@@ -10,7 +10,7 @@ import { ReactComponent as IconLink } from "./img/iconLink.svg";
 import styles from "./Producers.module.sass";
 
 export type TProducersProps = TForwardProps<{
-
+  limit?: number;
 }, 'div', 'title' | 'children'>;
 
 interface IProducerItem {
@@ -61,7 +61,10 @@ const ProducersTable = makeTable<IProducerItem>([
 
 export const Producers = forwardRef<HTMLDivElement, TProducersProps>(
   (
-    { ...props },
+    {
+      limit,
+      ...props
+    },
     ref
   ) => {
     const [info] = infoStorage.useState();
@@ -69,7 +72,7 @@ export const Producers = forwardRef<HTMLDivElement, TProducersProps>(
     return (
       <Block ref={ref} title="Producers" {...props}>
         <Card overflow={{ x: 'auto' }}>
-          <ProducersTable items={info.producers.slice(0, 10).map(prod => ({
+          <ProducersTable items={(limit ? info.producers.slice(0, limit) : info.producers).map(prod => ({
             id: prod.index,
             name: prod.owner,
             link: prod.url,

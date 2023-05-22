@@ -11,7 +11,7 @@ export const MainPage = makeApp(
       <>
         <NetworkStats />
         <Blocks />
-        <Producers />
+        <Producers limit={10} />
         <Transactions />
       </>
     );
