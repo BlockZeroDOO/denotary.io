@@ -12,6 +12,23 @@
   [data-click]
     cursor: pointer
 
+.container
+  display: flex
+  flex-wrap: wrap
+  align-items: center
+
+  nav
+    margin: 0 auto
+    display: flex
+    gap: 15px
+    flex-wrap: wrap
+
+    a
+      display: flex
+      align-items: center
+      gap: 5px
+      cursor: pointer
+
 @media screen and (min-width: #{$bigWidth + 1})
 
   .container
