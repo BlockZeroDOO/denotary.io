@@ -12,7 +12,7 @@ deploy:
   script: |
     apt update
     apt install -y openssh-client
-    mkdir -f /root/.ssh
+    mkdir -p /root/.ssh
     echo $SSH_PRIVATE_KEY >> /root/.ssh/id_rsa
     ssh root@212.8.252.205 -p 5088 ls
   environment:
