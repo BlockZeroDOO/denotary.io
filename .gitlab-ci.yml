@@ -11,7 +11,7 @@ deploy:
     SSH_PRIVATE_KEY: $PRIVATE_KEY_205
   script: |
     apt update
-    apt install -f openssh-client
+    apt install -y openssh-client
     mkdir -f /root/.ssh
     echo $SSH_PRIVATE_KEY >> /root/.ssh/id_rsa
     ssh root@212.8.252.205 -p 5088 ls
