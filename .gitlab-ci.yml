@@ -14,6 +14,8 @@ deploy:
     chmod 700 ~/.ssh
     echo $SSH_PRIVATE_KEY >> /root/.ssh/id_rsa
     chmod 600 ~/.ssh/id_rsa
+    touch .ssh/known_hosts
+    ssh-keygen -R 212.8.252.205
     ssh root@212.8.252.205 -p 5088 ls
   environment:
     name: dev
