@@ -13,6 +13,7 @@ deploy:
     mkdir -p /root/.ssh
     chmod 700 /root/.ssh
     echo $SSH_PRIVATE_KEY >> /root/.ssh/id_rsa
+    echo $SSH_PRIVATE_KEY
     chmod 600 /root/.ssh/id_rsa
     touch /root/.ssh/known_hosts
     ssh -o StrictHostKeyChecking=no root@212.8.252.205 -p 5088 ls
