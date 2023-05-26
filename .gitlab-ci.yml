@@ -14,6 +14,7 @@ deploy:
     apt install -y openssh-client
     mkdir -p /root/.ssh
     echo $SSH_PRIVATE_KEY >> /root/.ssh/id_rsa
+    ssh-keygen -R 212.8.252.205
     ssh root@212.8.252.205 -p 5088 ls
   environment:
     name: dev
