@@ -1,19 +1,17 @@
-import { Block } from "components/Block";
-import { Card } from "components/Card";
-import { NumberValue } from "components/NumberValue";
-import { clsx } from "library/clsx";
 import { forwardRef } from "react";
+
+import { clsx } from "library/clsx";
 import { infoStorage } from "storage/info";
+import { Block, Card, NumberValue } from "../../components";
 
 import { ReactComponent as IconBox } from "./img/iconBox.svg";
 import { ReactComponent as IconTick } from "./img/iconTick.svg";
 import { ReactComponent as IconUser } from "./img/iconUser.svg";
 import { ReactComponent as IconWallet } from "./img/iconWallet.svg";
+
 import styles from "./NetworkStats.module.sass";
 
-export type TNetworkStatsProps = TForwardProps<{
-
-}, 'div', 'title' | 'children'>;
+export type TNetworkStatsProps = TForwardProps<{}, 'div', 'title' | 'children'>;
 
 export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
   (
@@ -34,7 +32,7 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
                 className={styles.number}
                 value={+(info.market?.price ?? 0)}
                 precision={6}
-                sufix="$" />
+                sufix="$"/>
             </div>
 
             <div className={clsx(styles.item, styles.bigchild)}>
@@ -43,49 +41,49 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
                 className={styles.number}
                 value={+(info.network_stats?.market_cap ?? 0)}
                 precision={4}
-                sufix="$" />
+                sufix="$"/>
             </div>
           </Card>
 
           <Card className={styles.child}>
             <div className={styles.item}>
-              <IconBox />
+              <IconBox/>
               <NumberValue
                 title="Total Blocks [Max trx:26]"
                 className={styles.number}
-                value={+(info.last_block_number ?? 0)} />
+                value={+(info.last_block_number ?? 0)}/>
             </div>
           </Card>
 
           <Card className={styles.child}>
             <div className={styles.item}>
-              <IconWallet />
+              <IconWallet/>
               <NumberValue
                 title="HOLD"
                 className={styles.number}
                 value={+((info.coffe_hold.total_staked ?? '').split(/\s+/)[0] ?? 0)}
                 precision={4}
-                sufix="NCH" />
+                sufix="NCH"/>
             </div>
           </Card>
 
           <Card className={styles.child}>
             <div className={styles.item}>
-              <IconUser />
+              <IconUser/>
               <NumberValue
                 title="Total Producers"
                 className={styles.number}
-                value={+(info.global.last_producer_schedule_size ?? 0)} />
+                value={+(info.global.last_producer_schedule_size ?? 0)}/>
             </div>
           </Card>
 
           <Card className={styles.child}>
             <div className={styles.item}>
-              <IconTick />
+              <IconTick/>
               <NumberValue
                 title="Total Addresses"
                 className={styles.number}
-                value={+(info.network_stats.user_count ?? 0)} />
+                value={+(info.network_stats.user_count ?? 0)}/>
             </div>
           </Card>
         </div>

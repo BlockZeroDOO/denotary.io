@@ -1,6 +1,7 @@
-import { Number } from "components/Number";
-import { clsx } from "library/clsx";
 import { forwardRef } from "react";
+
+import { Number } from "components";
+import { clsx } from "library/clsx";
 
 import styles from "./NumberValue.module.sass";
 

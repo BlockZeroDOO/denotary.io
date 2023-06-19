@@ -4,15 +4,15 @@ import { NetworkStats } from "widgets/NetworkStats";
 import { Producers } from "widgets/Producers";
 import { Transactions } from "widgets/Transactions";
 
-export const MainPage = makeApp(
+export const DashboardPage = makeApp(
   () => {
 
     return (
       <>
-        <NetworkStats />
-        <Blocks />
-        <Producers limit={10} />
-        <Transactions />
+        <NetworkStats/>
+        <Blocks/>
+        <Producers limit={10}/>
+        <Transactions/>
       </>
     );
   }

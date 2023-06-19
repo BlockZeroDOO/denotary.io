@@ -1,0 +1,5 @@
+export { MainPage } from './Main'
+export { DashboardPage } from './Dashboard'
+export { ProducersPage } from './Producers'
+export { BlockPage } from './Block'
+export { TransactionPage } from './Transaction'

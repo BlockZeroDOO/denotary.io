@@ -1,13 +1,11 @@
-import { getTransaction, ITransaction } from "api/getTransaction";
-import { makeApp } from "App";
-import { Block } from "components/Block";
-import { Card } from "components/Card";
-import { ObjectViewer } from "components/Object";
-import { makeTable } from "components/Table";
-import { useAsync } from "hooks/useAsync";
 import { createElement, Fragment, ReactNode } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+
+import { getTransaction, ITransaction } from "api/getTransaction";
+import { makeApp } from "App";
+import { useAsync } from "hooks/useAsync";
 import { formatter } from "utils";
+import { Block, Card, makeTable, ObjectViewer } from "../../components";
 
 import styles from "./Transaction.module.sass";
 
@@ -38,7 +36,7 @@ const ActionsTable = makeTable<ITransaction['actions'][0]>([
   {
     head: () => 'Data',
     className: styles.datarow,
-    value: (v) => <ObjectViewer data={v.act.data} />
+    value: (v) => <ObjectViewer data={v.act.data}/>
   },
   {
     head: () => 'Notify',
@@ -97,19 +95,19 @@ export const TransactionPage = makeApp(
               { key: 'Actions', value: <>{transaction.actions.length}</> },
               { key: 'Net', value: <>{transaction.actions[0].net_usage_words}</> },
               { key: 'CPU', value: <>{transaction.actions[0].cpu_usage_us}</> }
-            ]} />
+            ]}/>
           </Card>
         </Block>
 
         <Block title="Actions">
           <Card overflow={{ x: 'auto' }}>
-            <ActionsTable items={transaction.actions} />
+            <ActionsTable items={transaction.actions}/>
           </Card>
         </Block>
 
         <Block title="TX Raw Data">
           <Card overflow={{ x: 'auto' }}>
-            <ObjectViewer defaultOpen='open' data={transaction} />
+            <ObjectViewer defaultOpen='open' data={transaction}/>
           </Card>
         </Block>
       </>

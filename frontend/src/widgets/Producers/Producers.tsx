@@ -1,10 +1,8 @@
-import { Block } from "components/Block";
-import { Card } from "components/Card";
-import { Number } from "components/Number";
-import { makeTable } from "components/Table";
-import { clsx } from "library/clsx";
 import { forwardRef } from "react";
+
+import { clsx } from "library/clsx";
 import { infoStorage } from "storage/info";
+import { Block, Card, makeTable, Number } from "../../components";
 
 import { ReactComponent as IconLink } from "./img/iconLink.svg";
 import styles from "./Producers.module.sass";
@@ -36,7 +34,7 @@ const ProducersTable = makeTable<IProducerItem>([
   },
   {
     head: 'Link',
-    value: e => <a href={e.link} ><IconLink /></a>
+    value: e => <a href={e.link}><IconLink/></a>
   },
   {
     head: 'Status',
@@ -45,15 +43,15 @@ const ProducersTable = makeTable<IProducerItem>([
   },
   {
     head: 'Total Votes',
-    value: e => <Number value={e.totalVotes} />
+    value: e => <Number value={e.totalVotes}/>
   },
   {
     head: 'Rate',
-    value: e => <><Number value={e.rate} precision={12} />%</>
+    value: e => <><Number value={e.rate} precision={12}/>%</>
   },
   {
     head: 'Unpaid Blocks',
-    value: e => <Number value={e.unpaidBlocks} />
+    value: e => <Number value={e.unpaidBlocks}/>
   },
 ], {
   itemKey: (item) => item.id?.toString() ?? 'unknow'
@@ -80,7 +78,7 @@ export const Producers = forwardRef<HTMLDivElement, TProducersProps>(
             totalVotes: prod.total_votes,
             rate: prod.rate,
             unpaidBlocks: prod.unpaid_blocks
-          }))} />
+          }))}/>
         </Card>
       </Block>
     );

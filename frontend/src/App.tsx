@@ -1,23 +1,12 @@
-import { Footer } from "components/Footer";
-import { Header } from "components/Header";
-import { Layout } from "components/Layout";
-import { ReactComponent as DashboardIcon } from "icons/dashboardIcon.svg";
-import { ReactComponent as ProducersIcon } from "icons/producersIcon.svg";
-import { FDate } from "library/FDate";
 import { createElement, FC, ReactNode } from "react";
-import { useNavigate } from "react-router-dom";
+
+import { FDate } from "library/FDate";
+import { Footer, Header, Layout } from "./components";
 
 export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
-  const navigate = useNavigate();
-
   return (
     <Layout>
-      <Header>
-        <nav>
-          <a onClick={() => navigate('/')}><DashboardIcon /> Dashboard</a>
-          <a onClick={() => navigate('/producers')}><ProducersIcon /> Producers</a>
-        </nav>
-      </Header>
+      <Header/>
 
       {children}
 

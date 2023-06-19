@@ -1,13 +1,12 @@
-import { Container } from "components/Container";
-import { clsx } from "library/clsx";
 import { forwardRef } from "react";
+
+import { Container } from "components";
+import { clsx } from "library/clsx";
 
 import styles from "./Footer.module.sass";
 import { ReactComponent as IconLogo } from "./img/iconLogo.svg";
 
-export type TFooterProps = TForwardProps<{
-
-}, 'div'>;
+export type TFooterProps = TForwardProps<{}, 'div'>;
 
 export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
   (
@@ -30,7 +29,7 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
             {children}
           </div>
 
-          <IconLogo />
+          <IconLogo/>
         </Container>
       </div>
     );

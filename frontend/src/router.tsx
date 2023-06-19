@@ -1,24 +1,26 @@
-import { BlockPage } from "pages/Block/Block";
-import { MainPage } from "pages/Main";
-import { ProducersPage } from "pages/Producers";
-import { TransactionPage } from "pages/Transaction";
 import { createBrowserRouter } from "react-router-dom";
+
+import { BlockPage, DashboardPage, MainPage, ProducersPage, TransactionPage } from "./pages";
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <MainPage />,
+    element: <MainPage/>,
+  },
+  {
+    path: "/dashboard",
+    element: <DashboardPage/>,
   },
   {
     path: 'transaction/:id',
-    element: <TransactionPage />
+    element: <TransactionPage/>
   },
   {
     path: 'block/:id',
-    element: <BlockPage />
+    element: <BlockPage/>
   },
   {
     path: 'producers',
-    element: <ProducersPage />
+    element: <ProducersPage/>
   }
 ]);

@@ -1,6 +1,7 @@
-import { Container, TContainerProps } from "components/Container";
-import { clsx } from "library/clsx";
 import { forwardRef } from "react";
+
+import { clsx } from "library/clsx";
+import { Container } from "../Container";
 
 import styles from "./Block.module.sass";
 
@@ -31,9 +32,7 @@ export const Block = forwardRef<HTMLDivElement, TBlockProps>(
           {
             title ? (
               <h3 className={styles.title}>{title}{subTitle ? <>{`: `}<span>{subTitle}</span></> : null}</h3>
-            ) : (
-              null
-            )
+            ) : null
           }
           {children}
         </Container>

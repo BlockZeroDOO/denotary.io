@@ -1,13 +1,11 @@
-import { getBlock, IBlock } from "api/getBlock";
-import { makeApp } from "App";
-import { Block } from "components/Block";
-import { Card } from "components/Card";
-import { ObjectViewer } from "components/Object";
-import { makeTable } from "components/Table";
-import { useAsync } from "hooks/useAsync";
 import { ReactNode } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+
+import { makeApp } from "App";
+import { useAsync } from "hooks/useAsync";
+import { getBlock, IBlock } from "api/getBlock";
 import { formatter } from "utils";
+import { Block, Card, makeTable, ObjectViewer } from "../../components";
 
 import styles from "./Block.module.sass";
 
@@ -98,19 +96,19 @@ export const BlockPage = makeApp(
               { key: 'Transaction Mroot', value: <>{block.transaction_mroot}</> },
               { key: 'Time', value: <>{formatter(block.timestamp)}</> },
               { key: 'Transactions', value: <>{block.transactions.length}</> }
-            ]} />
+            ]}/>
           </Card>
         </Block>
 
         <Block title="Transactions">
           <Card overflow={{ x: 'auto' }}>
-            <TransactionsTable items={block.transactions} />
+            <TransactionsTable items={block.transactions}/>
           </Card>
         </Block>
 
         <Block title="Block Raw Data">
           <Card overflow={{ x: 'auto' }}>
-            <ObjectViewer defaultOpen='open' data={block} />
+            <ObjectViewer defaultOpen='open' data={block}/>
           </Card>
         </Block>
       </>

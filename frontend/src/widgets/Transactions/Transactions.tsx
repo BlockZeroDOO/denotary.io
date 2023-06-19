@@ -1,15 +1,13 @@
-import { Block } from "components/Block";
-import { Card } from "components/Card";
-import { clsx } from "library/clsx";
 import { forwardRef } from "react";
 import { useNavigate } from "react-router-dom";
+
+import { clsx } from "library/clsx";
 import { infoStorage } from "storage/info";
+import { Block, Card } from "../../components";
 
 import styles from "./Transactions.module.sass";
 
-export type TTransactionsProps = TForwardProps<{
-
-}, 'div', 'title' | 'children'>;
+export type TTransactionsProps = TForwardProps<{}, 'div', 'title' | 'children'>;
 
 export const Transactions = forwardRef<HTMLDivElement, TTransactionsProps>(
   (
