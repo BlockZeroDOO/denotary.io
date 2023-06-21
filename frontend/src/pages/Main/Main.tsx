@@ -1,24 +1,31 @@
 import React from "react";
 
-import { About } from "./components";
+import { About, Wallet } from "./components";
 
 import { makeApp } from "../../App";
-import { ReactComponent as CoverImg } from "../../assets/img/coverImg.svg";
+import CoverImg from "../../assets/img/coverImg.svg";
+import GearImg from "../../assets/img/gearImg.svg";
+
+import styles from "./Main.module.sass";
+import { Exchange } from "./components/Exchange";
 
 export const MainPage = makeApp(
   () => {
 
     return (
       <div>
-        <div style={{
-          display: 'flex',
-          justifyContent: 'center',
-          marginBottom: '60px'
-        }}>
-          <CoverImg/>
+        <div className={styles.cover}>
+          <img src={CoverImg}/>
         </div>
 
-        <About/>
+        <div className={styles.content}>
+          <About/>
+          <Wallet/>
+          <div style={{ margin: '0 auto' }}>
+            <img src={GearImg}/>
+          </div>
+          <Exchange/>
+        </div>
       </div>
     );
   }

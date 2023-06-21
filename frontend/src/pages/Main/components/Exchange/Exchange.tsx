@@ -1,0 +1,45 @@
+import React from "react";
+
+import styles from "./Exchange.module.sass";
+
+export const Exchange = () => {
+  return (
+    <div className={styles.container}>
+      <div className={styles.chapter}>/exchange</div>
+      <div className={styles.line}/>
+
+      <div className={styles.content}>
+        <div style={{ width: '50%' }}>
+          <h2 className={styles.title}>a fast and flexible interface for asset exchange</h2>
+          <p className={styles.text}>We have developed a decentralized exchange smart contract based on liquidity
+            pools.</p>
+        </div>
+
+        <div style={{ width: '45%' }}>
+          <div className={styles.row} style={{ paddingTop: 5 }}>
+            <span className={styles.num}>01</span>
+            <h3 className={styles.rowTitle}>Free pooling</h3>
+          </div>
+          <div className={styles.row}>
+            <span className={styles.num}>02</span>
+            <h3 className={styles.rowTitle}>Instant transactions</h3>
+          </div>
+          <div className={styles.row}>
+            <span className={styles.num}>03</span>
+            <h3 className={styles.rowTitle}>No trading fees</h3>
+          </div>
+          <div className={styles.row}>
+            <span className={styles.num}>04</span>
+            <h3 className={styles.rowTitle}>Security</h3>
+          </div>
+          <div className={styles.row}>
+            <span className={styles.num}>05</span>
+            <h3 className={styles.rowTitle}>Ease of use</h3>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+  )
+}

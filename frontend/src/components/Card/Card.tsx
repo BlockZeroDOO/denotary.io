@@ -1,5 +1,6 @@
-import { clsx } from "library/clsx";
 import { forwardRef } from "react";
+
+import { clsx } from "library/clsx";
 
 import styles from "./Card.module.sass";
 
@@ -7,6 +8,8 @@ type TOverflow = 'visible' | 'hidden' | 'scroll' | 'auto';
 
 export type TCardProps = TForwardProps<{
   isDark?: boolean;
+  isLight?: boolean
+  isCustom?: boolean
   overflow?: TOverflow | { x?: TOverflow; y?: TOverflow; };
 }, 'div'>;
 
@@ -14,6 +17,7 @@ export const Card = forwardRef<HTMLDivElement, TCardProps>(
   (
     {
       isDark = false,
+      isCustom = false,
       style = {},
       overflow = undefined,
       className,
@@ -37,7 +41,7 @@ export const Card = forwardRef<HTMLDivElement, TCardProps>(
       <div
         ref={ref}
         style={{ ...style, ...overflowStyle }}
-        className={clsx(styles.card, [styles.dark, isDark], className)}
+        className={clsx(styles.card, [styles.dark, isDark], [styles.light, !isCustom], [styles.custom, isCustom], className)}
         {...props}
       >
         {children}

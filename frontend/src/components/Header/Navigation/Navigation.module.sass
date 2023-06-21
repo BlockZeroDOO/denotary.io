@@ -1,16 +1,22 @@
 @import "src/media"
 
 nav
-  background-color: var(--navigationBackColor)
+  background-color: var(--navBackColor)
   height: 44px
   display: flex
   gap: 30px
   padding: 0 125px
   box-sizing: border-box
-  border-radius: 20px
+  border-radius: 25px
 
   a
     display: flex
     align-items: center
     gap: 8px
     cursor: pointer
+    font-weight: 500
+    -webkit-font-smoothing: antialiased
+    -moz-osx-font-smoothing: grayscale
+
+    svg
+      fill: red
