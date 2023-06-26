@@ -3,61 +3,93 @@
 .container
   width: 1400px
   margin: 0 auto
-  color: var(--navBackColor)
+  color: var(--secondColor)
 
-.chapter
-  font-size: 1.25em
-  color: var(--activeColor)
-  margin-bottom: 4px
-  font-weight: 500
+  .chapter
+    font-size: 1.25em
+    color: var(--activeColor)
+    margin-bottom: 4px
+    font-weight: 500
+    line-height: 120%
 
-.line
-  background: linear-gradient(#0EA4F5 100%, #00EFEE 0%)
-  width: 100%
-  height: 1px
-  margin-bottom: 40px
+  .line
+    background: linear-gradient(#0EA4F5 100%, #00EFEE 0%)
+    width: 100%
+    height: 1px
+    margin-bottom: 40px
 
-.content
-  width: 100%
-  display: flex
-  justify-content: space-between
+  .content
+    width: 100%
+    display: flex
+    justify-content: space-between
 
-.title
-  font-weight: 600
-  letter-spacing: -3%
-  margin-bottom: 20px
-  text-transform: uppercase
-  font-size: 2.5em
+    .info
+      width: 50%
 
-.text
-  line-height: 18px
-  opacity: 70%
-  width: 60%
+      .title
+        font-weight: 600
+        letter-spacing: -3%
+        margin-bottom: 20px
+        text-transform: uppercase
+        font-size: 2.5em
 
-.table
-  display: flex
+      .text
+        line-height: 18px
+        opacity: 70%
+        width: 60%
 
-.row
-  //height: 62px
-  width: 100%
-  border-bottom: 1px solid rgba(235, 235, 235, .3)
-  display: flex
-  gap: 20px
-  align-items: center
-  padding: 20px 0
+    .table
+      width: 45%
 
-.num
-  background: linear-gradient(135deg, #0EA4F5 0%, #00EFEE 100%)
-  width: 42px
-  height: 22px
-  border-radius: 19px
-  display: flex
-  align-items: center
-  justify-content: center
-  font-weight: 500
-  font-size: 0.875em
+      .row
+        width: 100%
+        border-bottom: 1px solid rgba(235, 235, 235, .3)
+        display: flex
+        gap: 8px
+        align-items: center
+        padding: 20px 0
 
-.rowTitle
-  font-weight: 600
-  font-size: 1.5em
-  letter-spacing: -3%
+        .num
+          background: linear-gradient(135deg, #0EA4F5 0%, #00EFEE 100%)
+          width: 42px
+          height: 22px
+          border-radius: 19px
+          display: flex
+          align-items: center
+          justify-content: center
+          font-weight: 500
+          font-size: 0.875em
+          margin-right: 8px
+
+        .rowTitle
+          font-weight: 600
+          font-size: 1.5em
+          letter-spacing: -3%
+
+        .rowTitleExtra
+          font-size: 1.25em
+          opacity: 50%
+
+@media screen and (max-width: $midWidth)
+  .container
+    width: 960px
+
+    .chapter
+      font-size: 1em
+
+    .content
+      flex-direction: column
+      gap: 50px
+
+      .info
+        width: 60%
+
+        .title
+          font-size: 1.875em
+
+        .text
+          font-size: 0.875em
+          width: 70%
+
+      .table
+        width: 100%

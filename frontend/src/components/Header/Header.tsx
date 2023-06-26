@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { Container } from "components";
 
@@ -7,9 +7,10 @@ import { clsx } from "library/clsx";
 import { ReactComponent as SearchIcon } from "../../assets/icons/searchIcon.svg";
 import { ReactComponent as WifiIcon } from "../../assets/icons/wifiIcon.svg";
 import { ReactComponent as FingerscanIcon } from "../../assets/icons/fingerscanIcon.svg";
+import { ReactComponent as LogoIconLight } from '../../assets/icons/logoIconLight.svg'
+import { ReactComponent as LogoIconDark } from '../../assets/icons/logoIconDark.svg'
 
 import styles from "./Header.module.sass";
-import { ReactComponent as IconLogo } from "./img/logo.svg";
 import { Navigation } from "./Navigation";
 
 export type THeaderProps = TForwardProps<{}, 'div'>;
@@ -18,26 +19,35 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
   (
     {
       className,
-      children,
       ...props
     },
     ref
   ) => {
     const navigate = useNavigate();
+    const location = useLocation()
+
+    const isMainPage = location.pathname === '/'
 
     return (
       <div
         ref={ref}
-        className={clsx(styles.header, className)}
+        className={clsx(styles.header, [styles.dark, isMainPage], className)}
         {...props}
       >
         <Container className={styles.container}>
-          <IconLogo data-click onClick={() => navigate('/')} className={styles.logo}/>
+          {isMainPage
+            ? <LogoIconLight data-click onClick={() => navigate('/')} className={styles.logo}/>
+            : <LogoIconDark data-click onClick={() => navigate('/')} className={styles.logo}/>
+          }
+
           <Navigation/>
+
           <div className={styles.actionBox}>
-            <SearchIcon className={styles.actionIcon} style={{ marginRight: '8px' }}/>
-            <WifiIcon className={styles.actionIcon}/>
-            <FingerscanIcon className={styles.actionIcon}/>
+            <SearchIcon className={clsx(styles.actionIcon, [styles.darkSearch, isMainPage])}
+                        style={{ marginRight: '10px', opacity: '40%' }}/>
+            <WifiIcon className={styles.actionIcon} style={{ fill: 'var(--redColor)' }}/>
+            <FingerscanIcon
+              className={clsx(styles.actionIcon, styles.fingerscan, [styles.darkFingerscan, isMainPage])}/>
           </div>
         </Container>
       </div>

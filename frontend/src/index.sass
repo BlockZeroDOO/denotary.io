@@ -3,8 +3,7 @@ html, body, #root
   min-width: 100%
   min-height: 100%
   height: 100%
-  background-color: var(--mainBackColor)
-//background-color: var(--backColor)
+  background-color: var(--secondColor)
 
 *
   margin: 0
@@ -15,3 +14,10 @@ html, body, #root
   font-family: 'Gilroy'
   -webkit-font-smoothing: antialiased
   -moz-osx-font-smoothing: grayscale
+
+a
+  transition: 0.3s
+  cursor: pointer
+
+  &:hover
+    opacity: 50%

@@ -3,13 +3,14 @@
 .content
   width: 1400px
   margin: 0 auto
-  color: var(--navBackColor)
+  color: var(--secondColor)
 
 .chapter
   font-size: 1.25em
   color: var(--activeColor)
   margin-bottom: 4px
   font-weight: 500
+  line-height: 120%
 
 .line
   background: linear-gradient(#0EA4F5 100%, #00EFEE 0%)
@@ -20,7 +21,7 @@
 .title
   font-size: 2.5em
   letter-spacing: -3%
-  line-height: 40px
+  line-height: 1em
   text-transform: uppercase
   width: 50%
   font-weight: 600
@@ -34,8 +35,24 @@
   color: var(--activeColor)
 
 .text
-  line-height: 18px
+  line-height: 110%
   opacity: 70%
-  color: var(--navBackColor)
+  color: var(--secondColor)
   width: 41%
   margin-bottom: 60px
+
+@media screen and (max-width: $midWidth)
+  .content
+    width: 960px
+
+    .chapter
+      font-size: 1em
+
+    .title
+      font-size: 1.875em
+      width: 60%
+
+    .text
+      font-size: 0.875em
+      width: 44%
+      margin-bottom: 50px

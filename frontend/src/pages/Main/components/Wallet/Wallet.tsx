@@ -2,9 +2,9 @@ import React from "react";
 import 'keen-slider/keen-slider.min.css'
 import { useKeenSlider } from "keen-slider/react";
 
-import styles from "./Wallet.module.sass";
-
 import { Slider } from "./Slider";
+
+import styles from "./Wallet.module.sass";
 
 export const Wallet = () => {
   return (

@@ -1,15 +1,14 @@
 @import "src/media"
 
 .header
-  background: var(--mainBackColor)
-  //background-color: var(--backColor)
+  background: var(--backColor)
   color: var(--primeColor)
-  border-radius: 20px
   position: sticky
-  top: 0px
-  //margin-bottom: 80px
-  margin-bottom: 30px
+  top: 0
   z-index: 10
+
+  &.dark
+    background: var(--blackColor)
 
   [data-click]
     cursor: pointer
@@ -19,36 +18,44 @@
   flex-wrap: wrap
   align-items: center
   justify-content: space-between
+  width: 1400px
 
 .actionBox
   display: flex
-  gap: 16px
+  gap: 10px
   align-items: center
 
 .actionIcon
   cursor: pointer
+  fill: var(--primeColor)
+  transition: 0.3s
 
-@media screen and (min-width: #{$bigWidth + 1})
+.darkSearch
+  fill: var(--secondColor)
 
+.fingerscan
+  &:hover
+    opacity: 50%
+
+.darkFingerscan
+  fill: var(--whiteColor)
+
+//@media screen and (min-width: #{$bigWidth + 1})
+@media screen and (min-width: $bigWidth)
   .container
-    padding: 27px 0px !important
+    padding: 27px 0 !important
 
-@media screen and (max-width: $bigWidth)
-  .logo
-    width: 115px
-
-  .container
-    padding: 16px 14px !important
-
-  .header
-    border-radius: 14px
+//@media screen and (max-width: $bigWidth)
+//  .logo
+//    width: 115px
+//
+//  .container
+//    padding: 16px 14px !important
+//
+//  .header
+//border-radius: 14px
 
 @media screen and (max-width: $midWidth)
-  .logo
-    width: 100px
-
   .container
     padding: 16px 10px !important
-
-  .header
-    border-radius: 10px
+    width: 960px

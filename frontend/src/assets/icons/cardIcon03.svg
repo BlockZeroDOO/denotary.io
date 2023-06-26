@@ -1,0 +1,27 @@
+<svg width="72" height="72" fill="none">
+    <circle cx="36" cy="36" r="35.5" stroke="url(#a_ida)"/>
+    <path stroke="url(#b_idb)"
+          d="M71.5 36c0 14.981-15.767 27.328-35.5 27.328S.5 50.98.5 36C.5 21.02 16.267 8.674 36 8.674S71.5 21.02 71.5 36Z"/>
+    <path stroke="url(#c_idc)"
+          d="M71.5 36c0 4.481-3.792 8.684-10.26 11.796C54.805 50.891 45.882 52.82 36 52.82s-18.806-1.928-25.24-5.023C4.293 44.684.5 40.481.5 36.001c0-4.481 3.792-8.684 10.26-11.796 6.434-3.095 15.357-5.023 25.24-5.023s18.806 1.928 25.24 5.023C67.707 27.317 71.5 31.52 71.5 36Z"/>
+    <path stroke="url(#d_idd)"
+          d="M71.5 36c0 .115-.083.339-.522.652-.422.301-1.078.613-1.97.92-1.778.614-4.379 1.175-7.624 1.649-6.485.946-15.46 1.533-25.384 1.533-9.925 0-18.9-.587-25.384-1.533-3.246-.474-5.846-1.035-7.624-1.648-.892-.308-1.548-.62-1.97-.921C.582 36.339.5 36.115.5 36c0-.115.083-.339.522-.652.422-.301 1.078-.612 1.97-.92 1.778-.614 4.378-1.174 7.624-1.648 6.485-.947 15.46-1.534 25.384-1.534 9.925 0 18.9.587 25.384 1.534 3.245.474 5.846 1.034 7.624 1.648.892.308 1.547.619 1.97.92.44.313.522.537.522.652Z"/>
+    <defs>
+        <linearGradient id="a_ida" x1=".091" x2="78.484" y1="42.052" y2="67.162" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0EA4F5"/>
+            <stop offset="1" stop-color="#00EFEE"/>
+        </linearGradient>
+        <linearGradient id="b_idb" x1=".091" x2="73.859" y1="40.679" y2="71.248" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0EA4F5"/>
+            <stop offset="1" stop-color="#00EFEE"/>
+        </linearGradient>
+        <linearGradient id="c_idc" x1=".091" x2="59.978" y1="38.912" y2="78.786" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0EA4F5"/>
+            <stop offset="1" stop-color="#00EFEE"/>
+        </linearGradient>
+        <linearGradient id="d_idd" x1=".091" x2="14.95" y1="36.883" y2="69.496" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0EA4F5"/>
+            <stop offset="1" stop-color="#00EFEE"/>
+        </linearGradient>
+    </defs>
+</svg>

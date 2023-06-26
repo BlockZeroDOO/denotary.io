@@ -1,0 +1,44 @@
+<svg width="72" height="72" fill="none">
+    <circle cx="36" cy="9.836" r="9.336" stroke="url(#a_ida)"/>
+    <circle cx="17.496" cy="17.5" r="9.336" stroke="url(#b_idb)" transform="rotate(-45 17.496 17.5)"/>
+    <circle cx="9.836" cy="36" r="9.336" stroke="url(#c_idc)" transform="rotate(-90 9.836 36)"/>
+    <circle cx="17.5" cy="54.5" r="9.336" stroke="url(#d_idd)" transform="rotate(-135 17.5 54.5)"/>
+    <circle cx="36" cy="62.164" r="9.336" stroke="url(#e_ide)"/>
+    <circle cx="54.504" cy="54.5" r="9.336" stroke="url(#f_idf)" transform="rotate(-45 54.504 54.5)"/>
+    <circle cx="62.164" cy="36" r="9.336" stroke="url(#g_idg)" transform="rotate(-90 62.164 36)"/>
+    <circle cx="54.5" cy="17.5" r="9.336" stroke="url(#h_idh)" transform="rotate(-135 54.5 17.5)"/>
+    <defs>
+        <linearGradient id="a_ida" x1="26.189" x2="47.608" y1="11.489" y2="18.35" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0EA4F5"/>
+            <stop offset="1" stop-color="#00EFEE"/>
+        </linearGradient>
+        <linearGradient id="b_idb" x1="7.685" x2="29.104" y1="19.154" y2="26.014" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0EA4F5"/>
+            <stop offset="1" stop-color="#00EFEE"/>
+        </linearGradient>
+        <linearGradient id="c_idc" x1=".025" x2="21.444" y1="37.653" y2="44.514" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0EA4F5"/>
+            <stop offset="1" stop-color="#00EFEE"/>
+        </linearGradient>
+        <linearGradient id="d_idd" x1="7.689" x2="29.108" y1="56.153" y2="63.014" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0EA4F5"/>
+            <stop offset="1" stop-color="#00EFEE"/>
+        </linearGradient>
+        <linearGradient id="e_ide" x1="26.189" x2="47.608" y1="63.818" y2="70.678" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0EA4F5"/>
+            <stop offset="1" stop-color="#00EFEE"/>
+        </linearGradient>
+        <linearGradient id="f_idf" x1="44.693" x2="66.112" y1="56.154" y2="63.014" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0EA4F5"/>
+            <stop offset="1" stop-color="#00EFEE"/>
+        </linearGradient>
+        <linearGradient id="g_idg" x1="52.353" x2="73.772" y1="37.653" y2="44.514" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0EA4F5"/>
+            <stop offset="1" stop-color="#00EFEE"/>
+        </linearGradient>
+        <linearGradient id="h_idh" x1="44.689" x2="66.108" y1="19.153" y2="26.014" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0EA4F5"/>
+            <stop offset="1" stop-color="#00EFEE"/>
+        </linearGradient>
+    </defs>
+</svg>

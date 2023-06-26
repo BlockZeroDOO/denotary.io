@@ -2,11 +2,28 @@
 
 .button
   height: 36px
-  border: 1px solid var(--primeColor)
   border-radius: 43px
   letter-spacing: -2%
-  color: var(--primeColor)
   font-weight: 600
   cursor: pointer
   width: 100%
+  transition: 0.3s
+  line-height: 1em
   background: transparent
+  border: 1px solid var(--primeColor)
+  color: var(--primeColor)
+  opacity: 50%
+
+  &:hover
+    background: var(--primeColor)
+    color: var(--secondColor)
+    opacity: 100%
+
+  &.light
+    border: 1px solid var(--secondColor)
+    color: var(--secondColor)
+
+    &:hover
+      background: var(--secondColor)
+      color: var(--primeColor)
+      opacity: 100%

@@ -1,22 +1,42 @@
 @import "src/media"
 
 nav
-  background-color: var(--navBackColor)
+  background-color: var(--whiteColor)
   height: 44px
   display: flex
   gap: 30px
   padding: 0 125px
-  box-sizing: border-box
   border-radius: 25px
+  border: 1px solid var(--secondColor)
 
-  a
+  &.dark
+    background: var(--secondColor)
+    border: none
+
+  .navItem
     display: flex
     align-items: center
     gap: 8px
     cursor: pointer
     font-weight: 500
-    -webkit-font-smoothing: antialiased
-    -moz-osx-font-smoothing: grayscale
 
-    svg
-      fill: red
+    &:hover
+      opacity: 50%
+
+    &.active
+      color: var(--activeColor)
+
+      svg
+        fill: var(--activeColor)
+
+@media screen and (max-width: $midWidth)
+  nav
+    padding: 0 48px
+    font-size: 14px
+
+  .navItem
+    gap: 6px
+
+@media screen and (max-width: $tablet)
+  nav
+    display: none

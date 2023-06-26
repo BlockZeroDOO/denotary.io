@@ -1,0 +1,24 @@
+<svg width="72" height="72" fill="none">
+    <circle cx="36" cy="36" r="35.5" stroke="url(#a_ida)"/>
+    <circle cx="35.999" cy="28.8" r="28.3" stroke="url(#b_idb)"/>
+    <circle cx="36" cy="21" r="20.5" stroke="url(#c_idc)"/>
+    <circle cx="36.001" cy="13.2" r="12.7" stroke="url(#d_idd)"/>
+    <defs>
+        <linearGradient id="a_ida" x1=".091" x2="78.484" y1="42.052" y2="67.162" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0EA4F5"/>
+            <stop offset="1" stop-color="#00EFEE"/>
+        </linearGradient>
+        <linearGradient id="b_idb" x1="7.272" x2="69.986" y1="33.641" y2="53.73" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0EA4F5"/>
+            <stop offset="1" stop-color="#00EFEE"/>
+        </linearGradient>
+        <linearGradient id="c_idc" x1="15.053" x2="60.782" y1="24.53" y2="39.178" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0EA4F5"/>
+            <stop offset="1" stop-color="#00EFEE"/>
+        </linearGradient>
+        <linearGradient id="d_idd" x1="22.834" x2="51.578" y1="15.419" y2="24.626" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#0EA4F5"/>
+            <stop offset="1" stop-color="#00EFEE"/>
+        </linearGradient>
+    </defs>
+</svg>

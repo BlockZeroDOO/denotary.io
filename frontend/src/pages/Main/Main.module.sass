@@ -3,9 +3,98 @@
 .cover
   display: flex
   justify-content: center
-  margin-bottom: 60px
+  padding: 30px 0 60px
+
+  .coverImg
 
 .content
   display: flex
   flex-direction: column
   gap: 150px
+  padding-bottom: 150px
+
+  .cardContainer
+    display: flex
+    gap: 10px
+    width: 1400px
+    margin: 0 auto
+
+    .card
+      width: 50%
+      height: 354px
+      background-color: var(--secondColor)
+      padding: 30px
+      display: flex
+      flex-direction: column
+      justify-content: space-between
+
+      .cardContent
+        display: flex
+        gap: 30px
+
+        .starIcon
+          margin-top: 5px
+
+        .starIconSmall
+
+        .cardInfo
+          display: flex
+          flex-direction: column
+          gap: 40px
+          width: 444px
+
+          .cardTitle
+            text-transform: uppercase
+            font-size: 2.5em
+            font-weight: 600
+            letter-spacing: -3%
+            color: var(--primeColor)
+            line-height: 1em
+
+          .cardText
+            line-height: 18px
+            opacity: 90%
+            color: var(--primeColor)
+            width: 97%
+
+  .gearImg
+    width: 1400px
+
+@media screen and (min-width: $bigWidth)
+  .starIconSmall
+    display: none
+
+@media screen and (max-width: $midWidth)
+  .cover
+    padding-bottom: 80px
+
+    .coverImg
+      height: 545px
+
+  .content
+    gap: 124px
+
+    .cardContainer
+      width: 960px
+
+      .card
+        height: 300px
+
+        .cardContent
+          .starIcon
+            display: none
+
+          .cardInfo
+            gap: 20px
+            width: 340px
+
+            .cardTitle
+              font-size: 2em
+              letter-spacing: -1%
+
+            .cardText
+              font-size: 0.875em
+              line-height: 110%
+
+    .gearImg
+      width: 960px

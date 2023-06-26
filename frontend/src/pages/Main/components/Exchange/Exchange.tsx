@@ -9,13 +9,13 @@ export const Exchange = () => {
       <div className={styles.line}/>
 
       <div className={styles.content}>
-        <div style={{ width: '50%' }}>
+        <div className={styles.info}>
           <h2 className={styles.title}>a fast and flexible interface for asset exchange</h2>
           <p className={styles.text}>We have developed a decentralized exchange smart contract based on liquidity
             pools.</p>
         </div>
 
-        <div style={{ width: '45%' }}>
+        <div className={styles.table}>
           <div className={styles.row} style={{ paddingTop: 5 }}>
             <span className={styles.num}>01</span>
             <h3 className={styles.rowTitle}>Free pooling</h3>
@@ -35,6 +35,7 @@ export const Exchange = () => {
           <div className={styles.row}>
             <span className={styles.num}>05</span>
             <h3 className={styles.rowTitle}>Ease of use</h3>
+            <p className={styles.rowTitleExtra}>(integration in wallet)</p>
           </div>
         </div>
       </div>

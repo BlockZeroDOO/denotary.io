@@ -3,9 +3,7 @@ import { forwardRef } from "react";
 
 import styles from "./Layout.module.sass";
 
-export type TLayoutProps = TForwardProps<{
-
-}, 'div'>;
+export type TLayoutProps = TForwardProps<{}, 'div'>;
 
 export const Layout = forwardRef<HTMLDivElement, TLayoutProps>(
   (

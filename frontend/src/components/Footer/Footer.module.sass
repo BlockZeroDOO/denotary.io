@@ -1,9 +1,141 @@
-.footer
-  .container
-    display: flex
-    justify-content: space-between
-    padding: 23px 0px
-    border-top: 1px solid rgba(27, 29, 31, 0.2)
+@import 'src/media'
 
-  .cont
-    opacity: .4
+.container
+  color: var(--primeColor)
+  background: var(--backColor)
+  width: 100%
+  padding-bottom: 32px
+
+  &.dark
+    color: var(--secondColor)
+    background: var(--blackColor)
+
+  .content
+    width: 1400px
+    margin: 0 auto
+
+    .chapter
+      font-size: 1.25em
+      color: var(--activeColor)
+      margin-bottom: 4px
+      font-weight: 500
+      line-height: 1.5em
+
+    .line
+      background: linear-gradient(#0EA4F5 100%, #00EFEE 0%)
+      width: 100%
+      height: 1px
+      margin-bottom: 40px
+
+    .contacts
+      display: flex
+      margin-bottom: 50px
+      justify-content: space-between
+
+      .getConsultation
+        width: 45%
+
+        .title
+          font-weight: 500
+          font-size: 2.25em
+          line-height: 1em
+          letter-spacing: -3%
+          margin-bottom: 23px
+
+        .button
+          width: 360px
+
+      .links
+        width: 200px
+        display: flex
+        flex-direction: column
+        gap: 20px
+        margin-top: 10px
+
+        .phone
+          display: flex
+          gap: 8px
+          fill: var(--primeColor)
+
+          &.darkPhone
+            fill: var(--secondColor)
+
+          .link
+            line-height: 1.125em
+            opacity: 70%
+            color: var(--primeColor)
+            text-decoration: none
+
+            &.darkLink
+              color: var(--secondColor)
+
+        .iconBox
+          display: flex
+          gap: 22px
+          opacity: 50%
+          fill: var(--primeColor)
+          margin-top: 26px
+
+          &.darkIconBox
+            fill: var(--secondColor)
+
+      .nav
+        display: flex
+        gap: 80px
+        line-height: 1.125em
+        opacity: 70%
+        color: var(--primeColor)
+        margin-right: 68px
+
+        &.darkNav
+          color: var(--secondColor)
+
+        .navBlock
+          display: flex
+          flex-direction: column
+          gap: 6px
+
+    .footer
+      background-color: var(--whiteColor)
+      height: 44px
+      display: flex
+      justify-content: space-between
+      align-items: center
+      padding: 0 20px
+      border-radius: 25px
+      border: 1px solid var(--secondColor)
+      color: var(--primeColor)
+      font-size: 0.875em
+      line-height: 17px
+
+      &.darkFooter
+        background: var(--secondColor)
+        border: none
+
+      .policy
+        display: flex
+        gap: 20px
+
+      .date
+        opacity: 70%
+
+@media screen and (max-width: $midWidth)
+  .container
+    .content
+      width: 960px
+
+      .chapter
+        font-size: 1em
+
+      .contacts
+        .getConsultation
+          width: 35%
+
+          .title
+            font-size: 1.875em
+
+          .button
+            width: 100%
+
+        .nav
+          margin-right: 40px
