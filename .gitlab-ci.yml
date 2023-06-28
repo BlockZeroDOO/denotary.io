@@ -6,6 +6,6 @@ deploy_project:
       - docker compose stop
       - docker compose rm -f -v
       - docker image prune -af
-      - docker compose docker-compose.yml up -d
+      - docker compose -d docker-compose.yml up 
     only:
       - main
