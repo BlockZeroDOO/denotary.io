@@ -3,7 +3,7 @@ stages:
 deploy_project:
     stage: deploy
     script:
-      - docker compose docker-compose.yml stop
+      - docker compose stop
       - docker compose rm -f -v
       - docker image prune -af
       - docker compose docker-compose.yml up -d
