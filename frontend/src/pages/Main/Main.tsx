@@ -15,7 +15,7 @@ export const MainPage = makeApp(
   () => {
 
     return (
-      <div style={{ background: 'var(--blackColor)' }}>
+      <div style={{ background: 'var(--blackColor)', width: '100%' }}>
         <div className={styles.cover}>
           <CoverImg className={styles.coverImg}/>
         </div>
@@ -64,7 +64,7 @@ export const MainPage = makeApp(
           </div>
 
           <Wallet/>
-          <div style={{ margin: '0 auto' }}>
+          <div className={styles.pic}>
             <img className={styles.gearImg} src={GearImg} alt="gearImg"/>
           </div>
           <Exchange/>

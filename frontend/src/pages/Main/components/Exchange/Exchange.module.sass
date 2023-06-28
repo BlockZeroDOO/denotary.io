@@ -70,10 +70,12 @@
           font-size: 1.25em
           opacity: 50%
 
+@media screen and (max-width: $bigWidth)
+  .container
+    width: 100%
+
 @media screen and (max-width: $midWidth)
   .container
-    width: 960px
-
     .chapter
       font-size: 1em
 
@@ -92,4 +94,33 @@
           width: 70%
 
       .table
+        width: 100%
+
+@media screen and (max-width: $tablet)
+  .container
+    .line
+      margin-bottom: 30px
+
+    .content
+      gap: 40px
+
+      .info
+        .title
+          font-size: 1.5em
+
+        .text
+          width: 100%
+
+      .table
+        .row
+          .rowTitle
+            font-size: 1.25em
+
+          .rowTitleExtra
+            font-size: 1em
+
+@media screen and (max-width: 620px)
+  .container
+    .content
+      .info
         width: 100%

@@ -11,7 +11,7 @@ import styles from "./Slider.module.sass";
 
 export const Slider = () => {
   return (
-    <div style={{ overflowX: 'hidden' }}>
+    <div className={styles.container}>
       <div className={styles.slider}>
         <ScrollContainer className={styles.scrollContainer}>
 
@@ -71,14 +71,6 @@ export const Slider = () => {
               </div>
             </Card>
           </div>
-
-          <div className={styles.cardBorderWrap} style={{
-            opacity: '0',
-            userSelect: 'none',
-            pointerEvents: 'none',
-            width: '50px'
-          }}/>
-
         </ScrollContainer>
       </div>
     </div>

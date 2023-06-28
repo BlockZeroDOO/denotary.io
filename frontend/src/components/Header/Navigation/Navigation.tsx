@@ -10,7 +10,7 @@ import { clsx } from "../../../library/clsx";
 import styles from "./Navigation.module.sass";
 
 export const Navigation = () => {
-  const navigate = useNavigate();
+  const navigate = useNavigate()
   const location = useLocation()
 
   const isMainPage = location.pathname === '/'
@@ -18,7 +18,7 @@ export const Navigation = () => {
   const isProducers = location.pathname === '/producers'
 
   return (
-    <nav className={clsx(styles.navigation, [styles.dark, isMainPage])}>
+    <nav className={clsx(styles.nav, [styles.dark, isMainPage])}>
       <a className={clsx(styles.navItem, [styles.active, isDashboard])}
          onClick={() => navigate('/dashboard')}><DashboardIcon/> Dashboard</a>
       <a className={styles.navItem} onClick={() => navigate('/')}><WalletIcon/> Wallet</a>

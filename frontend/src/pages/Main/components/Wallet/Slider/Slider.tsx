@@ -7,20 +7,11 @@ import { Card } from "../../../../../components";
 import styles from "./Slider.module.sass";
 
 export const Slider = () => {
-  // const [sliderRef] = useKeenSlider({
-  //   loop: false,
-  //   mode: "free",
-  //   slides: {
-  //     perView: 5,
-  //     spacing: 10
-  //   },
-  // });
 
   return (
     <div style={{ overflowX: 'hidden' }}>
       <div className={styles.slider}>
         <ScrollContainer className={styles.scrollContainer}>
-          {/*<div ref={sliderRef} className="keen-slider" style={{ display: 'flex', width: '100vw' }}>*/}
           <div className={styles.cardBorderWrap}><Card className={styles.card}
                                                        isCustom={true}>
             <div className={styles.cardText}>
@@ -130,10 +121,8 @@ export const Slider = () => {
           <div className={styles.cardBorderWrap} style={{
             opacity: '0',
             userSelect: 'none',
-            pointerEvents: 'none',
+            pointerEvents: 'none'
           }}/>
-          {/*</div>*/}
-
         </ScrollContainer>
       </div>
     </div>

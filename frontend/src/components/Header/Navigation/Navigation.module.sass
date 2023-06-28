@@ -1,6 +1,6 @@
 @import "src/media"
 
-nav
+.nav
   background-color: var(--whiteColor)
   height: 44px
   display: flex
@@ -30,13 +30,13 @@ nav
         fill: var(--activeColor)
 
 @media screen and (max-width: $midWidth)
-  nav
+  .nav
     padding: 0 48px
     font-size: 14px
 
   .navItem
     gap: 6px
 
-@media screen and (max-width: $tablet)
-  nav
+@media screen and (max-width: 840px)
+  .nav
     display: none

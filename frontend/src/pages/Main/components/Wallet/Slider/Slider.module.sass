@@ -65,19 +65,33 @@
               background: linear-gradient(135deg, #0EA4F5 0%, #00EFEE 100%)
               opacity: 100%
 
+@media screen and (max-width: $bigWidth)
+  .slider
+    width: 100%
+
 @media screen and (max-width: $midWidth)
   .slider
-    width: 960px
+    .scrollContainer
+      .cardBorderWrap
+        height: 354px
 
-    .cardBorderWrap
-      height: 354px
+        .card
+          .cardText
+            height: 180px
 
-      .cardText
-        height: 180px
+            .title
+              font-size: 1.5em
 
-        .title
-          font-size: 1.5em
+            .text
+              font-size: 0.875em
 
-        .text
-          font-size: 0.875em
+@media screen and (max-width: $tablet)
+  .slider
+    .scrollContainer
+      .cardBorderWrap
+        width: 306px
 
+        .card
+          .cardText
+            .title
+              font-size: 1.25em

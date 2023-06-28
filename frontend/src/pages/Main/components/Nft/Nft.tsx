@@ -1,10 +1,10 @@
 import React from "react";
 
 import { Card } from "../../../../components";
-import MemoCardImg from "../../../../assets/img/memoCardImg.svg";
+import { clsx } from "../../../../library/clsx";
+import memoCardImg from '../../../../assets/img/memoCardImg.svg'
 
 import styles from "./Nft.module.sass";
-import { clsx } from "../../../../library/clsx";
 
 export const Nft = () => {
   return (
@@ -20,7 +20,7 @@ export const Nft = () => {
             built into the wallet with instant purchase and a high level of security.</p>
         </div>
         <div className={styles.pic}>
-          <img className={styles.gridImg} src={MemoCardImg}/>
+          <img className={styles.gridImg} src={memoCardImg} alt="memoCard"/>
         </div>
 
         <Card isCustom={true} className={clsx(styles.card, styles.cardStatic)}>

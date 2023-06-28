@@ -49,41 +49,49 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
               <Button isLight={isMainPage} className={styles.button}>get a consultation</Button>
             </div>
 
-            <div className={styles.links}>
-              <div className={clsx(styles.phone, [styles.darkPhone, isMainPage])}>
-                <CallIcon/>
-                <a className={clsx(styles.link, [styles.darkLink, isMainPage])} href="#">+ 9 123 345 55 55</a>
-              </div>
-              <div className={clsx(styles.phone, [styles.darkPhone, isMainPage])}>
-                <MailIcon/>
-                <a className={clsx(styles.link, [styles.darkLink, isMainPage])}
-                   href="mailto:info@globalforce.io">info@globalforce.io</a>
+            <div className={styles.menu}>
+
+              <div className={styles.links}>
+                <div className={styles.call}>
+                  <div className={clsx(styles.phone, [styles.darkPhone, isMainPage])}>
+                    <CallIcon/>
+                    <a className={clsx(styles.link, [styles.darkLink, isMainPage])} href="tel:+91233455555">+ 9 123 345
+                      55 55</a>
+                  </div>
+                  <div className={clsx(styles.phone, [styles.darkPhone, isMainPage])}>
+                    <MailIcon/>
+                    <a className={clsx(styles.link, [styles.darkLink, isMainPage])}
+                       href="mailto:info@globalforce.io">info@globalforce.io</a>
+                  </div>
+                </div>
+
+                <div className={clsx(styles.iconBox, [styles.darkIconBox, isMainPage])}>
+                  <a><TelegramIcon/></a>
+                  <a><TwitterIcon/></a>
+                  <a><MediumIcon/></a>
+                  <a><InstagramIcon/></a>
+                  <a><DiscordIcon/></a>
+                </div>
               </div>
 
-              <div className={clsx(styles.iconBox, [styles.darkIconBox, isMainPage])}>
-                <a><TelegramIcon/></a>
-                <a><TwitterIcon/></a>
-                <a><MediumIcon/></a>
-                <a><InstagramIcon/></a>
-                <a><DiscordIcon/></a>
+              <div className={clsx(styles.nav, [styles.darkNav, isMainPage])}>
+                <div className={styles.navBlock}>
+                  <a onClick={() => navigate('/dashboard')}>Дашборд</a>
+                  <a onClick={() => navigate('/producers')}>Продюсеры</a>
+                  <a>FAQ</a>
+                  <a>Личный кабинет</a>
+                </div>
+
+                <div className={styles.navBlock}>
+                  <a>Кошелек</a>
+                  <a>NFT</a>
+                  <a>App Store</a>
+                  <a>Мосты</a>
+                </div>
               </div>
+
             </div>
 
-            <div className={clsx(styles.nav, [styles.darkNav, isMainPage])}>
-              <div className={styles.navBlock}>
-                <a onClick={() => navigate('/dashboard')}>Дашборд</a>
-                <a onClick={() => navigate('/producers')}>Продюсеры</a>
-                <a>FAQ</a>
-                <a>Личный кабинет</a>
-              </div>
-
-              <div className={styles.navBlock}>
-                <a>Кошелек</a>
-                <a>NFT</a>
-                <a>App Store</a>
-                <a>Мосты</a>
-              </div>
-            </div>
           </div>
 
           <div className={clsx(styles.footer, [styles.darkFooter, isMainPage])}>
@@ -94,6 +102,12 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
             </div>
             <div className={styles.date}>{new FDate().format('YYYY')}</div>
           </div>
+
+          <div className={styles.underFooter}>
+            <a>Private Policy</a>
+            <a>Term of use</a>
+          </div>
+
         </div>
       </div>
     );
