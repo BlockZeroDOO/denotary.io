@@ -23,20 +23,18 @@ export const Block = forwardRef<HTMLDivElement, TBlockProps>(
   ) => {
 
     return (
-      <>
-        <Container
-          ref={ref}
-          className={clsx(styles.block, className)}
-          {...props}
-        >
-          {
-            title ? (
-              <h3 className={styles.title}>{title}{subTitle ? <>{`: `}<span>{subTitle}</span></> : null}</h3>
-            ) : null
-          }
-          {children}
-        </Container>
-      </>
+      <Container
+        ref={ref}
+        className={className}
+        {...props}
+      >
+        {
+          title ? (
+            <h3 className={styles.title}>{title}{subTitle ? <>{`: `}<span>{subTitle}</span></> : null}</h3>
+          ) : null
+        }
+        {children}
+      </Container>
     );
   }
 );

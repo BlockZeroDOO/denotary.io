@@ -1,8 +1,25 @@
-.number
-  p:nth-child(1)
-    text-transform: uppercase
-    opacity: .5
+.title
+  text-transform: uppercase
+  opacity: .5
+  font-weight: 500
+  line-height: 1em
+  margin-bottom: 5px
 
-  p:nth-child(2)
-    display: flex
-    gap: 5px
+  &.blue
+    font-weight: 400
+    color: var(--activeColor)
+    opacity: 100%
+
+.numBox
+  display: flex
+  gap: 5px
+
+  .extra
+    font-size: 1.5em
+    font-weight: 600
+    line-height: 100%
+
+  .num
+    font-size: 1.5em
+    font-weight: 600
+    line-height: 100%

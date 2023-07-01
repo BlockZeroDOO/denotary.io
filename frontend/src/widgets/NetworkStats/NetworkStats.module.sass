@@ -1,184 +1,31 @@
-@import '/src/media'
+@import 'src/media'
 
 .grid
   display: grid
-  grid-template-areas: 'a a b c' 'a a d e'
-  grid-template-columns: 1fr 1fr 1fr 1fr
+  grid-template-rows: 25px 60px 1fr 1fr 1fr 1fr
+  grid-template-columns: 1fr
   gap: 10px
+  height: 430px
 
-  .number
-    p:nth-child(1)
-      font-size: inherit
+  .title
+    font-size: 1.5em
+    font-weight: 600
+    line-height: 100%
+    text-transform: uppercase
+    color: var(--primeColor)
 
   .item
     width: 100%
     height: 100%
-    position: relative
     display: flex
 
-    img
-      width: 30px
-
-  .child:nth-child(1)
-    grid-area: a
-
-  .child:nth-child(2)
-    grid-area: b
-
-  .child:nth-child(3)
-    grid-area: c
-
-  .child:nth-child(4)
-    grid-area: d
-
-  .child:nth-child(5)
-    grid-area: e
+    &.card
+      display: flex
+      gap: 20px
+      padding: 14px
 
   .big
     display: grid
-    grid-template-areas: 'a .' 'b .'
+    grid-template-rows: 1fr
     grid-template-columns: 1fr 1fr
-    gap: 10px
-
-    .bigchild:nth-child(1)
-      grid-area: a
-
-    .bigchild:nth-child(2)
-      grid-area: b
-
-@media screen and (min-width: #{$bigWidth + 1})
-  .item
-    padding: 15px 20px
-    flex-direction: column
-    justify-content: space-between
-
-  .number
-    p:nth-child(1)
-      font-family: Gilroy
-      font-size: 18px
-      font-weight: 500
-      line-height: 18px
-      letter-spacing: -0.05em
-      text-align: left
-
-    p:nth-child(2)
-      font-family: Gilroy
-      font-size: 30px
-      font-weight: 600
-      line-height: 30px
-      letter-spacing: 0em
-      text-align: left
-
-  .big
-    .item
-      margin-top: 30px
-      padding: 32px 42px
-
-    .number
-      p:nth-child(1)
-        font-family: Gilroy
-        font-size: 20px
-        font-weight: 600
-        line-height: 20px
-        letter-spacing: -0.05em
-        text-align: left
-
-      p:nth-child(2)
-        font-family: Gilroy
-        font-size: 36px
-        font-weight: 600
-        line-height: 36px
-        letter-spacing: 0em
-        text-align: left
-
-@media screen and (max-width: $bigWidth)
-  .item
-    padding: 20px 20px
-    gap: 22px
-
-  .number
-    p:nth-child(1)
-      font-family: Gilroy
-      font-size: 14px
-      font-weight: 500
-      line-height: 14px
-      letter-spacing: -0.05em
-      text-align: left
-
-    p:nth-child(2)
-      font-family: Gilroy
-      font-size: 24px
-      font-weight: 600
-      line-height: 24px
-      letter-spacing: 0em
-      text-align: left
-
-  .grid
-    grid-template-areas: 'a a' 'b c' 'd e'
-    grid-template-columns: 1fr 1fr
-
-    .big
-      grid-template-areas: 'a b'
-      grid-template-columns: 1fr 1fr
-
-      .number
-        p:nth-child(1)
-          font-family: Gilroy
-          font-size: 16px
-          font-weight: 600
-          line-height: 16px
-          letter-spacing: -0.05em
-          text-align: left
-
-        p:nth-child(2)
-          font-family: Gilroy
-          font-size: 24px
-          font-weight: 600
-          line-height: 24px
-          letter-spacing: 0em
-          text-align: left
-
-@media screen and (max-width: $midWidth)
-  .number
-    p:nth-child(1)
-      font-family: Gilroy
-      font-size: 14px
-      font-weight: 500
-      line-height: 14px
-      letter-spacing: -0.05em
-      text-align: left
-
-    p:nth-child(2)
-      font-family: Gilroy
-      font-size: 24px
-      font-weight: 600
-      line-height: 24px
-      letter-spacing: 0em
-      text-align: left
-
-  .grid
-    grid-template-areas: 'a' 'b' 'c' 'd' 'e'
-    grid-template-columns: 1fr
-    gap: 6px
-
-    .big
-      grid-template-areas: 'a b'
-      grid-template-columns: 1fr 1fr
-      gap: 6px
-
-      .number
-        p:nth-child(1)
-          font-family: Gilroy
-          font-size: 14px
-          font-weight: 600
-          line-height: 14px
-          letter-spacing: -0.05em
-          text-align: left
-
-        p:nth-child(2)
-          font-family: Gilroy
-          font-size: 20px
-          font-weight: 600
-          line-height: 20px
-          letter-spacing: 0em
-          text-align: left
+    padding: 10px 0
