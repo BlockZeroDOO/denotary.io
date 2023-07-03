@@ -13,6 +13,7 @@ export type NumberValueProps = TForwardProps<{
   sufix?: string;
   speed?: number;
   isLight?: boolean;
+  fontSize?: string;
 }, 'div', 'children'>;
 
 export const NumberValue = forwardRef<HTMLDivElement, NumberValueProps>(
@@ -36,13 +37,13 @@ export const NumberValue = forwardRef<HTMLDivElement, NumberValueProps>(
       >
         <p className={clsx(styles.title, [styles.blue, isLight])}>{title}</p>
         <p className={styles.numBox}>
-          {prefix ? <span className={styles.extra}>{prefix}</span> : null}
+          {prefix ? <span className={clsx([styles.numIsLight, isLight])}>{prefix}</span> : null}
 
-          <span className={styles.num}>
+          <span className={clsx([styles.numIsLight, isLight])}>
           <Number {...{ value, precision, speed }} />
           </span>
 
-          {sufix ? <span className={styles.extra}>{sufix}</span> : null}
+          {sufix ? <span className={clsx([styles.numIsLight, isLight])}>{sufix}</span> : null}
         </p>
       </div>
     );

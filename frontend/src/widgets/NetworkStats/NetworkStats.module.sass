@@ -8,7 +8,7 @@
   height: 430px
 
   .title
-    font-size: 1.5em
+    font-size: 1.875em
     font-weight: 600
     line-height: 100%
     text-transform: uppercase
@@ -29,3 +29,46 @@
     grid-template-rows: 1fr
     grid-template-columns: 1fr 1fr
     padding: 10px 0
+
+@media screen and (min-width: $tablet)
+  .grid
+    grid-template-columns: repeat(2, 1fr)
+    grid-template-rows: 25px 70px 1fr 1fr
+    height: 392px
+
+    .item
+      &.card
+        flex-direction: column
+        justify-content: space-between
+
+    .item:nth-child(1)
+      grid-row: 1
+      grid-column: 1 / 2 span
+
+    .item:nth-child(2)
+      grid-row: 2
+      grid-column: 1 / 2 span
+
+@media screen and (min-width: $midWidth)
+  .grid
+    grid-template-columns: repeat(4, 1fr)
+    grid-template-rows: 69px 1fr
+    height: 213px
+
+    .big
+      padding-top: 0
+
+    .item:nth-child(1)
+      grid-row: 1
+      grid-column: 1 / 2 span
+
+    .item:nth-child(2)
+      grid-row: 1
+      grid-column: 3 / 2 span
+
+@media screen and (min-width: $bigWidth)
+  .grid
+    height: 223px
+
+    .title
+      font-size: 2.5em

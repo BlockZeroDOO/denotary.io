@@ -6,217 +6,140 @@
   flex-wrap: wrap
   margin-top: 20px
 
-  .child
+  .block
     width: 100%
-    display: flex
-    border-bottom: 1px solid var(--lightgreyColor)
-    font-weight: 500
-    line-height: 100%
-    color: var(--primeColor)
-    padding: 6px 0
-    justify-content: space-between
 
-    .content
+    .child
+      width: 100%
       display: flex
-      gap: 6px
-      align-items: center
-      flex-wrap: wrap
+      border-bottom: 1px solid var(--lightgreyColor)
+      font-weight: 500
+      line-height: 100%
+      color: var(--primeColor)
+      padding: 6px 0
+      justify-content: space-between
+      position: relative
 
-      .link
+      .content
         display: flex
         gap: 6px
         align-items: center
-        width: 100px
-        margin-right: 14px
+        flex-wrap: wrap
 
-        .iconBox
-          width: 26px
-          height: 26px
-          background: var(--greyColor)
-          border-radius: 26px
+        .link
           display: flex
+          gap: 6px
           align-items: center
-          justify-content: center
+          width: 100px
+          margin-right: 14px
 
-          .blockIcon
-            display: block
-            width: 16px
-            height: 16px
+          .iconBox
+            width: 26px
+            height: 26px
+            background: var(--greyColor)
+            border-radius: 26px
+            display: flex
+            align-items: center
+            justify-content: center
 
-      .transaction
-        opacity: .5
+            .blockIcon
+              display: block
+              width: 16px
+              height: 16px
 
-      .producer
-        margin-left: 32px
-        display: flex
-        gap: 10px
+        .transaction
+          opacity: .5
 
-        .producerName
-          color: var(--activeColor)
+        .producer
+          margin-left: 32px
+          display: flex
+          gap: 10px
 
-    .calendarIcon
-      position: sticky
-      right: 0
-      width: 22px
-      height: 22px
-      margin: 6px 0 0 10px
+          .producerName
+            color: var(--activeColor)
 
+      .calendarIcon
+        width: 16px
+        height: 16px
+        margin: 6px 0 0 10px
 
-.date
-  //display: none
-  padding: 5px 10px
-  background: var(--whiteColor)
-  border-radius: 25px
-  border: 1px solid var(--primeColor)
-  font-size: 0.625em
-  line-height: 100%
-  font-weight: 500
-  color: var(--primeColor)
-  width: 87px
-  height: 20px
+      .date
+        display: none
+        padding: 5px 10px
+        background: var(--whiteColor)
+        border-radius: 25px
+        border: 1px solid rgba(27, 29, 31, .3)
+        font-size: 0.625em
+        line-height: 100%
+        font-weight: 500
+        color: rgba(27, 29, 31, .3)
+        position: absolute
+        z-index: 1
+        right: 16px
+        bottom: 35%
 
-.calendarIcon:hover
-  ~ .date
-    background: red
+      .calendarIcon:hover + .date
+        display: block
+
+@media screen and (min-width: $tablet)
+  .container
+    .block
+      .child
+        height: 44px
+
+        .content
+          .link
+            margin-right: 44px
+
+          .producer
+            margin-left: 114px
 
 @media screen and (min-width: $midWidth)
   .container
     gap: 10px
+    margin-top: 26px
 
-    .child
+    .block
       width: 49%
 
-//.grid
-//  display: grid
-//
-//  .child
-//    display: flex
-//    flex-direction: column
-//
-//    .row
-//      padding: 10px 20px
-//      display: flex
-//
-//      &:not(:last-child)
-//        border-bottom: 1px solid #E8E8E9
-//
-//    .content
-//      //@extend .text
-//      flex-direction: column
-//
-//.link
-//  //@extend .text
-//  gap: 10px
-//  align-items: center
-//  color: var(--activeColor)
-//  cursor: pointer
-//
-//.count
-//  //@extend .text
-//  opacity: .5
-//
-//
-//.grid
-//  display: grid
-//
-//  .child
-//    display: flex
-//    flex-direction: column
-//
-//    .row
-//      padding: 10px 20px
-//      display: flex
-//
-//      &:not(:last-child)
-//        border-bottom: 1px solid #E8E8E9
-//
-//    .content
-//      @extend .text
-//      flex-direction: column
-//
-//.link
-//  @extend .text
-//  gap: 10px
-//  align-items: center
-//  color: var(--activeColor)
-//  cursor: pointer
-//
-//.count
-//  @extend .text
-//  opacity: .5
-//
-//@media screen and (min-width: #{$bigWidth + 1})
-//  .grid
-//    grid-template-columns: 1fr 1fr 1fr 1fr
-//    gap: 10px
-//
-//  .content
-//    gap: 16px
-//
-//  .text
-//    font-family: Gilroy
-//    font-size: 20px
-//    font-weight: 500
-//    line-height: 20px
-//    letter-spacing: -0.05em
-//    text-align: left
-//
-//  .date
-//    font-family: Gilroy
-//    font-size: 16px
-//    font-weight: 500
-//    line-height: 16px
-//    letter-spacing: -0.05em
-//    text-align: left
-//    margin-top: -6px
-//
-//@media screen and (max-width: #{$bigWidth})
-//  .grid
-//    grid-template-columns: 1fr 1fr
-//    gap: 10px
-//
-//  .content
-//    gap: 6px
-//
-//  .text
-//    font-family: Gilroy
-//    font-size: 18px
-//    font-weight: 500
-//    line-height: 18px
-//    letter-spacing: -0.05em
-//    text-align: left
-//
-//  .date
-//    font-family: Gilroy
-//    font-size: 14px
-//    font-weight: 500
-//    line-height: 14px
-//    letter-spacing: -0.05em
-//    text-align: left
-//
-//@media screen and (max-width: #{$midWidth})
-//  .grid
-//    grid-template-columns: 1fr
-//    gap: 5px
-//
-//  .child
-//    @include limit(5)
-//
-//  .content
-//    gap: 6px
-//
-//  .text
-//    font-family: Gilroy
-//    font-size: 16px
-//    font-weight: 500
-//    line-height: 16px
-//    letter-spacing: -0.05em
-//    text-align: left
-//
-//  .date
-//    font-family: Gilroy
-//    font-size: 14px
-//    font-weight: 500
-//    line-height: 14px
-//    letter-spacing: -0.05em
-//    text-align: left
+      .child
+        .content
+          margin-right: 40px
+          justify-content: space-between
+          width: 100%
+
+          .link
+            margin-right: 0
+
+          .producer
+            margin-left: 0
+
+        .date
+          font-size: 0.775em
+
+@media screen and (min-width: $bigWidth)
+  .container
+    font-size: 1.125em
+
+    .block
+      .child
+        padding: 10px
+        height: 56px
+
+        .content
+          justify-content: unset
+
+          .link
+            gap: 10px
+            margin-right: 70px
+
+          .transaction
+            margin-right: 44px
+
+        .calendarIcon
+          width: 24px
+
+        .date
+          right: 34px
+
+

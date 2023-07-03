@@ -20,18 +20,22 @@
       font-weight: 500
       line-height: 100%
 
-  th:first-child
-    padding-left: 0
-
   td
     font-weight: 500
     color: var(--primeColor)
     line-height: 100%
     padding: 10px 15px
 
-  td:first-child
+  td:first-child, th:first-child
     padding-left: 0
 
   tr:not(:last-child)
     td
       border-bottom: 1px solid rgba(27, 29, 31, 20%)
+
+@media screen and (min-width: $bigWidth)
+  .table
+    font-size: 1.125em
+
+    th:first-child, td:first-child
+      padding-left: 30px

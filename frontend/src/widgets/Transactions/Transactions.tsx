@@ -23,12 +23,45 @@ export const Transactions = forwardRef<HTMLDivElement, TTransactionsProps>(
     return (
       <Block ref={ref} title="Transactions" {...props}>
         <div className={styles.container}>
+
           <div className={styles.block}>
             {leftSlice.map(e => ({
               name: e.trx?.id ?? '',
               action: e.trx?.transaction?.actions?.[0]?.name ?? 'unknow',
               data: e.trx?.transaction?.actions?.[0]?.data ?? {}
-            })).map((item, i) => (
+            })).map((item) => (
+              <div key={item.name} className={styles.child}>
+
+                <div className={clsx(styles.item, styles.name)}>
+                  <span className={styles.title}>Name</span>
+                  <span data-click onClick={() => navigate(`/transaction/${item.name}`)}
+                        style={{ textOverflow: 'ellipsis', overflow: 'hidden' }}>{item.name}</span>
+                </div>
+
+                <div className={styles.item}>
+                  <span className={styles.title}>Action Nameame</span>
+                  <span data-status>
+                <b className={clsx(styles.status, styles[item.action])}>
+                  {item.action}
+                </b>
+              </span>
+                </div>
+
+                <div className={styles.item}>
+                  <span className={styles.title}>Data</span>
+                  <span className={styles.data}>{JSON.stringify(item.data)}</span>
+                </div>
+
+              </div>
+            ))}
+          </div>
+
+          <div className={styles.block}>
+            {rightSlice.map(e => ({
+              name: e.trx?.id ?? '',
+              action: e.trx?.transaction?.actions?.[0]?.name ?? 'unknow',
+              data: e.trx?.transaction?.actions?.[0]?.data ?? {}
+            })).map((item) => (
               <div key={item.name} className={styles.child}>
 
                 <div className={clsx(styles.item, styles.name)}>
@@ -57,32 +90,6 @@ export const Transactions = forwardRef<HTMLDivElement, TTransactionsProps>(
 
         </div>
       </Block>
-
-
-      // <Block ref={ref} title="Transactions" {...props}>
-      //   <div className={styles.grid}>
-      //     {info.transactions.slice(0, 16).map(e => ({
-      //       name: e.trx?.id ?? '',
-      //       action: e.trx?.transaction?.actions?.[0]?.name ?? 'unknow',
-      //       data: e.trx?.transaction?.actions?.[0]?.data ?? {}
-      //     })).map((item, i) => (
-      //       <div key={item.name} className={styles.child}>
-      //         <span>Name</span>
-      //         <span data-click onClick={() => navigate(`/transaction/${item.name}`)}>{item.name}</span>
-      //
-      //         <span>Action Name</span>
-      //         <span data-status>
-      //           <b className={clsx(styles.status, styles[item.action])}>
-      //             {item.action}
-      //           </b>
-      //         </span>
-      //
-      //         <span>Data</span>
-      //         <span>{JSON.stringify(item.data)}</span>
-      //       </div>
-      //     ))}
-      //   </div>
-      // </Block>
     );
   }
 );
