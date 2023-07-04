@@ -11,8 +11,6 @@ import { ReactComponent as TwitterIcon } from "../../assets/icons/twitterIcon.sv
 import { ReactComponent as InstagramIcon } from "../../assets/icons/instagramIcon.svg";
 import { ReactComponent as DiscordIcon } from "../../assets/icons/discordIcon.svg";
 import { ReactComponent as LogoIcon } from "../../assets/icons/logoFooterIcon.svg";
-// import MediumIcon from '../../assets/icons/mediumIcon.svg'
-// import TelegramIcon from '../../assets/icons/telegramIcon.svg'
 import { FDate } from "../../library/FDate";
 
 import styles from "./Footer.module.sass";
@@ -76,17 +74,17 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
 
               <div className={clsx(styles.nav, [styles.darkNav, isMainPage])}>
                 <div className={styles.navBlock}>
-                  <a onClick={() => navigate('/dashboard')}>Дашборд</a>
-                  <a onClick={() => navigate('/producers')}>Продюсеры</a>
+                  <a onClick={() => navigate('/dashboard')}>Dashboard</a>
+                  <a onClick={() => navigate('/producers')}>Producers</a>
                   <a>FAQ</a>
-                  <a>Личный кабинет</a>
+                  {/*<a>Account</a>*/}
                 </div>
 
                 <div className={styles.navBlock}>
-                  <a>Кошелек</a>
+                  <a>Wallet</a>
                   <a>NFT</a>
-                  <a>App Store</a>
-                  <a>Мосты</a>
+                  {/*<a>App Store</a>*/}
+                  {/*<a>Bridges</a>*/}
                 </div>
               </div>
 

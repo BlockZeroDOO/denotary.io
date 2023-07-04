@@ -2,7 +2,7 @@ import { forwardRef } from "react";
 
 import { clsx } from "library/clsx";
 import { infoStorage } from "storage/info";
-import { Block, Card, makeTable, Number } from "../../components";
+import { Block, makeTable, Number } from "../../components";
 
 import { ReactComponent as IconLink } from "./img/iconLink.svg";
 import styles from "./Producers.module.sass";
