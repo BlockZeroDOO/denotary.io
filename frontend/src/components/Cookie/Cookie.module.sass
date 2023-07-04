@@ -1,0 +1,59 @@
+@import "src/media"
+
+.cookie
+  width: 342px
+  height: 173px
+  padding: 10px
+  background: var(--whiteColor)
+  z-index: 999
+  position: fixed
+  bottom: 50px
+  right: 16px
+  border-radius: 14px
+  display: flex
+  flex-direction: column
+  justify-content: space-between
+
+  &.closed
+    display: none
+
+  .titleBox
+    display: flex
+    justify-content: space-between
+
+    .title
+      font-size: 1.5em
+      font-weight: 600
+      line-height: 100%
+      color: var(--primeColor)
+      margin: 10px
+
+    .button
+      border-radius: 25px
+      border: 1px solid rgba(27, 29, 31, 0.10)
+      width: 42px
+      height: 42px
+      display: flex
+      justify-content: center
+      padding: 10px
+      opacity: 1
+
+      &:hover
+        .bar
+          background: var(--whiteColor)
+
+      .bar
+        width: 2px
+        height: 20px
+        background: var(--menuIconColor)
+        border-radius: 25px
+
+  .text
+    font-size: 1.125em
+    color: var(--primeColor)
+    line-height: 120%
+    margin: 10px
+
+@media screen and (min-width: $bigWidth)
+  .cookie
+    right: 100px
