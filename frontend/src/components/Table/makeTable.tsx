@@ -26,29 +26,29 @@ export function makeTable<I extends object>(
 
   const THead: FC = () => (
     <thead>
-      <tr>
-        {createElement(Fragment, {}, ...cells.map((cell, i) => (
-          <th
-            className={fc(cell.headClassName, cell, i, cells)}>
-            <div className={styles.cont}>
-              {fc(cell.head, cell, i, cells) ?? '-'}
-            </div>
-          </th>
-        )))}
-      </tr>
+    <tr>
+      {createElement(Fragment, {}, ...cells.map((cell, i) => (
+        <th
+          className={fc(cell.headClassName, cell, i, cells)}>
+          <div className={styles.cont}>
+            {fc(cell.head, cell, i, cells) ?? '-'}
+          </div>
+        </th>
+      )))}
+    </tr>
     </thead>
   );
 
   const TFoot: FC = () => (
     <tfoot>
-      <tr>
-        {createElement(Fragment, {}, ...cells.map((cell, i) => (
-          <th
-            className={fc(cell.footClassName, cell, i, cells)}>
-            {fc(cell.foot, cell, i, cells) ?? '-'}
-          </th>
-        )))}
-      </tr>
+    <tr>
+      {createElement(Fragment, {}, ...cells.map((cell, i) => (
+        <th
+          className={fc(cell.footClassName, cell, i, cells)}>
+          {fc(cell.foot, cell, i, cells) ?? '-'}
+        </th>
+      )))}
+    </tr>
     </tfoot>
   );
 
@@ -74,23 +74,23 @@ export function makeTable<I extends object>(
       ({ items, noData = <p>No data</p>, className, ...props }, ref) => {
         return (
           <table ref={ref} className={clsx(styles.table, className)} {...props}>
-            {hasHead ? <THead /> : null}
+            {hasHead ? <THead/> : null}
 
             <tbody>
-              {items.length ? (
-                createElement(Fragment, {}, ...items.map((item, i) => (
-                  <TRow key={fc(options.itemKey, item, i, items, cells)} {...{ item, items, i }} />
-                )))
-              ) : (
-                <tr>
-                  <td data-nodata colSpan={cells.length}>
-                    {noData}
-                  </td>
-                </tr>
-              )}
+            {items.length ? (
+              createElement(Fragment, {}, ...items.map((item, i) => (
+                <TRow key={fc(options.itemKey, item, i, items, cells)} {...{ item, items, i }} />
+              )))
+            ) : (
+              <tr>
+                <td data-nodata colSpan={cells.length}>
+                  {noData}
+                </td>
+              </tr>
+            )}
             </tbody>
 
-            {hasFoot ? <TFoot /> : null}
+            {hasFoot ? <TFoot/> : null}
           </table>
         );
       }

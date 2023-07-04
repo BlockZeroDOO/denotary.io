@@ -1,101 +1,129 @@
-@import '/src/media'
-@import '/src/mixins'
+@import 'src/media'
+@import 'src/mixins'
 
-.grid
-  display: grid
+.container
+  display: flex
+  gap: 10px
+  margin-top: 24px
+
+  .block
+    width: 100%
+    gap: 10px
+    display: flex
+    flex-direction: column
+
+  .block:nth-child(2)
+    display: none
 
   .child
-    padding: 20px
-
+    gap: 10px
     display: grid
+    width: 100%
+    grid-template-rows: repeat(2, 1fr)
+    grid-template-columns: repeat(2, 1fr)
+    padding: 4px 0 10px
+    border-bottom: 1px solid var(--lightgreyColor)
 
-    grid-template-columns: 2fr 3fr
-    gap: 15px
+    .item
+      display: flex
+      flex-direction: column
+      gap: 6px
+      color: var(--primeColor)
+      font-weight: 500
+      font-size: 1.125em
 
-    span
-      text-overflow: ellipsis
-      white-space: nowrap
+      &.name
+        overflow: hidden
+        width: 80%
 
-      &[data-click]
-        color: var(--activeColor)
-        cursor: pointer
+      .title
+        font-size: 14px
+        line-height: 100%
+        opacity: 30%
+        color: var(--primeColor)
+
+      .data
+        overflow: hidden
+        text-overflow: ellipsis
+        white-space: nowrap
 
       .status
-        padding: 2px 10px
+        border-radius: 16px
+        transition: 0.3s
+        font-weight: 500
+        line-height: 100%
 
         &.update
-          background-color: #DC4759
-          color: #fff
+          padding: 0 10px
+          background-color: rgba(220, 71, 89, 0.30)
+          color: var(--redColor)
+          border: 1px solid var(--redColor)
 
-      &:not([data-status])
-        overflow: hidden
+    .item:nth-child(1)
+      grid-row: 1
+      grid-column: 1
 
-      &:nth-child(odd)
-        opacity: .5
+    .item:nth-child(2)
+      grid-row: 1
+      grid-column: 2
 
-@media screen and (min-width: #{$bigWidth + 1})
-  .grid
-    grid-template-columns: 1fr 1fr 1fr 1fr
-    gap: 10px
+    .item:nth-child(3)
+      grid-row: 2
+      grid-column: 1 / 2 span
 
-  span
-    font-family: Gilroy
-    font-size: 18px
-    font-weight: 500
-    line-height: 18px
-    letter-spacing: -0.05em
-    text-align: left
-
-    .status
-      border-radius: 4px
-      font-family: Gilroy
-      font-size: 16px
-      font-weight: 500
-      line-height: 16px
-      letter-spacing: -0.05em
-      text-align: left
-
-@media screen and (max-width: $bigWidth)
-  .grid
-    grid-template-columns: 1fr 1fr
-    gap: 10px
-
-  span
-    font-family: Gilroy
-    font-size: 16px
-    font-weight: 500
-    line-height: 16px
-    letter-spacing: -0.05em
-    text-align: left
-
-    .status
-      font-family: Gilroy
-      font-size: 14px
-      font-weight: 500
-      line-height: 14px
-      letter-spacing: -0.05em
-      text-align: left
-
-@media screen and (max-width: $midWidth)
-  .grid
-    grid-template-columns: 1fr
-    gap: 10px
+@media screen and (min-width: $tablet)
+  .container
+    margin-top: 28px
 
     .child
-      @include limit(8)
+      grid-template-columns: repeat(4, 1fr)
+      grid-template-rows: 1fr
+      column-gap: 60px
+      padding: 4px 0 8px
 
-  span
-    font-family: Gilroy
-    font-size: 16px
-    font-weight: 500
-    line-height: 16px
-    letter-spacing: -0.05em
-    text-align: left
+      .item
+        &.name
+          width: 100%
 
-    .status
-      font-family: Gilroy
-      font-size: 14px
-      font-weight: 500
-      line-height: 14px
-      letter-spacing: -0.05em
-      text-align: left
+      .item:nth-child(1)
+        grid-column: 1
+        grid-row: 1
+
+      .item:nth-child(2)
+        grid-column: 2
+        grid-row: 1
+
+      .item:nth-child(3)
+        grid-column: 3 / 2 span
+        grid-row: 1
+
+    .child:nth-child(5)
+      display: none
+
+@media screen and (min-width: $midWidth)
+  .container
+    margin-top: 24px
+
+    .block
+      .child
+        .item
+          &.name
+            width: 60%
+
+@media screen and (min-width: $bigWidth)
+  .container
+    margin-top: 30px
+
+    .block
+      width: 49%
+
+      .child
+        padding-right: 36px
+
+        .item
+          &.name
+            width: 100%
+
+    .block:nth-child(2)
+      display: flex
+

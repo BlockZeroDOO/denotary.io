@@ -95,6 +95,8 @@
           opacity: 70%
           color: var(--primeColor)
           margin-right: 68px
+          width: 350px
+
 
           &.darkNav
             color: var(--secondColor)
@@ -135,6 +137,13 @@
   .container
     .content
       width: 100%
+
+      .contacts
+        .menu
+          gap: 100px
+
+          .nav
+            width: unset
 
 @media screen and (max-width: $midWidth)
   .container
@@ -226,6 +235,10 @@
           .button
             width: 100%
 
+        .menu
+          .links
+            margin-left: 0
+
       .footer
         .policy
           display: none
@@ -236,5 +249,5 @@
         gap: 20px
         font-size: 0.875em
         line-height: 120%
-        color: var(--greyColor)
+        color: var(--darkGreyColor)
         justify-content: center

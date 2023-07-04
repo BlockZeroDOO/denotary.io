@@ -1,56 +1,41 @@
-@import '/src/media'
+@import 'src/media'
 
 .table
   width: 100%
+  padding-bottom: 10px
 
   [data-nodata]
     text-align: center
     padding: 10px
 
   th
-    border-bottom: 1px solid rgba(27, 29, 31, 0.1)
+    border-bottom: 1px solid rgba(0, 0, 0, 10%)
+    padding: 0 15px 10px
+    text-align: left
 
     .cont
-      opacity: .5
+      opacity: .3
       width: 100%
       height: 100%
+      font-weight: 500
+      line-height: 100%
+
+  td
+    font-weight: 500
+    color: var(--primeColor)
+    line-height: 100%
+    padding: 10px 15px
+
+  td:first-child, th:first-child
+    padding-left: 0
 
   tr:not(:last-child)
     td
-      border-bottom: 1px solid rgba(27, 29, 31, 0.1)
+      border-bottom: 1px solid rgba(27, 29, 31, 20%)
 
-@media screen and (min-width: #{$bigWidth + 1})
+@media screen and (min-width: $bigWidth)
   .table
-    td, th
-      font-family: Gilroy
-      font-size: 18px
-      font-weight: 500
-      line-height: 18px
-      letter-spacing: -0.05em
-      text-align: left
+    font-size: 1.125em
 
-      padding: 14px 30px
-
-@media screen and (max-width: $bigWidth)
-  .table
-    td, th
-      font-family: Gilroy
-      font-size: 16px
-      font-weight: 500
-      line-height: 16px
-      letter-spacing: -0.05em
-      text-align: left
-
-      padding: 14px 30px
-
-@media screen and (max-width: $midWidth)
-  .table
-    td, th
-      font-family: Gilroy
-      font-size: 16px
-      font-weight: 500
-      line-height: 16px
-      letter-spacing: -0.05em
-      text-align: left
-
-      padding: 14px 30px
+    th:first-child, td:first-child
+      padding-left: 30px

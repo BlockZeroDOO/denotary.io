@@ -6,6 +6,7 @@ import { Block, Card, makeTable, Number } from "../../components";
 
 import { ReactComponent as IconLink } from "./img/iconLink.svg";
 import styles from "./Producers.module.sass";
+import { useLocation, useNavigate } from "react-router-dom";
 
 export type TProducersProps = TForwardProps<{
   limit?: number;
@@ -47,7 +48,7 @@ const ProducersTable = makeTable<IProducerItem>([
   },
   {
     head: 'Rate',
-    value: e => <><Number value={e.rate} precision={12}/>%</>
+    value: e => <><Number value={e.rate} precision={4}/>%</>
   },
   {
     head: 'Unpaid Blocks',
@@ -66,10 +67,18 @@ export const Producers = forwardRef<HTMLDivElement, TProducersProps>(
     ref
   ) => {
     const [info] = infoStorage.useState();
+    const navigate = useNavigate()
+    const location = useLocation()
+
+    const isProducersPage = location.pathname === '/producers'
 
     return (
-      <Block ref={ref} title="Producers" {...props}>
-        <Card overflow={{ x: 'auto' }}>
+      <Block ref={ref} {...props}>
+        <div className={styles.titleBox}>
+          <h3 className={styles.title}>Producers</h3>
+          {!isProducersPage && <a className={styles.link} onClick={() => navigate('/producers')}>View All</a>}
+        </div>
+        <div style={{ overflowX: 'auto' }}>
           <ProducersTable items={(limit ? info.producers.slice(0, limit) : info.producers).map(prod => ({
             id: prod.index,
             name: prod.owner,
@@ -79,7 +88,7 @@ export const Producers = forwardRef<HTMLDivElement, TProducersProps>(
             rate: prod.rate,
             unpaidBlocks: prod.unpaid_blocks
           }))}/>
-        </Card>
+        </div>
       </Block>
     );
   }
