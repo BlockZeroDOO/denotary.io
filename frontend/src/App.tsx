@@ -1,11 +1,15 @@
-import { createElement, FC, ReactNode } from "react";
+import { createElement, FC, ReactNode, useState } from "react";
 
-import { Footer, Header, Layout } from "./components";
+import { Cookie, Footer, Header, Layout } from "./components";
 
 export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
+
+  const isNewUser = !localStorage.getItem('acceptedCookie')
+
   return (
     <div>
       <Layout>
+        <Cookie isOpen={isNewUser}/>
         <Header/>
         {children}
         <Footer/>
