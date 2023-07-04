@@ -31,7 +31,6 @@ export const Transactions = forwardRef<HTMLDivElement, TTransactionsProps>(
               data: e.trx?.transaction?.actions?.[0]?.data ?? {}
             })).map((item) => (
               <div key={item.name} className={styles.child}>
-
                 <div className={clsx(styles.item, styles.name)}>
                   <span className={styles.title}>Name</span>
                   <span data-click onClick={() => navigate(`/transaction/${item.name}`)}

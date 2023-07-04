@@ -40,10 +40,11 @@ export const NavMobile = () => {
 
         <nav className={clsx(styles.nav, [styles.dark, isMainPage])}>
           <a className={clsx(styles.navItem)}
-             onClick={() => navigate('/dashboard')}><DashboardIcon/> Dashboard</a>
-          <a className={styles.navItem} onClick={() => navigate('/')}><WalletIcon/> Wallet</a>
-          <a className={clsx(styles.navItem)} onClick={() => navigate('/producers')}><ProducersIcon/> Producers</a>
-          <a className={styles.navItem} onClick={() => navigate('/')}><BridgesIcon/> Bridges</a>
+             onClick={() => navigate('/dashboard')}><DashboardIcon className={styles.icon}/> Dashboard</a>
+          <a className={styles.navItem} onClick={() => navigate('/')}><WalletIcon className={styles.icon}/> Wallet</a>
+          <a className={clsx(styles.navItem)} onClick={() => navigate('/producers')}><ProducersIcon
+            className={styles.icon}/> Producers</a>
+          <a className={styles.navItem} onClick={() => navigate('/')}><BridgesIcon className={styles.icon}/> Bridges</a>
         </nav>
 
         <div className={styles.links}>

@@ -6,7 +6,7 @@ import { Block, Card, makeTable, Number } from "../../components";
 
 import { ReactComponent as IconLink } from "./img/iconLink.svg";
 import styles from "./Producers.module.sass";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 export type TProducersProps = TForwardProps<{
   limit?: number;
@@ -68,12 +68,15 @@ export const Producers = forwardRef<HTMLDivElement, TProducersProps>(
   ) => {
     const [info] = infoStorage.useState();
     const navigate = useNavigate()
+    const location = useLocation()
+
+    const isProducersPage = location.pathname === '/producers'
 
     return (
       <Block ref={ref} {...props}>
         <div className={styles.titleBox}>
           <h3 className={styles.title}>Producers</h3>
-          <a className={styles.link} onClick={() => navigate('/producers')}>View All</a>
+          {!isProducersPage && <a className={styles.link} onClick={() => navigate('/producers')}>View All</a>}
         </div>
         <div style={{ overflowX: 'auto' }}>
           <ProducersTable items={(limit ? info.producers.slice(0, limit) : info.producers).map(prod => ({

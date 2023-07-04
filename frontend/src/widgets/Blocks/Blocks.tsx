@@ -12,6 +12,16 @@ import styles from "./Blocks.module.sass";
 
 export type TBlockProps = TForwardProps<{}, 'div', 'children' | 'title'>;
 
+const formatDate = (date: string) => {
+  const newDate = new Date(`${date}Z`)
+
+  try {
+    return format(newDate, 'dd.MM.yyyy H:mm')
+  } catch (e) {
+    console.log(e, date)
+  }
+}
+
 export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
   (
     { ...props },
@@ -29,6 +39,7 @@ export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
           <div className={styles.block}>
             {leftSlice.map((block) => (
               <div key={block.id} className={styles.child}>
+                {/*{console.log(block.timestamp)}*/}
                 <div className={styles.content}>
                   <a className={clsx(styles.link)} onClick={() => navigate(`/block/${block.block_num}`)}>
                     <span className={styles.iconBox}><span className={styles.blockIcon}><BlockIcon/></span></span>
@@ -39,7 +50,7 @@ export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
                 </div>
 
                 <span className={styles.calendarIcon}><CalendarIcon/></span>
-                <div className={styles.date}>{format(new Date(`${block.timestamp}Z`), 'dd.MM.yyyy H:mm')}</div>
+                <div className={styles.date}>{formatDate(block.timestamp)}</div>
               </div>
             ))}
           </div>
@@ -57,7 +68,7 @@ export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
                 </div>
 
                 <span className={styles.calendarIcon}><CalendarIcon/></span>
-                <div className={styles.date}>{format(new Date(`${block.timestamp}Z`), 'dd.MM.yyyy H:mm')}</div>
+                <div className={styles.date}>{formatDate(block.timestamp)}</div>
               </div>
             ))}
           </div>
