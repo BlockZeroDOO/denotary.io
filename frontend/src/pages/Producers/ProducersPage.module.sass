@@ -1,14 +1,18 @@
 @import 'src/media'
 
 .container
-  padding: 64px 10px 74px
+  padding: 64px 10px 54px
+
+@media screen and (min-width: $tablet)
+  .container
+    padding-bottom: 70px
 
 @media screen and (min-width: $midWidth)
   .container
-    padding-bottom: 104px
+    padding-bottom: 98px
 
 @media screen and (min-width: $bigWidth)
   .container
-    padding-bottom: 130px
+    padding-bottom: 124px
     width: 1400px
     margin: 0 auto

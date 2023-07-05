@@ -9,9 +9,9 @@ export const DashboardPage = makeApp(
     return (
       <div className={styles.container}>
         <NetworkStats/>
-        <Blocks/>
+        <Blocks limit={8}/>
         <Producers limit={10}/>
-        <Transactions/>
+        <Transactions limit={8}/>
       </div>
     );
   }

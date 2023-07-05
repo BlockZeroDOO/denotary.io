@@ -1,6 +1,14 @@
 import { createBrowserRouter } from "react-router-dom";
 
-import { BlockPage, DashboardPage, MainPage, ProducersPage, TransactionPage } from "./pages";
+import {
+  BlockPage,
+  BlocksPage,
+  DashboardPage,
+  MainPage,
+  ProducersPage,
+  TransactionPage,
+  TransactionsPage
+} from "./pages";
 
 export const router = createBrowserRouter([
   {
@@ -8,7 +16,7 @@ export const router = createBrowserRouter([
     element: <MainPage/>,
   },
   {
-    path: "/dashboard",
+    path: "dashboard",
     element: <DashboardPage/>,
   },
   {
@@ -22,5 +30,13 @@ export const router = createBrowserRouter([
   {
     path: 'producers',
     element: <ProducersPage/>
-  }
+  },
+  {
+    path: 'blocks',
+    element: <BlocksPage/>
+  },
+  {
+    path: 'transactions',
+    element: <TransactionsPage/>
+  },
 ]);
