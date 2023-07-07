@@ -76,7 +76,7 @@ export const BlockPage = makeApp(
 
     return (
       <div className={styles.container}>
-        <Block title="Block">
+        <Block title="Block" subTitle={block.block_num}>
           <div className={styles.summary}>
             <div className={styles.table}>
               <div className={styles.row}>

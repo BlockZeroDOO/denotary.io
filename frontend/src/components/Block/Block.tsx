@@ -6,7 +6,7 @@ import styles from "./Block.module.sass";
 
 export type TBlockProps = TForwardProps<{
   title?: string;
-  subTitle?: string;
+  subTitle?: string | number;
 }, 'div'>;
 
 export const Block = forwardRef<HTMLDivElement, TBlockProps>(
