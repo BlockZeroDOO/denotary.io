@@ -2,12 +2,16 @@
 
 .title
   display: flex
-  gap: 5px
+  gap: 12px
   font-size: 1.5em
   font-weight: 600
   line-height: 100%
   color: var(--primeColor)
   text-transform: uppercase
+
+  .subtitle
+    font-size: 1em
+    height: 28px
 
   span
     overflow: hidden
@@ -18,7 +22,14 @@
 @media screen and (min-width: $midWidth)
   .title
     font-size: 1.875em
+    align-items: end
+
+    .subtitle
+      font-size: 0.8em
 
 @media screen and (min-width: $bigWidth)
   .title
     font-size: 2.5em
+
+    .subtitle
+      height: 37px

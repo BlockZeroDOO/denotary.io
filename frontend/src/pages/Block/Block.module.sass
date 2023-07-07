@@ -1,3 +1,5 @@
+@import "src/media"
+
 .container
   padding: 64px 10px 54px
   display: flex
@@ -32,9 +34,8 @@
 
   .rawData
     margin-top: 20px
-
-  .keyrow
-    width: 200px
+    padding: 30px
+    overflow-x: auto
 
   .split
     display: block
@@ -46,7 +47,49 @@
 
   .firstColumn
     max-width: 200px
-  //width: 50% - для десктопа
 
   .expiration
     white-space: nowrap
+
+@media screen and (min-width: $tablet)
+  .container
+    padding-bottom: 74px
+    gap: 80px
+
+    .summary
+      .table
+        .row
+          flex-direction: row
+
+          .text:first-child
+            width: 200px
+
+    .firstColumn
+      max-width: 166px
+
+@media screen and (min-width: $midWidth)
+  .container
+    padding-bottom: 94px
+    gap: 100px
+
+    .summary
+      margin-top: 10px
+
+    .transactions
+      margin-top: 20px
+
+@media screen and (min-width: $bigWidth)
+  .container
+    width: 1400px
+    margin: 0 auto
+    padding-bottom: 120px
+    gap: 130px
+
+    .summary
+      .table
+        .row
+          .text
+            font-size: 1.125em
+
+    .firstColumn
+      width: 50%
