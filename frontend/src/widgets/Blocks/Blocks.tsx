@@ -1,28 +1,17 @@
 import { forwardRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { format } from 'date-fns'
 
 import { Block } from "components";
-import { clsx } from "library/clsx";
 import { infoStorage } from "storage/info";
 import { ReactComponent as BlockIcon } from "../../assets/icons/blockIcon.svg";
 import { ReactComponent as CalendarIcon } from "../../assets/icons/calendarIcon.svg";
+import { clsx, formatDate } from "../../library";
 
 import styles from "./Blocks.module.sass";
 
 export type TBlockProps = TForwardProps<{
   limit?: number
 }, 'div', 'children' | 'title'>;
-
-const formatDate = (date: string) => {
-  const newDate = new Date(`${date}Z`)
-
-  try {
-    return format(newDate, 'dd.MM.yyyy H:mm')
-  } catch (e) {
-    console.log(e, date)
-  }
-}
 
 export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
   (
@@ -59,7 +48,7 @@ export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
               </div>
 
               <span className={styles.calendarIcon}><CalendarIcon/></span>
-              <div className={styles.date}>{formatDate(block.timestamp)}</div>
+              <div className={styles.date}>{formatDate(block.timestamp, 'dd.MM.yyyy H:mm')}</div>
             </div>
           ))}
         </div>

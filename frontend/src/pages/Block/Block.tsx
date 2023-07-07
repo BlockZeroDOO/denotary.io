@@ -1,23 +1,22 @@
-import { ReactNode } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { makeApp } from "App";
 import { useAsync } from "hooks/useAsync";
 import { getBlock, IBlock } from "api/getBlock";
-import { formatter } from "utils";
 import { Block, Card, makeTable, ObjectViewer } from "../../components";
+import { formatDate } from "../../library";
 
 import styles from "./Block.module.sass";
 
-const SummaryTable = makeTable<{ key: string, value: ReactNode; }>([
-  {
-    className: styles.keyrow,
-    value: e => e.key
-  },
-  {
-    value: e => e.value
-  }
-]);
+// const SummaryTable = makeTable<{ key: string, value: ReactNode; }>([
+//   {
+//     className: styles.keyrow,
+//     value: e => e.key,
+//   },
+//   {
+//     value: e => e.value
+//   }
+// ]);
 
 const TransactionsTable = makeTable<IBlock['transactions'][0]>([
   {
@@ -37,7 +36,8 @@ const TransactionsTable = makeTable<IBlock['transactions'][0]>([
   },
   {
     head: 'Expiration',
-    value: e => formatter(e.trx.transaction.expiration)
+    className: styles.expiration,
+    value: e => formatDate(e.trx.transaction.expiration, 'yyyy-MM-dd H:mm')
   },
   {
     head: 'CPU',
@@ -56,9 +56,51 @@ const TransactionsTable = makeTable<IBlock['transactions'][0]>([
 export const BlockPage = makeApp(
   () => {
     const { id } = useParams();
+
     const [block, isLoading, error] = useAsync(async () => (
       id ? getBlock(+id) : null
     ), [id]);
+
+    const transactionsTest = {
+      transactions: [
+        {
+          trx: {
+            id: '83e3c42e6029f8a4140b88dbada59379cd5f93f939377bbf9523622ec705a4ff',
+            transaction: {
+              expiration: '2023-07-06T10:31:38.000',
+              actions: [
+                {
+                  name: 'action1'
+                },
+                {
+                  name: 'action2'
+                }
+              ]
+            }
+          },
+          cpu_usage_us: 5,
+          net_usage_words: 10
+        },
+        {
+          trx: {
+            id: '83e3c42e6029f8a4140b88dbada59379cd5f93f939377bbf9523622ec705a4ff',
+            transaction: {
+              expiration: '2023-07-06T10:31:38.000',
+              actions: [
+                {
+                  name: 'action1'
+                },
+                {
+                  name: 'action2'
+                }
+              ]
+            }
+          },
+          cpu_usage_us: 5,
+          net_usage_words: 10
+        }
+      ]
+    }
 
     if (isLoading) {
       return (
@@ -84,34 +126,60 @@ export const BlockPage = makeApp(
       );
 
     return (
-      <>
-        <Block title="Block" subTitle="">
-          <Card overflow={{ x: 'auto' }}>
-            <SummaryTable items={[
-              { key: 'Producer', value: <>{block.producer}</> },
-              { key: 'Id', value: <>{block.id}</> },
-              { key: 'Previous', value: <>{block.previous}</> },
-              { key: 'Confirmations', value: <>{block.confirmed}</> },
-              { key: 'Action Mroot', value: <>{block.action_mroot}</> },
-              { key: 'Transaction Mroot', value: <>{block.transaction_mroot}</> },
-              { key: 'Time', value: <>{formatter(block.timestamp)}</> },
-              { key: 'Transactions', value: <>{block.transactions.length}</> }
-            ]}/>
-          </Card>
+      <div className={styles.container}>
+        <Block title="Block">
+          <div className={styles.summary}>
+            <div className={styles.table}>
+              <div className={styles.row}>
+                <p className={styles.text}>Producer</p>
+                <p className={styles.text}>{block.producer}</p>
+              </div>
+              <div className={styles.row}>
+                <p className={styles.text}>Id</p>
+                <p className={styles.text}>{block.id}</p>
+              </div>
+              <div className={styles.row}>
+                <p className={styles.text}>Previous</p>
+                <p className={styles.text}>{block.previous}</p>
+              </div>
+              <div className={styles.row}>
+                <p className={styles.text}>Confirmations</p>
+                <p className={styles.text}>{block.confirmed}</p>
+              </div>
+              <div className={styles.row}>
+                <p className={styles.text}>Action Mroot</p>
+                <p className={styles.text}>{block.action_mroot}</p>
+              </div>
+              <div className={styles.row}>
+                <p className={styles.text}>Transaction Mroot</p>
+                <p className={styles.text}>{block.transaction_mroot}</p>
+              </div>
+              <div className={styles.row}>
+                <p className={styles.text}>Time</p>
+                <p className={styles.text}>{formatDate(block.timestamp, 'yyyy-MM-dd H:mm')}</p>
+              </div>
+              <div className={styles.row}>
+                <p className={styles.text}>Transactions</p>
+                <p className={styles.text}>{block.transactions.length}</p>
+              </div>
+            </div>
+          </div>
         </Block>
 
         <Block title="Transactions">
-          <Card overflow={{ x: 'auto' }}>
+          <div className={styles.transactions}>
             <TransactionsTable items={block.transactions}/>
-          </Card>
+            {/*<TransactionsTable items={transactionsTest.transactions}/>*/}
+          </div>
         </Block>
 
         <Block title="Block Raw Data">
           <Card overflow={{ x: 'auto' }}>
             <ObjectViewer defaultOpen='open' data={block}/>
+            {/*{JSON.stringify(block)}*/}
           </Card>
         </Block>
-      </>
+      </div>
     );
   }
 );
