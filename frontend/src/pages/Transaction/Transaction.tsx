@@ -1,24 +1,13 @@
-import { createElement, Fragment, ReactNode } from "react";
+import { createElement, Fragment } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { getTransaction, ITransaction } from "api/getTransaction";
 import { makeApp } from "App";
 import { useAsync } from "hooks/useAsync";
-import { formatter } from "utils";
 import { Block, Card, makeTable, ObjectViewer } from "../../components";
+import { formatDate } from "../../library";
 
 import styles from "./Transaction.module.sass";
-
-const SummaryTable = makeTable<{ key: string, value: ReactNode; }>([
-  {
-    className: styles.keyrow,
-    value: e => e.key
-  },
-  {
-    className: styles.datarow,
-    value: e => e.value
-  }
-]);
 
 const ActionsTable = makeTable<ITransaction['actions'][0]>([
   {
@@ -76,41 +65,56 @@ export const TransactionPage = makeApp(
       );
 
     return (
-      <>
+      <div className={styles.container}>
         <Block title="TX" subTitle={transaction.trx_id}>
-          <Card overflow={{ x: 'auto' }}>
-            <SummaryTable items={[
-              {
-                key: 'Block Number', value: (
-                  <span>
-                    <a data-link onClick={() => navigate(`/block/${transaction.actions[0]?.block_num}`)}>
-                      {transaction.actions[0]?.block_num}
-                    </a>
-                  </span>
-                )
-              },
-              { key: 'Produced by', value: <>{transaction.actions[0]?.producer}</> },
-              { key: 'Hash', value: <>{transaction.trx_id}</> },
-              { key: 'Block Time', value: <>{formatter(transaction.actions[0]?.timestamp)}</> },
-              { key: 'Actions', value: <>{transaction.actions.length}</> },
-              { key: 'Net', value: <>{transaction.actions[0].net_usage_words}</> },
-              { key: 'CPU', value: <>{transaction.actions[0].cpu_usage_us}</> }
-            ]}/>
-          </Card>
+          <div className={styles.summary}>
+            <div className={styles.table}>
+              <div className={styles.row}>
+                <p className={styles.text}>Block Number</p>
+                <p className={styles.text}><a
+                  onClick={() => navigate(`/block/${transaction.actions[0]?.block_num}`)}>{transaction.actions[0]?.block_num}</a>
+                </p>
+              </div>
+              <div className={styles.row}>
+                <p className={styles.text}>Produced by</p>
+                <p className={styles.text}>{transaction.actions[0]?.producer}</p>
+              </div>
+              <div className={styles.row}>
+                <p className={styles.text}>Hash</p>
+                <p className={styles.text}>{transaction.trx_id}</p>
+              </div>
+              <div className={styles.row}>
+                <p className={styles.text}>Block Time</p>
+                <p className={styles.text}>{formatDate(transaction.actions[0]?.timestamp, 'yyyy-MM-dd H:mm')}</p>
+              </div>
+              <div className={styles.row}>
+                <p className={styles.text}>Actions</p>
+                <p className={styles.text}>{transaction.actions.length}</p>
+              </div>
+              <div className={styles.row}>
+                <p className={styles.text}>Net</p>
+                <p className={styles.text}>{transaction.actions[0].net_usage_words}</p>
+              </div>
+              <div className={styles.row}>
+                <p className={styles.text}>CPU</p>
+                <p className={styles.text}>{transaction.actions[0].cpu_usage_us}</p>
+              </div>
+            </div>
+          </div>
         </Block>
 
         <Block title="Actions">
-          <Card overflow={{ x: 'auto' }}>
+          <div className={styles.actions}>
             <ActionsTable items={transaction.actions}/>
-          </Card>
+          </div>
         </Block>
 
         <Block title="TX Raw Data">
-          <Card overflow={{ x: 'auto' }}>
+          <Card className={styles.txRawData}>
             <ObjectViewer defaultOpen='open' data={transaction}/>
           </Card>
         </Block>
-      </>
+      </div>
     );
   }
 );

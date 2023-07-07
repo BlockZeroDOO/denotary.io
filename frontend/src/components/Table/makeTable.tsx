@@ -1,6 +1,7 @@
+import { createElement, FC, forwardRef, Fragment, ReactNode } from "react";
+
 import { clsx } from "library/clsx";
 import { fc, TFC } from "library/fc";
-import { createElement, FC, forwardRef, Fragment, ReactNode } from "react";
 
 import styles from "./Table.module.sass";
 

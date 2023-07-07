@@ -1,8 +1,9 @@
-import { clsx } from "library/clsx";
-import { type } from "library/type";
 import { createElement, forwardRef, Fragment, useState } from "react";
 
 import { ReactComponent as IconArrow } from "./img/iconArrow.svg";
+import { clsx } from "library/clsx";
+import { type } from "library/type";
+
 import styles from "./Object.module.sass";
 
 export type TObjectProps = TForwardProps<{
@@ -23,7 +24,7 @@ export const ObjectViewer = forwardRef<HTMLDivElement, TObjectProps>(
     },
     ref
   ) => {
-    const [open, setOpen] = useState(defaultOpen.indexOf('open') == 0 ? true : false);
+    const [open, setOpen] = useState(defaultOpen.indexOf('open') == 0);
     const chars = ['{}', '[]'][+Array.isArray(data)];
     const items = Array.isArray(data) ? (
       data.map((e, i) => [i, e] as [string | number, any])
@@ -35,11 +36,12 @@ export const ObjectViewer = forwardRef<HTMLDivElement, TObjectProps>(
 
     return (
       <div ref={ref} className={clsx(styles.object, className)} {...props}>
-        <p data-select={items.length || undefined} onClick={() => items.length && setOpen(v => !v)}>
+        <p data-select={items.length || undefined}
+           onClick={() => items.length && setOpen(v => !v)}>
           {
             items.length ? (
               <span data-arrow>
-                <IconArrow data-open={open || undefined} />
+                <IconArrow data-open={open || undefined}/>
               </span>
             ) : null
           }
@@ -76,7 +78,7 @@ export const ObjectViewer = forwardRef<HTMLDivElement, TObjectProps>(
                   )))}
                 </div>
                 <p>
-                  <span data-op />
+                  <span data-op/>
                   <span data-op>{chars[1]}</span>
                 </p>
               </>

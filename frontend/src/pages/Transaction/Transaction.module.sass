@@ -1,17 +1,86 @@
-.keyrow
-  width: 200px
+@import "src/media"
 
-.datarow
-  [data-link]
-    color: var(--activeColor)
-    cursor: pointer
+.container
+  padding: 64px 10px 54px
+  display: flex
+  flex-direction: column
+  gap: 60px
 
-.span
-  padding: 2px 10px
-  border-radius: 4px
-  background-color: var(--primeColor)
-  color: var(--whiteColor)
-  margin: 0px 5px
+  .summary
+    margin-top: 14px
+    overflow-x: auto
 
-.datarow
-  width: 100%
+    .table
+      display: inline-block
+      min-width: 100%
+
+      .row
+        display: flex
+        flex-direction: column
+        gap: 10px
+        padding: 14px 0
+
+        &:not(:last-child)
+          border-bottom: 1px solid var(--lightgreyColor)
+
+        .text
+          color: var(--primeColor)
+          font-weight: 500
+          line-height: 100%
+
+  .actions
+    overflow-x: auto
+    margin-top: 24px
+
+  .txRawData
+    margin-top: 20px
+    padding: 30px
+    overflow-x: auto
+
+  .datarow
+    [data-link]
+      color: var(--activeColor)
+      cursor: pointer
+
+  .span
+    padding: 2px 12px
+    border-radius: 16px
+    background-color: var(--primeColor)
+    color: var(--secondColor)
+
+@media screen and (min-width: $tablet)
+  .container
+    padding-bottom: 74px
+    gap: 80px
+
+    .summary
+      .table
+        .row
+          flex-direction: row
+
+          .text:first-child
+            width: 200px
+
+@media screen and (min-width: $midWidth)
+  .container
+    padding-bottom: 94px
+    gap: 100px
+
+    .summary
+      margin-top: 10px
+
+    .actions
+      margin-top: 20px
+
+@media screen and (min-width: $bigWidth)
+  .container
+    width: 1400px
+    margin: 0 auto
+    padding-bottom: 120px
+    gap: 130px
+
+    .summary
+      .table
+        .row
+          .text
+            font-size: 1.125em

@@ -42,12 +42,12 @@ export const Transactions = forwardRef<HTMLDivElement, TTransactionsProps>(
             <div key={item.name} className={styles.child}>
               <div className={clsx(styles.item, styles.name)}>
                 <span className={styles.title}>Name</span>
-                <span data-click onClick={() => navigate(`/transaction/${item.name}`)}
+                <span className={styles.link} onClick={() => navigate(`/transaction/${item.name}`)}
                       style={{ textOverflow: 'ellipsis', overflow: 'hidden' }}>{item.name}</span>
               </div>
 
               <div className={styles.item}>
-                <span className={styles.title}>Action Nameame</span>
+                <span className={styles.title}>Action Name</span>
                 <span data-status>
                 <b className={clsx(styles.status, styles[item.action])}>
                   {item.action}
