@@ -58,10 +58,10 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
           <Card isDark className={clsx(styles.item, styles.card)}>
             <IconWallet/>
             <NumberValue
-              title="coffe hold"
+              title="globalforce hold"
               value={+((info.coffe_hold.total_staked ?? '').split(/\s+/)[0] ?? 0)}
               precision={4}
-              sufix="CFF"/>
+              sufix="NCH"/>
           </Card>
 
           <Card isDark className={clsx(styles.item, styles.card)}>

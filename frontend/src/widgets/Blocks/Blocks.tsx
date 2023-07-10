@@ -8,6 +8,7 @@ import { ReactComponent as CalendarIcon } from "../../assets/icons/calendarIcon.
 import { clsx, formatDate } from "../../library";
 
 import styles from "./Blocks.module.sass";
+import { formatDateCatchError } from "../../library/formatDate";
 
 export type TBlockProps = TForwardProps<{
   limit?: number
@@ -48,7 +49,7 @@ export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
               </div>
 
               <span className={styles.calendarIcon}><CalendarIcon/></span>
-              <div className={styles.date}>{formatDate(block.timestamp, 'dd.MM.yyyy H:mm')}</div>
+              <div className={styles.date}>{formatDateCatchError(block.timestamp, 'dd.MM.yyyy H:mm', info)}</div>
             </div>
           ))}
         </div>

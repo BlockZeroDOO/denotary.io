@@ -7,6 +7,7 @@ import { Block, Card, makeTable, ObjectViewer } from "../../components";
 import { formatDate } from "../../library";
 
 import styles from "./Block.module.sass";
+import { formatDateCatchError } from "../../library/formatDate";
 
 const TransactionsTable = makeTable<IBlock['transactions'][0]>([
   {
