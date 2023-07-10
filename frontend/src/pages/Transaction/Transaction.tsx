@@ -72,12 +72,12 @@ export const TransactionPage = makeApp(
               <div className={styles.row}>
                 <p className={styles.text}>Block Number</p>
                 <p className={styles.text}><a
-                  onClick={() => navigate(`/block/${transaction.actions[0]?.block_num}`)}>{transaction.actions[0]?.block_num}</a>
+                  onClick={() => navigate(`/block/${transaction?.actions[0]?.block_num}`)}>{transaction.actions ? transaction.actions[0]?.block_num : ''}</a>
                 </p>
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>Produced by</p>
-                <p className={styles.text}>{transaction.actions[0]?.producer}</p>
+                <p className={styles.text}>{transaction.actions ? transaction?.actions[0]?.producer : ''}</p>
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>Hash</p>
@@ -85,19 +85,20 @@ export const TransactionPage = makeApp(
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>Block Time</p>
-                <p className={styles.text}>{formatDate(transaction.actions[0]?.timestamp, 'yyyy-MM-dd H:mm')}</p>
+                <p
+                  className={styles.text}>{transaction.actions ? formatDate(transaction.actions[0]?.timestamp, 'yyyy-MM-dd H:mm') : ''}</p>
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>Actions</p>
-                <p className={styles.text}>{transaction.actions.length}</p>
+                <p className={styles.text}>{transaction.actions?.length}</p>
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>Net</p>
-                <p className={styles.text}>{transaction.actions[0].net_usage_words}</p>
+                <p className={styles.text}>{transaction.actions ? transaction.actions[0].net_usage_words : ''}</p>
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>CPU</p>
-                <p className={styles.text}>{transaction.actions[0].cpu_usage_us}</p>
+                <p className={styles.text}>{transaction.actions ? transaction.actions[0].cpu_usage_us : ''}</p>
               </div>
             </div>
           </div>

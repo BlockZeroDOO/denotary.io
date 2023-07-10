@@ -15,7 +15,7 @@ export const MainPage = makeApp(
   () => {
 
     return (
-      <div style={{ background: 'var(--blackColor)', width: '100%' }}>
+      <div className={styles.container}>
         <div className={styles.cover}>
           <CoverImg className={styles.coverImg}/>
         </div>

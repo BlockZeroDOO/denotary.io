@@ -7,7 +7,8 @@ import {
   MainPage,
   ProducersPage,
   TransactionPage,
-  TransactionsPage
+  TransactionsPage,
+  NotFoundPage
 } from "./pages";
 
 export const router = createBrowserRouter([
@@ -38,5 +39,9 @@ export const router = createBrowserRouter([
   {
     path: 'transactions',
     element: <TransactionsPage/>
+  },
+  {
+    path: '*',
+    element: <NotFoundPage/>
   },
 ]);
