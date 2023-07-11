@@ -1,0 +1,52 @@
+@import 'src/media'
+
+.container
+  flex: 1 0 auto
+  background: var(--blackColor)
+  padding: 46px 10px 54px
+  color: var(--secondColor)
+  display: flex
+  flex-direction: column
+  gap: 20px
+  align-items: center
+  line-height: 100%
+  width: 100%
+
+  .title
+    font-size: 1.875em
+    font-weight: 500
+
+  .text
+    font-size: 1.25em
+    margin-bottom: 10px
+
+    .link
+      color: var(--activeColor)
+
+      &:hover
+        cursor: pointer
+        opacity: .7
+
+  .pic
+    width: 304px
+    height: 186px
+
+@media screen and (min-width: $tablet)
+  .container
+    padding: 64px 10px 74px
+
+    .pic
+      width: 494px
+      height: 302px
+
+@media screen and (min-width: $midWidth)
+  .container
+    padding: 84px 10px 94px
+
+@media screen and (min-width: $bigWidth)
+  .container
+    padding: 94px 0 110px
+
+    .title
+      font-size: 2.25em
+

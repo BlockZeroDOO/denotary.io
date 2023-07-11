@@ -78,13 +78,13 @@ export function makeTable<I extends object>(
             {hasHead ? <THead/> : null}
 
             <tbody>
-            {items.length ? (
+            {items && items.length ? (
               createElement(Fragment, {}, ...items.map((item, i) => (
                 <TRow key={fc(options.itemKey, item, i, items, cells)} {...{ item, items, i }} />
               )))
             ) : (
               <tr>
-                <td data-nodata colSpan={cells.length}>
+                <td data-nodata colSpan={cells && cells.length}>
                   {noData}
                 </td>
               </tr>

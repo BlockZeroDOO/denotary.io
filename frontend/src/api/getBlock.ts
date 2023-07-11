@@ -49,6 +49,7 @@ export type IBlock = {
   id: string;
   block_num: number;
   ref_block_prefix: number;
+  code: number
 };
 
 export const getBlock = async (number: number) => {

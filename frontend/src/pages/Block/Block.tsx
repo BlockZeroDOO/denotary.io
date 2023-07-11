@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { makeApp } from "App";
@@ -7,7 +8,6 @@ import { Block, Card, makeTable, ObjectViewer } from "../../components";
 import { formatDate } from "../../library";
 
 import styles from "./Block.module.sass";
-import { formatDateCatchError } from "../../library/formatDate";
 
 const TransactionsTable = makeTable<IBlock['transactions'][0]>([
   {
@@ -51,6 +51,14 @@ export const BlockPage = makeApp(
     const [block, isLoading, error] = useAsync(async () => (
       id ? getBlock(+id) : null
     ), [id]);
+
+    const navigate = useNavigate()
+
+    useEffect(() => {
+      if (block?.code === 400 || block?.code === 500) {
+        navigate('/404')
+      }
+    }, [block])
 
     if (isLoading) {
       return (
@@ -110,7 +118,7 @@ export const BlockPage = makeApp(
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>Transactions</p>
-                <p className={styles.text}>{block.transactions.length}</p>
+                <p className={styles.text}>{block.transactions ? block.transactions.length : 0}</p>
               </div>
             </div>
           </div>

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import { clsx } from "../../../../library/clsx";
+import { clsx } from "../../../../library";
 import { ReactComponent as DashboardIcon } from "../../../../assets/icons/dashboardIcon.svg";
 import { ReactComponent as WalletIcon } from "../../../../assets/icons/walletIcon.svg";
 import { ReactComponent as ProducersIcon } from "../../../../assets/icons/producersIcon.svg";
@@ -25,10 +25,10 @@ export const NavMobile = () => {
     document.body.style.overflow = open ? 'hidden' : 'auto'
   }, [open])
 
-  const isMainPage = location.pathname === '/'
+  const isDark = location.pathname === '/' || location.pathname === '/404'
 
   return (
-    <div className={clsx(styles.container, [styles.dark, isMainPage])}>
+    <div className={clsx(styles.container, [styles.dark, isDark])}>
 
       <div onClick={() => setOpen(!open)}>
         <div className={clsx(styles.bar, [styles.barUp, open])}/>
@@ -36,9 +36,9 @@ export const NavMobile = () => {
         <div className={clsx(styles.bar, [styles.barDown, open])}/>
       </div>
 
-      <div className={clsx(styles.menu, [styles.openMenu, open], [styles.darkMenu, isMainPage])}>
+      <div className={clsx(styles.menu, [styles.openMenu, open], [styles.darkMenu, isDark])}>
 
-        <nav className={clsx(styles.nav, [styles.dark, isMainPage])}>
+        <nav className={clsx(styles.nav, [styles.dark, isDark])}>
           <a className={clsx(styles.navItem)}
              onClick={() => navigate('/dashboard')}><DashboardIcon className={styles.icon}/> Dashboard</a>
           <a className={styles.navItem} onClick={() => navigate('/')}><WalletIcon className={styles.icon}/> Wallet</a>
@@ -49,19 +49,19 @@ export const NavMobile = () => {
 
         <div className={styles.links}>
           <div className={styles.call}>
-            <div className={clsx(styles.phone, [styles.darkPhone, isMainPage])}>
+            <div className={clsx(styles.phone, [styles.darkPhone, isDark])}>
               <CallIcon/>
-              <a className={clsx(styles.link, [styles.darkLink, isMainPage])} href="tel:+91233455555">+ 9 123 345 55
+              <a className={clsx(styles.link, [styles.darkLink, isDark])} href="tel:+91233455555">+ 9 123 345 55
                 55</a>
             </div>
-            <div className={clsx(styles.phone, [styles.darkPhone, isMainPage])}>
+            <div className={clsx(styles.phone, [styles.darkPhone, isDark])}>
               <MailIcon/>
-              <a className={clsx(styles.link, [styles.darkLink, isMainPage])}
+              <a className={clsx(styles.link, [styles.darkLink, isDark])}
                  href="mailto:info@globalforce.io">info@globalforce.io</a>
             </div>
           </div>
 
-          <div className={clsx(styles.iconBox, [styles.darkIconBox, isMainPage])}>
+          <div className={clsx(styles.iconBox, [styles.darkIconBox, isDark])}>
             <a><TelegramIcon/></a>
             <a><TwitterIcon/></a>
             <a><MediumIcon/></a>

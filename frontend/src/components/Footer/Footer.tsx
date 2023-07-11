@@ -28,12 +28,12 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
     const location = useLocation()
     const navigate = useNavigate()
 
-    const isMainPage = location.pathname === '/'
+    const isDark = location.pathname === '/' || location.pathname === '/404'
 
     return (
       <div
         ref={ref}
-        className={clsx(styles.container, [styles.dark, isMainPage])}
+        className={clsx(styles.container, [styles.dark, isDark])}
         {...props}
       >
         <div className={styles.content}>
@@ -44,26 +44,26 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
 
             <div className={styles.getConsultation}>
               <h3 className={styles.title}>If you need more information, then write to us and we will help you</h3>
-              <Button isLight={isMainPage} className={styles.button}>get a consultation</Button>
+              <Button isLight={isDark} className={styles.button}>get a consultation</Button>
             </div>
 
             <div className={styles.menu}>
 
               <div className={styles.links}>
                 <div className={styles.call}>
-                  <div className={clsx(styles.phone, [styles.darkPhone, isMainPage])}>
+                  <div className={clsx(styles.phone, [styles.darkPhone, isDark])}>
                     <CallIcon/>
-                    <a className={clsx(styles.link, [styles.darkLink, isMainPage])} href="tel:+91233455555">+ 9 123 345
+                    <a className={clsx(styles.link, [styles.darkLink, isDark])} href="tel:+91233455555">+ 9 123 345
                       55 55</a>
                   </div>
-                  <div className={clsx(styles.phone, [styles.darkPhone, isMainPage])}>
+                  <div className={clsx(styles.phone, [styles.darkPhone, isDark])}>
                     <MailIcon/>
-                    <a className={clsx(styles.link, [styles.darkLink, isMainPage])}
+                    <a className={clsx(styles.link, [styles.darkLink, isDark])}
                        href="mailto:info@globalforce.io">info@globalforce.io</a>
                   </div>
                 </div>
 
-                <div className={clsx(styles.iconBox, [styles.darkIconBox, isMainPage])}>
+                <div className={clsx(styles.iconBox, [styles.darkIconBox, isDark])}>
                   <a><TelegramIcon/></a>
                   <a><TwitterIcon/></a>
                   <a><MediumIcon/></a>
@@ -72,7 +72,7 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
                 </div>
               </div>
 
-              <div className={clsx(styles.nav, [styles.darkNav, isMainPage])}>
+              <div className={clsx(styles.nav, [styles.darkNav, isDark])}>
                 <div className={styles.navBlock}>
                   <a onClick={() => navigate('/dashboard')}>Dashboard</a>
                   <a onClick={() => navigate('/producers')}>Producers</a>
@@ -92,7 +92,7 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
 
           </div>
 
-          <div className={clsx(styles.footer, [styles.darkFooter, isMainPage])}>
+          <div className={clsx(styles.footer, [styles.darkFooter, isDark])}>
             <LogoIcon/>
             <div className={styles.policy}>
               <a>Private Policy</a>
