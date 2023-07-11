@@ -1,4 +1,4 @@
-import { createElement, Fragment } from "react";
+import { createElement, Fragment, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { getTransaction, ITransaction } from "api/getTransaction";
@@ -37,9 +37,16 @@ export const TransactionPage = makeApp(
   () => {
     const { id } = useParams();
     const navigate = useNavigate();
+
     const [transaction, isLoading, error] = useAsync(async () => (
       id ? getTransaction(id) : null
     ), [id]);
+
+    useEffect(() => {
+      if (transaction?.executed === false) {
+        navigate('/404')
+      }
+    }, [transaction])
 
     if (isLoading) {
       return (

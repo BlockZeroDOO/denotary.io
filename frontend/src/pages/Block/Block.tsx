@@ -56,7 +56,7 @@ export const BlockPage = makeApp(
 
     useEffect(() => {
       if (block?.code === 400 || block?.code === 500) {
-        navigate('/dashboard')
+        navigate('/404')
       }
     }, [block])
 

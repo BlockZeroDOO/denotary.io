@@ -1,4 +1,4 @@
-import { createBrowserRouter } from "react-router-dom";
+import { createBrowserRouter, Navigate } from "react-router-dom";
 
 import {
   BlockPage,
@@ -41,7 +41,11 @@ export const router = createBrowserRouter([
     element: <TransactionsPage/>
   },
   {
-    path: '*',
+    path: '404',
     element: <NotFoundPage/>
+  },
+  {
+    path: '*',
+    element: <Navigate to={'/404'}/>
   },
 ]);
