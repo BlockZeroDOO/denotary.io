@@ -1,0 +1,66 @@
+@import 'src/media'
+
+.container
+  padding-bottom: 20px
+  border-bottom: 1px solid var(--lightgreyColor)
+  display: flex
+  flex-direction: column
+  gap: 20px
+  flex-wrap: wrap
+
+  .stat
+    display: flex
+    flex-direction: column
+    gap: 10px
+
+    .content
+      display: flex
+      justify-content: space-between
+      color: var(--primeColor)
+      line-height: 100%
+      align-items: center
+
+      .titleBox
+        display: flex
+        gap: 10px
+        align-items: center
+
+        .iconWrap
+          width: 30px
+          height: 30px
+          border-radius: 50%
+          background: var(--activeColor)
+          display: flex
+          align-items: center
+          justify-content: center
+
+          .icon
+            width: 20px
+            height: 20px
+
+        .title
+          font-size: 1.125em
+          font-weight: 600
+
+      .text
+        font-weight: 500
+        opacity: .5
+
+    .progressBar
+      width: 100%
+      border-radius: 7px
+      height: 8px
+      background: var(--barGreyColor)
+
+      .progress
+        border-radius: 7px
+        height: 100%
+
+        &.ram
+          background: var(--greenColor)
+
+        &.cpu
+          background: var(--yellowColor)
+
+        &.net
+          background: var(--activeColor)
