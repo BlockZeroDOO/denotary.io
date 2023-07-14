@@ -59,8 +59,6 @@ export const Stats = ({ accountDetailed }: IStats) => {
     }
   }
 
-  console.log(percent(3215 / -1 * 100))
-
   const ramPercent = accountDetailed && percent(accountDetailed?.ram_usage / accountDetailed?.ram_quota * 100)
   const cpuPercent = accountDetailed && percent(accountDetailed?.cpu_limit.used / accountDetailed?.cpu_limit.max * 100)
   const netPercent = accountDetailed && percent(accountDetailed?.net_limit.used / accountDetailed?.net_limit.max * 100)

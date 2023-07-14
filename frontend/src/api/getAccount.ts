@@ -3,7 +3,7 @@ export interface IAccount {
   balance: IBalance
   producer?: IProducer
   address: Address
-  contract: Contract
+  contract: IContract
 }
 
 export interface IAccountDetailed {
@@ -112,17 +112,36 @@ export interface IProducer {
 export interface Address {
 }
 
-export interface Contract {
+export interface IContract {
+  actions: {
+    name: string
+    type: string
+    ricardian_contract: string
+  }[]
+  structs: {
+    name: string
+    base: string
+    fields: {
+      name: string
+      type: string
+    }[]
+  }[]
+  tables: {
+    name: string
+    index_type: string
+    key_names: any[]
+    key_types: any[]
+    type: string
+  }[]
+  types: any[]
 }
 
-
 export const getAccount = async (id: string) => {
-  return fetch(`/api/getAccount/${id}`)
+  return fetch(`/api/getAccount/${id}/`)
     .then(r => r.json())
     .then(r => {
       if ('statusCode' in r)
         throw r;
-      return r as IAccount;
-      // return r
+      return r as IAccount
     });
 };
