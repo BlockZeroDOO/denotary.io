@@ -192,9 +192,9 @@ export const getToken = async (name, symbol) => {
     tokenInfo.balances = balances.rows ? balances.rows[0] : [];
     let stat = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.account.account_name}&scope=${tokenInfo.token_symbol}&table=stat&index_position=1&json=true&limit=1`, `{}`, `v1`);
     tokenInfo.stat = stat.rows ? stat.rows[0] : {};
-    let prices = await api(`GET`, `chain`, `get_table_rows?code=swap.price&scope=swap.price&table=prices&index_position=1&json=true&limit=1&lower_bound=${tokenInfo.account.account_name}&upper_bound=${tokenInfo.account.account_name}`, `{}`, `v1`);
+    let prices = await api(`GET`, `chain`, `get_table_rows?code=nch.price&scope=nch.price&table=prices&index_position=1&json=true&limit=1&lower_bound=${tokenInfo.account.account_name}&upper_bound=${tokenInfo.account.account_name}`, `{}`, `v1`);
     tokenInfo.prices = prices.rows ? prices.rows[0] : {};
-    let rates = await api(`GET`, `chain`, `get_table_rows?code=swap.price&scope=swap.price&table=rates&index_position=1&json=true&limit=1&lower_bound=${tokenInfo.account.account_name}&upper_bound=${tokenInfo.account.account_name}`, `{}`, `v1`);
+    let rates = await api(`GET`, `chain`, `get_table_rows?code=nch.price&scope=nch.price&table=rates&index_position=1&json=true&limit=1&lower_bound=${tokenInfo.account.account_name}&upper_bound=${tokenInfo.account.account_name}`, `{}`, `v1`);
     tokenInfo.rates = rates.rows ? rates.rows[0].rate : [];
     return tokenInfo;
   } catch (e) {
