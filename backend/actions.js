@@ -135,7 +135,7 @@ export const getAccount = async (id) => {
     let accountInfo = {};
     const account = await api(`POST`, `chain`, `get_account`, `{"account_name":"${id}"}`);
     accountInfo.account = account.account_name ? normalizeAccount(account) : false;
-    const balanceInfo = await api(`POST`, `chain`, `get_currency_balance`, `{"code":"${process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT}", "symbol":"CFF", "account":"${id}"}`);
+    const balanceInfo = await api(`POST`, `chain`, `get_currency_balance`, `{"code":"${process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT}", "symbol":"NCH", "account":"${id}"}`);
     accountInfo.balance = calcBalance(accountInfo.account, balanceInfo);
     accountInfo.balance.total_usd_value = parseFloat(parseFloat(accountInfo.balance.total_balance) * parseFloat(market.price)).toFixed(4);
     for (var i = 0; i < chainInfo.producers.length; i++) {
@@ -150,7 +150,7 @@ export const getAccount = async (id) => {
     const voter = getVoterInfo(accountInfo.account.account_name);
     if (voter.length) { accountInfo.account.voter_info = voter[0]; }
     if (accountInfo.producer) { accountInfo.producer.bp = await getProducer(accountInfo.producer.url); }
-    let address = await api(`GET`, `chain`, `get_table_rows?code=swap.address&scope=${accountInfo.account.account_name}&table=address&index_position=1&json=true&limit=1`, `{}`, `v1`);
+    let address = await api(`GET`, `chain`, `get_table_rows?code=nch.address&scope=${accountInfo.account.account_name}&table=address&index_position=1&json=true&limit=1`, `{}`, `v1`);
     accountInfo.address = address.rows ? address.rows[0] : {};
     accountInfo.contract = {};
     let contract = await api(`GET`, `chain`, `get_abi?account_name=${accountInfo.account.account_name}`, `{}`, `v1`);
@@ -184,7 +184,7 @@ export const getToken = async (name, symbol) => {
     let topHolders = [];
     topHolders = await api(`GET`, `topholders`, `nch/${name}/${symbol}/100`, `{}`, `api`);
     tokenInfo.holders = topHolders ? topHolders : [];
-    let address = await api(`GET`, `chain`, `get_table_rows?code=swap.address&scope=${tokenInfo.account.account_name}&table=address&index_position=1&json=true&limit=1`, `{}`, `v1`);
+    let address = await api(`GET`, `chain`, `get_table_rows?code=nch.address&scope=${tokenInfo.account.account_name}&table=address&index_position=1&json=true&limit=1`, `{}`, `v1`);
     tokenInfo.address = address.rows ? address.rows[0] : {};
     let config = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.account.account_name}&scope=${tokenInfo.account.account_name}&table=config&index_position=1&json=true&limit=1`, `{}`, `v1`);
     tokenInfo.config = config.rows ? config.rows[0] : {};
