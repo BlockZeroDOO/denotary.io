@@ -2,46 +2,31 @@ import React from "react";
 
 import { Block } from "../../../../components";
 import { ReactComponent as AddressIcon } from '../../../../assets/icons/blockIcon.svg'
+import { IAddress } from "../../../../api/getAccount";
 
 import styles from "./Address.module.sass";
 
-export const Address = () => {
+interface IAddressProps {
+  address: IAddress | undefined
+}
+
+export const Address = ({ address }: IAddressProps) => {
   return (
     <Block title='Account Address'>
       <div className={styles.container}>
 
-        <div className={styles.address}>
-          <div className={styles.iconWrap}>
-            <AddressIcon className={styles.icon}/>
-          </div>
+        {address && address.address.map((address, index) =>
+          <div className={styles.address} key={index}>
+            <div className={styles.iconWrap}>
+              <AddressIcon className={styles.icon}/>
+            </div>
 
-          <div className={styles.text}>
-            TRON TRX
-            <span className={styles.key}>TCib9TWpJzwmc4CEnA2t1MH5QP5gEGmBkj</span>
+            <div className={styles.text}>
+              {address.network} {address.type}
+              <span className={styles.key}>{address.address}</span>
+            </div>
           </div>
-        </div>
-
-        <div className={styles.address}>
-          <div className={styles.iconWrap}>
-            <AddressIcon className={styles.icon}/>
-          </div>
-
-          <div className={styles.text}>
-            TRON TRX
-            <span className={styles.key}>TCib9TWpJzwmc4CEnA2t1MH5QP5gEGmBkj</span>
-          </div>
-        </div>
-
-        <div className={styles.address}>
-          <div className={styles.iconWrap}>
-            <AddressIcon className={styles.icon}/>
-          </div>
-
-          <div className={styles.text}>
-            TRON TRX
-            <span className={styles.key}>TCib9TWpJzwmc4CEnA2t1MH5QP5gEGmBkj</span>
-          </div>
-        </div>
+        )}
 
       </div>
     </Block>

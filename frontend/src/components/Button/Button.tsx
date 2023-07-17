@@ -1,6 +1,6 @@
 import React, { forwardRef } from "react";
 
-import { clsx } from "../../library/clsx";
+import { clsx } from "../../library";
 
 import styles from "./Button.module.sass";
 

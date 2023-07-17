@@ -1,0 +1,46 @@
+@import "src/media"
+
+.container
+  margin-top: 20px
+  padding: 6px 10px
+
+  .item
+    padding: 20px 0
+    overflow-x: auto
+
+    &:not(:last-child)
+      border-bottom: 1px solid var(--lightgrey)
+
+    .title
+      color: var(--primeColor)
+      font-weight: 500
+      line-height: 100%
+      padding-left: 6px
+      display: flex
+      align-items: center
+      gap: 12px
+
+      &:hover
+        cursor: pointer
+        opacity: .7
+
+      &.open .vector
+        transform: rotate(45deg)
+        margin-bottom: 5px
+
+      .vector
+        border-bottom: 2px solid var(--primeColor)
+        border-right: 2px solid var(--primeColor)
+        width: 10px
+        height: 10px
+        display: block
+        border-radius: 2px
+        transform: rotate(-45deg)
+        transition: 0.2s
+
+    .object
+      display: none
+
+      &.objOpen
+        display: block
+

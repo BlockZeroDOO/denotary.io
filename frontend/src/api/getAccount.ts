@@ -2,7 +2,7 @@ export interface IAccount {
   account: IAccountDetailed
   balance: IBalance
   producer?: IProducer
-  address: Address
+  address: IAddress
   contract: IContract
 }
 
@@ -109,7 +109,14 @@ export interface IProducer {
   bp: boolean
 }
 
-export interface Address {
+export interface IAddress {
+  account: string
+  address: {
+    network: string
+    type: string
+    address: string
+  }[]
+  last_update: number
 }
 
 export interface IContract {

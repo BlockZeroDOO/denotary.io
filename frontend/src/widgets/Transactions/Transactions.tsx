@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 import { clsx } from "library/clsx";
 import { infoStorage } from "storage/info";
-import { Block } from "../../components";
+import { Block, Tag } from "../../components";
 
 import styles from "./Transactions.module.sass";
 
@@ -49,9 +49,10 @@ export const Transactions = forwardRef<HTMLDivElement, TTransactionsProps>(
               <div className={styles.item}>
                 <span className={styles.title}>Action Name</span>
                 <span data-status>
-                <b className={clsx(styles.status, styles[item.action])}>
-                  {item.action}
-                </b>
+                {/*<b className={clsx(styles.status, styles[item.action])}>*/}
+                  {/*  {item.action}*/}
+                  {/*</b>*/}
+                  <Tag color='red' value={item.action}/>
               </span>
               </div>
 

@@ -38,8 +38,6 @@ export const api = async (method, type, action, body, version) => {
         body: body,
         timeout: 3000
     };
-
-    console.log(options);
     try {
         return await asyncRequest(options)
     } catch (e) {

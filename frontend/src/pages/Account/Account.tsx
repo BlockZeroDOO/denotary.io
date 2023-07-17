@@ -1,6 +1,6 @@
 import { useParams } from "react-router-dom";
 
-import { Address, Info } from "./components";
+import { Address, Info, Permissions, ProducerInfo, Actions } from "./components";
 
 import { makeApp } from "../../App";
 import { useAsync } from "../../hooks/useAsync";
@@ -22,7 +22,10 @@ export const AccountPage = makeApp(() => {
   return (
     <div className={styles.container}>
       <Info account={account}/>
-      <Address/>
+      <Address address={account?.address}/>
+      <Permissions account={account?.account}/>
+      {account?.producer && <ProducerInfo account={account}/>}
+      <Actions/>
     </div>
   )
 })

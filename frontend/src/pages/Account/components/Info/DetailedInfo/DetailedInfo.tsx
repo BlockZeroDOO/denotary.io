@@ -2,6 +2,7 @@ import React from "react";
 
 import { IAccount } from "../../../../../api/getAccount";
 import { formatDate } from "../../../../../library";
+import { Tag } from "../../../../../components";
 
 import styles from "./DetailedInfo.module.sass";
 
@@ -17,9 +18,7 @@ export const DetailedInfo = ({ account }: IDetailedInfo) => {
       <div className={styles.item}><span className={styles.title}>Name</span>{account?.account.account_name}</div>
       <div className={styles.item}>
         <span className={styles.title}>Type</span>
-        <div className={isProducer ? styles.typeProducer : styles.typeAccount}>
-          {isProducer ? 'producer' : 'account'}
-        </div>
+        <Tag color={isProducer ? 'red' : 'green'} value={isProducer ? 'producer' : 'account'}/>
       </div>
       <div className={styles.item}>
         <span className={styles.title}>Created time</span>

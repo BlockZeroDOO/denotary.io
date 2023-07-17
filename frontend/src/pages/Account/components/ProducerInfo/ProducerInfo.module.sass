@@ -1,0 +1,32 @@
+@import "src/media"
+
+.summary
+  margin-top: 14px
+  overflow-x: auto
+
+  .table
+    display: inline-block
+    min-width: 100%
+
+    .row
+      display: flex
+      flex-direction: column
+      gap: 10px
+      padding: 14px 0
+
+      &:not(:last-child)
+        border-bottom: 1px solid var(--lightgrey)
+
+      .text
+        color: var(--primeColor)
+        font-weight: 500
+        line-height: 100%
+
+        &.voted
+          width: 100vw
+          display: flex
+          gap: 10px
+          flex-wrap: wrap
+
+          .link
+            color: var(--activeColor)

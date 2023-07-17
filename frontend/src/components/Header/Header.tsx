@@ -50,7 +50,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
           <div className={styles.actionBox}>
             <SearchIcon className={clsx(styles.actionIcon, [styles.darkSearch, isDark])}
                         style={{ marginRight: '10px', opacity: '40%' }}/>
-            <WifiIcon className={styles.actionIcon} style={{ fill: 'var(--lightRedColor)' }}/>
+            <WifiIcon className={styles.actionIcon} style={{ fill: 'var(--lightred)' }}/>
             <FingerscanIcon
               className={clsx(styles.actionIcon, styles.fingerscan, [styles.darkFingerscan, isDark])}/>
           </div>
