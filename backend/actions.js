@@ -29,7 +29,7 @@ export const getTransaction = async (id) => {
 export const getActions = async (id, position) => {
   try {
     const from = position ? position : 0;
-    const offset = position ? 20 : 19;
+    const offset = position ? 8 : 7;
     return await api(`POST`, `history`, `get_actions`, `{"pos":"${from}","offset":"${offset}","account_name":"${id}","sort":"desc"}`);
   } catch (e) {
     console.log('[action.js getActions] CATCH: ', e.message);
