@@ -30,3 +30,18 @@
 
           .link
             color: var(--activeColor)
+
+@media screen and (min-width: $tablet)
+  .summary
+    overflow-x: hidden
+
+    .table
+      .row
+        flex-direction: row
+
+        .text:first-child
+          width: 200px
+
+@media screen and (min-width: $bigWidth)
+  .summary
+    font-size: 1.125em

@@ -1,9 +1,8 @@
 import { forwardRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import { clsx } from "library/clsx";
 import { infoStorage } from "storage/info";
-import { Block, makeTable, Number, Tag } from "../../components";
+import { Block, makeTable, Number, Tag, TagColor } from "../../components";
 import { ReactComponent as IconLink } from "./img/iconLink.svg";
 
 import styles from "./Producers.module.sass";
@@ -46,11 +45,11 @@ const ProducersTable = makeTable<IProducerItem>([
     className: styles.tableStatus,
     value: e => <Tag
       color={
-        e.status === 'active' ? 'green'
-          : e.status === 'producer' ? 'purple'
-            : e.status === 'rotated' ? 'geekblue'
-              : e.status === 'standby' ? 'red'
-                : 'none'
+        e.status === 'active' ? TagColor.Green
+          : e.status === 'producer' ? TagColor.Purple
+            : e.status === 'rotated' ? TagColor.Geekblue
+              : e.status === 'standby' ? TagColor.Red
+                : TagColor.None
       }
       value={e.status}
     />

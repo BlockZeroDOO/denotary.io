@@ -1,7 +1,8 @@
 import React from "react";
 
-import styles from "./Tag.module.sass";
 import { clsx } from "../../library";
+
+import styles from "./Tag.module.sass";
 
 export enum TagColor {
   None = 'none',
@@ -14,16 +15,24 @@ export enum TagColor {
   Lightgreen = 'lightgreen',
   Green = 'green',
   Darkgreen = 'darkgreen',
-  Blue = 'blue'
+  Blue = 'blue',
+  Black = 'black',
+  White = 'white'
 }
 
 interface ITag {
   color: TagColor
-  value: string
+  value: any
+  borderRadius?: string
 }
 
-export const Tag = ({ color, value }: ITag) => {
+export const Tag = ({ color, value, borderRadius }: ITag) => {
   return (
-    <div className={clsx(styles.container, styles[color])}>{value}</div>
+    <span
+      className={clsx(styles.container, styles[color])}
+      style={{ borderRadius: borderRadius ? `${borderRadius}` : '16px' }}
+    >
+      {value}
+    </span>
   )
 }

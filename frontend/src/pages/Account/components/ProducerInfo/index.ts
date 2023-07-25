@@ -1,1 +1,1 @@
-export { ProducerInfo } from './ProoducerInfo'
+export { ProducerInfo } from './ProducerInfo'

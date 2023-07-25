@@ -46,3 +46,26 @@
         &::-webkit-scrollbar
           display: none
 
+@media screen and (min-width: $tablet)
+  .container
+    .address
+      .text
+        .title
+          width: 200px
+
+        .key
+          width: unset
+
+@media screen and (min-width: $bigWidth)
+  .container
+    margin-top: 30px
+    font-size: 1.125em
+    gap: 10px
+
+    .address
+      width: 49%
+
+      .text
+        .title
+          width: 150px
+

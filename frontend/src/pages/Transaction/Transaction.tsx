@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { getTransaction, ITransaction } from "api/getTransaction";
 import { makeApp } from "App";
 import { useAsync } from "hooks/useAsync";
-import { Block, Card, makeTable, ObjectViewer } from "../../components";
+import { Block, Card, makeTable, ObjectViewer, Tag, TagColor } from "../../components";
 import { formatDate } from "../../library";
 
 import styles from "./Transaction.module.sass";
@@ -12,7 +12,7 @@ import styles from "./Transaction.module.sass";
 const ActionsTable = makeTable<ITransaction['actions'][0]>([
   {
     head: () => 'Action',
-    value: (v) => <span className={styles.span}>{v.act.name}</span>
+    value: (v) => <Tag color={TagColor.Black} value={v.act.name}/>
   },
   {
     head: () => 'Account',
@@ -29,7 +29,7 @@ const ActionsTable = makeTable<ITransaction['actions'][0]>([
   },
   {
     head: () => 'Notify',
-    value: (v) => createElement(Fragment, {}, ...(v.notified?.map(n => <span className={styles.span}>{n}</span>) ?? []))
+    value: (v) => createElement(Fragment, {}, ...(v.notified?.map(n => <Tag color={TagColor.Black} value={n}/>) ?? []))
   }
 ]);
 

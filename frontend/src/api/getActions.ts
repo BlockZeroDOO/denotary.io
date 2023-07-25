@@ -43,6 +43,10 @@ export interface IActionDetailed {
         amount?: number
         symbol?: string
         memo?: string
+        stake_cpu_quantity?: number
+        stake_net_quantity?: number
+        receiver?: string
+        transfer?: boolean
       }
     }
     trx_id: string
@@ -51,8 +55,8 @@ export interface IActionDetailed {
   }
 }
 
-export const getActions = async (id: string) => {
-  return fetch(`/api/getActions/${id}/`)
+export const getActions = async (id: string, position?: number) => {
+  return fetch(`/api/getActions/${id}/${position}`)
     .then(r => r.json())
     .then(r => {
       if ('statusCode' in r)

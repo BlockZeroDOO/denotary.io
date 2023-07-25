@@ -10,7 +10,7 @@ import { IAccount } from "../../../../api/getAccount";
 import styles from "./Info.module.sass";
 
 interface IInfo {
-  account: IAccount | null
+  account: IAccount
 }
 
 export const Info = ({ account }: IInfo) => {
@@ -18,7 +18,7 @@ export const Info = ({ account }: IInfo) => {
     <Block title='Account'>
       <Card className={styles.container}>
         <DetailedInfo account={account}/>
-        <Stats accountDetailed={account?.account}/>
+        <Stats accountDetailed={account.account}/>
         <Tokens/>
       </Card>
     </Block>

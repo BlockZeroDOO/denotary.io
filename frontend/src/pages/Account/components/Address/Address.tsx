@@ -22,7 +22,7 @@ export const Address = ({ address }: IAddressProps) => {
             </div>
 
             <div className={styles.text}>
-              {address.network} {address.type}
+              <span className={styles.title}>{address.network} {address.type}</span>
               <span className={styles.key}>{address.address}</span>
             </div>
           </div>

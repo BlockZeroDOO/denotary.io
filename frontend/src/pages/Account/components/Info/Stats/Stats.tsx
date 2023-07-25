@@ -9,7 +9,7 @@ import { IAccountDetailed } from "../../../../../api/getAccount";
 import styles from "./Stats.module.sass";
 
 interface IStats {
-  accountDetailed: IAccountDetailed | undefined
+  accountDetailed: IAccountDetailed
 }
 
 export const Stats = ({ accountDetailed }: IStats) => {
@@ -59,9 +59,9 @@ export const Stats = ({ accountDetailed }: IStats) => {
     }
   }
 
-  const ramPercent = accountDetailed && percent(accountDetailed?.ram_usage / accountDetailed?.ram_quota * 100)
-  const cpuPercent = accountDetailed && percent(accountDetailed?.cpu_limit.used / accountDetailed?.cpu_limit.max * 100)
-  const netPercent = accountDetailed && percent(accountDetailed?.net_limit.used / accountDetailed?.net_limit.max * 100)
+  const ramPercent = accountDetailed && percent(accountDetailed.ram_usage / accountDetailed.ram_quota * 100)
+  const cpuPercent = accountDetailed && percent(accountDetailed.cpu_limit.used / accountDetailed.cpu_limit.max * 100)
+  const netPercent = accountDetailed && percent(accountDetailed.net_limit.used / accountDetailed.net_limit.max * 100)
 
   return (
     <div className={styles.container}>
@@ -75,7 +75,7 @@ export const Stats = ({ accountDetailed }: IStats) => {
             </p>
           </div>
           <span className={styles.text}>
-            {accountDetailed && formatBytes(accountDetailed.ram_usage)} / {accountDetailed && formatBytes(accountDetailed.ram_quota)}
+            {formatBytes(accountDetailed.ram_usage)} / {formatBytes(accountDetailed.ram_quota)}
           </span>
         </div>
 
@@ -91,7 +91,7 @@ export const Stats = ({ accountDetailed }: IStats) => {
             <p className={styles.title}>CPU - {cpuPercent}%</p>
           </div>
           <span className={styles.text}>
-            {accountDetailed && timeConversion(total(accountDetailed.cpu_limit.used / 1000000))} / {accountDetailed && timeConversion(accountDetailed.cpu_limit.max / 1000000)}
+            {timeConversion(total(accountDetailed.cpu_limit.used / 1000000))} / {timeConversion(accountDetailed.cpu_limit.max / 1000000)}
           </span>
         </div>
 
@@ -107,7 +107,7 @@ export const Stats = ({ accountDetailed }: IStats) => {
             <p className={styles.title}>NET - {netPercent}%</p>
           </div>
           <span className={styles.text}>
-            {accountDetailed && formatBytes(accountDetailed.net_limit.used)} / {accountDetailed && formatBytes(accountDetailed.net_limit.max)}
+            {formatBytes(accountDetailed.net_limit.used)} / {formatBytes(accountDetailed.net_limit.max)}
           </span>
         </div>
 

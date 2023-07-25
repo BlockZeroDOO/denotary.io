@@ -1,9 +1,9 @@
 import React from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-import { ActionColor } from "./utils/renderActions";
+import { actionColor } from "./utils/actionColor";
 
-import { Block, Button, Card, makeTable, Tag } from "../../../../components";
+import { Block, Button, Card, makeTable, RenderActionData, Tag } from "../../../../components";
 import { useAsync } from "../../../../hooks/useAsync";
 import { getActions } from "../../../../api";
 import { formatDate } from "../../../../library";
@@ -19,11 +19,9 @@ const ActionsTable = makeTable<IActionDetailed>([
       const navigate = useNavigate();
 
       return (
-        <span className={styles.split}>
-          <a data-link onClick={() => navigate(`/dashboard`)}>
-            {action.action_trace.trx_id.slice(0, 10)}
-          </a>
-        </span>
+        <a onClick={() => navigate(`/transaction/${action.action_trace.trx_id}`)}>
+          {action.action_trace.trx_id.slice(0, 10)}
+        </a>
       );
     }
   },
@@ -35,14 +33,14 @@ const ActionsTable = makeTable<IActionDetailed>([
   {
     head: 'Action',
     value: action => {
-      const color = ActionColor(action.action_trace.act.name)
+      const color = actionColor(action.action_trace.act.name)
 
       return <Tag color={color} value={action.action_trace.act.name}/>
     }
   },
   {
     head: 'Data',
-    value: action => action.action_trace.act.data.from
+    value: action => RenderActionData(action)
   },
 ]);
 
@@ -50,7 +48,7 @@ export const Actions = () => {
   const { id } = useParams()
 
   const [actions, isLoading, error] = useAsync(async () => (
-    id ? getActions(id) : null
+    id ? getActions(id, 6) : null
   ), [id]);
 
   return (

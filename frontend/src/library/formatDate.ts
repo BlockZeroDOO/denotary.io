@@ -1,5 +1,6 @@
 import { format } from "date-fns";
-import { IBlock, IInfo } from "../api/getInfo";
+
+import { IInfo } from "../api/getInfo";
 
 export const formatDate = (date: string, formatString: string) => {
   const newDate = new Date(`${date}Z`)
@@ -7,7 +8,7 @@ export const formatDate = (date: string, formatString: string) => {
   try {
     return format(newDate, formatString)
   } catch (e) {
-    console.log(e, date)
+    return
   }
 }
 

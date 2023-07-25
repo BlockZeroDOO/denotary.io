@@ -7,7 +7,7 @@ import { clsx } from "../../../../library";
 import styles from "./Permissions.module.sass";
 
 interface IPermissions {
-  account: IAccountDetailed | undefined
+  account: IAccountDetailed
 }
 
 export const Permissions = ({ account }: IPermissions) => {
@@ -40,7 +40,7 @@ export const Permissions = ({ account }: IPermissions) => {
             onClick={() => setOpenPermissions(!openPermissions)}
           >
             <span className={styles.vector}/>
-            Account Permissions ({account?.permissions.length})
+            Account Permissions ({account.permissions.length})
           </div>
 
           <ObjectViewer

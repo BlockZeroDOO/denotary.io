@@ -64,3 +64,32 @@
 
         &.net
           background: var(--activeColor)
+
+@media screen and (min-width: $tablet)
+  .container
+    padding-bottom: 30px
+    flex-direction: row
+    gap: 10px
+
+    .stat
+      width: 48%
+
+@media screen and (min-width: $midWidth)
+  .container
+    padding-bottom: 24px
+    gap: 30px
+
+    .stat
+      .content
+        .titleBox
+          .title
+            font-size: 1.5em
+
+@media screen and (min-width: $bigWidth)
+  .container
+    padding-bottom: 30px
+    justify-content: space-between
+    gap: 0
+
+    .stat
+      width: 32%
