@@ -63,8 +63,8 @@ app.get('/api/getActions/:id', async (req, res) => {
   res.json(await getActions(req.params.id));
 });
 
-app.get('/api/getActions/:id/:position', async (req, res) => {
-  res.json(await getActions(req.params.id, req.params.position));
+app.get('/api/getActions/:id/:from/:offset', async (req, res) => {
+  res.json(await getActions(req.params.id, req.params.from, req.params.offset));
 });
 
 app.get('/api/getVotersInfo', async (req, res) => {
