@@ -1,9 +1,8 @@
 import { forwardRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import { clsx } from "library/clsx";
 import { infoStorage } from "storage/info";
-import { Block, makeTable, Number } from "../../components";
+import { Block, makeTable, Number, Tag, TagColor } from "../../components";
 import { ReactComponent as IconLink } from "./img/iconLink.svg";
 
 import styles from "./Producers.module.sass";
@@ -31,7 +30,11 @@ const ProducersTable = makeTable<IProducerItem>([
   },
   {
     head: 'Name',
-    value: e => e.name
+    value: e => {
+      const navigate = useNavigate()
+
+      return <a onClick={() => navigate(`/account/${e.name}`)} className={styles.nameLink}>{e.name}</a>
+    }
   },
   {
     head: 'Link',
@@ -40,7 +43,16 @@ const ProducersTable = makeTable<IProducerItem>([
   {
     head: 'Status',
     className: styles.tableStatus,
-    value: e => <span className={clsx(styles.status, styles[e.status])}>{e.status}</span>
+    value: e => <Tag
+      color={
+        e.status === 'active' ? TagColor.Green
+          : e.status === 'producer' ? TagColor.Purple
+            : e.status === 'rotated' ? TagColor.Geekblue
+              : e.status === 'standby' ? TagColor.Red
+                : TagColor.None
+      }
+      value={e.status}
+    />
   },
   {
     head: 'Total Votes',

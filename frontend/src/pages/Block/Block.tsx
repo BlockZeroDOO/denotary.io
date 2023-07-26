@@ -90,7 +90,12 @@ export const BlockPage = makeApp(
             <div className={styles.table}>
               <div className={styles.row}>
                 <p className={styles.text}>Producer</p>
-                <p className={styles.text}>{block.producer}</p>
+                <a
+                  onClick={() => navigate(`/account/${block.producer}`)}
+                  className={styles.text}
+                >
+                  {block.producer}
+                </a>
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>Id</p>

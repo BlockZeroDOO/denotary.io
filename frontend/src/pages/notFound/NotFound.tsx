@@ -1,6 +1,6 @@
-import { makeApp } from "App";
 import { useNavigate } from "react-router-dom";
 
+import { makeApp } from "App";
 import { ReactComponent as NotFoundImg } from '../../assets/img/notFoundImg.svg'
 
 import styles from "./notFoundPage.module.sass";

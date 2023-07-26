@@ -1,0 +1,8 @@
+<svg fill="none" viewBox="0 0 20 20">
+    <path stroke="#EBEBEB" stroke-linecap="round" stroke-linejoin="round"
+          d="M9.997 18.333a8.333 8.333 0 1 0 0-16.667 8.333 8.333 0 1 0 0 16.667Z"/>
+    <path stroke="#EBEBEB" stroke-linecap="round" stroke-linejoin="round"
+          d="M6.667 2.5H7.5a23.687 23.687 0 0 0 0 15h-.833m5.833-15a23.686 23.686 0 0 1 0 15"/>
+    <path stroke="#EBEBEB" stroke-linecap="round" stroke-linejoin="round"
+          d="M2.5 13.333V12.5a23.686 23.686 0 0 0 15 0v.833M2.5 7.5a23.687 23.687 0 0 1 15 0"/>
+</svg>

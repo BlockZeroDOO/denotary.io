@@ -8,7 +8,8 @@ import {
   ProducersPage,
   TransactionPage,
   TransactionsPage,
-  NotFoundPage
+  NotFoundPage,
+  AccountPage
 } from "./pages";
 
 export const router = createBrowserRouter([
@@ -39,6 +40,10 @@ export const router = createBrowserRouter([
   {
     path: 'transactions',
     element: <TransactionsPage/>
+  },
+  {
+    path: 'account/:id',
+    element: <AccountPage/>
   },
   {
     path: '404',

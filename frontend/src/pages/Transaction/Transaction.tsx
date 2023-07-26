@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { getTransaction, ITransaction } from "api/getTransaction";
 import { makeApp } from "App";
 import { useAsync } from "hooks/useAsync";
-import { Block, Card, makeTable, ObjectViewer } from "../../components";
+import { Block, Card, makeTable, ObjectViewer, Tag, TagColor } from "../../components";
 import { formatDate } from "../../library";
 
 import styles from "./Transaction.module.sass";
@@ -12,15 +12,24 @@ import styles from "./Transaction.module.sass";
 const ActionsTable = makeTable<ITransaction['actions'][0]>([
   {
     head: () => 'Action',
-    value: (v) => <span className={styles.span}>{v.act.name}</span>
+    value: (v) => <Tag color={TagColor.Black} value={v.act.name}/>
   },
   {
     head: () => 'Account',
-    value: (v) => v.act.account
+    value: (v) => {
+      const navigate = useNavigate()
+
+      return <a onClick={() => navigate(`/account/${v.act.account}`)}>{v.act.account}</a>
+    }
   },
   {
     head: () => 'Executor',
-    value: (v) => v.act.authorization[0]?.actor
+    value: (v) => {
+      const navigate = useNavigate()
+
+      return <a
+        onClick={() => navigate(`/account/${v.act.authorization[0]?.actor}`)}>{v.act.authorization[0]?.actor}</a>
+    }
   },
   {
     head: () => 'Data',
@@ -29,7 +38,7 @@ const ActionsTable = makeTable<ITransaction['actions'][0]>([
   },
   {
     head: () => 'Notify',
-    value: (v) => createElement(Fragment, {}, ...(v.notified?.map(n => <span className={styles.span}>{n}</span>) ?? []))
+    value: (v) => createElement(Fragment, {}, ...(v.notified?.map(n => <Tag color={TagColor.Black} value={n}/>) ?? []))
   }
 ]);
 
@@ -78,13 +87,20 @@ export const TransactionPage = makeApp(
             <div className={styles.table}>
               <div className={styles.row}>
                 <p className={styles.text}>Block Number</p>
-                <p className={styles.text}><a
-                  onClick={() => navigate(`/block/${transaction?.actions[0]?.block_num}`)}>{transaction.actions ? transaction.actions[0]?.block_num : ''}</a>
+                <p className={styles.text}>
+                  <a onClick={() => navigate(`/block/${transaction?.actions[0]?.block_num}`)}>
+                    {transaction.actions ? transaction.actions[0]?.block_num : ''}
+                  </a>
                 </p>
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>Produced by</p>
-                <p className={styles.text}>{transaction.actions ? transaction?.actions[0]?.producer : ''}</p>
+                <a
+                  onClick={() => navigate(`/account/${transaction?.actions[0].producer}`)}
+                  className={styles.text}
+                >
+                  {transaction.actions ? transaction?.actions[0]?.producer : ''}
+                </a>
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>Hash</p>
@@ -92,8 +108,9 @@ export const TransactionPage = makeApp(
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>Block Time</p>
-                <p
-                  className={styles.text}>{transaction.actions ? formatDate(transaction.actions[0]?.timestamp, 'yyyy-MM-dd H:mm') : ''}</p>
+                <p className={styles.text}>
+                  {transaction.actions ? formatDate(transaction.actions[0]?.timestamp, 'yyyy-MM-dd H:mm') : ''}
+                </p>
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>Actions</p>

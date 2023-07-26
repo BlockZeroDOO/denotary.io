@@ -1,0 +1,24 @@
+@import "src/media"
+
+.container
+  flex: 1 0 auto
+  padding: 44px 10px 60px
+  display: flex
+  flex-direction: column
+  gap: 60px
+
+@media screen and (min-width: $tablet)
+  .container
+    padding-top: 64px
+
+@media screen and (min-width: $midWidth)
+  .container
+    gap: 80px
+    padding-bottom: 80px
+
+@media screen and (min-width: $bigWidth)
+  .container
+    width: 1400px
+    margin: 0 auto
+    padding: 52px 0 130px
+    gap: 130px

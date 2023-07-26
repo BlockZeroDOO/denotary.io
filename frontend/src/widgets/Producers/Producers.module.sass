@@ -30,29 +30,18 @@
   font-weight: 500
   line-height: 100%
 
-  &.active
-    background-color: rgba(104, 211, 141, 0.30)
-    color: var(--greenColor)
-    border: 1px solid var(--greenColor)
-
-  &.producer
-    background-color: rgba(144, 76, 252, 0.30)
-    color: var(--lilacColor)
-    border: 1px solid var(--lilacColor)
-
-  &.rotated
-    background-color: rgba(56, 111, 193, 0.30)
-    color: var(--blueColor)
-    border: 1px solid var(--blueColor)
-
 .firstCell
   position: sticky
   left: 0
-  background-color: var(--backColor) !important
+  background-color: var(--lightThemeColor) !important
   z-index: 1
 
 .tableStatus
   width: 160px
+
+.nameLink
+  color: var(--primeColor)
+  text-decoration: none
 
 @media screen and (min-width: $midWidth)
   .titleBox

@@ -1,14 +1,14 @@
 @import "src/media"
 
 .header
-  background: var(--backColor)
+  background: var(--lightThemeColor)
   color: var(--primeColor)
   position: sticky
   top: 0
   z-index: 10
 
   &.dark
-    background: var(--blackColor)
+    background: var(--black)
 
   [data-click]
     cursor: pointer
@@ -49,7 +49,7 @@
     opacity: 50%
 
 .darkFingerscan
-  fill: var(--whiteColor)
+  fill: var(--white)
 
 @media screen and (min-width: $bigWidth)
   .container
