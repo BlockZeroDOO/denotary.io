@@ -13,7 +13,7 @@ export const AccountPage = makeApp(() => {
   const { id } = useParams()
   const navigate = useNavigate()
 
-  const [account, isLoading, error] = useAsync(
+  const [account] = useAsync(
     async () => id ? getAccount(id) : null, [id]
   );
 

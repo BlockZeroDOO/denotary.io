@@ -76,7 +76,9 @@ export const RenderActionData = (action: IActionDetailed) => {
             →
             <a
               onClick={() => navigate(`/account/${actionData.receiver}`)}
-              className={styles.name}>{actionData.receiver}
+              className={styles.name}
+            >
+              {actionData.receiver}
             </a>
           </span>
 

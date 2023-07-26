@@ -55,8 +55,8 @@ export interface IActionDetailed {
   }
 }
 
-export const getActions = async (id: string, position?: number) => {
-  return fetch(`/api/getActions/${id}/${position}`)
+export const getActions = async (id: string, from: number, offset: number) => {
+  return fetch(`/api/getActions/${id}/${from}/${offset}`)
     .then(r => r.json())
     .then(r => {
       if ('statusCode' in r)

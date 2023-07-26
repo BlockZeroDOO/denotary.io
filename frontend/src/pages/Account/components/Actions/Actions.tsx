@@ -1,10 +1,9 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { actionColor } from "./utils/actionColor";
 
 import { Block, Button, Card, makeTable, RenderActionData, Tag } from "../../../../components";
-import { useAsync } from "../../../../hooks/useAsync";
 import { getActions } from "../../../../api";
 import { formatDate } from "../../../../library";
 import { IActionDetailed } from "../../../../api/getActions";
@@ -45,19 +44,28 @@ const ActionsTable = makeTable<IActionDetailed>([
 ]);
 
 export const Actions = () => {
+  const [actions, setActions] = useState<IActionDetailed[]>([])
+  const [from, setFrom] = useState(0)
+
   const { id } = useParams()
 
-  const [actions, isLoading, error] = useAsync(async () => (
-    id ? getActions(id, 6) : null
-  ), [id]);
+  useEffect(() => {
+    if (id) {
+      getActions(id, from, 7)
+        .then((response) => {
+          setActions([...actions, ...response.actions])
+        })
+    }
+  }, [from])
+
 
   return (
     <Block title='actions'>
       <Card className={styles.table}>
-        {actions && <ActionsTable items={actions.actions}/>}
+        {actions && <ActionsTable items={actions}/>}
       </Card>
       <div className={styles.buttonWrap}>
-        <Button>load more data</Button>
+        <Button onClick={() => setFrom(from + 8)}>load more data</Button>
       </div>
     </Block>
   )

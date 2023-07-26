@@ -10,7 +10,7 @@ import styles from "./Tokens.module.sass";
 export const Tokens = () => {
   const { id } = useParams()
 
-  const [tokens, isLoading, error] = useAsync(async () => (
+  const [tokens] = useAsync(async () => (
     id ? getTokens(id) : null
   ), [id]);
 

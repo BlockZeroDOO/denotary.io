@@ -52,7 +52,12 @@ export const ProducerInfo = ({ account }: IProducerInfo) => {
             <p className={styles.text}>Voted By</p>
             <p className={clsx(styles.text, styles.voted)}>
               {account.account.voter_info.votedBy?.map((voted, index) =>
-                <a onClick={() => navigate(`/account/${voted}`)} className={styles.link} key={index}>{voted}</a>
+                <a
+                  onClick={() => navigate(`/account/${voted}`)}
+                  className={styles.link} key={index}
+                >
+                  {voted}
+                </a>
               )}
             </p>
           </div>

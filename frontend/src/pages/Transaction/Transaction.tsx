@@ -16,11 +16,20 @@ const ActionsTable = makeTable<ITransaction['actions'][0]>([
   },
   {
     head: () => 'Account',
-    value: (v) => v.act.account
+    value: (v) => {
+      const navigate = useNavigate()
+
+      return <a onClick={() => navigate(`/account/${v.act.account}`)}>{v.act.account}</a>
+    }
   },
   {
     head: () => 'Executor',
-    value: (v) => v.act.authorization[0]?.actor
+    value: (v) => {
+      const navigate = useNavigate()
+
+      return <a
+        onClick={() => navigate(`/account/${v.act.authorization[0]?.actor}`)}>{v.act.authorization[0]?.actor}</a>
+    }
   },
   {
     head: () => 'Data',
@@ -78,13 +87,20 @@ export const TransactionPage = makeApp(
             <div className={styles.table}>
               <div className={styles.row}>
                 <p className={styles.text}>Block Number</p>
-                <p className={styles.text}><a
-                  onClick={() => navigate(`/block/${transaction?.actions[0]?.block_num}`)}>{transaction.actions ? transaction.actions[0]?.block_num : ''}</a>
+                <p className={styles.text}>
+                  <a onClick={() => navigate(`/block/${transaction?.actions[0]?.block_num}`)}>
+                    {transaction.actions ? transaction.actions[0]?.block_num : ''}
+                  </a>
                 </p>
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>Produced by</p>
-                <p className={styles.text}>{transaction.actions ? transaction?.actions[0]?.producer : ''}</p>
+                <a
+                  onClick={() => navigate(`/account/${transaction?.actions[0].producer}`)}
+                  className={styles.text}
+                >
+                  {transaction.actions ? transaction?.actions[0]?.producer : ''}
+                </a>
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>Hash</p>
@@ -92,8 +108,9 @@ export const TransactionPage = makeApp(
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>Block Time</p>
-                <p
-                  className={styles.text}>{transaction.actions ? formatDate(transaction.actions[0]?.timestamp, 'yyyy-MM-dd H:mm') : ''}</p>
+                <p className={styles.text}>
+                  {transaction.actions ? formatDate(transaction.actions[0]?.timestamp, 'yyyy-MM-dd H:mm') : ''}
+                </p>
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>Actions</p>
