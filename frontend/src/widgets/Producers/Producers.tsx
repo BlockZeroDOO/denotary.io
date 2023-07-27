@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 import { infoStorage } from "storage/info";
 import { Block, makeTable, Number, Tag, TagColor } from "../../components";
@@ -30,11 +30,7 @@ const ProducersTable = makeTable<IProducerItem>([
   },
   {
     head: 'Name',
-    value: e => {
-      const navigate = useNavigate()
-
-      return <a onClick={() => navigate(`/account/${e.name}`)} className={styles.nameLink}>{e.name}</a>
-    }
+    value: e => <a href={`/account/${e.name}/`} className={styles.nameLink}>{e.name}</a>
   },
   {
     head: 'Link',
@@ -79,7 +75,7 @@ export const Producers = forwardRef<HTMLDivElement, TProducersProps>(
     ref
   ) => {
     const [info] = infoStorage.useState();
-    const navigate = useNavigate()
+
     const location = useLocation()
 
     const isProducersPage = location.pathname === '/producers'
@@ -88,7 +84,8 @@ export const Producers = forwardRef<HTMLDivElement, TProducersProps>(
       <Block ref={ref} {...props}>
         <div className={styles.titleBox}>
           <h3 className={styles.title}>Producers</h3>
-          {!isProducersPage && <a className={styles.link} onClick={() => navigate('/producers')}>View All</a>}
+
+          {!isProducersPage && <a className={styles.link} href={'/producers'}>View All</a>}
         </div>
         <div style={{ overflowX: 'auto' }}>
           <ProducersTable items={(limit ? info.producers.slice(0, limit) : info.producers).map(prod => ({

@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 import { Button } from "components";
 import { clsx } from "library/clsx";
@@ -26,7 +26,6 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
     ref
   ) => {
     const location = useLocation()
-    const navigate = useNavigate()
 
     const isDark = location.pathname === '/' || location.pathname === '/404'
 
@@ -53,13 +52,22 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
                 <div className={styles.call}>
                   <div className={clsx(styles.phone, [styles.darkPhone, isDark])}>
                     <CallIcon/>
-                    <a className={clsx(styles.link, [styles.darkLink, isDark])} href="tel:+91233455555">+ 9 123 345
-                      55 55</a>
+                    <a
+                      className={clsx(styles.link, [styles.darkLink, isDark])}
+                      href="tel:+91233455555"
+                    >
+                      + 9 123 345 55 55
+                    </a>
                   </div>
+
                   <div className={clsx(styles.phone, [styles.darkPhone, isDark])}>
                     <MailIcon/>
-                    <a className={clsx(styles.link, [styles.darkLink, isDark])}
-                       href="mailto:info@globalforce.io">info@globalforce.io</a>
+                    <a
+                      className={clsx(styles.link, [styles.darkLink, isDark])}
+                      href="mailto:info@globalforce.io"
+                    >
+                      info@globalforce.io
+                    </a>
                   </div>
                 </div>
 
@@ -74,8 +82,8 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
 
               <div className={clsx(styles.nav, [styles.darkNav, isDark])}>
                 <div className={styles.navBlock}>
-                  <a onClick={() => navigate('/dashboard')}>Dashboard</a>
-                  <a onClick={() => navigate('/producers')}>Producers</a>
+                  <a href={'/dashboard'}>Dashboard</a>
+                  <a href={'/producers'}>Producers</a>
                   <a>FAQ</a>
                   {/*<a>Account</a>*/}
                 </div>

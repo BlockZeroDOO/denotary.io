@@ -1,5 +1,4 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
 
 import { IActionDetailed } from "../../api/getActions";
 import { Tag, TagColor } from "../Tag";
@@ -7,7 +6,6 @@ import { Tag, TagColor } from "../Tag";
 import styles from "./RenderActionData.module.sass";
 
 export const RenderActionData = (action: IActionDetailed) => {
-  const navigate = useNavigate()
 
   const actionType = action.action_trace.act.name
   const actionData = action.action_trace.act.data
@@ -23,14 +21,14 @@ export const RenderActionData = (action: IActionDetailed) => {
       >
         <span>
           <a
-            onClick={() => navigate(`/account/${actionData.from}`)}
+            href={`/account/${actionData.from}/`}
             className={styles.name}
           >
             {actionData.from}
           </a>
           →
           <a
-            onClick={() => navigate(`/account/${actionData.to}`)}
+            href={`/account/${actionData.to}/`}
             className={styles.name}>{actionData.to}
           </a>
         </span>
@@ -68,14 +66,14 @@ export const RenderActionData = (action: IActionDetailed) => {
         <div className={styles.row}>
           <span>
             <a
-              onClick={() => navigate(`/account/${actionData.from}`)}
+              href={`/account/${actionData.from}/`}
               className={styles.name}
             >
               {actionData.from}
             </a>
             →
             <a
-              onClick={() => navigate(`/account/${actionData.receiver}`)}
+              href={`/account/${actionData.receiver}/`}
               className={styles.name}
             >
               {actionData.receiver}

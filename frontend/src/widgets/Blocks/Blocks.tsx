@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 import { Block } from "components";
 import { infoStorage } from "storage/info";
@@ -22,7 +22,7 @@ export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
     ref
   ) => {
     const [info] = infoStorage.useState();
-    const navigate = useNavigate();
+
     const location = useLocation()
 
     const isBlocksPage = location.pathname === '/blocks'
@@ -31,23 +31,28 @@ export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
       <Block ref={ref} {...props}>
         <div className={styles.titleBox}>
           <h3 className={styles.title}>Blocks</h3>
-          {!isBlocksPage && <a className={styles.link} onClick={() => navigate('/blocks')}>View All</a>}
+
+          {!isBlocksPage && <a className={styles.linkView} href={'/blocks'}>View All</a>}
         </div>
 
         <div className={styles.container}>
+
           {(limit ? info.blocks.slice(0, limit) : info.blocks).map((block) => (
             <div key={block.id} className={styles.child}>
 
               <div className={styles.content}>
-                <a className={clsx(styles.link)} onClick={() => navigate(`/block/${block.block_num}`)}>
-                  <span className={styles.iconBox}><span className={styles.blockIcon}><BlockIcon/></span></span>
+                <a className={clsx(styles.link)} href={`/block/${block.block_num}`}>
+                  <span className={styles.iconBox}>
+                    <span className={styles.blockIcon}><BlockIcon/></span>
+                  </span>
                   <span>{block.block_num}</span>
                 </a>
+
                 <p className={styles.transaction}>{block.transactions} Transactions</p>
                 <p className={styles.producer}>
                   Producer:
                   <a
-                    onClick={() => navigate(`/account/${block.producer}`)}
+                    href={`/account/${block.producer}/`}
                     className={styles.producerName}
                   >
                     {block.producer}

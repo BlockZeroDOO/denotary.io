@@ -25,7 +25,12 @@ export const Tokens = () => {
             <div className={styles.token} key={index}>
               <TokenIcon className={styles.icon}/>
               <div className={styles.textBox}>
-                {token.contract}
+                <a
+                  href={`/account/${token.contract}/`}
+                  className={styles.link}
+                >
+                  {token.contract}
+                </a>
                 <span style={{ opacity: '.5' }}>{token.amount} {token.symbol}</span>
               </div>
             </div>

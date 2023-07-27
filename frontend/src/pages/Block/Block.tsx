@@ -13,17 +13,7 @@ const TransactionsTable = makeTable<IBlock['transactions'][0]>([
   {
     head: 'TX ID',
     className: styles.firstColumn,
-    value: e => {
-      const navigate = useNavigate();
-
-      return (
-        <span className={styles.split}>
-          <a data-link onClick={() => navigate(`/transaction/${e.trx.id}`)}>
-            {e.trx.id}
-          </a>
-        </span>
-      );
-    }
+    value: e => <span className={styles.split}><a data-link href={`/transaction/${e.trx.id}`}>{e.trx.id}</a></span>
   },
   {
     head: 'Expiration',
@@ -91,7 +81,7 @@ export const BlockPage = makeApp(
               <div className={styles.row}>
                 <p className={styles.text}>Producer</p>
                 <a
-                  onClick={() => navigate(`/account/${block.producer}`)}
+                  href={`/account/${block.producer}/`}
                   className={styles.text}
                 >
                   {block.producer}

@@ -1,7 +1,7 @@
 import { forwardRef } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
-import { clsx } from "library/clsx";
+import { clsx } from "../../library";
 import { infoStorage } from "storage/info";
 import { Block, Tag, TagColor } from "../../components";
 
@@ -20,7 +20,7 @@ export const Transactions = forwardRef<HTMLDivElement, TTransactionsProps>(
     ref
   ) => {
     const [info] = infoStorage.useState();
-    const navigate = useNavigate();
+
     const location = useLocation()
 
     const isTransactionsPage = location.pathname === '/transactions'
@@ -29,7 +29,8 @@ export const Transactions = forwardRef<HTMLDivElement, TTransactionsProps>(
       <Block ref={ref} {...props}>
         <div className={styles.titleBox}>
           <h3 className={styles.title}>Transactions</h3>
-          {!isTransactionsPage && <a className={styles.link} onClick={() => navigate('/transactions')}>View All</a>}
+
+          {!isTransactionsPage && <a className={styles.link} href={'/transactions'}>View All</a>}
         </div>
 
         <div className={styles.container}>
@@ -40,10 +41,18 @@ export const Transactions = forwardRef<HTMLDivElement, TTransactionsProps>(
             data: e.trx?.transaction?.actions?.[0]?.data ?? {}
           })).map((item) => (
             <div key={item.name} className={styles.child}>
+
               <div className={clsx(styles.item, styles.name)}>
                 <span className={styles.title}>Name</span>
-                <span className={styles.link} onClick={() => navigate(`/transaction/${item.name}`)}
-                      style={{ textOverflow: 'ellipsis', overflow: 'hidden' }}>{item.name}</span>
+                <a
+                  href={`/transaction/${item.name}`}
+                  style={{
+                    textOverflow: 'ellipsis',
+                    overflow: 'hidden'
+                  }}
+                >
+                  {item.name}
+                </a>
               </div>
 
               <div className={styles.item}>

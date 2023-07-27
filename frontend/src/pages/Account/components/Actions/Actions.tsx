@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 import { actionColor } from "./utils/actionColor";
 
@@ -14,15 +14,12 @@ const ActionsTable = makeTable<IActionDetailed>([
   {
     head: 'TrxId',
     className: styles.link,
-    value: action => {
-      const navigate = useNavigate();
-
-      return (
-        <a onClick={() => navigate(`/transaction/${action.action_trace.trx_id}`)}>
-          {action.action_trace.trx_id.slice(0, 10)}
-        </a>
-      );
-    }
+    value: action => <a
+      href={`/transaction/${action.action_trace.trx_id}`}
+      className={styles.link}
+    >
+      {action.action_trace.trx_id.slice(0, 10)}
+    </a>
   },
   {
     head: 'Date',

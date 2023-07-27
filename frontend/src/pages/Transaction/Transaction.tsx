@@ -16,20 +16,16 @@ const ActionsTable = makeTable<ITransaction['actions'][0]>([
   },
   {
     head: () => 'Account',
-    value: (v) => {
-      const navigate = useNavigate()
-
-      return <a onClick={() => navigate(`/account/${v.act.account}`)}>{v.act.account}</a>
-    }
+    value: (v) => <a href={`/account/${v.act.account}/`} style={{ color: 'var(--primeColor)' }}>{v.act.account}</a>
   },
   {
     head: () => 'Executor',
-    value: (v) => {
-      const navigate = useNavigate()
-
-      return <a
-        onClick={() => navigate(`/account/${v.act.authorization[0]?.actor}`)}>{v.act.authorization[0]?.actor}</a>
-    }
+    value: (v) => <a
+      href={`/account/${v.act.authorization[0]?.actor}/`}
+      style={{ color: 'var(--primeColor)' }}
+    >
+      {v.act.authorization[0]?.actor}
+    </a>
   },
   {
     head: () => 'Data',
@@ -85,41 +81,49 @@ export const TransactionPage = makeApp(
         <Block title="TX" subTitle={transaction.trx_id}>
           <div className={styles.summary}>
             <div className={styles.table}>
+
               <div className={styles.row}>
                 <p className={styles.text}>Block Number</p>
-                <p className={styles.text}>
-                  <a onClick={() => navigate(`/block/${transaction?.actions[0]?.block_num}`)}>
-                    {transaction.actions ? transaction.actions[0]?.block_num : ''}
-                  </a>
-                </p>
+                <a
+                  href={`/block/${transaction?.actions[0]?.block_num}`}
+                  className={styles.text}
+                >
+                  {transaction.actions ? transaction.actions[0]?.block_num : ''}
+                </a>
               </div>
+
               <div className={styles.row}>
                 <p className={styles.text}>Produced by</p>
                 <a
-                  onClick={() => navigate(`/account/${transaction?.actions[0].producer}`)}
+                  href={`/account/${transaction?.actions[0].producer}/`}
                   className={styles.text}
                 >
                   {transaction.actions ? transaction?.actions[0]?.producer : ''}
                 </a>
               </div>
+
               <div className={styles.row}>
                 <p className={styles.text}>Hash</p>
                 <p className={styles.text}>{transaction.trx_id}</p>
               </div>
+
               <div className={styles.row}>
                 <p className={styles.text}>Block Time</p>
                 <p className={styles.text}>
                   {transaction.actions ? formatDate(transaction.actions[0]?.timestamp, 'yyyy-MM-dd H:mm') : ''}
                 </p>
               </div>
+
               <div className={styles.row}>
                 <p className={styles.text}>Actions</p>
                 <p className={styles.text}>{transaction.actions?.length}</p>
               </div>
+
               <div className={styles.row}>
                 <p className={styles.text}>Net</p>
                 <p className={styles.text}>{transaction.actions ? transaction.actions[0].net_usage_words : ''}</p>
               </div>
+              
               <div className={styles.row}>
                 <p className={styles.text}>CPU</p>
                 <p className={styles.text}>{transaction.actions ? transaction.actions[0].cpu_usage_us : ''}</p>

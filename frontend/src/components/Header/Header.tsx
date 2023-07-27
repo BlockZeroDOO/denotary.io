@@ -36,10 +36,18 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
       >
         <Container className={styles.container}>
           {isDark
-            ? <span className={styles.logoBox}><LogoIconLight data-click onClick={() => navigate('/')}
-                                                              className={styles.logo}/></span>
-            : <span className={styles.logoBox}><LogoIconDark data-click onClick={() => navigate('/')}
-                                                             className={styles.logo}/></span>
+            ? <span className={styles.logoBox}>
+              <LogoIconLight
+                data-click
+                onClick={() => navigate('/')}
+                className={styles.logo}
+              /></span>
+            : <span className={styles.logoBox}>
+              <LogoIconDark
+                data-click
+                onClick={() => navigate('/')}
+                className={styles.logo}
+              /></span>
           }
 
           <Navigation/>
@@ -48,11 +56,12 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
           </div>
 
           <div className={styles.actionBox}>
-            <SearchIcon className={clsx(styles.actionIcon, [styles.darkSearch, isDark])}
-                        style={{ marginRight: '10px', opacity: '40%' }}/>
+            <SearchIcon
+              className={clsx(styles.actionIcon, [styles.darkSearch, isDark])}
+              style={{ marginRight: '10px', opacity: '40%' }}
+            />
             <WifiIcon className={styles.actionIcon} style={{ fill: 'var(--lightred)' }}/>
-            <FingerscanIcon
-              className={clsx(styles.actionIcon, styles.fingerscan, [styles.darkFingerscan, isDark])}/>
+            <FingerscanIcon className={clsx(styles.actionIcon, styles.fingerscan, [styles.darkFingerscan, isDark])}/>
           </div>
         </Container>
       </div>

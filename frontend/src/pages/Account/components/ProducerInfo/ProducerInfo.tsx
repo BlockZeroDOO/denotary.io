@@ -1,5 +1,4 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
 
 import { Block, Tag, TagColor } from "../../../../components";
 import { clsx } from "../../../../library";
@@ -12,8 +11,6 @@ interface IProducerInfo {
 }
 
 export const ProducerInfo = ({ account }: IProducerInfo) => {
-  const navigate = useNavigate()
-
   return (
     <Block title="producer info">
       <div className={styles.summary}>
@@ -53,7 +50,7 @@ export const ProducerInfo = ({ account }: IProducerInfo) => {
             <p className={clsx(styles.text, styles.voted)}>
               {account.account.voter_info.votedBy?.map((voted, index) =>
                 <a
-                  onClick={() => navigate(`/account/${voted}`)}
+                  href={`/account/${voted}/`}
                   className={styles.link} key={index}
                 >
                   {voted}
