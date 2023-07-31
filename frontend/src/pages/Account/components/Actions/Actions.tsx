@@ -36,7 +36,7 @@ const ActionsTable = makeTable<IActionDetailed>([
   },
   {
     head: 'Data',
-    value: action => RenderActionData(action)
+    value: action => <div className={styles.data}>{RenderActionData(action)}</div>
   },
 ]);
 
@@ -46,15 +46,16 @@ export const Actions = () => {
 
   const { id } = useParams()
 
+  const offset = 7
+
   useEffect(() => {
     if (id) {
-      getActions(id, from, 7)
+      getActions(id, from, offset)
         .then((response) => {
           setActions([...actions, ...response.actions])
         })
     }
   }, [from])
-
 
   return (
     <Block title='actions'>
