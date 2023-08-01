@@ -37,24 +37,24 @@ export const NavMobile = () => {
 
       <div className={clsx(styles.menu, [styles.openMenu, open], [styles.darkMenu, isDark])}>
 
-        <nav className={clsx(styles.nav, [styles.dark, isDark])}>
+        <nav className={styles.nav}>
           <a
-            className={clsx(styles.navItem)}
+            className={clsx(styles.navItem, [styles.dark, isDark])}
             href={'/dashboard'}
           >
             <DashboardIcon className={styles.icon}/> Dashboard
           </a>
 
-          <a className={styles.navItem}><WalletIcon className={styles.icon}/> Wallet</a>
+          <a className={clsx(styles.navItem, [styles.dark, isDark])}><WalletIcon className={styles.icon}/> Wallet</a>
 
           <a
-            className={clsx(styles.navItem)}
+            className={clsx(styles.navItem, [styles.dark, isDark])}
             href={'/producers'}
           >
             <ProducersIcon className={styles.icon}/> Producers
           </a>
 
-          <a className={styles.navItem}><BridgesIcon className={styles.icon}/> Bridges</a>
+          <a className={clsx(styles.navItem, [styles.dark, isDark])}><BridgesIcon className={styles.icon}/> Bridges</a>
         </nav>
 
         <div className={styles.links}>
