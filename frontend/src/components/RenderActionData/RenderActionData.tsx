@@ -4,7 +4,6 @@ import { IActionDetailed } from "../../api/getActions";
 import { Tag, TagColor } from "../Tag";
 
 import styles from "./RenderActionData.module.sass";
-import { ObjectViewer } from "../Object";
 
 export const RenderActionData = (action: IActionDetailed) => {
 
@@ -100,109 +99,7 @@ export const RenderActionData = (action: IActionDetailed) => {
     )
   } else {
     return (
-      <div className={styles.defaultRender}>{renderItem(actionData)}</div>
+      <>-</>
     )
   }
-}
-
-function renderItem(actionData: any) {
-  let draw = []
-
-  for (let obj in actionData) {
-    if (obj === '$$typeof') {
-      return actionData;
-    }
-
-    if (typeof actionData[obj] != 'object') {
-      draw.push(
-        <div key={'s_' + draw.length} className={styles.item}>
-          <b>{obj}: </b>
-          <p className={styles.text}>{actionData[obj]}</p>
-        </div>
-      );
-    } else {
-      try {
-        draw.push(
-          <React.Fragment key={'s_' + draw.length}>
-            <span>{obj} {Array.isArray(actionData[obj]) && <span>[ ]</span>}</span>
-          </React.Fragment>
-        );
-
-        if (actionData[obj].length) {
-          for (const it in actionData[obj]) {
-            draw = renderSubItem(actionData[obj][it], draw, 15)
-          }
-        } else {
-          draw = renderSubItem(actionData[obj], draw, 15)
-        }
-      } catch (e) {
-      }
-    }
-  }
-  return draw
-}
-
-function renderSubItem(data: any, draw: any, margin: number) {
-  if (typeof data != 'object') {
-    draw.push(
-      <React.Fragment key={'ss_' + draw.length}>
-        <div style={{ marginLeft: margin + "px" }}>
-          <b>{data}</b>
-        </div>
-      </React.Fragment>
-    );
-  } else {
-    for (let [name, value] of Object.entries(data)) {
-      if (typeof value[name] != 'object') {
-
-        if (typeof value == 'boolean') {
-          if (value) {
-            value = 'true'
-          } else {
-            value = 'false'
-          }
-        }
-
-        if (typeof value != 'object') {
-          draw.push(
-            <React.Fragment key={'sss_' + draw.length}>
-              <div key={'ssd_' + draw.length} style={{ marginLeft: margin + "px" }}>
-                <b>{name}:</b> {value}
-              </div>
-            </React.Fragment>
-          );
-        } else {
-          draw.push(
-            <React.Fragment key={'sss_' + draw.length}>
-              {name}
-            </React.Fragment>
-          );
-
-          if (value?.length) {
-            for (const it in value) {
-              draw = renderSubItem(value[it], draw, margin + 15)
-            }
-          } else {
-            draw = renderSubItem(value, draw, margin + 15)
-          }
-        }
-
-      } else {
-        draw.push(
-          <React.Fragment key={'sss_' + draw.length}>
-            {name}
-          </React.Fragment>
-        );
-
-        if (value.length) {
-          for (const it in value) {
-            draw = renderSubItem(value[it], draw, margin + 15)
-          }
-        } else {
-          draw = renderSubItem(value, draw, margin + 15)
-        }
-      }
-    }
-  }
-  return draw
 }
