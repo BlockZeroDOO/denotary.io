@@ -4,6 +4,7 @@ import { IActionDetailed } from "../../api/getActions";
 import { Tag, TagColor } from "../Tag";
 
 import styles from "./RenderActionData.module.sass";
+import { clsx } from "../../library";
 
 export const RenderActionData = (action: IActionDetailed) => {
 
@@ -127,13 +128,16 @@ const renderItem = (actionData: any) => {
           </React.Fragment>
         );
 
-        if (actionData[obj].length) {
-          for (const it in actionData[obj]) {
-            draw = renderSubItem(actionData[obj][it], draw)
-          }
-        } else {
-          draw = renderSubItem(actionData[obj], draw)
-        }
+        // if (actionData[obj].length) {
+        //   for (const it in actionData[obj]) {
+        //     renderSubItem(actionData[obj][it], draw)
+        //   }
+        // } else {
+
+        // renderSubItem(actionData[obj], draw)
+        draw.push(renderSubItem(actionData[obj]))
+
+        // }
       } catch (e) {
       }
     }
@@ -141,64 +145,177 @@ const renderItem = (actionData: any) => {
   return draw
 }
 
-const renderSubItem = (data: any, result: any[]) => {
-  console.log(data)
+const renderSubItem = (data: any): any => {
+  console.log('data ', data)
 
-  if (typeof data === 'object') {
-    
-    for (const [key, value] of Object.entries(data)) {
-      if (Array.isArray(value)) {
+  if (Array.isArray(data)) {
+    console.log('data is array')
 
-        result.push(
-          <React.Fragment key={'ss_' + result.length}>
-            <b className={styles.subitem}>{key}[ ]:</b>
+    return data.map((el) => {
 
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column'
-              }}
-            >
-              {value.map((el, index) =>
-                <span
-                  key={index}
-                  style={{ marginLeft: '30px' }}
-                >
-                  {typeof el === 'object' ? <span>здесь будет рекурсия</span> : el}
-                </span>
-              )}
-            </div>
-          </React.Fragment>
-        )
+      if (typeof el === 'object') {
+        console.log('el of array is object')
 
-      } else if (typeof value === 'object') {
+        return (
+          <div key={Math.random()} className={clsx(styles.subitem, styles.subitemObject)}>
 
-        result.push(
-          <React.Fragment key={'ss_' + result.length}>
-            здесь должен быть объект subitem
-          </React.Fragment>
+            {Object.entries(el).map((el) =>
+              <div key={Math.random()}>
+                <>
+                  <b>{el[0]}: </b>{el[1]}
+                </>
+              </div>
+            )}
+
+          </div>
         )
       } else {
-        result.push(
-          <div key={'ss_' + result.length}>
-            <b className={styles.subitem}>{key}:</b>
-            {/*{value}*/}
+        console.log('el of array is simple value ', el)
+
+        return (
+          <div key={Math.random()} className={styles.subitem}>
+            <b>{el}</b>
           </div>
         )
       }
+    })
+  } else if (typeof data === 'object') {
+    console.log('data is object')
 
+    let subobjects = []
+
+    for (let [key, value] of Object.entries(data)) {
+
+      if (typeof value === 'object') {
+        console.log('value of data is object')
+
+        subobjects.push(renderSubItem(value))
+      } else {
+        console.log('value of data is simple value')
+
+        subobjects.push(
+          <div key={Math.random()} className={styles.subitem}>
+            <>
+              <b>{key}: </b>
+              {value}
+            </>
+          </div>
+        )
+      }
     }
 
+    return subobjects
+
   } else {
-    result.push(
-      <React.Fragment key={'ss_' + result.length}>
-        это если actionData не объект
-      </React.Fragment>
+    return (
+      <div>
+        {data}yyyyy
+      </div>
     )
   }
-
-  return result
 }
+
+
+// const renderSubItem1 = (data: any, result: any[]) => {
+//   console.log('data ', data)
+//
+//   if (Array.isArray(data)) {
+//
+//     data.map((el) => {
+//       if (typeof el === 'object') {
+//         renderSubItem(el, result)
+//       } else {
+//         result.push(
+//           <React.Fragment key={'ss_' + result.length}>
+//             <b className={styles.subitem}>{el}</b>
+//           </React.Fragment>
+//         )
+//       }
+//     })
+//   } else if (typeof data === 'object') {
+//
+//     for (let [key, value] of Object.entries(data)) {
+//       if (Array.isArray(value)) {
+//
+//         result.push(
+//           <React.Fragment key={'ss_' + result.length}>
+//             <b className={styles.subitem}>{key}[ ]:</b>
+//
+//             <div
+//               style={{
+//                 display: 'flex',
+//                 flexDirection: 'column'
+//               }}
+//             >
+//               {value.map((el, index) =>
+//                 <span
+//                   key={index}
+//                   style={{ marginLeft: '30px' }}
+//                 >
+//                   {typeof el === 'object'
+//                     ?
+//                     <div className={styles.defaultRender}>
+//
+//                       {Object.entries(el).map((el) =>
+//                         <div key={`${index}${el}`}>
+//                           <>
+//                             <b>{el[0]}: </b>
+//                             {el[1]}
+//                           </>
+//                         </div>
+//                       )}
+//
+//                     </div>
+//                     :
+//                     el}
+//                 </span>
+//               )}
+//             </div>
+//           </React.Fragment>
+//         )
+//
+//       } else if (typeof value === 'object') {
+//
+//         result.push(
+//           <React.Fragment key={'ss_' + result.length}>
+//             здесь должен быть объект subitem
+//           </React.Fragment>
+//         )
+//       } else {
+//
+//         if (typeof value === 'boolean') {
+//           value = value ? 'true' : 'false'
+//         }
+//
+//         result.push(
+//           <div
+//             key={'ss_' + result.length}
+//             style={{
+//               display: 'flex',
+//               gap: '5px',
+//               borderBottom: '1px solid red',
+//               paddingBottom: '10px'
+//             }}
+//             className={styles.subitem}
+//           >
+//             <>
+//               <b>{key}: </b>
+//               {value}
+//             </>
+//           </div>
+//         )
+//       }
+//     }
+//   } else {
+//     result.push(
+//       <div key={'ss_' + result.length} className={styles.subitem}>
+//         <b>{data}</b>
+//       </div>
+//     )
+//   }
+//
+//   return result
+// }
 
 
 // function renderSubItem1(data: any, draw: any, margin: number) {
