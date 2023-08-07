@@ -47,6 +47,8 @@ export interface IActionDetailed {
         stake_net_quantity?: number
         receiver?: string
         transfer?: boolean
+        contract: string
+        price: string
       }
     }
     trx_id: string
