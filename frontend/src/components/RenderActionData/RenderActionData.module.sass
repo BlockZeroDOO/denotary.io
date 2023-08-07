@@ -6,22 +6,11 @@
 .quantity
   color: var(--activeColor)
 
-.questionMark
-  width: 16px
-  height: 16px
-  border-radius: 50%
-  background: var(--activeColor)
-  color: var(--white)
-  font-size: 0.7em
-  display: flex
-  justify-content: center
-  align-items: center
-
 .row
   display: flex
   gap: 20px
 
-.defaultRender
+.box
   display: flex
   flex-direction: column
   gap: 10px
@@ -29,21 +18,35 @@
 .item
   padding-bottom: 10px
   display: flex
-  gap: 5px
+  gap: 4px
   border-bottom: 1px solid var(--secondColor)
 
   &:last-child
     border-bottom: none
 
-  .text
-    text-overflow: ellipsis
+  .fullText
     overflow: hidden
-    max-width: 700px
+    width: 700px
+    word-break: break-all
 
-.subitem
+  .collapsedText
+    overflow: hidden
+    width: 700px
+
+  .ellipsis
+    background: transparent
+    border: none
+    font-size: 1em
+
+    &:hover
+      opacity: .5
+      cursor: pointer
+      transition: .3s
+
+.subItem
   margin-left: 15px
 
-  &.subitemObject
+  &.subItemObject
     display: flex
     flex-direction: column
     gap: 10px

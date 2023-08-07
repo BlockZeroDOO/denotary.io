@@ -1,10 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 
 import { IActionDetailed } from "../../api/getActions";
 import { Tag, TagColor } from "../Tag";
+import { clsx } from "../../library";
 
 import styles from "./RenderActionData.module.sass";
-import { clsx } from "../../library";
 
 export const RenderActionData = (action: IActionDetailed) => {
 
@@ -40,25 +40,25 @@ export const RenderActionData = (action: IActionDetailed) => {
     )
   } else if (actionType === 'update') {
     return (
-      <div
-        style={{
-          display: 'flex',
-          gap: '6px'
-        }}
-      >
-        account: -
-        <span className={styles.questionMark}>?</span>
+      <div className={styles.row}>
+        <div>
+          contract:
+          <a
+            href={`/account/${actionData.contract}/`}
+            className={styles.name}
+          >
+            {actionData.contract}
+          </a>
+        </div>
+
+        <div>
+          price: <Tag color={TagColor.Red} value={actionData.price} borderRadius='4px'/>
+        </div>
       </div>
     )
   } else if (actionType === 'delegatebw') {
     return (
-      <div
-        style={{
-          display: 'flex',
-          gap: '10px',
-          flexDirection: 'column'
-        }}
-      >
+      <div className={styles.box}>
         <div className={styles.row}>
           <div>amount: {actionData.amount}</div>
           <div>CPU: <Tag color={TagColor.Lightgreen} value={actionData.stake_cpu_quantity} borderRadius='4px'/></div>
@@ -88,36 +88,76 @@ export const RenderActionData = (action: IActionDetailed) => {
     )
   } else if (actionType === 'fee') {
     return (
-      <div
-        style={{
-          display: 'flex',
-          gap: '20px'
-        }}
-      >
-        <div>contract: -</div>
+      <div className={styles.row}>
+        <div>
+          contract:
+          <a
+            href={`/account/${actionData.contract}/`}
+            className={styles.name}
+          >
+            {actionData.contract}
+          </a>
+        </div>
         <div>quantity: <Tag color={TagColor.Gold} value={actionData.quantity} borderRadius='4px'/></div>
+      </div>
+    )
+  } else if (actionType === 'issue') {
+    return (
+      <div className={styles.row}>
+        <div>
+          to:
+          <a
+            href={`/account/${actionData.to}/`}
+            className={styles.name}
+          >
+            {actionData.to}
+          </a>
+        </div>
+
+        <div>
+          quantity: <Tag color={TagColor.Darkgreen} value={actionData.quantity} borderRadius='4px'/>
+        </div>
+
+        <div>
+          memo: {actionData.memo}
+        </div>
       </div>
     )
   } else {
     return (
-      <div className={styles.defaultRender}>{renderItem(actionData)}</div>
+      <div className={styles.box}>
+        {renderItem(actionData)}
+      </div>
     )
   }
 }
 
 const renderItem = (actionData: any) => {
+  const [collapsed, setCollapsed] = useState(true)
+
   let draw = []
 
-  for (let obj in actionData) {
-    if (obj === '$$typeof') {
-      return actionData;
-    }
+  for (const obj in actionData) {
 
-    if (typeof actionData[obj] != 'object') {
+    if (typeof actionData[obj] !== 'object') {
       draw.push(
         <div key={'s_' + draw.length} className={styles.item}>
           <b>{obj}: </b>
-          <p className={styles.text}>{actionData[obj]}</p>
+          <p
+            className={collapsed ? styles.collapsedText : styles.fullText}
+          >
+            {actionData[obj]}
+          </p>
+          {
+            collapsed && (obj === 'base64' || obj === 'abi' || obj === 'code')
+            &&
+              <button
+                  className={styles.ellipsis}
+                  onClick={() => setCollapsed(!collapsed)}
+              >
+                  ...
+              </button>
+          }
         </div>
       );
     } else {
@@ -149,16 +189,25 @@ const renderSubItem = (data: any, nested?: boolean): any => {
         return (
           <div
             key={dataIndex}
-            className={clsx(styles.subitem, styles.subitemObject)}
+            className={clsx(styles.subItem, styles.subItemObject)}
           >
 
-            {Object.entries(el).map((el, elIndex) =>
-              <div key={elIndex} style={{ marginLeft: nested ? '15px' : '0' }}>
-                <>
-                  <b>{el[0]}: </b>
-                  {el[1]}
-                </>
-              </div>
+            {Object.entries(el).map((el, elIndex) => {
+                if (typeof el[1] === 'object') {
+
+                  return renderSubItem(el[1], true)
+                } else {
+
+                  return (
+                    <div key={elIndex} style={{ marginLeft: nested ? '15px' : '0' }}>
+                      <>
+                        <b>{el[0]}: </b>
+                        {el[1]}
+                      </>
+                    </div>
+                  )
+                }
+              }
             )}
 
           </div>
@@ -168,7 +217,7 @@ const renderSubItem = (data: any, nested?: boolean): any => {
         return (
           <div
             key={dataIndex}
-            className={styles.subitem}
+            className={styles.subItem}
           >
             <b>{el}</b>
           </div>
@@ -185,13 +234,17 @@ const renderSubItem = (data: any, nested?: boolean): any => {
 
         nestedObjects.push(
           <div key={key}>
-            <b className={styles.subitem}>
+            <b className={styles.subItem}>
               {key} {Array.isArray(value) && <span>[ ]</span>}:
             </b>
           </div>
         )
+        if (value === null) {
+          value = 'null'
+        } else {
 
-        nestedObjects.push(renderSubItem(value, true))
+          nestedObjects.push(renderSubItem(value, true))
+        }
       } else {
 
         if (typeof data === 'boolean') {
@@ -201,7 +254,7 @@ const renderSubItem = (data: any, nested?: boolean): any => {
         nestedObjects.push(
           <div
             key={key}
-            className={styles.subitem}
+            className={styles.subItem}
           >
             <>
               <b>{key}: </b>
