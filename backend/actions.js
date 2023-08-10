@@ -36,6 +36,17 @@ export const getActions = async (id, from, offset/*, position*/) => {
   }
 };
 
+export const getAccountByPubkey = async (public_key, limit, skip) => {
+    try {
+        /*
+        /v2/state/get_key_accounts?limit=10&skip=0&public_key=EOS6N6eePjkaKFaAAAAAAAAAAAAAAA&details=false
+        */
+        return await api(`GET`, `state`, `get_key_accounts?limit=${limit}&skip=${skip}&public_key=${public_key}&details=false`, `{}`, `v2`);
+    } catch (e) {
+        console.log('[action.js getAccountByPubkey] CATCH: ', e.message);
+    }
+};
+
 export const getProducer = async (url) => {
     try {
         return await producerInfo(url + "/bp.json");
