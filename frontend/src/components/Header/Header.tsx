@@ -2,7 +2,7 @@ import { forwardRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ClickAwayListener } from "@mui/base";
 
-import { Navigation, NavMobile } from "./Navigation";
+import { Navigation } from "./Navigation";
 
 import { clsx } from "library/clsx";
 import { ReactComponent as SearchIcon } from "../../assets/icons/searchIcon.svg";
@@ -30,6 +30,8 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
     const location = useLocation()
 
     const isDark = location.pathname === '/' || location.pathname === '/404'
+    const mobile = 375
+    const tablet = 768
 
     return (
       <div
@@ -57,17 +59,14 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             </span>
           }
 
-          {visibleSearch
+          {visibleSearch && screen.width >= tablet
             ?
             <ClickAwayListener onClickAway={() => setVisibleSearch(false)}>
               <Search/>
             </ClickAwayListener>
-
-            : <Navigation/>}
-
-          <div className={styles.navMobile}>
-            <NavMobile/>
-          </div>
+            :
+            <Navigation/>
+          }
 
           <div className={styles.actionBox}>
             <SearchIcon
@@ -86,6 +85,15 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
               className={clsx(styles.actionIcon, styles.fingerscan, [styles.darkFingerscan, isDark])}
             />
           </div>
+
+          {visibleSearch && screen.width <= mobile &&
+              <div className={styles.search}>
+                  <ClickAwayListener onClickAway={() => setVisibleSearch(false)}>
+                      <Search/>
+                  </ClickAwayListener>
+              </div>
+          }
+
         </Container>
       </div>
     );

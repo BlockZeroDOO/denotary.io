@@ -18,6 +18,7 @@ import styles from "./NavMobile.module.sass";
 
 export const NavMobile = () => {
   const [open, setOpen] = useState(false)
+  
   const location = useLocation()
 
   useEffect(() => {

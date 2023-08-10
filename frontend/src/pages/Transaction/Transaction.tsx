@@ -76,74 +76,80 @@ export const TransactionPage = makeApp(
         </Block>
       );
 
-    return (
-      <div className={styles.container}>
-        <Block title="TX" subTitle={transaction.trx_id}>
-          <div className={styles.summary}>
-            <div className={styles.table}>
+    if (transaction.executed) {
 
-              <div className={styles.row}>
-                <p className={styles.text}>Block Number</p>
-                <a
-                  href={`/block/${transaction?.actions[0]?.block_num}`}
-                  className={styles.text}
-                >
-                  {transaction.actions ? transaction.actions[0]?.block_num : ''}
-                </a>
-              </div>
+      return (
+        <div className={styles.container}>
+          <Block title="TX" subTitle={transaction.trx_id}>
+            <div className={styles.summary}>
+              <div className={styles.table}>
 
-              <div className={styles.row}>
-                <p className={styles.text}>Produced by</p>
-                <a
-                  href={`/account/${transaction?.actions[0].producer}/`}
-                  className={styles.text}
-                >
-                  {transaction.actions ? transaction?.actions[0]?.producer : ''}
-                </a>
-              </div>
+                <div className={styles.row}>
+                  <p className={styles.text}>Block Number</p>
+                  <a
+                    href={`/block/${transaction?.actions[0]?.block_num}`}
+                    className={styles.text}
+                  >
+                    {transaction.actions ? transaction.actions[0]?.block_num : ''}
+                  </a>
+                </div>
 
-              <div className={styles.row}>
-                <p className={styles.text}>Hash</p>
-                <p className={styles.text}>{transaction.trx_id}</p>
-              </div>
+                <div className={styles.row}>
+                  <p className={styles.text}>Produced by</p>
+                  <a
+                    href={`/account/${transaction?.actions[0].producer}/`}
+                    className={styles.text}
+                  >
+                    {transaction.actions ? transaction?.actions[0]?.producer : ''}
+                  </a>
+                </div>
 
-              <div className={styles.row}>
-                <p className={styles.text}>Block Time</p>
-                <p className={styles.text}>
-                  {transaction.actions ? formatDate(transaction.actions[0]?.timestamp, 'yyyy-MM-dd H:mm') : ''}
-                </p>
-              </div>
+                <div className={styles.row}>
+                  <p className={styles.text}>Hash</p>
+                  <p className={styles.text}>{transaction.trx_id}</p>
+                </div>
 
-              <div className={styles.row}>
-                <p className={styles.text}>Actions</p>
-                <p className={styles.text}>{transaction.actions?.length}</p>
-              </div>
+                <div className={styles.row}>
+                  <p className={styles.text}>Block Time</p>
+                  <p className={styles.text}>
+                    {transaction.actions ? formatDate(transaction.actions[0]?.timestamp, 'yyyy-MM-dd H:mm') : ''}
+                  </p>
+                </div>
 
-              <div className={styles.row}>
-                <p className={styles.text}>Net</p>
-                <p className={styles.text}>{transaction.actions ? transaction.actions[0].net_usage_words : ''}</p>
-              </div>
-              
-              <div className={styles.row}>
-                <p className={styles.text}>CPU</p>
-                <p className={styles.text}>{transaction.actions ? transaction.actions[0].cpu_usage_us : ''}</p>
+                <div className={styles.row}>
+                  <p className={styles.text}>Actions</p>
+                  <p className={styles.text}>{transaction.actions?.length}</p>
+                </div>
+
+                <div className={styles.row}>
+                  <p className={styles.text}>Net</p>
+                  <p className={styles.text}>{transaction.actions ? transaction.actions[0].net_usage_words : ''}</p>
+                </div>
+
+                <div className={styles.row}>
+                  <p className={styles.text}>CPU</p>
+                  <p className={styles.text}>{transaction.actions ? transaction.actions[0].cpu_usage_us : ''}</p>
+                </div>
               </div>
             </div>
-          </div>
-        </Block>
+          </Block>
 
-        <Block title="Actions">
-          <div className={styles.actions}>
-            <ActionsTable items={transaction.actions}/>
-          </div>
-        </Block>
+          <Block title="Actions">
+            <div className={styles.actions}>
+              <ActionsTable items={transaction.actions}/>
+            </div>
+          </Block>
 
-        <Block title="TX Raw Data">
-          <Card className={styles.txRawData}>
-            <ObjectViewer defaultOpen='open' data={transaction}/>
-          </Card>
-        </Block>
-      </div>
-    );
+          <Block title="TX Raw Data">
+            <Card className={styles.txRawData}>
+              <ObjectViewer defaultOpen='open' data={transaction}/>
+            </Card>
+          </Block>
+        </div>
+      );
+    } else {
+
+      return <div/>
+    }
   }
 );
