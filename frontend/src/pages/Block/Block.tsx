@@ -13,7 +13,16 @@ const TransactionsTable = makeTable<IBlock['transactions'][0]>([
   {
     head: 'TX ID',
     className: styles.firstColumn,
-    value: e => <span className={styles.split}><a data-link href={`/transaction/${e.trx.id}`}>{e.trx.id}</a></span>
+    value: e =>
+      <span className={styles.split}>
+        <a
+          data-link
+          href={`/transaction/${e.trx.id}`}
+          style={{ color: 'var(--primeColor)' }}
+        >
+          {e.trx.id}
+        </a>
+      </span>
   },
   {
     head: 'Expiration',

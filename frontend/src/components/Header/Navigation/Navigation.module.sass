@@ -1,46 +1,63 @@
 @import "src/media"
 
-.nav
+.container
+  width: 42px
   background-color: var(--white)
   height: 44px
-  display: flex
-  gap: 30px
-  padding: 0 125px
   border-radius: 25px
   border: 1px solid var(--secondColor)
 
-  &.dark
-    background: var(--secondColor)
-    border: none
-
-  .navItem
-    display: flex
-    align-items: center
-    gap: 8px
-    cursor: pointer
-    font-weight: 500
-    color: var(--primeColor)
-
-    .icon
-      width: 16px
-
-    &:hover
-      opacity: 50%
-
-    &.active
-      color: var(--activeColor)
-
-      svg
-        fill: var(--activeColor)
-
-@media screen and (max-width: $midWidth)
   .nav
+    gap: 30px
     padding: 0 48px
-    font-size: 14px
-
-  .navItem
-    gap: 6px
-
-@media screen and (max-width: 840px)
-  .nav
     display: none
+    font-size: 0.875em
+    width: 100%
+    height: 100%
+    border-radius: 25px
+
+    &.dark
+      background: var(--secondColor)
+      border: none
+
+    .navItem
+      display: flex
+      align-items: center
+      gap: 6px
+      cursor: pointer
+      font-weight: 500
+      color: var(--primeColor)
+
+      .icon
+        width: 16px
+
+      &:hover
+        opacity: 50%
+
+      &.active
+        color: var(--activeColor)
+
+        svg
+          fill: var(--activeColor)
+
+@media screen and (min-width: $tablet)
+  .container
+    width: 80px
+
+@media screen and (min-width: $midWidth)
+  .container
+    width: 484px
+
+    .nav
+      display: flex
+
+@media screen and (min-width: $bigWidth)
+  .container
+    width: 696px
+
+    .nav
+      padding: 0 125px
+      font-size: 1em
+
+      .navItem
+        gap: 8px

@@ -1,0 +1,68 @@
+@import "src/media"
+
+.container
+  background-color: var(--white)
+  display: flex
+  flex-direction: column
+  padding: 0 20px
+  border-radius: 25px
+  border: 1px solid var(--secondColor)
+  width: 100%
+
+  .search
+    display: flex
+    gap: 20px
+    align-items: center
+    width: 100%
+    padding: 10px 0
+    height: 42px
+    box-sizing: border-box
+
+    .searchIcon
+      opacity: 40%
+      flex: 1 0 auto
+
+    .vectorIcon
+      width: 28px
+      height: 28px
+      border: none
+      background: transparent
+
+      &:hover
+        cursor: pointer
+        opacity: .4
+        transition: 0.3s
+
+  .results
+    border-top: 1px solid var(--lightgrey)
+    padding: 20px 0
+    width: 100%
+    display: flex
+    flex-direction: column
+    gap: 20px
+
+    .account
+      display: flex
+      gap: 20px
+      font-weight: 500
+      line-height: 100%
+
+      .title
+        opacity: .3
+
+      .name
+        color: var(--activeColor)
+
+@media screen and (min-width: $tablet)
+  .container
+    width: 350px
+
+@media screen and (min-width: $midWidth)
+  .container
+    width: 484px
+
+@media screen and (min-width: $bigWidth)
+  .container
+    width: 696px
+    font-size: 1.125em
+    padding: 0 24px

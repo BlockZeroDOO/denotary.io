@@ -46,10 +46,7 @@ export const Transactions = forwardRef<HTMLDivElement, TTransactionsProps>(
                 <span className={styles.title}>Name</span>
                 <a
                   href={`/transaction/${item.name}`}
-                  style={{
-                    textOverflow: 'ellipsis',
-                    overflow: 'hidden'
-                  }}
+                  className={styles.link}
                 >
                   {item.name}
                 </a>
