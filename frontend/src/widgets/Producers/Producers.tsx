@@ -30,7 +30,13 @@ const ProducersTable = makeTable<IProducerItem>([
   },
   {
     head: 'Name',
-    value: e => <a href={`/account/${e.name}/`} className={styles.nameLink}>{e.name}</a>
+    value: e =>
+      <a
+        href={`/account/${e.name}/`}
+        style={{ color: 'var(--activeColor)' }}
+      >
+        {e.name}
+      </a>
   },
   {
     head: 'Link',

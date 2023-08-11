@@ -16,16 +16,23 @@ const ActionsTable = makeTable<ITransaction['actions'][0]>([
   },
   {
     head: () => 'Account',
-    value: (v) => <a href={`/account/${v.act.account}/`} style={{ color: 'var(--primeColor)' }}>{v.act.account}</a>
+    value: (v) =>
+      <a
+        href={`/account/${v.act.account}/`}
+        style={{ color: 'var(--activeColor)' }}
+      >
+        {v.act.account}
+      </a>
   },
   {
     head: () => 'Executor',
-    value: (v) => <a
-      href={`/account/${v.act.authorization[0]?.actor}/`}
-      style={{ color: 'var(--primeColor)' }}
-    >
-      {v.act.authorization[0]?.actor}
-    </a>
+    value: (v) =>
+      <a
+        href={`/account/${v.act.authorization[0]?.actor}/`}
+        style={{ color: 'var(--activeColor)' }}
+      >
+        {v.act.authorization[0]?.actor}
+      </a>
   },
   {
     head: () => 'Data',
@@ -99,6 +106,7 @@ export const TransactionPage = makeApp(
                   <a
                     href={`/account/${transaction?.actions[0].producer}/`}
                     className={styles.text}
+                    style={{ color: 'var(--activeColor)' }}
                   >
                     {transaction.actions ? transaction?.actions[0]?.producer : ''}
                   </a>

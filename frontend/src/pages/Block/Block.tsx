@@ -92,6 +92,7 @@ export const BlockPage = makeApp(
                 <a
                   href={`/account/${block.producer}/`}
                   className={styles.text}
+                  style={{ color: 'var(--activeColor)' }}
                 >
                   {block.producer}
                 </a>

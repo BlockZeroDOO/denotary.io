@@ -24,13 +24,17 @@ export const RenderActionData = (action: IActionDetailed) => {
           <a
             href={`/account/${actionData.from}/`}
             className={styles.name}
+            style={{ color: 'var(--activeColor)' }}
           >
             {actionData.from}
           </a>
           →
           <a
             href={`/account/${actionData.to}/`}
-            className={styles.name}>{actionData.to}
+            className={styles.name}
+            style={{ color: 'var(--activeColor)' }}
+          >
+            {actionData.to}
           </a>
         </span>
 
@@ -46,6 +50,7 @@ export const RenderActionData = (action: IActionDetailed) => {
           <a
             href={`/account/${actionData.contract}/`}
             className={styles.name}
+            style={{ color: 'var(--activeColor)' }}
           >
             {actionData.contract}
           </a>
@@ -69,6 +74,7 @@ export const RenderActionData = (action: IActionDetailed) => {
             <a
               href={`/account/${actionData.from}/`}
               className={styles.name}
+              style={{ color: 'var(--activeColor)' }}
             >
               {actionData.from}
             </a>
@@ -76,6 +82,7 @@ export const RenderActionData = (action: IActionDetailed) => {
             <a
               href={`/account/${actionData.receiver}/`}
               className={styles.name}
+              style={{ color: 'var(--activeColor)' }}
             >
               {actionData.receiver}
             </a>
@@ -94,6 +101,7 @@ export const RenderActionData = (action: IActionDetailed) => {
           <a
             href={`/account/${actionData.contract}/`}
             className={styles.name}
+            style={{ color: 'var(--activeColor)' }}
           >
             {actionData.contract}
           </a>
@@ -109,6 +117,7 @@ export const RenderActionData = (action: IActionDetailed) => {
           <a
             href={`/account/${actionData.to}/`}
             className={styles.name}
+            style={{ color: 'var(--activeColor)' }}
           >
             {actionData.to}
           </a>
