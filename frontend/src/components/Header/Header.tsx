@@ -70,11 +70,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
 
           <div className={styles.actionBox}>
             <SearchIcon
-              className={clsx(styles.actionIcon, [styles.darkSearch, isDark])}
-              style={{
-                marginRight: '10px',
-                opacity: '40%'
-              }}
+              className={clsx(styles.actionIcon, styles.searchIcon, [styles.darkSearch, isDark])}
               onClick={() => setVisibleSearch(!visibleSearch)}
             />
             <WifiIcon
@@ -86,15 +82,16 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             />
           </div>
 
-          {visibleSearch && screen.width <= mobile &&
-              <div className={styles.search}>
-                  <ClickAwayListener onClickAway={() => setVisibleSearch(false)}>
-                      <Search/>
-                  </ClickAwayListener>
-              </div>
-          }
-
         </Container>
+
+        {visibleSearch && screen.width < tablet &&
+            <div className={styles.searchMobile}>
+                <ClickAwayListener onClickAway={() => setVisibleSearch(false)}>
+                    <Search/>
+                </ClickAwayListener>
+            </div>
+        }
+
       </div>
     );
   }
