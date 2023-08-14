@@ -47,6 +47,23 @@ export const getAccountByPubkey = async (public_key, limit, skip) => {
     }
 };
 
+export const getContract = async (account_name) => {
+  try{
+    let contract = await api(`GET`, `chain`, `get_abi?account_name=${account_name}`, `{}`, `v1`);
+    if (contract.abi) {
+        return {
+            actions: contract.abi.actions,
+            structs: contract.abi.structs,
+            tables: contract.abi.tables,
+            types: contract.abi.types
+        };
+    }
+  } catch (e) {
+    console.log('[action.js getContract] CATCH: ', e.message);
+  }
+  return {};
+};
+
 export const getProducer = async (url) => {
     try {
         return await producerInfo(url + "/bp.json");
