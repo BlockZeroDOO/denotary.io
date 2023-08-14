@@ -1,9 +1,9 @@
 import React from "react";
 import { useParams } from "react-router-dom";
 
-import { ReactComponent as TokenIcon } from '../../../../../assets/icons/tokenIcon.svg'
-import { useAsync } from "../../../../../hooks/useAsync";
-import { getTokens } from "../../../../../api";
+import { ReactComponent as TokenIcon } from '../../../../../../assets/icons/tokenIcon.svg'
+import { useAsync } from "../../../../../../hooks/useAsync";
+import { getTokens } from "../../../../../../api";
 
 import styles from "./Tokens.module.sass";
 

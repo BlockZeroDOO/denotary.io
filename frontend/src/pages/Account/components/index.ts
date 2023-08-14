@@ -1,5 +1,2 @@
-export { Info } from './Info'
-export { Address } from './Address'
-export { Permissions } from './Permissions'
-export { ProducerInfo } from './ProducerInfo'
-export { Actions } from './Actions'
+export { AccountTab } from './AccountTab'
+export { ContractTab } from './ContractTab'

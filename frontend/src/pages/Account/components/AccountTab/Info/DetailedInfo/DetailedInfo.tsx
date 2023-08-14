@@ -1,8 +1,8 @@
 import React from "react";
 
-import { IAccount } from "../../../../../api/getAccount";
-import { formatDate } from "../../../../../library";
-import { Tag, TagColor } from "../../../../../components";
+import { IAccount } from "../../../../../../api/getAccount";
+import { formatDate } from "../../../../../../library";
+import { Tag, TagColor } from "../../../../../../components";
 
 import styles from "./DetailedInfo.module.sass";
 

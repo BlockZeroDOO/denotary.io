@@ -1,8 +1,8 @@
 import React from "react";
 
-import { Block } from "../../../../components";
-import { ReactComponent as AddressIcon } from '../../../../assets/icons/blockIcon.svg'
-import { IAddress } from "../../../../api/getAccount";
+import { Block } from "../../../../../components";
+import { ReactComponent as AddressIcon } from '../../../../../assets/icons/blockIcon.svg'
+import { IAddress } from "../../../../../api/getAccount";
 
 import styles from "./Address.module.sass";
 

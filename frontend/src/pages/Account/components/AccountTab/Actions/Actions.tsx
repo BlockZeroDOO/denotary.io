@@ -3,10 +3,10 @@ import { useParams } from "react-router-dom";
 
 import { actionColor } from "./utils/actionColor";
 
-import { Block, Button, Card, makeTable, RenderActionData, Tag } from "../../../../components";
-import { getActions } from "../../../../api";
-import { formatDate } from "../../../../library";
-import { IActionDetailed } from "../../../../api/getActions";
+import { Block, Button, Card, makeTable, RenderActionData, Tag } from "../../../../../components";
+import { getActions } from "../../../../../api";
+import { formatDate } from "../../../../../library";
+import { IActionDetailed } from "../../../../../api/getActions";
 
 import styles from "./Actions.module.sass";
 

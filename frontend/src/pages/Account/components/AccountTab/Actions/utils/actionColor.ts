@@ -1,4 +1,4 @@
-import { TagColor } from "../../../../../components";
+import { TagColor } from "../../../../../../components";
 
 export const actionColor = (name: string): TagColor => {
   let color = TagColor.None;

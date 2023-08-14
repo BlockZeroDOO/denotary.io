@@ -1,8 +1,8 @@
 import React from "react";
 
-import { Block, Tag, TagColor } from "../../../../components";
-import { clsx } from "../../../../library";
-import { IAccount } from "../../../../api/getAccount";
+import { Block, Tag, TagColor } from "../../../../../components";
+import { clsx } from "../../../../../library";
+import { IAccount } from "../../../../../api/getAccount";
 
 import styles from "./ProducerInfo.module.sass";
 

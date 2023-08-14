@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 
-import { Block, Card, ObjectViewer } from "../../../../components";
-import { IAccountDetailed } from "../../../../api/getAccount";
-import { clsx } from "../../../../library";
+import { Block, Card, ObjectViewer } from "../../../../../components";
+import { IAccountDetailed } from "../../../../../api/getAccount";
+import { clsx } from "../../../../../library";
 
 import styles from "./Permissions.module.sass";
 

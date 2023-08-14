@@ -1,10 +1,10 @@
 import React from "react";
 
-import { ReactComponent as RAMIcon } from '../../../../../assets/icons/RAMIcon.svg'
-import { ReactComponent as CPUIcon } from '../../../../../assets/icons/CPUIcon.svg'
-import { ReactComponent as NETIcon } from '../../../../../assets/icons/NETIcon.svg'
-import { clsx } from "../../../../../library";
-import { IAccountDetailed } from "../../../../../api/getAccount";
+import { ReactComponent as RAMIcon } from '../../../../../../assets/icons/RAMIcon.svg'
+import { ReactComponent as CPUIcon } from '../../../../../../assets/icons/CPUIcon.svg'
+import { ReactComponent as NETIcon } from '../../../../../../assets/icons/NETIcon.svg'
+import { clsx } from "../../../../../../library";
+import { IAccountDetailed } from "../../../../../../api/getAccount";
 
 import styles from "./Stats.module.sass";
 

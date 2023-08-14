@@ -4,8 +4,8 @@ import { DetailedInfo } from "./DetailedInfo";
 import { Stats } from "./Stats";
 import { Tokens } from "./Tokens";
 
-import { Block, Card } from "../../../../components";
-import { IAccount } from "../../../../api/getAccount";
+import { Block, Card } from "../../../../../components";
+import { IAccount } from "../../../../../api/getAccount";
 
 import styles from "./Info.module.sass";
 
@@ -15,7 +15,7 @@ interface IInfo {
 
 export const Info = ({ account }: IInfo) => {
   return (
-    <Block title='Account'>
+    <Block>
       <Card className={styles.container}>
         <DetailedInfo account={account}/>
         <Stats accountDetailed={account.account}/>
