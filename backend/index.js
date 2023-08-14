@@ -9,7 +9,7 @@ import http from "http";
 import path from "path";
 import request from "request";
 
-import { getAccount, getActions, getAccountByPubkey, getBlock, getToken, getTokens, getTransaction, getVoters } from "./actions.js";
+import { getAccount, getActions, getContract, getAccountByPubkey, getBlock, getToken, getTokens, getTransaction, getVoters } from "./actions.js";
 import { getInfo, startInfoDaemon, startMarketDaemon, startSlowDaemon } from "./daemons/index.js";
 
 
@@ -69,6 +69,10 @@ app.get('/api/getActions/:id/:from/:offset', async (req, res) => {
 
 app.get('/api/getAccountByPubkey/:id/:from/:offset', async (req, res) => {
   res.json(await getAccountByPubkey(req.params.id, req.params.from, req.params.offset));
+});
+
+app.get('/api/getContract/:id', async (req, res) => {
+  res.json(await getContract(req.params.id));
 });
 
 app.get('/api/getVotersInfo', async (req, res) => {
