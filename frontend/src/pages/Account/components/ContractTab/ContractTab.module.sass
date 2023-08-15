@@ -2,3 +2,74 @@
 
 .container
   padding: 20px 10px 26px
+  display: flex
+  flex-direction: column
+  gap: 20px
+
+  .form
+    display: flex
+    flex-wrap: wrap
+    gap: 12px
+
+    .formTitle
+      color: var(--primeColor)
+      font-weight: 500
+      line-height: 100%
+      opacity: .3
+      width: 100%
+
+    .inputBox
+      width: 100%
+      border: 1px solid var(--secondColor)
+      border-radius: 25px
+      height: 42px
+      display: flex
+      align-items: center
+      padding: 8px
+      gap: 10px
+
+      .searchIcon
+        opacity: 40%
+        flex: 1 0 auto
+
+    .button
+      border: none
+      background: var(--activeColor)
+      color: var(--secondColor)
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
+      height: 42px
+
+      &:hover
+        opacity: .7
+        transition: .3s
+
+  .tabsBox
+    border-top: 1px solid var(--lightgrey)
+    border-bottom: 1px solid var(--lightgrey)
+    padding: 6px 4px
+    display: flex
+
+    .tab
+      border-right: 1px solid var(--lightgrey)
+      padding: 6px 20px
+
+      &:first-child
+        padding-left: 0
+
+      &:last-child
+        border-right: none
+
+      .tabTitle
+        font-size: 1.125em
+        color: var(--primeColor)
+        font-weight: 500
+        line-height: 100%
+        opacity: .3
+
+        &:hover
+          cursor: pointer
+          transition: .3s
+
+        &.active
+          color: var(--activeColor)
+          opacity: 1

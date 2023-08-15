@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import React from "react";
 
 import { Info } from "./Info";
 import { Address } from "./Address";
@@ -7,29 +6,15 @@ import { Permissions } from "./Permissions";
 import { ProducerInfo } from "./ProducerInfo";
 import { Actions } from "./Actions";
 
-import { useAsync } from "../../../../hooks/useAsync";
-import { getAccount } from "../../../../api";
+import { IAccount } from "../../../../api/getAccount";
 
 import styles from "./AccountTab.module.sass";
 
-export const AccountTab = () => {
-  const { id } = useParams()
-  const navigate = useNavigate()
+interface IAccountTab {
+  account: IAccount
+}
 
-  const [account] = useAsync(
-    async () => id ? getAccount(id) : null, [id]
-  );
-
-  useEffect(() => {
-    if (account !== null && !account.account) {
-      navigate('/404')
-    }
-  }, [account])
-
-  if (!account?.account) {
-    return <></>
-  }
-
+export const AccountTab = ({ account }: IAccountTab) => {
   return (
     <div className={styles.container}>
       <Info account={account}/>
