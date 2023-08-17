@@ -36,23 +36,6 @@ export const getActions = async (id, from, offset/*, position*/) => {
   }
 };
 
-export const getTable = async (code, table, scope, index_position = 1, upper_bound = false, lower_bound = false/*, table_key = '', key_type = ''*/, limit) => {
-  try {
-    return await api(`POST`, `chain`, `get_table_rows`, `{
-		"code": "${code}",
-		"table": "${table}",
-		"scope": "${scope}",
-		"index_position": "${index_position}",
-		"upper_bound": "${upper_bound}",
-		"lower_bound": "${lower_bound}",
-		"limit": limit,
-		"json": true
-	}`);
-  } catch (e) {
-    console.log('[action.js getTable] CATCH: ', e.message);
-  }
-};
-
 export const getAccountByPubkey = async (public_key, limit, skip) => {
     try {
         /*
@@ -62,23 +45,6 @@ export const getAccountByPubkey = async (public_key, limit, skip) => {
     } catch (e) {
         console.log('[action.js getAccountByPubkey] CATCH: ', e.message);
     }
-};
-
-export const getContract = async (account_name) => {
-  try{
-    let contract = await api(`GET`, `chain`, `get_abi?account_name=${account_name}`, `{}`, `v1`);
-    if (contract.abi) {
-        return {
-            actions: contract.abi.actions,
-            structs: contract.abi.structs,
-            tables: contract.abi.tables,
-            types: contract.abi.types
-        };
-    }
-  } catch (e) {
-    console.log('[action.js getContract] CATCH: ', e.message);
-  }
-  return {};
 };
 
 export const getProducer = async (url) => {
@@ -127,7 +93,7 @@ const calcBalance = (account, balance) => {
         }
 
         const total_resources = Number(account.total_resources.cpu_weight.split(` `)[0]);
-        const self_delegated_bandwidth = account.self_delegated_bandwidth ? (Number(account.self_delegated_bandwidth.cpu_weight.split(` `)[0])) : 0;
+        const self_delegated_bandwidth = account.self_delegated_bandwidth ? (Number(account.      self_delegated_bandwidth.cpu_weight.split(` `)[0])) : 0;
         accInfo.total_balance = round(accInfo.unstaked + accInfo.staked + accInfo.unstaking, 4);
         return accInfo;
     } catch (e) {
