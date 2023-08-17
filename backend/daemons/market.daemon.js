@@ -1,6 +1,6 @@
 import moment from "moment";
 
-import { LoadMarketPriceCoffe, LoadMarketPricePancake } from "../helpers/index.js";
+import { LoadMarketPriceMain, LoadMarketPricePancake } from "../helpers/index.js";
 
 let LAST_MARKET_TIME = 0;
 let MARKET = {
@@ -33,11 +33,11 @@ const scale = (arr) => {
 
 export const startMarketUpdate = async () => {
 	try {
-		const info = await LoadMarketPriceCoffe();
+		const info = await LoadMarketPriceMain();
 		/*LoadMarketPricePancake
 		{"updated_at":1652873431272,"data":{"name":"CFF COFFE.io","symbol":"CFF","price":"0.0002119691529016175142788085537344","price_BNB":"0.000000689092136469116432156946932492"}}
 		*/
-		/*LoadMarketPriceCoffe
+		/*LoadMarketPriceMain
 		{"rows":[{"contract":"eosio.token","trade":"CFF","decimal":4,"price":"0.0001 USDT","last_update":1655132061}],"more":false}
 		*/
 		var price = parseFloat(info.rows[0].price.split(' ')[0]).toFixed(6);
