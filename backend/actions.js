@@ -36,7 +36,7 @@ export const getActions = async (id, from, offset/*, position*/) => {
   }
 };
 
-export const getTable = async (code, table, scope, index_position = 1, upper_bound = false, lower_bound = false/*, table_key = '', key_type = ''*/, limit) => {
+export const getTable = async (code, table, scope, index_position = 1, upper_bound = "", lower_bound = ""/*, table_key = '', key_type = ''*/, limit) => {
   try {
     return await api(`POST`, `chain`, `get_table_rows`, `{
 		"code": "${code}",
@@ -45,7 +45,7 @@ export const getTable = async (code, table, scope, index_position = 1, upper_bou
 		"index_position": "${index_position}",
 		"upper_bound": "${upper_bound}",
 		"lower_bound": "${lower_bound}",
-		"limit": limit,
+		"limit": "${limit}",
 		"json": true
 	}`);
   } catch (e) {
