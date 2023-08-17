@@ -12,9 +12,7 @@ import request from "request";
 import { getAccount, getActions, getTable, getContract, getAccountByPubkey, getBlock, getToken, getTokens, getTransaction, getVoters } from "./actions.js";
 import { getInfo, startInfoDaemon, startMarketDaemon, startSlowDaemon } from "./daemons/index.js";
 
-
-//import https from "https";
-var host = process.env.API_HOST ?? '0.0.0.0';
+var host = process.env.API_HOST ?? '127.0.0.1';
 const corsOptions = {
   origin: '*',
   optionsSuccessStatus: 200
@@ -26,13 +24,6 @@ app.use(cors(corsOptions));
 //app.use(cors());
 app.use(bodyParser.json());
 
-var options = {
-  //key: fs.readFileSync(path.join('/var/cff_server/ssl/globalforce.io/', 'privkey.pem')),
-  //cert: fs.readFileSync(path.join('/var/cff_server/ssl/globalforce.io/', 'cert.pem')),
-  requestCert: false,
-  rejectUnauthorized: false
-};
-//var server = https.createServer(options);
 var server = http.createServer();
 server.listen(port, host, function () {
   console.log('Listening Block Explorer on '.bgGreen.white.bold, host + ':' + port);
