@@ -1,4 +1,4 @@
-import { getCoffeHold, getNetworkStats, sleep } from "../helpers/index.js";
+import { getHold, getNetworkStats, sleep } from "../helpers/index.js";
 import { getBlockList, startBlocksDaemon } from "./blocks.daemon.js";
 import { getGlobalInfo, startGlobalDaemon } from "./global.daemon.js";
 import { getMarket, startMarketUpdate } from "./market.daemon.js";
@@ -12,7 +12,7 @@ const prepareData = async () => {
   try {
     infoData.market = getMarket();
     infoData.network_stats = await getNetworkStats();
-    infoData.coffe_hold = await getCoffeHold();
+    infoData.coffe_hold = await getHold();
     try {
       infoData.network_stats.market_cap = parseFloat(parseFloat(infoData.network_stats.supply) * parseFloat(infoData.market.price)).toFixed(4);
     } catch (e) { }
