@@ -53,6 +53,23 @@ export const getTable = async (code, table, scope, index_position = 1, upper_bou
   }
 };
 
+export const getContract = async (account_name) => {
+  try{
+    let contract = await api(`GET`, `chain`, `get_abi?account_name=${account_name}`, `{}`, `v1`);
+    if (contract.abi) {
+        return {
+            actions: contract.abi.actions,
+            structs: contract.abi.structs,
+            tables: contract.abi.tables,
+            types: contract.abi.types
+        };
+    }
+  } catch (e) {
+    console.log('[action.js getContract] CATCH: ', e.message);
+  }
+  return {};
+};
+
 export const getAccountByPubkey = async (public_key, limit, skip) => {
     try {
         /*
