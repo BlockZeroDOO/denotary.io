@@ -45,6 +45,7 @@
       display: flex
       gap: 14px
       flex-wrap: wrap
+      justify-content: flex-end
 
       .input
         display: flex
@@ -60,22 +61,15 @@
           font-weight: 500
           line-height: 110%
 
-      .actions
-        margin-top: 6px
-        display: flex
-        align-items: center
-        justify-content: space-between
-        width: 100%
+      .button
+        border: none
+        background: var(--activeColor)
+        color: var(--secondColor)
+        -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
+        height: 42px
+        width: 216px
 
-        .button
-          border: none
-          background: var(--activeColor)
-          color: var(--secondColor)
-          -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
-          height: 42px
-          width: 216px
-
-          &:hover
-            opacity: .7
-            transition: .3s
+        &:hover
+          opacity: .7
+          transition: .3s
 

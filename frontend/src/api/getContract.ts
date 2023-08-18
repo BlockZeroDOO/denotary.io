@@ -1,7 +1,7 @@
 export interface IContract {
   actions: IAction[]
   structs: IStruct[]
-  tables: ITable[]
+  tables: ITables[]
   types: IType[]
 }
 
@@ -20,7 +20,7 @@ export interface IStruct {
   }[]
 }
 
-export interface ITable {
+export interface ITables {
   name: string
   index_type: string
   key_names: any[]

@@ -1,21 +1,57 @@
 import React, { useState } from "react";
 import { useParams } from "react-router-dom";
 
-import { ITable } from "../../../../../api/getContract";
 import { clsx } from "../../../../../library";
-import { Button, CheckBox, Input } from "../../../../../components";
+import { Button, Input, makeTable } from "../../../../../components";
+import { useAsync } from "../../../../../hooks/useAsync";
+import { getTable } from "../../../../../api";
 
 import styles from "./TableTab.module.sass";
+import { IRows, ITable } from "../../../../../api/getTable";
+import { ITables } from "../../../../../api/getContract";
+
+const Table = makeTable([
+  {
+    head: 'owner',
+    value: row => row.owner
+  },
+  {
+    head: 'hash',
+    value: row => row.hash
+  },
+])
 
 interface ITableTab {
-  tables: ITable[] | undefined
+  tables: ITables[] | undefined
 }
 
 export const TableTab = ({ tables }: ITableTab) => {
   const [activeIndex, setActiveIndex] = useState(0)
-  const [checked, setChecked] = useState(false)
 
   const { id } = useParams()
+
+  const [table] = useAsync(
+    async () => id ? getTable(id, 'abihash', id, '100') : null, [id]
+  );
+
+  console.log(table)
+
+  const makeTableTable = () => {
+    if (table) {
+      let ar: any = []
+      table.rows.map((row, index) => {
+        for (const [key, value] of Object.entries(row)) {
+          ar.push({
+            head: key,
+            value: value
+          })
+        }
+      })
+      console.log(ar)
+    }
+  }
+
+  makeTableTable()
 
   return (
     <div className={styles.container}>
@@ -79,21 +115,28 @@ export const TableTab = ({ tables }: ITableTab) => {
             <p className={styles.inputTitle}>Limit</p>
             <Input
               placeholder='Search'
-              value={'100'}
+              value='100'
               onChange={() => console.log('input limit')}
             />
           </div>
 
-          <div className={styles.actions}>
-            <CheckBox checked={checked} label='Reverse' onChange={() => setChecked(!checked)}/>
 
-            <Button className={styles.button}>refresh</Button>
-          </div>
+          <Button
+            type="submit"
+            className={styles.button}
+          >
+            refresh
+          </Button>
 
         </form>
       </div>
 
 
+      <div className={styles.item}>
+        <p className={styles.title}>Table Result</p>
+
+        {table && <Table items={table.rows}/>}
+      </div>
     </div>
   )
 }

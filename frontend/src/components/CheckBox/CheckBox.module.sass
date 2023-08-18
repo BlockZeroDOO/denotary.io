@@ -2,23 +2,50 @@
 
 .container
   display: flex
+  position: relative
   gap: 14px
+  cursor: pointer
   color: var(--primeColor)
   font-size: 0.875em
   font-weight: 500
   line-height: 110%
+  -webkit-user-select: none
+  -moz-user-select: none
+  -ms-user-select: none
+  user-select: none
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
 
-  .checkmark
-    position: absolute
-    top: 0
-    left: 0
-    height: 25px
-    width: 25px
-    border: 1px solid #727c8f
-    border-radius: 25%
+.container input
+  position: absolute
+  opacity: 0
+  cursor: pointer
+  height: 0
+  width: 0
 
-    &:after
-      content: ''
-      position: absolute
-      display: none
+.checkmark
+  height: 18px
+  width: 18px
+  border: 1px solid var(--primeColor)
+  border-radius: 4px
+
+.container:hover input ~ .checkmark
+  //opacity: .3
+  transition: .3s
+
+.checkmark:after
+  content: ""
+  display: none
+  margin: 1px 0 0 5px
+
+.container input:checked ~ .checkmark:after
+  display: block
+
+.container .checkmark:after
+  width: 5px
+  height: 9px
+  border: solid var(--primeColor)
+  border-width: 0 1px 1px 0
+  -ms-transform: rotate(45deg)
+  transform: rotate(45deg)
+
 
