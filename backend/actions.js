@@ -204,7 +204,7 @@ export const getAccount = async (id) => {
             accountInfo.producer.total_votes > 0 ? pi.total_votes.toFixed(0) : 0;
             accountInfo.producer.rate = pi.rate > 0 ? pi.rate.toFixed(4) : pi.rate;
         }
-        let address = await api(`GET`, `chain`, `get_table_rows?code=nch.address&scope=${accountInfo.account.account_name}&table=address&index_position=1&json=true&limit=1`, `{}`, `v1`);
+        let address = await api(`GET`, `chain`, `get_table_rows?code=gf.address&scope=${accountInfo.account.account_name}&table=address&index_position=1&json=true&limit=1`, `{}`, `v1`);
         accountInfo.address = address.rows ? address.rows[0] : {};
         accountInfo.contract = {};
         let contract = await api(`GET`, `chain`, `get_abi?account_name=${accountInfo.account.account_name}`, `{}`, `v1`);
@@ -232,13 +232,13 @@ export const getToken = async (name, symbol) => {
         tokenInfo.token_symbol = symbol;
         const account = await api(`POST`, `chain`, `get_account`, `{"account_name":"${name}"}`);
         tokenInfo.account = account.account_name ? normalizeAccount(account) : false;
-        const balanceInfo = await api(`POST`, `chain`, `get_currency_balance`, `{"code":"${process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT}", "symbol":"NCH", "account":"${name}"}`);
+        const balanceInfo = await api(`POST`, `chain`, `get_currency_balance`, `{"code":"${process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT}", "symbol":"GFL", "account":"${name}"}`);
         tokenInfo.balance = calcBalance(tokenInfo.account, balanceInfo);
         tokenInfo.balance.total_usd_value = parseFloat(parseFloat(tokenInfo.balance.total_balance) * parseFloat(market.price)).toFixed(4);
         let topHolders = [];
-        topHolders = await api(`GET`, `topholders`, `nch/${name}/${symbol}/100`, `{}`, `api`);
+        topHolders = await api(`GET`, `topholders`, `gf/${name}/${symbol}/100`, `{}`, `api`);
         tokenInfo.holders = topHolders ? topHolders : [];
-        let address = await api(`GET`, `chain`, `get_table_rows?code=nch.address&scope=${tokenInfo.account.account_name}&table=address&index_position=1&json=true&limit=1`, `{}`, `v1`);
+        let address = await api(`GET`, `chain`, `get_table_rows?code=gf.address&scope=${tokenInfo.account.account_name}&table=address&index_position=1&json=true&limit=1`, `{}`, `v1`);
         tokenInfo.address = address.rows ? address.rows[0] : {};
         let config = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.account.account_name}&scope=${tokenInfo.account.account_name}&table=config&index_position=1&json=true&limit=1`, `{}`, `v1`);
         tokenInfo.config = config.rows ? config.rows[0] : {};
@@ -246,7 +246,7 @@ export const getToken = async (name, symbol) => {
         tokenInfo.balances = balances.rows ? balances.rows[0] : [];
         let stat = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.account.account_name}&scope=${tokenInfo.token_symbol}&table=stat&index_position=1&json=true&limit=1`, `{}`, `v1`);
         tokenInfo.stat = stat.rows ? stat.rows[0] : {};
-        let prices = await api(`GET`, `chain`, `get_table_rows?code=nch.price&scope=nch.price&table=prices&index_position=1&json=true&limit=1&lower_bound=${tokenInfo.account.account_name}&upper_bound=${tokenInfo.account.account_name}`, `{}`, `v1`);
+        let prices = await api(`GET`, `chain`, `get_table_rows?code=gf.price&scope=gf.price&table=prices&index_position=1&json=true&limit=1&lower_bound=${tokenInfo.account.account_name}&upper_bound=${tokenInfo.account.account_name}`, `{}`, `v1`);
         tokenInfo.prices = prices.rows ? prices.rows[0] : {};
         let rates = await api(`GET`, `chain`, `get_table_rows?code=nch.price&scope=nch.price&table=rates&index_position=1&json=true&limit=1&lower_bound=${tokenInfo.account.account_name}&upper_bound=${tokenInfo.account.account_name}`, `{}`, `v1`);
         tokenInfo.rates = rates.rows ? rates.rows[0].rate : [];
