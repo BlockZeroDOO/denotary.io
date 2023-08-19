@@ -12,7 +12,7 @@ const prepareData = async () => {
   try {
     infoData.market = getMarket();
     infoData.network_stats = await getNetworkStats();
-    infoData.coffe_hold = await getHold();
+    infoData.chain_hold = await getHold();
     try {
       infoData.network_stats.market_cap = parseFloat(parseFloat(infoData.network_stats.supply) * parseFloat(infoData.market.price)).toFixed(4);
     } catch (e) { }
