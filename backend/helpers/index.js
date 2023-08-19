@@ -45,13 +45,13 @@ export const api = async (method, type, action, body, version) => {
 export const getHold = async () => {
     let data = {
         total_accounts: 0,
-        total_staked: '0.0000 NCH',
+        total_staked: '0.0000 GFL',
         total_rewards: [],
         total_claimed: []
     }
     var options = {
         method: 'GET',
-        url: process.env.REACT_APP_NODE_API_URI+'/v1/chain/get_table_rows?code=nch.hold&scope=nch.hold&table=stakeconfig&index_position=1&json=true&limit=1',
+        url: process.env.REACT_APP_NODE_API_URI+'/v1/chain/get_table_rows?code=gf.hold&scope=gf.hold&table=stakeconfig&index_position=1&json=true&limit=1',
         timeout: 3000
     };
     try {
@@ -74,7 +74,7 @@ export const getNetworkStats = async () => {
     }
     var options = {
         method: 'GET',
-        url: process.env.REACT_APP_NODE_API_URI+'/api/usercount/nch',
+        url: process.env.REACT_APP_NODE_API_URI+'/api/usercount/gf',
         timeout: 3000
     };
     try {
@@ -86,12 +86,12 @@ export const getNetworkStats = async () => {
     //{"CFF":{"supply":"1628245835.7558 CFF","max_supply":"19998848467.7819 CFF","issuer":"eosio"}}
     var options = {
         method: 'GET',
-        url: process.env.REACT_APP_NODE_API_URI+'/v1/chain/get_currency_stats?code=eosio.token&symbol=NCH',
+        url: process.env.REACT_APP_NODE_API_URI+'/v1/chain/get_currency_stats?code=eosio.token&symbol=GFL',
         timeout: 3000
     };
     try {
         var res = await asyncRequest(options);
-        NetworkStat.supply = parseFloat(res['NCH'].supply.split(' ')[0]).toFixed(4);
+        NetworkStat.supply = parseFloat(res['GFL'].supply.split(' ')[0]).toFixed(4);
     } catch (e) {
         console.log('[server/helpers getNetworkStats supply] CATCH: ', e.message);
     }
