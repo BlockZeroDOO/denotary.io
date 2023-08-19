@@ -198,6 +198,11 @@ export const getAccount = async (id) => {
         }
         if (accountInfo.producer) {
             accountInfo.producer.bp = await getProducer(accountInfo.producer.url);
+            //normalize values
+            var pi = accountInfo.producer;
+            accountInfo.producer.position = pi.position > 0 ? pi.position : 0;
+            accountInfo.producer.total_votes > 0 ? pi.total_votes.toFixed(0) : 0;
+            accountInfo.producer.rate = pi.rate > 0 ? pi.rate.toFixed(4) : pi.rate;
         }
         let address = await api(`GET`, `chain`, `get_table_rows?code=nch.address&scope=${accountInfo.account.account_name}&table=address&index_position=1&json=true&limit=1`, `{}`, `v1`);
         accountInfo.address = address.rows ? address.rows[0] : {};
