@@ -95,7 +95,7 @@ export interface ITransaction {
   };
 }
 
-export interface ICoffeHold {
+export interface IChainHold {
   total_accounts: number;
   total_staked: string;
   total_rewards: {
@@ -138,7 +138,7 @@ export interface IInfo {
   transactions: ITransaction[],
   producer: string,
   last_block_number: number,
-  coffe_hold: Partial<ICoffeHold>,
+  chain_hold: Partial<IChainHold>,
   network_stats: Partial<INetworkStats>,
   market: Partial<IMarket>;
 }
