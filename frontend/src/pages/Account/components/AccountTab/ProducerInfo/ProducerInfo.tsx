@@ -19,30 +19,30 @@ export const ProducerInfo = ({ account }: IProducerInfo) => {
             <p className={styles.text}>Status</p>
             <p className={styles.text}>
               <Tag
-                color={account.producer?.is_active ? TagColor.Green : TagColor.Red}
-                value={account.producer?.is_active ? 'Active' : 'Not active'}
+                color={account.producer.is_active ? TagColor.Green : TagColor.Red}
+                value={account.producer.is_active ? 'Active' : 'Not active'}
               />
             </p>
           </div>
 
           <div className={styles.row}>
             <p className={styles.text}>Position</p>
-            <p className={styles.text}>#{account.producer?.position}</p>
+            <p className={styles.text}>#{account.producer.position}</p>
           </div>
 
           <div className={styles.row}>
             <p className={styles.text}>Votes</p>
-            <p className={styles.text}>{account.producer?.total_votes.toFixed(0)}</p>
+            <p className={styles.text}>{account.producer.total_votes}</p>
           </div>
 
           <div className={styles.row}>
             <p className={styles.text}>Rate</p>
-            <p className={styles.text}>{account?.producer?.rate.toFixed(4)}%</p>
+            <p className={styles.text}>{account.producer.rate}%</p>
           </div>
 
           <div className={styles.row}>
             <p className={styles.text}>Public Key</p>
-            <p className={styles.text}>{account?.producer?.producer_key}</p>
+            <p className={styles.text}>{account.producer.producer_key}</p>
           </div>
 
           <div className={styles.row}>
