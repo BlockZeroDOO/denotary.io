@@ -1,57 +1,71 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { Table } from "antd";
 
 import { clsx } from "../../../../../library";
-import { Button, Input, makeTable } from "../../../../../components";
-import { useAsync } from "../../../../../hooks/useAsync";
+import { Button, Input } from "../../../../../components";
 import { getTable } from "../../../../../api";
+import { IContract } from "../../../../../api/getContract";
+import { ITable } from "../../../../../api/getTable";
 
 import styles from "./TableTab.module.sass";
-import { IRows, ITable } from "../../../../../api/getTable";
-import { ITables } from "../../../../../api/getContract";
-
-const Table = makeTable([
-  {
-    head: 'owner',
-    value: row => row.owner
-  },
-  {
-    head: 'hash',
-    value: row => row.hash
-  },
-])
 
 interface ITableTab {
-  tables: ITables[] | undefined
+  contract: IContract | undefined
 }
 
-export const TableTab = ({ tables }: ITableTab) => {
-  const [activeIndex, setActiveIndex] = useState(0)
-
+export const TableTab = ({ contract }: ITableTab) => {
   const { id } = useParams()
 
-  const [table] = useAsync(
-    async () => id ? getTable(id, 'abihash', id, '100') : null, [id]
-  );
+  const [table, setTable] = useState<ITable>()
+  const [activeIndex, setActiveIndex] = useState(0)
 
-  console.log(table)
+  const [scope, setScope] = useState(id ? id : '')
+  const [lowerBound, setLowerBound] = useState('')
+  const [upperBound, setUpperBound] = useState('')
+  const [limit, setLimit] = useState('100')
 
-  const makeTableTable = () => {
-    if (table) {
-      let ar: any = []
-      table.rows.map((row, index) => {
-        for (const [key, value] of Object.entries(row)) {
-          ar.push({
-            head: key,
-            value: value
-          })
-        }
-      })
-      console.log(ar)
+  useEffect(() => {
+    if (id) {
+      getTable(
+        id,
+        contract ? contract?.tables[activeIndex].name : '',
+        scope,
+        limit,
+        upperBound,
+        lowerBound
+      )
+        .then((response) => {
+          setTable(response)
+        })
     }
+  }, [activeIndex])
+
+  const makeColumns = () => {
+    const tableType = contract?.tables[activeIndex].type
+    const struct = contract?.structs.find((struct) => struct.name === tableType)
+    const columns: any[] = []
+
+    if (!struct) {
+      return columns
+    }
+
+    struct.fields.forEach((field) =>
+      columns.push({
+        title: field.name,
+        dataIndex: field.name,
+        key: field.name
+      })
+    )
+    return columns
   }
 
-  makeTableTable()
+  const makeRows = () => {
+    return table?.rows.map((row, index) => ({
+      ...row,
+      key: index
+    }))
+  }
 
   return (
     <div className={styles.container}>
@@ -60,9 +74,9 @@ export const TableTab = ({ tables }: ITableTab) => {
 
         <div className={styles.tags}>
 
-          {tables
+          {contract
             ?
-            tables.map((table, index) =>
+            contract.tables.map((table, index) =>
               <div
                 className={clsx(styles.tag, [styles.activeTag, index === activeIndex])}
                 key={index}
@@ -88,8 +102,8 @@ export const TableTab = ({ tables }: ITableTab) => {
             <p className={styles.inputTitle}>Scope</p>
             <Input
               placeholder='Search'
-              value={id ? id : ''}
-              onChange={() => console.log('input scope')}
+              value={scope ? scope : ''}
+              onChange={(e) => setScope(e.target.value)}
             />
           </div>
 
@@ -97,8 +111,8 @@ export const TableTab = ({ tables }: ITableTab) => {
             <p className={styles.inputTitle}>Lower Bound</p>
             <Input
               placeholder='Search'
-              value={''}
-              onChange={() => console.log('input lower bound')}
+              value={lowerBound}
+              onChange={(e) => setLowerBound(e.target.value)}
             />
           </div>
 
@@ -106,8 +120,8 @@ export const TableTab = ({ tables }: ITableTab) => {
             <p className={styles.inputTitle}>Upper Bound</p>
             <Input
               placeholder='Search'
-              value={''}
-              onChange={() => console.log('input upper bound')}
+              value={upperBound}
+              onChange={(e) => setUpperBound(e.target.value)}
             />
           </div>
 
@@ -115,8 +129,8 @@ export const TableTab = ({ tables }: ITableTab) => {
             <p className={styles.inputTitle}>Limit</p>
             <Input
               placeholder='Search'
-              value='100'
-              onChange={() => console.log('input limit')}
+              value={limit}
+              onChange={(e) => setLimit(e.target.value)}
             />
           </div>
 
@@ -135,7 +149,7 @@ export const TableTab = ({ tables }: ITableTab) => {
       <div className={styles.item}>
         <p className={styles.title}>Table Result</p>
 
-        {table && <Table items={table.rows}/>}
+        <Table dataSource={makeRows()} columns={makeColumns()}/>
       </div>
     </div>
   )

@@ -5,26 +5,36 @@ import { AccountTab, ContractTab } from "./components";
 
 import { makeApp } from "../../App";
 import { clsx } from "../../library";
-import { useAsync } from "../../hooks/useAsync";
 import { getAccount, getContract } from "../../api";
+import { IAccount } from "../../api/getAccount";
+import { IContract } from "../../api/getContract";
 
 import styles from "./Account.module.sass";
 
 export const AccountPage = makeApp(() => {
   const [accountTab, setAccountTab] = useState(true)
+  const [account, setAccount] = useState<IAccount>()
+  const [contract, setContract] = useState<IContract>()
 
   const { id } = useParams()
   const navigate = useNavigate()
 
-  const [account] = useAsync(
-    async () => id ? getAccount(id) : null, [id]
-  );
-  const [contract] = useAsync(
-    async () => id ? getContract(id) : null, [id]
-  );
+  useEffect(() => {
+    if (id) {
+      getAccount(id)
+        .then((response) => {
+          setAccount(response)
+        })
+
+      getContract(id)
+        .then((response) => {
+          setContract(response)
+        })
+    }
+  }, [])
 
   useEffect(() => {
-    if (account !== null && !account.account) {
+    if (account && !account.account) {
       navigate('/404')
     }
   }, [account])

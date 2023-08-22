@@ -93,17 +93,20 @@ export const Producers = forwardRef<HTMLDivElement, TProducersProps>(
 
           {!isProducersPage && <a className={styles.link} href={'/producers'}>View All</a>}
         </div>
-        <div style={{ overflowX: 'auto' }}>
-          <ProducersTable items={(limit ? info.producers.slice(0, limit) : info.producers).map(prod => ({
-            id: prod.index,
-            name: prod.owner,
-            link: prod.url,
-            status: prod.tag?.toLowerCase() ?? 'unknow',
-            totalVotes: prod.total_votes,
-            rate: prod.rate,
-            unpaidBlocks: prod.unpaid_blocks
-          }))}/>
-        </div>
+
+        {info.producers &&
+            <div style={{ overflowX: 'auto' }}>
+                <ProducersTable items={(limit ? info.producers.slice(0, limit) : info.producers).map(prod => ({
+                  id: prod.index,
+                  name: prod.owner,
+                  link: prod.url,
+                  status: prod.tag?.toLowerCase() ?? 'unknow',
+                  totalVotes: prod.total_votes,
+                  rate: prod.rate,
+                  unpaidBlocks: prod.unpaid_blocks
+                }))}/>
+            </div>
+        }
       </Block>
     );
   }

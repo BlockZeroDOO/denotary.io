@@ -1,12 +1,7 @@
 export interface ITable {
-  rows: IRows[]
+  rows: any[]
   more: boolean
   next_key: string
-}
-
-export interface IRows {
-  owner: string
-  hash: string
 }
 
 export const getTable = async (

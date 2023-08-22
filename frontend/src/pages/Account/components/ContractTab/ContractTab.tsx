@@ -11,7 +11,7 @@ import styles from "./ContractTab.module.sass";
 
 interface IContractTab {
   name: string
-  contract: IContract | null
+  contract: IContract | undefined
 }
 
 export const ContractTab = ({ name, contract }: IContractTab) => {
@@ -21,7 +21,7 @@ export const ContractTab = ({ name, contract }: IContractTab) => {
 
   const searchContract = async () => {
     if (inputValue === '') {
-      setContractData(null)
+      console.log('contract not found')
     } else {
       const result = await getContract(inputValue)
       setContractData(result)
@@ -86,7 +86,7 @@ export const ContractTab = ({ name, contract }: IContractTab) => {
         </div>
       </div>
 
-      {tab === 'table' && <TableTab tables={contractData?.tables}/>}
+      {tab === 'table' && <TableTab contract={contractData}/>}
     </Card>
   )
 }

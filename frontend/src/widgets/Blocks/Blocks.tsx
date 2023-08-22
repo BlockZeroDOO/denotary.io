@@ -35,36 +35,38 @@ export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
           {!isBlocksPage && <a className={styles.linkView} href={'/blocks'}>View All</a>}
         </div>
 
-        <div className={styles.container}>
+        {info.blocks &&
+            <div className={styles.container}>
 
-          {(limit ? info.blocks.slice(0, limit) : info.blocks).map((block) => (
-            <div key={block.id} className={styles.child}>
+              {(limit ? info.blocks.slice(0, limit) : info.blocks).map((block) => (
+                <div key={block.id} className={styles.child}>
 
-              <div className={styles.content}>
-                <a className={clsx(styles.link)} href={`/block/${block.block_num}`}>
+                  <div className={styles.content}>
+                    <a className={clsx(styles.link)} href={`/block/${block.block_num}`}>
                   <span className={styles.iconBox}>
                     <span className={styles.blockIcon}><BlockIcon/></span>
                   </span>
-                  <span>{block.block_num}</span>
-                </a>
+                      <span>{block.block_num}</span>
+                    </a>
 
-                <p className={styles.transaction}>{block.transactions} Transactions</p>
-                <p className={styles.producer}>
-                  Producer:
-                  <a
-                    href={`/account/${block.producer}/`}
-                    className={styles.producerName}
-                  >
-                    {block.producer}
-                  </a>
-                </p>
-              </div>
+                    <p className={styles.transaction}>{block.transactions} Transactions</p>
+                    <p className={styles.producer}>
+                      Producer:
+                      <a
+                        href={`/account/${block.producer}/`}
+                        className={styles.producerName}
+                      >
+                        {block.producer}
+                      </a>
+                    </p>
+                  </div>
 
-              <span className={styles.calendarIcon}><CalendarIcon/></span>
-              <div className={styles.date}>{formatDate(block.timestamp, 'dd.MM.yyyy H:mm')}</div>
+                  <span className={styles.calendarIcon}><CalendarIcon/></span>
+                  <div className={styles.date}>{formatDate(block.timestamp, 'dd.MM.yyyy H:mm')}</div>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+        }
       </Block>
     );
   }
