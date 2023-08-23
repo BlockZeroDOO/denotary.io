@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import { Table } from "antd";
 
 import { clsx } from "../../../../../library";
-import { Button, Input } from "../../../../../components";
+import { Button, Input, Popup } from "../../../../../components";
 import { getTable } from "../../../../../api";
 import { IContract } from "../../../../../api/getContract";
 import { ITable } from "../../../../../api/getTable";
@@ -18,6 +18,7 @@ export const TableTab = ({ contract }: ITableTab) => {
   const { id } = useParams()
 
   const [table, setTable] = useState<ITable>()
+  // const [contractData, setContractData] = useState<IContract>(contract)
   const [activeIndex, setActiveIndex] = useState(0)
 
   const [scope, setScope] = useState(id ? id : '')
@@ -25,8 +26,10 @@ export const TableTab = ({ contract }: ITableTab) => {
   const [upperBound, setUpperBound] = useState('')
   const [limit, setLimit] = useState('100')
 
+  console.log('contract ', contract)
+
   const getTableRows = async () => {
-    if (id) {
+    if (id && contract?.tables) {
       await getTable(
         id,
         contract ? contract?.tables[activeIndex].name : '',
@@ -65,11 +68,15 @@ export const TableTab = ({ contract }: ITableTab) => {
   }
 
   const makeRows = () => {
-    return table?.rows.map((row, index) => ({
-      ...row,
-      key: index
-    }))
+    if (table) {
+      return table?.rows.map((row, index) => ({
+        ...row,
+        key: index
+      }))
+    }
   }
+
+  console.log('table ', table)
 
   return (
     <div className={styles.container}>
@@ -78,7 +85,7 @@ export const TableTab = ({ contract }: ITableTab) => {
 
         <div className={styles.tags}>
 
-          {contract
+          {contract?.tables
             ?
             contract.tables.map((table, index) =>
               <div
@@ -157,7 +164,10 @@ export const TableTab = ({ contract }: ITableTab) => {
       <div className={styles.item}>
         <p className={styles.title}>Table Result</p>
 
-        <Table dataSource={makeRows()} columns={makeColumns()}/>
+        {table
+          ? <Table dataSource={makeRows()} columns={makeColumns()}/>
+          : <Popup>consfoihsdi</Popup>
+        }
       </div>
     </div>
   )
