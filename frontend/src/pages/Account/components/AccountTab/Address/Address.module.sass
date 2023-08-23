@@ -1,0 +1,70 @@
+@import "../../../../../media"
+
+.container
+  margin-top: 20px
+  display: flex
+  flex-wrap: wrap
+
+  .address
+    width: 100%
+    display: flex
+    gap: 10px
+    border-bottom: 1px solid var(--lightgrey)
+    padding: 10px 0
+
+    .iconWrap
+      width: 30px
+      height: 30px
+      border-radius: 50%
+      background: var(--grey)
+      display: flex
+      align-items: center
+      justify-content: center
+      flex: 0 0 auto
+
+      .icon
+        width: 20px
+        height: 20px
+
+    .text
+      color: var(--primeColor)
+      font-weight: 500
+      line-height: 100%
+      display: flex
+      gap: 10px
+      width: 100%
+      overflow: hidden
+      margin-top: 8px
+
+      .key
+        opacity: .5
+        overflow-x: auto
+        -ms-overflow-style: none
+        width: 100%
+
+        &::-webkit-scrollbar
+          display: none
+
+@media screen and (min-width: $tablet)
+  .container
+    .address
+      .text
+        .title
+          width: 200px
+
+        .key
+          width: unset
+
+@media screen and (min-width: $bigWidth)
+  .container
+    margin-top: 30px
+    font-size: 1.125em
+    gap: 10px
+
+    .address
+      width: 49%
+
+      .text
+        .title
+          width: 150px
+

@@ -8,7 +8,7 @@ export const infoStorage = new Shared<IInfo>({
   transactions: [],
   producer: '',
   last_block_number: 0,
-  coffe_hold: {},
+  chain_hold: {},
   network_stats: {},
   market: {}
 });

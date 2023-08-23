@@ -33,41 +33,44 @@ export const Transactions = forwardRef<HTMLDivElement, TTransactionsProps>(
           {!isTransactionsPage && <a className={styles.link} href={'/transactions'}>View All</a>}
         </div>
 
-        <div className={styles.container}>
+        {info.transactions &&
 
-          {(limit ? info.transactions.slice(0, limit) : info.transactions).map(e => ({
-            name: e.trx?.id ?? '',
-            action: e.trx?.transaction?.actions?.[0]?.name ?? 'unknow',
-            data: e.trx?.transaction?.actions?.[0]?.data ?? {}
-          })).map((item) => (
-            <div key={item.name} className={styles.child}>
+            <div className={styles.container}>
 
-              <div className={clsx(styles.item, styles.name)}>
-                <span className={styles.title}>Name</span>
-                <a
-                  href={`/transaction/${item.name}`}
-                  className={styles.link}
-                >
-                  {item.name}
-                </a>
-              </div>
+              {(limit ? info.transactions.slice(0, limit) : info.transactions).map(e => ({
+                name: e.trx?.id ?? '',
+                action: e.trx?.transaction?.actions?.[0]?.name ?? 'unknow',
+                data: e.trx?.transaction?.actions?.[0]?.data ?? {}
+              })).map((item) => (
+                <div key={item.name} className={styles.child}>
 
-              <div className={styles.item}>
-                <span className={styles.title}>Action Name</span>
-                <span data-status>
+                  <div className={clsx(styles.item, styles.name)}>
+                    <span className={styles.title}>Name</span>
+                    <a
+                      href={`/transaction/${item.name}`}
+                      className={styles.link}
+                    >
+                      {item.name}
+                    </a>
+                  </div>
+
+                  <div className={styles.item}>
+                    <span className={styles.title}>Action Name</span>
+                    <span data-status>
                   <Tag color={TagColor.Red} value={item.action}/>
               </span>
-              </div>
+                  </div>
 
-              <div className={styles.item}>
-                <span className={styles.title}>Data</span>
-                <span className={styles.data}>{JSON.stringify(item.data)}</span>
-              </div>
+                  <div className={styles.item}>
+                    <span className={styles.title}>Data</span>
+                    <span className={styles.data}>{JSON.stringify(item.data)}</span>
+                  </div>
+
+                </div>
+              ))}
 
             </div>
-          ))}
-
-        </div>
+        }
       </Block>
     );
   }

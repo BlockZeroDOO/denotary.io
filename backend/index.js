@@ -9,12 +9,10 @@ import http from "http";
 import path from "path";
 import request from "request";
 
-import { getAccount, getActions, getAccountByPubkey, getBlock, getToken, getTokens, getTransaction, getVoters } from "./actions.js";
+import { getAccount, getActions, getTable, getContract, getAccountByPubkey, getBlock, getToken, getTokens, getTransaction, getVoters } from "./actions.js";
 import { getInfo, startInfoDaemon, startMarketDaemon, startSlowDaemon } from "./daemons/index.js";
 
-
-//import https from "https";
-var host = process.env.API_HOST ?? '0.0.0.0';
+var host = process.env.API_HOST ?? '127.0.0.1';
 const corsOptions = {
   origin: '*',
   optionsSuccessStatus: 200
@@ -26,13 +24,6 @@ app.use(cors(corsOptions));
 //app.use(cors());
 app.use(bodyParser.json());
 
-var options = {
-  //key: fs.readFileSync(path.join('/var/cff_server/ssl/globalforce.io/', 'privkey.pem')),
-  //cert: fs.readFileSync(path.join('/var/cff_server/ssl/globalforce.io/', 'cert.pem')),
-  requestCert: false,
-  rejectUnauthorized: false
-};
-//var server = https.createServer(options);
 var server = http.createServer();
 server.listen(port, host, function () {
   console.log('Listening Block Explorer on '.bgGreen.white.bold, host + ':' + port);
@@ -69,6 +60,14 @@ app.get('/api/getActions/:id/:from/:offset', async (req, res) => {
 
 app.get('/api/getAccountByPubkey/:id/:from/:offset', async (req, res) => {
   res.json(await getAccountByPubkey(req.params.id, req.params.from, req.params.offset));
+});
+
+app.post('/api/getTable/:code/:table/:scope/:limit', async (req, res) => {
+  res.json(await getTable(req.params.code, req.params.table, req.params.scope, req.body.index_position, req.body.upper_bound, req.body.lower_bound, req.params.limit));
+});
+
+app.get('/api/getContract/:id', async (req, res) => {
+  res.json(await getContract(req.params.id));
 });
 
 app.get('/api/getVotersInfo', async (req, res) => {

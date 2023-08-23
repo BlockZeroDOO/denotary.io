@@ -1,24 +1,29 @@
 @import "src/media"
 
 .container
-  flex: 1 0 auto
-  padding: 44px 10px 60px
   display: flex
   flex-direction: column
-  gap: 60px
+  gap: 20px
+  padding: 44px 10px 60px
 
-@media screen and (min-width: $tablet)
-  .container
-    padding-top: 64px
+  .titleBox
+    display: flex
+    gap: 20px
 
-@media screen and (min-width: $midWidth)
-  .container
-    gap: 80px
-    padding-bottom: 80px
+    .title
+      color: var(--primeColor)
+      font-size: 1.5em
+      line-height: 100%
+      text-transform: uppercase
+      opacity: .3
 
-@media screen and (min-width: $bigWidth)
-  .container
-    width: 1400px
-    margin: 0 auto
-    padding: 52px 0 130px
-    gap: 130px
+      &:hover
+        cursor: pointer
+        //opacity: .3
+        transition: 0.3s
+
+    .active
+      color: var(--activeColor)
+      font-weight: 600
+      opacity: 1
+

@@ -1,0 +1,55 @@
+@import '../../../../../../media'
+
+.container
+  display: flex
+  gap: 30px
+  flex-wrap: wrap
+  font-weight: 500
+  line-height: 100%
+  color: var(--primeColor)
+  row-gap: 20px
+  padding: 6px 0 16px
+  border-bottom: 1px solid var(--lightgrey)
+
+  .item
+    display: flex
+    gap: 10px
+    align-items: center
+
+    .title
+      opacity: .3
+
+@media screen and (min-width: $tablet)
+  .container
+    gap: 64px
+    row-gap: 20px
+    padding-bottom: 22px
+
+    .item
+      gap: 20px
+
+    .item:first-child
+      margin-right: 10px
+
+@media screen and (min-width: $midWidth)
+  .container
+    justify-content: space-between
+    gap: 10px
+    padding-bottom: 16px
+
+    .item
+      gap: 10px
+
+      .item:first-child
+        margin-right: 0
+
+@media screen and (min-width: $bigWidth)
+  .container
+    justify-content: unset
+    gap: 60px
+    font-size: 1.125em
+
+    .item
+      gap: 20px
+
+

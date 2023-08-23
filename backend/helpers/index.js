@@ -11,13 +11,11 @@ const asyncRequest = (options) => {
     return new Promise(function (resolve, reject) {
         try {
             request(options, function (error, response, body) {
-                if (error) {
-                    reject(error);
-                }
+                if (error) { reject(error); }
                 try {
                     resolve(JSON.parse(body));
                 } catch (e) {
-                    console.log('[server/helpers asyncRequest] --> CATCH: ', e.message);
+                    console.log('[server/helpers asyncRequest] --> CATCH: ', e.message, error, response, body);
                     reject(error);
                 }
             });
@@ -28,9 +26,7 @@ const asyncRequest = (options) => {
 }
 
 export const api = async (method, type, action, body, version) => {
-    if (!version) {
-        version = 'v1'
-    }
+    if (typeof version !== 'string') { version = 'v1' }
     var options = {
         method: method,
         url: `${process.env.REACT_APP_NODE_API_URI}/${version}/${type}/${action}`,
@@ -41,33 +37,33 @@ export const api = async (method, type, action, body, version) => {
     try {
         return await asyncRequest(options)
     } catch (e) {
-        console.log('[server/helpers api] CATCH: ', e.message);
+        console.log('[server/helpers api] CATCH: ', e.message, options);
         return false
     }
 };
 
-export const getCoffeHold = async () => {
-    let CoffeHold = {
+export const getHold = async () => {
+    let data = {
         total_accounts: 0,
-        total_staked: '0.0000 NCH',
+        total_staked: '0.0000 GFL',
         total_rewards: [],
         total_claimed: []
     }
     var options = {
         method: 'GET',
-        url: 'https://history.globalforce.io/v1/chain/get_table_rows?code=nch.hold&scope=nch.hold&table=stakeconfig&index_position=1&json=true&limit=1',
+        url: process.env.REACT_APP_NODE_API_URI+'/v1/chain/get_table_rows?code=gf.hold&scope=gf.hold&table=stakeconfig&index_position=1&json=true&limit=1',
         timeout: 3000
     };
     try {
         var res = await asyncRequest(options);
-        CoffeHold.total_accounts = res.rows[0].total_accounts;
-        CoffeHold.total_staked = res.rows[0].total_staked;
-        CoffeHold.total_rewards = res.rows[0].total_rewards;
-        CoffeHold.total_claimed = res.rows[0].total_claimed;
+        data.total_accounts = res.rows[0].total_accounts;
+        data.total_staked = res.rows[0].total_staked;
+        data.total_rewards = res.rows[0].total_rewards;
+        data.total_claimed = res.rows[0].total_claimed;
     } catch (e) {
-        console.log('[server/helpers getCoffeHold] CATCH: ', e.message);
+        console.log('[server/helpers getHold] CATCH: ', e.message, res);
     }
-    return CoffeHold;
+    return data;
 };
 
 export const getNetworkStats = async () => {
@@ -78,7 +74,7 @@ export const getNetworkStats = async () => {
     }
     var options = {
         method: 'GET',
-        url: 'https://history.globalforce.io/api/usercount/nch',
+        url: process.env.REACT_APP_NODE_API_URI+'/api/usercount/gf',
         timeout: 3000
     };
     try {
@@ -90,12 +86,12 @@ export const getNetworkStats = async () => {
     //{"CFF":{"supply":"1628245835.7558 CFF","max_supply":"19998848467.7819 CFF","issuer":"eosio"}}
     var options = {
         method: 'GET',
-        url: 'https://history.globalforce.io/v1/chain/get_currency_stats?code=eosio.token&symbol=NCH',
+        url: process.env.REACT_APP_NODE_API_URI+'/v1/chain/get_currency_stats?code=eosio.token&symbol=GFL',
         timeout: 3000
     };
     try {
         var res = await asyncRequest(options);
-        NetworkStat.supply = parseFloat(res['NCH'].supply.split(' ')[0]).toFixed(4);
+        NetworkStat.supply = parseFloat(res['GFL'].supply.split(' ')[0]).toFixed(4);
     } catch (e) {
         console.log('[server/helpers getNetworkStats supply] CATCH: ', e.message);
     }
@@ -116,16 +112,16 @@ export const LoadMarketPricePancake = async () => {
     }
 };
 
-export const LoadMarketPriceCoffe = async () => {
+export const LoadMarketPriceMain = async () => {
     var options = {
         method: 'GET',
-        url: process.env.REACT_APP_MARKET_CHART_COFFE,
+        url: process.env.REACT_APP_MARKET_CHART_MAIN,
         timeout: 3000
     };
     try {
         return await asyncRequest(options);
     } catch (e) {
-        console.log('[server/helpers LoadMarketPriceCoffe] CATCH: ', e.message);
+        console.log('[server/helpers LoadMarketPriceMain] CATCH: ', e.message, options);
         return 0;
     }
 };
