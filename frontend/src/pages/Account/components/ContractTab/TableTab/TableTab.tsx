@@ -25,9 +25,9 @@ export const TableTab = ({ contract }: ITableTab) => {
   const [upperBound, setUpperBound] = useState('')
   const [limit, setLimit] = useState('100')
 
-  useEffect(() => {
+  const getTableRows = async () => {
     if (id) {
-      getTable(
+      await getTable(
         id,
         contract ? contract?.tables[activeIndex].name : '',
         scope,
@@ -39,6 +39,10 @@ export const TableTab = ({ contract }: ITableTab) => {
           setTable(response)
         })
     }
+  }
+
+  useEffect(() => {
+    getTableRows()
   }, [activeIndex])
 
   const makeColumns = () => {
@@ -97,6 +101,10 @@ export const TableTab = ({ contract }: ITableTab) => {
 
         <form
           className={styles.form}
+          onSubmit={(event) => {
+            getTableRows()
+            event.preventDefault()
+          }}
         >
           <div className={styles.input}>
             <p className={styles.inputTitle}>Scope</p>
