@@ -72,9 +72,6 @@ export const getContract = async (account_name) => {
 
 export const getAccountByPubkey = async (public_key, limit, skip) => {
     try {
-        /*
-        /v2/state/get_key_accounts?limit=10&skip=0&public_key=EOS6N6eePjkaKFaAAAAAAAAAAAAAAA&details=false
-        */
         return await api(`GET`, `state`, `get_key_accounts?limit=${limit}&skip=${skip}&public_key=${public_key}&details=false`, `{}`, `v2`);
     } catch (e) {
         console.log('[action.js getAccountByPubkey] CATCH: ', e.message);
@@ -180,7 +177,7 @@ export const getAccount = async (id) => {
         let accountInfo = {};
         const account = await api(`POST`, `chain`, `get_account`, `{"account_name":"${id}"}`);
         accountInfo.account = account.account_name ? normalizeAccount(account) : null;
-        const balanceInfo = await api(`POST`, `chain`, `get_currency_balance`, `{"code":"${process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT}", "symbol":"NCH", "account":"${id}"}`);
+        const balanceInfo = await api(`POST`, `chain`, `get_currency_balance`, `{"code":"${process.env.REACT_APP_SYSTEM_TOKEN_NAME}", "symbol":"${process.env.REACT_APP_SYSTEM_TOKEN_NAME}", "account":"${id}"}`);
         accountInfo.balance = calcBalance(accountInfo.account, balanceInfo);
         accountInfo.balance.total_usd_value = parseFloat(parseFloat(accountInfo.balance.total_balance) * parseFloat(market.price)).toFixed(4);
         for (var i = 0; i < chainInfo.producers.length; i++) {
@@ -232,7 +229,7 @@ export const getToken = async (name, symbol) => {
         tokenInfo.token_symbol = symbol;
         const account = await api(`POST`, `chain`, `get_account`, `{"account_name":"${name}"}`);
         tokenInfo.account = account.account_name ? normalizeAccount(account) : false;
-        const balanceInfo = await api(`POST`, `chain`, `get_currency_balance`, `{"code":"${process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT}", "symbol":"GFL", "account":"${name}"}`);
+        const balanceInfo = await api(`POST`, `chain`, `get_currency_balance`, `{"code":"${process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT}", "symbol":"${process.env.REACT_APP_SYSTEM_TOKEN_NAME}", "account":"${name}"}`);
         tokenInfo.balance = calcBalance(tokenInfo.account, balanceInfo);
         tokenInfo.balance.total_usd_value = parseFloat(parseFloat(tokenInfo.balance.total_balance) * parseFloat(market.price)).toFixed(4);
         let topHolders = [];
@@ -248,7 +245,7 @@ export const getToken = async (name, symbol) => {
         tokenInfo.stat = stat.rows ? stat.rows[0] : {};
         let prices = await api(`GET`, `chain`, `get_table_rows?code=gf.price&scope=gf.price&table=prices&index_position=1&json=true&limit=1&lower_bound=${tokenInfo.account.account_name}&upper_bound=${tokenInfo.account.account_name}`, `{}`, `v1`);
         tokenInfo.prices = prices.rows ? prices.rows[0] : {};
-        let rates = await api(`GET`, `chain`, `get_table_rows?code=nch.price&scope=nch.price&table=rates&index_position=1&json=true&limit=1&lower_bound=${tokenInfo.account.account_name}&upper_bound=${tokenInfo.account.account_name}`, `{}`, `v1`);
+        let rates = await api(`GET`, `chain`, `get_table_rows?code=gf.price&scope=gf.price&table=rates&index_position=1&json=true&limit=1&lower_bound=${tokenInfo.account.account_name}&upper_bound=${tokenInfo.account.account_name}`, `{}`, `v1`);
         tokenInfo.rates = rates.rows ? rates.rows[0].rate : [];
         return tokenInfo;
     } catch (e) {
