@@ -39,6 +39,19 @@ export const TableTab = ({ contract }: ITableTab) => {
         lowerBound
       )
         .then((response) => {
+		  if(response?.rows?.length > 0){
+			response.rows = response.rows.map((row, index) => {
+			  for (const [key, value] of Object.entries(row)) {
+				try{
+				  if(typeof value === 'array' || typeof value === 'object'){
+					console.log(key, value);
+					row[key] = JSON.stringify(value);
+				  }
+				}catch(e){}
+			  }
+			  return row;
+			});
+		  }
           setTable(response)
         })
     }
