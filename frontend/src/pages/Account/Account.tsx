@@ -24,11 +24,9 @@ export const AccountPage = makeApp(() => {
       getAccount(id)
         .then((response) => {
           setAccount(response)
-        })
-
-      getContract(id)
-        .then((response) => {
-          setContract(response)
+		  if(response.contract?.actions){
+		    setContract(response.contract)
+		  }
         })
     }
   }, [])
@@ -52,17 +50,16 @@ export const AccountPage = makeApp(() => {
         >
           Account
         </span>
-        <span
-          className={clsx(styles.title, [styles.active, !accountTab])}
-          onClick={() => setAccountTab(false)}
-        >
-          Contract
-        </span>
+		{contract?.actions && 	
+          <span
+            className={clsx(styles.title, [styles.active, !accountTab])}
+            onClick={() => setAccountTab(false)}
+          >
+            Contract
+          </span>
+		}
       </div>
-
-      {accountTab
-        ? <AccountTab account={account}/>
-        :
+      {accountTab ? <AccountTab account={account}/> :
         <ContractTab
           name={account.account.account_name}
           contract={contract}
