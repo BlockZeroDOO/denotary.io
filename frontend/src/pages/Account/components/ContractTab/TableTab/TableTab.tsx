@@ -67,10 +67,21 @@ export const TableTab = ({ contract, name }: ITableTab) => {
 
   const makeRows = () => {
     if (table?.rows) {
-      return table?.rows.map((row, index) => ({
-        ...row,
-        key: index
-      }))
+      return table?.rows.map((row, index) => {
+        for (const [key, value] of Object.entries(row)) {
+          try {
+            if (typeof value === 'object') {
+              row[key] = JSON.stringify(value);
+            }
+          } catch (e) {
+          }
+        }
+
+        return ({
+          ...row,
+          key: index,
+        })
+      })
     }
   }
 
