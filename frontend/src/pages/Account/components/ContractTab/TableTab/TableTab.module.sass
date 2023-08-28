@@ -68,8 +68,62 @@
         -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
         height: 42px
         width: 216px
+        margin-top: 12px
+        font-size: 1em
 
         &:hover
           opacity: .7
           transition: .3s
+
+@media screen and (min-width: $tablet)
+  .container
+    .item
+      .tags
+        .tag
+          padding: 14px 0
+          width: 120px
+          display: flex
+          justify-content: center
+
+      .form
+        gap: 8px
+        row-gap: 14px
+        justify-content: unset
+
+        .input
+          width: 49%
+
+        .button
+          margin-top: 6px
+
+@media screen and (min-width: $midWidth)
+  .container
+    gap: 60px
+
+    .item
+      .title
+        font-size: 1.5em
+
+      .tags
+        .tag
+          width: 140px
+
+      .form
+        .input
+          width: 24%
+
+@media screen and (min-width: $bigWidth)
+  .container
+    .item
+      .tags
+        .tag
+          font-size: 1em
+
+      .form
+        .input
+          width: 19%
+
+        .button
+          margin: 0 0 0 30px
+
 

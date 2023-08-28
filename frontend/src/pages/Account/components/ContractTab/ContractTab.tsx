@@ -1,8 +1,10 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { TableTab } from "./TableTab";
+import { ActionsTab } from "./ActionsTab";
+import { ABITab } from "./ABITab";
 
-import { Button, Card, Input } from "../../../../components";
+import { Button, Card, Input, Popup } from "../../../../components";
 import { ReactComponent as SearchIcon } from "../../../../assets/icons/searchIcon.svg";
 import { getContract, IContract } from "../../../../api/getContract";
 import { clsx } from "../../../../library";
@@ -11,20 +13,29 @@ import styles from "./ContractTab.module.sass";
 
 interface IContractTab {
   name: string
-  contract: IContract | undefined
 }
 
-export const ContractTab = ({ name, contract }: IContractTab) => {
+export const ContractTab = ({ name }: IContractTab) => {
   const [inputValue, setInputValue] = useState(name)
-  const [tab, setTab] = useState('table')
-  const [contractData, setContractData] = useState(contract)
+  const [tab, setTab] = useState<'table' | 'actions' | 'ABI'>('table')
+  const [contract, setContract] = useState<IContract>()
+
+  const getContractData = async (name: string) => {
+    await getContract(name)
+      .then((response) => {
+        setContract(response)
+      })
+  }
+
+  useEffect(() => {
+    getContractData(name)
+  }, [])
 
   const searchContract = async () => {
     if (inputValue === '') {
-      console.log('contract not found')
+      return
     } else {
-      const result = await getContract(inputValue)
-      setContractData(result)
+      getContractData(inputValue)
     }
   }
 
@@ -86,7 +97,11 @@ export const ContractTab = ({ name, contract }: IContractTab) => {
         </div>
       </div>
 
-      {tab === 'table' && <TableTab contract={contractData}/>}
+      {tab === 'table' && <TableTab contract={contract} name={inputValue}/>}
+      {tab === 'actions' && <ActionsTab contract={contract}/>}
+      {tab === 'ABI' && <ABITab contract={contract}/>}
+
+      {!contract?.tables && <Popup>Contract {inputValue} cannot be retrieved</Popup>}
     </Card>
   )
 }

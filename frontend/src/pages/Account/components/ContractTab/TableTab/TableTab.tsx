@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import { Table } from "antd";
 
 import { clsx } from "../../../../../library";
-import { Button, Input, Popup } from "../../../../../components";
+import { Button, Input } from "../../../../../components";
 import { getTable } from "../../../../../api";
 import { IContract } from "../../../../../api/getContract";
 import { ITable } from "../../../../../api/getTable";
@@ -12,13 +12,13 @@ import styles from "./TableTab.module.sass";
 
 interface ITableTab {
   contract: IContract | undefined
+  name: string
 }
 
-export const TableTab = ({ contract }: ITableTab) => {
+export const TableTab = ({ contract, name }: ITableTab) => {
   const { id } = useParams()
 
   const [table, setTable] = useState<ITable>()
-  // const [contractData, setContractData] = useState<IContract>(contract)
   const [activeIndex, setActiveIndex] = useState(0)
 
   const [scope, setScope] = useState(id ? id : '')
@@ -26,15 +26,13 @@ export const TableTab = ({ contract }: ITableTab) => {
   const [upperBound, setUpperBound] = useState('')
   const [limit, setLimit] = useState('100')
 
-  console.log('contract ', contract)
-
   const getTableRows = async () => {
     if (id && contract?.tables) {
       await getTable(
-        id,
+        name,
         contract ? contract?.tables[activeIndex].name : '',
         scope,
-        limit,
+        limit === '' ? '100' : limit,
         upperBound,
         lowerBound
       )
@@ -46,7 +44,7 @@ export const TableTab = ({ contract }: ITableTab) => {
 
   useEffect(() => {
     getTableRows()
-  }, [activeIndex])
+  }, [activeIndex, contract])
 
   const makeColumns = () => {
     const tableType = contract?.tables[activeIndex].type
@@ -68,15 +66,13 @@ export const TableTab = ({ contract }: ITableTab) => {
   }
 
   const makeRows = () => {
-    if (table) {
+    if (table?.rows) {
       return table?.rows.map((row, index) => ({
         ...row,
         key: index
       }))
     }
   }
-
-  console.log('table ', table)
 
   return (
     <div className={styles.container}>
@@ -105,11 +101,12 @@ export const TableTab = ({ contract }: ITableTab) => {
 
       <div className={styles.item}>
         <p className={styles.title}>Enter Parameters</p>
-
         <form
           className={styles.form}
           onSubmit={(event) => {
-            getTableRows()
+            if (scope !== '') {
+              getTableRows()
+            }
             event.preventDefault()
           }}
         >
@@ -160,13 +157,13 @@ export const TableTab = ({ contract }: ITableTab) => {
         </form>
       </div>
 
-
       <div className={styles.item}>
         <p className={styles.title}>Table Result</p>
-
-        {table
-          ? <Table dataSource={makeRows()} columns={makeColumns()}/>
-          : <Popup>consfoihsdi</Popup>
+        {contract?.tables
+          &&
+            <div style={{ overflowX: 'auto' }}>
+                <Table dataSource={makeRows()} columns={makeColumns()}/>
+            </div>
         }
       </div>
     </div>

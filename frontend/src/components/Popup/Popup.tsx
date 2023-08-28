@@ -1,9 +1,9 @@
-import React, { ReactNode } from "react";
+import React from "react";
 
 import styles from "./Popup.module.sass";
 
 interface IPopup {
-  children: string
+  children: any
 }
 
 export const Popup = ({ children }: IPopup) => {
