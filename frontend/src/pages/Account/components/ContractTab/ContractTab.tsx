@@ -12,18 +12,19 @@ import { clsx } from "../../../../library";
 import styles from "./ContractTab.module.sass";
 
 interface IContractTab {
+  contract: IContract
   name: string
 }
 
-export const ContractTab = ({ name }: IContractTab) => {
+export const ContractTab = ({ name, contract }: IContractTab) => {
   const [inputValue, setInputValue] = useState(name)
   const [tab, setTab] = useState<'table' | 'actions' | 'ABI'>('table')
-  const [contract, setContract] = useState<IContract>()
+  const [contractData, setContractData] = useState<IContract>(contract)
 
   const getContractData = async (name: string) => {
     await getContract(name)
       .then((response) => {
-        setContract(response)
+        setContractData(response)
       })
   }
 
@@ -97,11 +98,11 @@ export const ContractTab = ({ name }: IContractTab) => {
         </div>
       </div>
 
-      {tab === 'table' && <TableTab contract={contract} name={inputValue}/>}
-      {tab === 'actions' && <ActionsTab contract={contract}/>}
-      {tab === 'ABI' && <ABITab contract={contract}/>}
+      {tab === 'table' && <TableTab contract={contractData} name={inputValue}/>}
+      {tab === 'actions' && <ActionsTab contract={contractData}/>}
+      {tab === 'ABI' && <ABITab contract={contractData}/>}
 
-      {!contract?.tables && <Popup>Contract {inputValue} cannot be retrieved</Popup>}
+      {!contractData.tables && <Popup>Contract {inputValue} cannot be retrieved</Popup>}
     </Card>
   )
 }

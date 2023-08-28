@@ -7,7 +7,7 @@ import { Button, Input } from "../../../../../components";
 import styles from "./ActionsTab.module.sass";
 
 interface IActionsTab {
-  contract: IContract | undefined
+  contract: IContract
 }
 
 export const ActionsTab = ({ contract }: IActionsTab) => {
@@ -15,8 +15,8 @@ export const ActionsTab = ({ contract }: IActionsTab) => {
   const [inputValue, setInputValue] = useState('')
 
   const makeForm = () => {
-    const actionType = contract?.actions[activeIndex].type
-    const struct = contract?.structs.find((struct) => struct.name === actionType)
+    const actionType = contract.actions[activeIndex].type
+    const struct = contract.structs.find((struct) => struct.name === actionType)
 
     if (!struct) {
       return []
@@ -32,7 +32,7 @@ export const ActionsTab = ({ contract }: IActionsTab) => {
 
         <div className={styles.tags}>
 
-          {contract?.actions
+          {contract.actions
             ?
             contract.actions.map((action, index) =>
               <div
@@ -49,7 +49,7 @@ export const ActionsTab = ({ contract }: IActionsTab) => {
         </div>
       </div>
 
-      {contract?.actions
+      {contract.actions
         &&
           <div className={styles.item}>
               <p className={styles.title}>Enter Data</p>

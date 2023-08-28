@@ -11,7 +11,7 @@ import { ITable } from "../../../../../api/getTable";
 import styles from "./TableTab.module.sass";
 
 interface ITableTab {
-  contract: IContract | undefined
+  contract: IContract
   name: string
 }
 
@@ -27,7 +27,7 @@ export const TableTab = ({ contract, name }: ITableTab) => {
   const [limit, setLimit] = useState('100')
 
   const getTableRows = async () => {
-    if (id && contract?.tables) {
+    if (id && contract.tables) {
       await getTable(
         name,
         contract ? contract?.tables[activeIndex].name : '',
@@ -47,8 +47,8 @@ export const TableTab = ({ contract, name }: ITableTab) => {
   }, [activeIndex, contract])
 
   const makeColumns = () => {
-    const tableType = contract?.tables[activeIndex].type
-    const struct = contract?.structs.find((struct) => struct.name === tableType)
+    const tableType = contract.tables[activeIndex].type
+    const struct = contract.structs.find((struct) => struct.name === tableType)
     const columns: any[] = []
 
     if (!struct) {
@@ -81,7 +81,7 @@ export const TableTab = ({ contract, name }: ITableTab) => {
 
         <div className={styles.tags}>
 
-          {contract?.tables
+          {contract.tables
             ?
             contract.tables.map((table, index) =>
               <div
@@ -159,7 +159,7 @@ export const TableTab = ({ contract, name }: ITableTab) => {
 
       <div className={styles.item}>
         <p className={styles.title}>Table Result</p>
-        {contract?.tables
+        {contract.tables
           &&
             <div style={{ overflowX: 'auto' }}>
                 <Table dataSource={makeRows()} columns={makeColumns()}/>

@@ -45,17 +45,20 @@ export const AccountPage = makeApp(() => {
         >
           Account
         </span>
-        <span
-          className={clsx(styles.title, [styles.active, !accountTab])}
-          onClick={() => setAccountTab(false)}
-        >
-          Contract
-        </span>
+        {account.contract.tables
+          &&
+            <span
+                className={clsx(styles.title, [styles.active, !accountTab])}
+                onClick={() => setAccountTab(false)}
+            >
+              Contract
+            </span>
+        }
       </div>
 
       {accountTab
         ? <AccountTab account={account}/>
-        : <ContractTab name={account.account.account_name}/>
+        : <ContractTab contract={account.contract} name={account.account.account_name}/>
       }
     </div>
   )
