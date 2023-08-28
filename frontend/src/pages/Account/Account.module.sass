@@ -5,6 +5,7 @@
   flex-direction: column
   gap: 20px
   padding: 44px 10px 60px
+  flex: 1 0 auto
 
   .titleBox
     display: flex
@@ -26,4 +27,19 @@
       color: var(--activeColor)
       font-weight: 600
       opacity: 1
+
+@media screen and (min-width: $midWidth)
+  .container
+    .titleBox
+      .title
+        font-size: 1.875em
+
+@media screen and (min-width: $bigWidth)
+  .container
+    width: 1400px
+    margin: 0 auto
+
+    .titleBox
+      .title
+        font-size: 2.5em
 

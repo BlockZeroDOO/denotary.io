@@ -1,0 +1,125 @@
+@import "src/media"
+
+.container
+  display: flex
+  flex-direction: column
+  gap: 40px
+
+  .item
+    display: flex
+    flex-direction: column
+    gap: 20px
+
+    .title
+      color: var(--primeColor)
+      font-size: 1.25em
+      font-weight: 600
+      line-height: 100%
+
+    .tags
+      display: flex
+      flex-wrap: wrap
+      gap: 6px
+
+      .tag
+        border-radius: 43px
+        border: 1px solid var(--primeColor)
+        color: var(--primeColor)
+        font-size: 0.875em
+        line-height: 100%
+        font-weight: 600
+        padding: 10px 14px
+        opacity: .6
+
+        &:hover
+          cursor: pointer
+          opacity: .3
+          transition: .3s
+
+        &.activeTag
+          background: var(--primeColor)
+          color: var(--secondColor)
+          opacity: 1
+
+    .form
+      display: flex
+      flex-direction: column
+      gap: 18px
+
+      .inputBox
+        display: flex
+        flex-wrap: wrap
+        gap: 12px
+        padding-bottom: 6px
+        border-bottom: 1px solid var(--primeColor)
+        width: 100%
+
+        .inputTitle
+          color: var(--primeColor)
+          font-size: 0.875em
+          font-weight: 500
+          line-height: 110%
+          width: 100%
+
+        .input
+          display: flex
+          width: 100%
+          justify-content: space-between
+
+          .typeBox
+            background: var(--primeColor)
+            border-radius: 5px
+            padding: 2px 12px 4px
+            opacity: .6
+            color: var(--secondColor)
+            font-weight: 500
+            line-height: 100%
+
+      .button
+        border: none
+        background: var(--activeColor)
+        color: var(--secondColor)
+        -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
+        height: 42px
+        margin-top: 12px
+        font-size: 1em
+
+        &:hover
+          opacity: .7
+          transition: .3s
+
+@media screen and (min-width: $tablet)
+  .container
+    .item
+      .tags
+        .tag
+          padding: 14px 0
+          width: 120px
+          display: flex
+          justify-content: center
+
+      .form
+        width: 384px
+
+        .button
+          margin-top: 20px
+          width: 216px
+
+@media screen and (min-width: $midWidth)
+  .container
+    gap: 60px
+
+    .item
+      .title
+        font-size: 1.5em
+
+      .tags
+        .tag
+          width: 140px
+
+@media screen and (min-width: $bigWidth)
+  .container
+    .item
+      .tags
+        .tag
+          font-size: 1em
