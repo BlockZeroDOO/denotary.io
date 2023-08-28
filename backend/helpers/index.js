@@ -45,7 +45,7 @@ export const api = async (method, type, action, body, version) => {
 export const getHold = async () => {
     let data = {
         total_accounts: 0,
-        total_staked: '0.0000 GFL',
+        total_staked: '0.0000 '+process.env.REACT_APP_SYSTEM_TOKEN_NAME,
         total_rewards: [],
         total_claimed: []
     }
@@ -61,7 +61,7 @@ export const getHold = async () => {
         data.total_rewards = res.rows[0].total_rewards;
         data.total_claimed = res.rows[0].total_claimed;
     } catch (e) {
-        console.log('[server/helpers getHold] CATCH: ', e.message, res);
+        console.log('[server/helpers getHold] CATCH: ', e.message, options, res);
     }
     return data;
 };
@@ -81,19 +81,18 @@ export const getNetworkStats = async () => {
         var res = await asyncRequest(options);
         NetworkStat.user_count = res;
     } catch (e) {
-        console.log('[server/helpers getNetworkStats user_count] CATCH: ', e.message);
+        console.log('[server/helpers getNetworkStats user_count] CATCH: ', e.message, options);
     }
-    //{"CFF":{"supply":"1628245835.7558 CFF","max_supply":"19998848467.7819 CFF","issuer":"eosio"}}
     var options = {
         method: 'GET',
-        url: process.env.REACT_APP_NODE_API_URI+'/v1/chain/get_currency_stats?code=eosio.token&symbol=GFL',
+        url: process.env.REACT_APP_NODE_API_URI+'/v1/chain/get_currency_stats?code=eosio.token&symbol='+process.env.REACT_APP_SYSTEM_TOKEN_NAME,
         timeout: 3000
     };
     try {
         var res = await asyncRequest(options);
-        NetworkStat.supply = parseFloat(res['GFL'].supply.split(' ')[0]).toFixed(4);
+        NetworkStat.supply = parseFloat(res[process.env.REACT_APP_SYSTEM_TOKEN_NAME].supply.split(' ')[0]).toFixed(4);
     } catch (e) {
-        console.log('[server/helpers getNetworkStats supply] CATCH: ', e.message);
+        console.log('[server/helpers getNetworkStats supply] CATCH: ', e.message, options);
     }
     return NetworkStat;
 };
@@ -107,7 +106,7 @@ export const LoadMarketPricePancake = async () => {
     try {
         return await asyncRequest(options);
     } catch (e) {
-        console.log('[server/helpers LoadMarketPricePancake] CATCH: ', e.message);
+        console.log('[server/helpers LoadMarketPricePancake] CATCH: ', e.message, options);
         return 0;
     }
 };
@@ -135,7 +134,7 @@ export const producerInfo = async (url) => {
     try {
         return await asyncRequest(options);
     } catch (e) {
-        console.log('[server/helpers producerInfo] CATCH: ', e.message);
+        console.log('[server/helpers producerInfo] CATCH: ', e.message, options);
         return false
     }
 };
