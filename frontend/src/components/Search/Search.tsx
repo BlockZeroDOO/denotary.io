@@ -29,6 +29,7 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
       searchAccounts()
     } else if (inputValue.length <= 12) {
       navigate(`/account/${inputValue.toLowerCase()}/`)
+      navigate(0)
     } else {
       navigate(`/transaction/${inputValue}`)
     }
