@@ -24,16 +24,12 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
 
       return
     } else if (onlyNumbers.test(inputValue)) {
-
       navigate(`/block/${inputValue}`)
     } else if (inputValue.slice(0, 3) === 'EOS') {
-
       searchAccounts()
     } else if (inputValue.length <= 12) {
-
-      navigate(`/account/${inputValue}/`)
+      navigate(`/account/${inputValue.toLowerCase()}/`)
     } else {
-
       navigate(`/transaction/${inputValue}`)
     }
   }
@@ -41,10 +37,8 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
   const searchAccounts = async () => {
     await getAccountList(inputValue, 100, 0)
       .then((list) => {
-
         setAccountList(list)
         setShowResults(true)
-
       })
       .catch(() => {
         location.pathname === '/404' ? navigate(0) : navigate('/404')
