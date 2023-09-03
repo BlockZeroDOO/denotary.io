@@ -25,6 +25,17 @@ export const ActionsTab = ({ contract }: IActionsTab) => {
     return struct.fields
   }
 
+  const makeSubForm = (type: string) => {
+    const subActionType = type.slice(0, -2)
+    const struct = contract.structs.find((struct) => struct.name === subActionType)
+
+    if (!struct) {
+      return []
+    }
+
+    return struct.fields
+  }
+
   return (
     <div className={styles.container}>
       <div className={styles.item}>
@@ -58,19 +69,56 @@ export const ActionsTab = ({ contract }: IActionsTab) => {
                   className={styles.form}
                   onSubmit={(event) => event.preventDefault()}
               >
-                {makeForm().map((field, index) =>
-                  <div className={styles.inputBox} key={index}>
-                    <p className={styles.inputTitle}>{field.name}</p>
+                {makeForm().map((field, index) => {
+                    if (field.type.slice(-2) === '[]') {
+                      return (
+                        <div className={styles.subForm} key={index}>
+                          <div
+                            style={{
+                              display: 'flex',
+                              justifyContent: 'space-between'
+                            }}
+                          >
+                            {field.name}
+                            <span style={{ opacity: '.4' }}>{field.type.slice(0, -2)}</span>
+                          </div>
 
-                    <div className={styles.input}>
-                      <Input
-                        placeholder={field.type}
-                        value={inputValue}
-                        onChange={() => setInputValue('')}
-                      />
-                      <div className={styles.typeBox}>{field.type}</div>
-                    </div>
-                  </div>
+                          <div className={styles.subFormInputBox}>
+                            {makeSubForm(field.type).map((subField, index) =>
+
+                              <div className={styles.inputBox} key={index}>
+                                <p className={styles.inputTitle}>{subField.name}</p>
+                                <div className={styles.input}>
+                                  <Input
+                                    placeholder={subField.name}
+                                    value={inputValue}
+                                    onChange={() => setInputValue('')}
+                                    style={{ background: 'var(--lightThemeColor)' }}
+                                  />
+                                  <div className={styles.typeBox}>asset</div>
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )
+
+                    } else {
+                      return (
+                        <div className={styles.inputBox} key={index}>
+                          <p className={styles.inputTitle}>{field.name}</p>
+                          <div className={styles.input}>
+                            <Input
+                              placeholder={field.type}
+                              value={inputValue}
+                              onChange={() => setInputValue('')}
+                            />
+                            <div className={styles.typeBox}>{field.type}</div>
+                          </div>
+                        </div>
+                      )
+                    }
+                  }
                 )}
 
                   <Button

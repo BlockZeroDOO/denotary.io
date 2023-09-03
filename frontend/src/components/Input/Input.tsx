@@ -5,14 +5,16 @@ import styles from "./Input.module.sass";
 interface IInput {
   value: string
   placeholder?: string
-  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void,
+  style?: {}
 }
 
 export const Input = (
   {
     value,
     placeholder,
-    onChange
+    onChange,
+    style = {}
   }: IInput) => {
 
   return (
@@ -22,6 +24,7 @@ export const Input = (
       placeholder={placeholder}
       onChange={onChange}
       className={styles.container}
+      style={{ ...style }}
     />
   )
 }
