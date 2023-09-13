@@ -5,6 +5,9 @@ import { IContract } from "../../../../../api/getContract";
 import { Button, Input } from "../../../../../components";
 
 import styles from "./ActionsTab.module.sass";
+import { RenderForm } from "./renderForm";
+import { formatStupidData } from "./formatType";
+import { RecursiveComponent } from "./RenderFormRecursive";
 
 interface IActionsTab {
   contract: IContract
@@ -58,6 +61,10 @@ const structData = [
         name: 'biId',
         type: 'id[]'
       },
+      {
+        name: 'biName',
+        type: 'string'
+      },
     ]
   },
   {
@@ -82,130 +89,122 @@ const structData = [
 
 export const ActionsTab = ({ contract }: IActionsTab) => {
   const [activeIndex, setActiveIndex] = useState(0)
-  const [inputValue, setInputValue] = useState('')
 
-  const makeForm = (type: string) => {
-    // const actionType = contract.actions[activeIndex].type
-    // const struct = contract.structs.find((struct) => struct.name === actionType)
+  // const result = formatStupidData(actionData.name, structData);
+  // console.log(JSON.stringify(result, null, 2));
 
-    const actionType = type
-    const struct = structData.find((struct) => struct.name === actionType)
+  // const result = formatStupidData(actionData.name, structData);
+  // console.log(JSON.stringify(result, null, 2));
 
-    if (!struct) {
-      return []
-    }
 
-    return (
-      <form
-        className={styles.form}
-        onSubmit={(event) => event.preventDefault()}
-      >
-        {struct.fields.map((field, index) => {
-            // const subItem = contract.structs.find((struct) => {
-            const subItem = structData.find((struct) => {
-              return field.type.slice(0, -2) === struct.name
-            })
+  // <div className={styles.inputBox} key={index}>
+  //   <p className={styles.inputTitle}>{field.name}</p>
+  //   <div className={styles.input}>
+  //     <Input
+  //       placeholder={field.type}
+  //       value={inputValue}
+  //       onChange={(e) => setInputValue(e.target.value)}
+  //     />
+  //     <div className={styles.typeBox}>{field.type}</div>
+  //   </div>
+  // </div>
 
-            if (subItem) {
-              return (
-                makeSubForm(field)
-              )
-            } else {
-              return (
-                <div className={styles.inputBox} key={index}>
-                  <p className={styles.inputTitle}>{field.name}</p>
-                  <div className={styles.input}>
-                    <Input
-                      placeholder={field.type}
-                      value={inputValue}
-                      onChange={() => setInputValue('')}
-                    />
-                    <div className={styles.typeBox}>{field.type}</div>
-                  </div>
-                </div>
-              )
-            }
-          }
-        )}
+  // <Button
+  //   type="submit"
+  //   className={styles.buttonSubmit}
+  // >
+  //   Submit Transaction
+  // </Button>
 
-        <Button
-          type="submit"
-          className={styles.button}
-        >
-          Submit Transaction
-        </Button>
-      </form>
-    )
-  }
 
-  const makeSubForm = (fieldIncome: { name: string, type: string }) => {
-    const subActionType = fieldIncome.type.slice(0, -2)
-    // const struct = contract.structs.find((struct) => struct.name === subActionType)
-    const struct = structData.find((struct) => struct.name === subActionType)
+  // <div className={styles.subForm}>
+  //   <div
+  //     style={{
+  //       display: 'flex',
+  //       justifyContent: 'space-between'
+  //     }}
+  //   >
+  //     {fieldIncome.name}
+  //     <span style={{ opacity: '.4' }}>{fieldIncome.type}</span>
+  //   </div>
+  //
+  //   {struct.fields.map((field, index) => {
+  //     const nested = structData.find((struct) => field.type.slice(0, -2) === struct.name)
+  //
+  //     if (nested) {
+  //       return (
+  //         <div>
+  //           {makeSubForm(field)}
+  //         </div>
+  //       )
+  //     } else {
+  //       return (
+  //         <div>
+  //           {makeArrEl(struct)}
+  //
+  //           <Button
+  //             className={styles.buttonAdd}
+  //             onClick={() => {
+  //               // arrEls.push(makeArrEl(struct))
+  //             }}
+  //           >
+  //         <span className={styles.plusIcon}>
+  //           <span
+  //             className={styles.bar}
+  //             style={{
+  //               position: 'absolute',
+  //               transform: 'rotate(90deg)',
+  //               background: 'var(--activeColor)',
+  //               height: '8px'
+  //             }}
+  //           />
+  //           <span
+  //             className={styles.bar}
+  //             style={{
+  //               transform: 'rotate(-180deg)',
+  //               background: 'var(--activeColor)',
+  //               height: '8px'
+  //             }}
+  //           />
+  //         </span>
+  //             Add Objects
+  //           </Button>
+  //         </div>
+  //       )
+  //     }
+  //   })}
+  //
+  // </div>
 
-    if (!struct) {
-      return []
-    }
-
-    const hasNestedFields = struct.fields.find((field) => {
-      return structData.find((struct) => field.type.slice(0, -2) === struct.name)
-    })
-
-    console.log('nestedField ', hasNestedFields)
-
-    return (
-      <div className={styles.subForm}>
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between'
-          }}
-        >
-          {fieldIncome.name}
-          <span style={{ opacity: '.4' }}>{fieldIncome.type}</span>
-        </div>
-
-        {hasNestedFields
-          ?
-          <div>{makeSubForm(hasNestedFields)}</div>
-          :
-          <div>{makeArrEl(struct)}</div>
-        }
-
-      </div>
-    )
-  }
-
-  const makeArrEl = (struct: any) => {
-    return (
-      <div
-        style={{
-          display: 'flex',
-          gap: '4px'
-        }}
-      >
-        <div className={styles.subFormInputBox}>
-
-          {struct.fields.map((field: any) =>
-            <div className={styles.inputBox}>
-              <p className={styles.inputTitle}>{field.name}</p>
-              <div className={styles.input}>
-                <Input
-                  placeholder={field.name}
-                  value={inputValue}
-                  onChange={() => setInputValue('')}
-                  style={{ background: 'var(--lightThemeColor)' }}
-                />
-                <div className={styles.typeBox}>asset</div>
-              </div>
-            </div>
-          )}
-
-        </div>
-        <span className={styles.closeButton}/>
-      </div>
-    )
-  }
+  // <div
+  //   style={{
+  //     display: 'flex',
+  //     gap: '4px'
+  //   }}
+  // >
+  //   <div className={styles.subFormInputBox}>
+  //
+  //     {struct.fields.map((field: any, index: number) =>
+  //       <div className={styles.inputBox} key={index}>
+  //         <p className={styles.inputTitle}>{field.name}</p>
+  //         <div className={styles.input}>
+  //           <Input
+  //             placeholder={field.name}
+  //             value={inputValue}
+  //             onChange={() => setInputValue('')}
+  //             style={{ background: 'var(--lightThemeColor)' }}
+  //           />
+  //           <div className={styles.typeBox}>asset</div>
+  //         </div>
+  //       </div>
+  //     )}
+  //
+  //   </div>
+  //   <Button className={styles.closeButton}>
+  //     <span className={styles.bar} style={{ position: 'absolute', transform: 'rotate(45deg)' }}/>
+  //     <span className={styles.bar} style={{ transform: 'rotate(-45deg)' }}/>
+  //   </Button>
+  // </div>
 
   return (
     <div className={styles.container}>
@@ -220,7 +219,10 @@ export const ActionsTab = ({ contract }: IActionsTab) => {
               <div
                 className={clsx(styles.tag, [styles.activeTag, index === activeIndex])}
                 key={index}
-                onClick={() => setActiveIndex(index)}
+                onClick={(e) => {
+                  setActiveIndex(index)
+
+                }}
               >
                 {action.name}
               </div>
@@ -235,9 +237,10 @@ export const ActionsTab = ({ contract }: IActionsTab) => {
         &&
           <div className={styles.item}>
               <p className={styles.title}>Enter Data</p>
-
-            {makeForm(actionData.type)}
-
+            {/*<RenderForm actionName={contract.actions[activeIndex].name} contract={contract}/>*/}
+              <div className={styles.form}>
+                  <RecursiveComponent data={formatStupidData(actionData.name, structData)}/>
+              </div>
           </div>
       }
     </div>

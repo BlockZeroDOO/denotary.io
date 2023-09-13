@@ -99,8 +99,51 @@
   height: 18px
   width: 18px
   border: 1px solid var(--borderGreyColor)
+  display: flex
+  justify-content: center
+  align-items: center
 
-.button
+  &:hover
+    background: var(--lightred)
+    border: 1px solid var(--red)
+    transition: 0.3s
+
+    .bar
+      background: var(--white)
+
+.bar
+  width: 1px
+  height: 10px
+  background: var(--primeColor)
+  opacity: .6
+  border-radius: 25px
+
+.buttonAdd
+  border: none
+  width: unset
+  height: unset
+  margin-top: 20px
+  font-size: 1em
+  color: var(--activeColor)
+  font-weight: 400
+  display: flex
+  gap: 4px
+
+  &:hover
+    background: unset
+    opacity: .5
+    color: var(--activeColor)
+
+.plusIcon
+  height: 14px
+  width: 14px
+  border: 1px solid var(--activeColor)
+  border-radius: 50%
+  display: flex
+  justify-content: center
+  align-items: center
+
+.buttonSubmit
   border: none
   background: var(--activeColor)
   color: var(--secondColor)
@@ -109,9 +152,9 @@
   margin-top: 12px
   font-size: 1em
 
-.button:hover
-  opacity: .7
-  transition: .3s
+  &:hover
+    opacity: .7
+    transition: .3s
 
 @media screen and (min-width: $tablet)
   .container

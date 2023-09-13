@@ -30,7 +30,6 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
     const location = useLocation()
 
     const isDark = location.pathname === '/' || location.pathname === '/404'
-    const mobile = 375
     const tablet = 768
 
     return (
