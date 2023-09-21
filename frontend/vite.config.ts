@@ -28,6 +28,9 @@ export default defineConfig({
     port: +(process.env.PORT ?? 3000),
     proxy: {
       '/api': process.env.REACT_APP_API_HOST ?? 'http://localhost:14701'
+    },
+    hmr: {
+      overlay: false
     }
   }
 });
