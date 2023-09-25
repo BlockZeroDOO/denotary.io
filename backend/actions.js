@@ -124,7 +124,7 @@ const calcBalance = (account, balance) => {
         }
 
         const total_resources = Number(account.total_resources.cpu_weight.split(` `)[0]);
-        const self_delegated_bandwidth = account.self_delegated_bandwidth ? (Number(account.      self_delegated_bandwidth.cpu_weight.split(` `)[0])) : 0;
+        const self_delegated_bandwidth = account.self_delegated_bandwidth ? (Number(account.self_delegated_bandwidth.cpu_weight.split(` `)[0])) : 0;
         accInfo.total_balance = round(accInfo.unstaked + accInfo.staked + accInfo.unstaking, 4);
         return accInfo;
     } catch (e) {
@@ -213,6 +213,7 @@ export const getAccount = async (id) => {
                 types: contract.abi.types
             };
         }
+		accountInfo.balance.total_balance = accountInfo.balance.total_balance+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
         return accountInfo;
     } catch (e) {
         console.log('[ACTION getAccount] CATCH: ', e.message);
@@ -247,6 +248,7 @@ export const getToken = async (name, symbol) => {
         tokenInfo.prices = prices.rows ? prices.rows[0] : {};
         let rates = await api(`GET`, `chain`, `get_table_rows?code=gf.price&scope=gf.price&table=rates&index_position=1&json=true&limit=1&lower_bound=${tokenInfo.account.account_name}&upper_bound=${tokenInfo.account.account_name}`, `{}`, `v1`);
         tokenInfo.rates = rates.rows ? rates.rows[0].rate : [];
+		tokenInfo.balance.total_balance = tokenInfo.balance.total_balance+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
         return tokenInfo;
     } catch (e) {
         console.log('[ACTION getToken] CATCH: ', e);

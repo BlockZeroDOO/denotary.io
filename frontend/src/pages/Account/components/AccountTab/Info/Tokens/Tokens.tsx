@@ -1,7 +1,7 @@
 import React from "react";
 import { useParams } from "react-router-dom";
 
-import { ReactComponent as TokenIcon } from '../../../../../../assets/icons/tokenIcon.svg'
+import tokenIcon from '../../../../../../assets/icons/tokenIcon.png'
 import { useAsync } from "../../../../../../hooks/useAsync";
 import { getTokens } from "../../../../../../api";
 
@@ -23,7 +23,15 @@ export const Tokens = () => {
         {tokens && tokens.tokens.map((token, index) => {
           return (
             <div className={styles.token} key={index}>
-              <TokenIcon className={styles.icon}/>
+              <img
+                src={`https://raw.githubusercontent.com/coffeio/ASSETS/globalforce/TOKEN_ICONS/${token.contract}/${token.symbol}.png`}
+                onError={({ currentTarget }) => {
+                  currentTarget.onerror = null
+                  currentTarget.src = tokenIcon
+                }}
+                alt='token'
+                className={styles.icon}
+              />
               <div className={styles.textBox}>
                 <a
                   href={`/account/${token.contract}/`}

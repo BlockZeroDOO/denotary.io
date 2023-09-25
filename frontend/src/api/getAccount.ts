@@ -79,7 +79,7 @@ export interface IBalance {
   staked: number
   unstaked: number
   unstaking: number
-  total_balance: number
+  total_balance: string
   balance: any[]
   total_usd_value: string
 }

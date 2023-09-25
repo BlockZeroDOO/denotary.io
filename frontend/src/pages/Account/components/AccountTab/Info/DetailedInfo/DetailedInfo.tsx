@@ -26,7 +26,7 @@ export const DetailedInfo = ({ account }: IDetailedInfo) => {
       </div>
       <div className={styles.item}>
         <span className={styles.title}>Balance</span>
-        {account.balance.total_balance} CFF
+        {account.balance.total_balance}
       </div>
       <div className={styles.item}>
         <span className={styles.title}>USD Value</span>
