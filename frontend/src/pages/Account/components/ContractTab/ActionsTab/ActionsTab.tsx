@@ -29,10 +29,7 @@ export const ActionsTab = ({ contract }: IActionsTab) => {
               <div
                 className={clsx(styles.tag, [styles.activeTag, index === activeIndex])}
                 key={index}
-                onClick={(e) => {
-                  setActiveIndex(index)
-
-                }}
+                onClick={() => setActiveIndex(index)}
               >
                 {action.name}
               </div>
