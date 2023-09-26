@@ -40,6 +40,5 @@ export function formatStupidData(dataName: string, data: any) {
   })
 
   const [action] = result.filter(r => r.name === dataName);
-  console.log('action ', action)
   return action;
 }
