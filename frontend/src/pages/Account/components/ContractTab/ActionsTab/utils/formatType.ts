@@ -1,12 +1,21 @@
 function expand(mapTypes: any, data: any[]): any {
   return data.map(nestedField => {
     const fieldTypeRaw = nestedField.type;
-    const fieldType = fieldTypeRaw.indexOf('[]') > -1 ? fieldTypeRaw.slice(0, -2) : fieldTypeRaw;
+    const hasBrackets = fieldTypeRaw.indexOf('[]') > -1
+    const fieldType = hasBrackets ? fieldTypeRaw.slice(0, -2) : fieldTypeRaw;
     const nestedFields = mapTypes[fieldType];
     if (nestedFields) {
       return {
         name: nestedField.name,
         fields: expand(mapTypes, nestedFields),
+      }
+    } else if (hasBrackets) {
+      return {
+        name: nestedField.name,
+        fields: [{
+          name: fieldType,
+          type: 'asset'
+        }]
       }
     }
     return nestedField;
@@ -31,5 +40,6 @@ export function formatStupidData(dataName: string, data: any) {
   })
 
   const [action] = result.filter(r => r.name === dataName);
+  console.log('action ', action)
   return action;
 }
