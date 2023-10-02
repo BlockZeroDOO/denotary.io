@@ -155,10 +155,18 @@ const renderItem = (actionData: any) => {
           <p
             className={collapsed ? styles.collapsedText : styles.fullText}
           >
-            {actionData[obj]}
+            {obj === 'base64'
+              ?
+              <img
+                src={`data:image/png;base64,${actionData[obj]}`}
+                alt='nft'
+                style={{ width: '64px', height: '64px', objectFit: 'cover' }}
+              />
+              : actionData[obj]
+            }
           </p>
           {
-            collapsed && (obj === 'base64' || obj === 'abi' || obj === 'code')
+            collapsed && (obj === 'abi' || obj === 'code')
             &&
               <button
                   className={styles.ellipsis}

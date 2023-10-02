@@ -81,14 +81,14 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
               </div>
 
               <div className={clsx(styles.nav, [styles.darkNav, isDark])}>
-                <div className={styles.navBlock}>
+                <div className={clsx(styles.navBlock, [styles.darkNav, isDark])}>
                   <a href={'/dashboard'}>Dashboard</a>
                   <a href={'/producers'}>Producers</a>
                   <a>FAQ</a>
                   {/*<a>Account</a>*/}
                 </div>
 
-                <div className={styles.navBlock}>
+                <div className={clsx(styles.navBlock, [styles.darkNav, isDark])}>
                   <a>Wallet</a>
                   <a>NFT</a>
                   {/*<a>App Store</a>*/}
