@@ -1,4 +1,4 @@
-import { forwardRef, useState } from "react";
+import { forwardRef, useContext, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ClickAwayListener } from "@mui/base";
 
@@ -11,6 +11,7 @@ import { ReactComponent as FingerscanIcon } from "../../assets/icons/fingerscanI
 import { ReactComponent as LogoIconLight } from '../../assets/icons/logoIconLight.svg'
 import { ReactComponent as LogoIconDark } from '../../assets/icons/logoIconDark.svg'
 import { Container, Search } from "components";
+import { WSContext } from "../../App";
 
 import styles from "./Header.module.sass";
 
@@ -25,12 +26,40 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
     ref
   ) => {
     const [visibleSearch, setVisibleSearch] = useState(false)
+    const [sessionId, setSessionId] = useState('ASDASDASDASD123123!AAAAA')
+
+    const { connected, sendMessage } = useContext(WSContext) as any
 
     const navigate = useNavigate();
     const location = useLocation()
 
     const isDark = location.pathname === '/' || location.pathname === '/404'
     const tablet = 768
+
+    useEffect(() => {
+      let session = make_session();
+      setSessionId(session)
+    }, [])
+
+    function make_session() {
+      var result = '';
+      var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789!?@%';
+      var charactersLength = characters.length;
+      for (var i = 0; i < 24; i++) {
+        result += characters.charAt(Math.floor(Math.random() * charactersLength));
+      }
+      return result;
+    }
+
+    function auth(desktop: any) {
+      console.log('PAGE send auth');
+      var data = { req: true, session: sessionId, action: 'auth' };
+      if (desktop) {
+        sendMessage(JSON.stringify(data), { binary: false });
+      } else {
+        window.postMessage(data, '*');
+      }
+    }
 
     return (
       <div
@@ -74,10 +103,11 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             />
             <WifiIcon
               className={styles.actionIcon}
-              style={{ fill: 'var(--lightred)' }}
+              style={{ fill: connected ? 'var(--greenActive)' : 'var(--lightred)' }}
             />
             <FingerscanIcon
               className={clsx(styles.actionIcon, styles.fingerscan, [styles.darkFingerscan, isDark])}
+              onClick={() => auth(true)}
             />
           </div>
 
