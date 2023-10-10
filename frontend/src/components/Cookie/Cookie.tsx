@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 
 import { Button } from "../Button";
-import { clsx } from "../../library/clsx";
+import { clsx } from "../../library";
 
 import styles from "./Cookie.module.sass";
 

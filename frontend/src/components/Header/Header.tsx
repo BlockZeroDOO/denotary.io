@@ -12,6 +12,7 @@ import { ReactComponent as LogoIconLight } from '../../assets/icons/logoIconLigh
 import { ReactComponent as LogoIconDark } from '../../assets/icons/logoIconDark.svg'
 import { Container, Search } from "components";
 import { WSContext } from "../../App";
+import { auth, make_session } from "../../api";
 
 import styles from "./Header.module.sass";
 
@@ -26,40 +27,25 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
     ref
   ) => {
     const [visibleSearch, setVisibleSearch] = useState(false)
-    const [sessionId, setSessionId] = useState('ASDASDASDASD123123!AAAAA')
 
-    const { connected, sendMessage } = useContext(WSContext) as any
+    const { connected, sendMessage, session, setSession } = useContext(WSContext) as any
 
     const navigate = useNavigate();
     const location = useLocation()
 
+    const sendAuth = () => {
+      if (session) {
+        auth(true, session, sendMessage)
+      } else {
+        const newSession = make_session()
+        auth(true, newSession, sendMessage)
+        localStorage.setItem('sessionId', newSession)
+        setSession(newSession)
+      }
+    }
+
     const isDark = location.pathname === '/' || location.pathname === '/404'
     const tablet = 768
-
-    useEffect(() => {
-      let session = make_session();
-      setSessionId(session)
-    }, [])
-
-    function make_session() {
-      var result = '';
-      var characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789!?@%';
-      var charactersLength = characters.length;
-      for (var i = 0; i < 24; i++) {
-        result += characters.charAt(Math.floor(Math.random() * charactersLength));
-      }
-      return result;
-    }
-
-    function auth(desktop: any) {
-      console.log('PAGE send auth');
-      var data = { req: true, session: sessionId, action: 'auth' };
-      if (desktop) {
-        sendMessage(JSON.stringify(data), { binary: false });
-      } else {
-        window.postMessage(data, '*');
-      }
-    }
 
     return (
       <div
@@ -107,7 +93,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             />
             <FingerscanIcon
               className={clsx(styles.actionIcon, styles.fingerscan, [styles.darkFingerscan, isDark])}
-              onClick={() => auth(true)}
+              onClick={sendAuth}
             />
           </div>
 

@@ -1,11 +1,13 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 
-import { formatStupidData } from "./utils/formatType";
+import { formatFormData, formatStupidData } from "./utils/formatType";
 import { RecursiveFormComponent } from "./utils/RenderForm";
 
 import { clsx } from "../../../../../library";
 import { IContract } from "../../../../../api/getContract";
 import { Button } from "../../../../../components";
+import { WSContext } from "../../../../../App";
+import { transaction } from "../../../../../api";
 
 import styles from "./ActionsTab.module.sass";
 
@@ -15,6 +17,14 @@ interface IActionsTab {
 
 export const ActionsTab = ({ contract }: IActionsTab) => {
   const [activeIndex, setActiveIndex] = useState(0)
+
+  const { sendMessage, session } = useContext(WSContext) as any
+  const sendFormData = (e: any) => {
+    const formData = new FormData(e.currentTarget)
+    if (session) {
+      transaction(true, formatFormData(formData), session, sendMessage)
+    }
+  }
 
   return (
     <div className={styles.container}>
@@ -44,9 +54,17 @@ export const ActionsTab = ({ contract }: IActionsTab) => {
         &&
           <div className={styles.item}>
               <p className={styles.title}>Enter Data</p>
-              <div className={styles.form}>
+              <form
+                  className={styles.form}
+                  onSubmit={(event) => {
+                    event.preventDefault()
+                    sendFormData(event)
+                  }}
+              >
                   <RecursiveFormComponent
-                      data={formatStupidData(contract.actions[activeIndex].name, contract.structs)}/>
+                      data={formatStupidData(contract.actions[activeIndex].name, contract.structs)}
+                      path=''
+                  />
 
                   <Button
                       type="submit"
@@ -54,7 +72,7 @@ export const ActionsTab = ({ contract }: IActionsTab) => {
                   >
                       Submit Transaction
                   </Button>
-              </div>
+              </form>
           </div>
       }
     </div>
