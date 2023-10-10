@@ -13,20 +13,22 @@ interface IItems {
 interface IItemsForm {
   field: any,
   id: number,
+  path: string,
+  index: number,
   deleteItem: (id: number) => void
 }
 
-export const RecursiveFormComponent = ({ data }: { data: any }) => {
+export const RecursiveFormComponent = ({ data, path }: { data: any, path: string }) => {
   return (
     <>
       {data.fields.map((field: any) => {
         if (field?.fields) {
           return (
-            <SubForm field={field} key={field.name}/>
+            <SubForm field={field} key={field.name} path={path}/>
           )
         } else {
           return (
-            <InputBox field={field} key={field.name}/>
+            <InputBox field={field} name={`${path}${field.name}`} key={field.name}/>
           )
         }
       })}
@@ -34,7 +36,7 @@ export const RecursiveFormComponent = ({ data }: { data: any }) => {
   );
 };
 
-const InputBox = ({ field }: any) => {
+const InputBox = ({ field, name }: any) => {
   const [inputValue, setInputValue] = useState('')
 
   return (
@@ -43,6 +45,7 @@ const InputBox = ({ field }: any) => {
 
       <div className={styles.input}>
         <Input
+          name={name}
           placeholder={field.type}
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
@@ -53,7 +56,7 @@ const InputBox = ({ field }: any) => {
   )
 }
 
-const SubForm = ({ field }: any) => {
+const SubForm = ({ field, path }: any) => {
   const [items, setItems] = useState<IItems[]>([])
 
   const addItem = (name: string) => {
@@ -74,6 +77,7 @@ const SubForm = ({ field }: any) => {
   }
 
   const hasNestedFields = field.fields.find((subField: any) => !!subField?.fields)
+  const newPath = path + `${field.name}.`
 
   return (
     <div className={styles.subForm}>
@@ -83,12 +87,21 @@ const SubForm = ({ field }: any) => {
       </div>
 
       {hasNestedFields
-        ? <RecursiveFormComponent data={field}/>
+        ? <RecursiveFormComponent data={field} path={newPath}/>
         :
         <>
-          {items.map((item, index) => <ItemsForm field={field} id={item.id} deleteItem={deleteItem} key={item.id}/>)}
+          {items.map((item, index) =>
+            <ItemsForm
+              field={field}
+              id={item.id}
+              deleteItem={deleteItem}
+              key={item.id}
+              path={newPath}
+              index={index}
+            />
+          )}
 
-          <Button
+          <div
             className={styles.buttonAdd}
             onClick={() => addItem(field.name)}
           >
@@ -103,17 +116,19 @@ const SubForm = ({ field }: any) => {
                     style={{ transform: 'rotate(-180deg)', background: 'var(--activeColor)', height: '8px' }}/>
             </span>
             Add Objects
-          </Button>
+          </div>
         </>
       }
     </div>
   )
 }
 
-const ItemsForm = ({ field, id, deleteItem }: IItemsForm) => {
+const ItemsForm = ({ field, id, deleteItem, path, index }: IItemsForm) => {
+  const newPath = path + `[${index}].`
+
   return (
     <div style={{ display: 'flex', gap: '4px' }} key={id}>
-      <Item field={field}/>
+      <Item field={field} path={newPath}/>
 
       <Button
         className={styles.deleteButton}
@@ -126,10 +141,10 @@ const ItemsForm = ({ field, id, deleteItem }: IItemsForm) => {
   )
 }
 
-const Item = ({ field }: any) => {
+const Item = ({ field, path }: any) => {
   return (
     <div className={styles.subFormInputBox}>
-      <RecursiveFormComponent data={field}/>
+      <RecursiveFormComponent data={field} path={path}/>
     </div>
   )
 }

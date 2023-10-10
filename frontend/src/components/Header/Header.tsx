@@ -1,4 +1,4 @@
-import { forwardRef, useState } from "react";
+import { forwardRef, useContext, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ClickAwayListener } from "@mui/base";
 
@@ -11,6 +11,8 @@ import { ReactComponent as FingerscanIcon } from "../../assets/icons/fingerscanI
 import { ReactComponent as LogoIconLight } from '../../assets/icons/logoIconLight.svg'
 import { ReactComponent as LogoIconDark } from '../../assets/icons/logoIconDark.svg'
 import { Container, Search } from "components";
+import { WSContext } from "../../App";
+import { auth, make_session } from "../../api";
 
 import styles from "./Header.module.sass";
 
@@ -26,8 +28,21 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
   ) => {
     const [visibleSearch, setVisibleSearch] = useState(false)
 
+    const { connected, sendMessage, session, setSession } = useContext(WSContext) as any
+
     const navigate = useNavigate();
     const location = useLocation()
+
+    const sendAuth = () => {
+      if (session) {
+        auth(true, session, sendMessage)
+      } else {
+        const newSession = make_session()
+        auth(true, newSession, sendMessage)
+        localStorage.setItem('sessionId', newSession)
+        setSession(newSession)
+      }
+    }
 
     const isDark = location.pathname === '/' || location.pathname === '/404'
     const tablet = 768
@@ -74,10 +89,11 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             />
             <WifiIcon
               className={styles.actionIcon}
-              style={{ fill: 'var(--lightred)' }}
+              style={{ fill: connected ? 'var(--greenActive)' : 'var(--lightred)' }}
             />
             <FingerscanIcon
               className={clsx(styles.actionIcon, styles.fingerscan, [styles.darkFingerscan, isDark])}
+              onClick={sendAuth}
             />
           </div>
 
