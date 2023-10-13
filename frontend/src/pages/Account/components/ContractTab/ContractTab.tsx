@@ -99,7 +99,7 @@ export const ContractTab = ({ name, contract }: IContractTab) => {
       </div>
 
       {tab === 'table' && <TableTab contract={contractData} name={inputValue}/>}
-      {tab === 'actions' && <ActionsTab contract={contractData}/>}
+      {tab === 'actions' && <ActionsTab contract={contractData} account={inputValue}/>}
       {tab === 'ABI' && <ABITab contract={contractData}/>}
 
       {!contractData.tables && <Popup>Contract {inputValue} cannot be retrieved</Popup>}

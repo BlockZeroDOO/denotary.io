@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { ClickAwayListener } from "@mui/base";
 
 import { Navigation } from "./Navigation";
+import { make_session } from "./utils/session";
 
 import { clsx } from "library/clsx";
 import { ReactComponent as SearchIcon } from "../../assets/icons/searchIcon.svg";
@@ -12,7 +13,6 @@ import { ReactComponent as LogoIconLight } from '../../assets/icons/logoIconLigh
 import { ReactComponent as LogoIconDark } from '../../assets/icons/logoIconDark.svg'
 import { Container, Search } from "components";
 import { WSContext } from "../../App";
-import { auth, make_session } from "../../api";
 
 import styles from "./Header.module.sass";
 
@@ -28,18 +28,24 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
   ) => {
     const [visibleSearch, setVisibleSearch] = useState(false)
 
-    const { connected, sendMessage, session, setSession } = useContext(WSContext) as any
+    const {
+      connected,
+      setSession,
+      authorized,
+      sendCommand
+    } = useContext(WSContext) as any
 
     const navigate = useNavigate();
     const location = useLocation()
 
     const sendAuth = () => {
-      if (session) {
-        auth(true, session, sendMessage)
-      } else {
+      if (!connected) {
+        alert('нет соединения с кошельком')
+      } else if (!authorized) {
         const newSession = make_session()
-        auth(true, newSession, sendMessage)
-        localStorage.setItem('sessionId', newSession)
+        const data = { req: true, session: newSession, action: 'auth' };
+        sendCommand(data)
+        localStorage.setItem('session', newSession)
         setSession(newSession)
       }
     }
@@ -94,6 +100,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             <FingerscanIcon
               className={clsx(styles.actionIcon, styles.fingerscan, [styles.darkFingerscan, isDark])}
               onClick={sendAuth}
+              style={{ fill: authorized && connected && 'var(--greenActive)' }}
             />
           </div>
 

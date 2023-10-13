@@ -41,7 +41,7 @@ export const Card = forwardRef<HTMLDivElement, TCardProps>(
       <div
         ref={ref}
         style={{ ...style, ...overflowStyle }}
-        className={clsx(styles.card, [styles.dark, isDark], [styles.light, !isCustom], [styles.custom, isCustom], className)}
+        className={clsx(styles.card, [styles.dark, isDark], [styles.light, !isCustom], className)}
         {...props}
       >
         {children}

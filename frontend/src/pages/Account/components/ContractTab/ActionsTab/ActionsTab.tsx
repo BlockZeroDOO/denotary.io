@@ -7,22 +7,30 @@ import { clsx } from "../../../../../library";
 import { IContract } from "../../../../../api/getContract";
 import { Button } from "../../../../../components";
 import { WSContext } from "../../../../../App";
-import { transaction } from "../../../../../api";
 
 import styles from "./ActionsTab.module.sass";
 
 interface IActionsTab {
-  contract: IContract
+  contract: IContract,
+  account: string
 }
 
-export const ActionsTab = ({ contract }: IActionsTab) => {
+export const ActionsTab = ({ contract, account }: IActionsTab) => {
   const [activeIndex, setActiveIndex] = useState(0)
 
-  const { sendMessage, session } = useContext(WSContext) as any
+  const { sendCommand, session } = useContext(WSContext) as any
+
   const sendFormData = (e: any) => {
     const formData = new FormData(e.currentTarget)
     if (session) {
-      transaction(true, formatFormData(formData), session, sendMessage)
+      const data = {
+        req: true, session, action: 'transaction', data: {
+          account: account,
+          name: contract.actions[activeIndex].name,
+          data: formatFormData(formData)
+        }
+      };
+      sendCommand(data)
     }
   }
 

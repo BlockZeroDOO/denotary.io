@@ -5,21 +5,63 @@ import { Cookie, Footer, Header, Layout } from "./components";
 
 export const WSContext = createContext({})
 
+interface RequestInformation {
+  timeoutId: number;
+  action: string;
+}
+
 export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
   const [session, setSession] = useState<string | null>(null)
+  const [authorized, setAuthorized] = useState(false)
+  const [transmissionState, setTransmissionState] = useState<RequestInformation | null>(null)
 
-  const { sendMessage, lastMessage, readyState } = useWebSocket('ws://127.0.0.1:28000', {
+  const { sendMessage, lastMessage, readyState } = useWebSocket<string>('ws://127.0.0.1:28000', {
     shouldReconnect: (closeEvent) => true,
   })
 
+  const sendCommand = (data: any) => {
+    if (!transmissionState) {
+      const timeout = setTimeout(() => {
+        alert(`Operation ${data.action} timeout`);
+      }, 10000);
+
+      setTransmissionState({ timeoutId: timeout, action: data.action });
+      sendMessage(JSON.stringify(data));
+    }
+  }
+
+  useEffect(() => {
+    if (lastMessage !== null) {
+      const message = JSON.parse(lastMessage.data)
+      if (message.action === 'auth' && message.res === true) {
+        setAuthorized(true)
+      }
+      if (message.action === transmissionState?.action) {
+        clearTimeout(transmissionState?.timeoutId)
+        setTransmissionState(null);
+      }
+    }
+  }, [lastMessage]);
+
   useEffect(() => {
     const sessionId = localStorage.getItem('session')
-    setSession(sessionId)
+    if (sessionId) {
+      const data = { req: true, session: sessionId, action: 'auth' };
+      sendCommand(data)
+      setSession(sessionId)
+    }
   }, [])
 
   const isNewUser = !localStorage.getItem('acceptedCookie')
   const connected = readyState === ReadyState.OPEN
-  const data = { connected, sendMessage, session, setSession }
+  const data = {
+    connected,
+    sendMessage,
+    session,
+    setSession,
+    authorized,
+    sendCommand
+  }
 
   return (
     <div>
