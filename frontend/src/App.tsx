@@ -19,13 +19,17 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
     shouldReconnect: (closeEvent) => true,
   })
 
-  const sendCommand = (data: any) => {
-    if (!transmissionState) {
-      const timeout = setTimeout(() => {
-        alert(`Operation ${data.action} timeout`);
-      }, 10000);
+  const connected = readyState === ReadyState.OPEN
 
-      setTransmissionState({ timeoutId: timeout, action: data.action });
+  const sendCommand = (data: any, timeout = true) => {
+    if (!transmissionState) {
+      if (timeout) {
+        const timeout = setTimeout(() => {
+          alert(`Operation ${data.action} timeout`);
+        }, 10000);
+
+        setTransmissionState({ timeoutId: timeout, action: data.action });
+      }
       sendMessage(JSON.stringify(data));
     }
   }
@@ -45,15 +49,15 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
 
   useEffect(() => {
     const sessionId = localStorage.getItem('session')
-    if (sessionId) {
+    if (sessionId && connected) {
       const data = { req: true, session: sessionId, action: 'auth' };
-      sendCommand(data)
+      sendCommand(data, false)
       setSession(sessionId)
     }
-  }, [])
+  }, [connected])
 
   const isNewUser = !localStorage.getItem('acceptedCookie')
-  const connected = readyState === ReadyState.OPEN
+
   const data = {
     connected,
     sendMessage,
