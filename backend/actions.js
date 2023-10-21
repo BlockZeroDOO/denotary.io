@@ -1,6 +1,6 @@
 import { getInfo } from "./daemons/index.js";
 import { getVoterInfo } from "./daemons/voters.daemon.js";
-import { api, producerInfo } from "./helpers/index.js";
+import { api, getNfts, producerInfo } from "./helpers/index.js";
 
 export const getTokens = async (account) => {
     try {
@@ -254,4 +254,14 @@ export const getToken = async (name, symbol) => {
         console.log('[ACTION getToken] CATCH: ', e);
         return {};
     }
+};
+
+
+//https://history.globalforce.io/api/nft/search?by=cid&query=2&limit=2&position=0&sort=desc
+export const getNft = async (by, query, sort, position = 0, limit = 10) => {
+  try {
+    return await getNfts({ by, query, sort, position, limit });
+  } catch (e) {
+    console.log('[action.js getNft] CATCH: ', e.message);
+  }
 };

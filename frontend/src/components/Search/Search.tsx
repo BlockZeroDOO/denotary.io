@@ -4,8 +4,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { ReactComponent as SearchIcon } from "../../assets/icons/searchIcon.svg";
 import { ReactComponent as VectorIcon } from "../../assets/icons/vectorIcon.svg";
 import { Input } from "../Input";
-import { IAccountList } from "../../api/getAccountList";
-import { getAccountList } from "../../api";
+import { getAccountList, IAccountList } from "../../api";
 
 import styles from "./Search.module.sass";
 

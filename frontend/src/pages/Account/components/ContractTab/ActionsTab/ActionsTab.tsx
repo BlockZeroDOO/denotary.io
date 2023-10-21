@@ -4,7 +4,7 @@ import { formatFormData, formatStupidData } from "./utils/formatType";
 import { RecursiveFormComponent } from "./utils/RenderForm";
 
 import { clsx } from "../../../../../library";
-import { IContract } from "../../../../../api/getContract";
+import { IContract } from "../../../../../api";
 import { Button } from "../../../../../components";
 import { WSContext } from "../../../../../App";
 

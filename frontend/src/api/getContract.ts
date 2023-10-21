@@ -5,13 +5,13 @@ export interface IContract {
   types: IType[]
 }
 
-export interface IAction {
+interface IAction {
   name: string
   type: string
   ricardian_contract: string
 }
 
-export interface IStruct {
+interface IStruct {
   name: string
   base: string
   fields: {
@@ -20,7 +20,7 @@ export interface IStruct {
   }[]
 }
 
-export interface ITables {
+interface ITables {
   name: string
   index_type: string
   key_names: any[]
@@ -28,7 +28,7 @@ export interface ITables {
   type: string
 }
 
-export interface IType {
+interface IType {
   new_type_name: string
   type: string
 }

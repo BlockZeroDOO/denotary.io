@@ -1,5 +1,7 @@
 import React from "react";
 
+import { clsx } from "../../library";
+
 import styles from "./Input.module.sass";
 
 interface IInput {
@@ -7,7 +9,8 @@ interface IInput {
   placeholder?: string
   name?: string
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void,
-  style?: {}
+  style?: {},
+  className?: string
 }
 
 export const Input = (
@@ -16,7 +19,8 @@ export const Input = (
     placeholder,
     name,
     onChange,
-    style = {}
+    style = {},
+    className
   }: IInput) => {
 
   return (
@@ -26,7 +30,7 @@ export const Input = (
       placeholder={placeholder}
       name={name}
       onChange={onChange}
-      className={styles.container}
+      className={clsx(styles.container, className)}
       style={{ ...style }}
     />
   )

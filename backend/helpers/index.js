@@ -42,6 +42,27 @@ export const api = async (method, type, action, body, version) => {
     }
 };
 
+//https://history.dev.globalforce.io/api/nft/search?by=cid&query=2&limit=2&position=0&sort=desc
+export const getNfts = async (req) => {
+	let data = {
+		total : 0,
+		result : [],
+		LIMIT : req.limit,
+		POSITION : req.position
+	};
+    var options = {
+        method: 'GET',
+        url: process.env.REACT_APP_NODE_API_URI+'/api/nft/search?by='+req.by+'&query='+req.query+'&limit='+req.limit+'&position='+req.position+'&sort='+req.sort,
+        timeout: 3000
+    };
+    try {
+        return await asyncRequest(options);
+    } catch (e) {
+        console.log('[server/helpers getNfts] CATCH: ', e.message, options);
+		return data;
+    }
+};
+
 export const getHold = async () => {
     let data = {
         total_accounts: 0,

@@ -1,4 +1,4 @@
-export interface IActions {
+interface IActions {
   last_irreversible_block: number
   actions: IActionDetailed[]
 }

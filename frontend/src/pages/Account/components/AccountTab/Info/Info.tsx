@@ -5,7 +5,7 @@ import { Stats } from "./Stats";
 import { Tokens } from "./Tokens";
 
 import { Block, Card } from "../../../../../components";
-import { IAccount } from "../../../../../api/getAccount";
+import { IAccount } from "../../../../../api";
 
 import styles from "./Info.module.sass";
 

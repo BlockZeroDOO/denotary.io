@@ -6,7 +6,7 @@ import { ABITab } from "./ABITab";
 
 import { Button, Card, Input, Popup } from "../../../../components";
 import { ReactComponent as SearchIcon } from "../../../../assets/icons/searchIcon.svg";
-import { getContract, IContract } from "../../../../api/getContract";
+import { getContract, IContract } from "../../../../api";
 import { clsx } from "../../../../library";
 
 import styles from "./ContractTab.module.sass";

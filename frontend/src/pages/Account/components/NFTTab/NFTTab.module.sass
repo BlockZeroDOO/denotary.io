@@ -1,0 +1,42 @@
+@import "src/media"
+
+.container
+  display: flex
+  flex-wrap: wrap
+  gap: 10px
+
+  .noNFT
+    width: 100%
+    height: 640px
+    display: flex
+    align-items: center
+    justify-content: center
+    flex-direction: column
+    padding: 10px
+
+    .text
+      color: var(--primeColor)
+      opacity: .3
+      font-size: 2.25em
+      line-height: 100%
+      letter-spacing: -1.08px
+      font-weight: 500
+      text-align: center
+
+    .button
+      border: none
+      background: var(--activeColor)
+      color: var(--secondColor)
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
+      font-size: 1em
+      margin-top: 44px
+      width: 216px
+      height: 42px
+
+      &:hover
+        opacity: .7
+        transition: .3s
+
+@media screen and (min-width: $tablet)
+  .container
+    row-gap: 20px

@@ -9,7 +9,7 @@ import http from "http";
 import path from "path";
 import request from "request";
 
-import { getAccount, getActions, getTable, getContract, getAccountByPubkey, getBlock, getToken, getTokens, getTransaction, getVoters } from "./actions.js";
+import { getAccount, getActions, getTable, getContract, getAccountByPubkey, getBlock, getToken, getTokens, getTransaction, getVoters, getNft } from "./actions.js";
 import { getInfo, startInfoDaemon, startMarketDaemon, startSlowDaemon } from "./daemons/index.js";
 
 var host = process.env.API_HOST ?? '127.0.0.1';
@@ -88,6 +88,10 @@ app.get('/api/getVotersInfo', async (req, res) => {
 
 app.get('/api/getToken/:name/:symbol', async (req, res) => {
   res.json(await getToken(req.params.name, req.params.symbol));
+});
+
+app.post('/api/getNft/:by/:query/:sort/:position/:limit', async (req, res) => {
+  res.json(await getNft(req.params.by, req.params.query, req.params.sort, req.body.position, req.body.limit));
 });
 
 //app.listen(port, () => console.log('Block explorer server on explorer.globalforce.io:'+port) );
