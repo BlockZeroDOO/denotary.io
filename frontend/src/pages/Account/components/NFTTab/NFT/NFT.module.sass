@@ -23,8 +23,15 @@
         color: var(--primeColor)
         line-height: 110%
 
-        &.timer
+        &.burn
+          color: var(--red)
+
+        &.freeze
           color: var(--activeColor)
+
+      .icon
+        width: 18px
+        height: 18px
 
     .title
       display: flex
@@ -35,6 +42,22 @@
         font-weight: 600
         line-height: 110%
         color: var(--primeColor)
+
+  .content
+    padding: 10px 0
+    display: flex
+    gap: 10px
+    flex-direction: column
+
+    .description
+      display: flex
+      gap: 4px
+      align-items: center
+
+      .collection
+        font-size: 0.75em
+        color: var(--primeColor)
+        line-height: 110%
 
       .edit
         display: flex
@@ -55,17 +78,6 @@
           font-size: 0.875em
           line-height: 110%
           border-bottom: 1px solid var(--blueGrey)
-
-  .content
-    padding: 10px 0
-    display: flex
-    gap: 10px
-    flex-direction: column
-
-    .collection
-      font-size: 0.75em
-      color: var(--primeColor)
-      line-height: 110%
 
     .nft
       width: 100%
