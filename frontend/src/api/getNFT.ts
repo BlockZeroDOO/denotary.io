@@ -28,7 +28,7 @@ export interface IResult {
 }
 
 export const getNFT = async (account: string) => {
-  return fetch(`/api/getNft/towner/${account}/desc/0/100`, { method: 'POST' })
+  return fetch(`/api/getNft/towner/${account}/desc/0/100`)
     .then(r => r.json())
     .then(r => {
       if ('statusCode' in r)

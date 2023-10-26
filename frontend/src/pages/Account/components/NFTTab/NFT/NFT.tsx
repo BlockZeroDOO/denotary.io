@@ -14,47 +14,55 @@ interface INFT {
   nft: IResult
 }
 
-interface ITimer {
-  type: 'burn' | 'freeze' | '',
-  timestamp: number
-}
-
 export const NFT = ({ nft }: INFT) => {
   const [transfer, setTransfer] = useState(false)
   const [account, setAccount] = useState('')
   const [stake, setStake] = useState(false)
-  const [timer, setTimer] = useState<ITimer>({ type: 'burn', timestamp: 90600 })
-
-  // if (nft.tlifetime > 0) {
-  //   setTimer({ type: 'burn', timestamp: nft.tlifetime })
-  // } else if (nft.tfreezetime > 0) {
-  //   setTimer({ type: 'freeze', timestamp: nft.tfreezetime })
-  // }
+  const [timerBurn, setTimerBurn] = useState(0)
+  const [timerFreeze, setTimerFreeze] = useState(0)
 
   useEffect(() => {
-    if (timer.timestamp > 0) {
-      const timeout = setTimeout(() => {
-        setTimer({ ...timer, timestamp: timer.timestamp - 1 })
-      }, 1000)
-    } else {
-      if (timer.type === 'burn' || timer.type === 'freeze') {
-        console.log('timer is out ', timer.type)
-      } else {
-        console.log('no timer')
-      }
+    const burnTime = (nft.last_update + nft.tlifetime) - Date.now() / 1000
+    if (nft.tlifetime > 0 && burnTime > 0) {
+      setTimerBurn(Math.trunc(burnTime))
     }
-  }, [timer])
 
-  const makeTimer = () => {
-    let timestamp = timer?.timestamp
+    const freezeTime = nft.tfreezetime - Date.now() / 1000
+    if (nft.tfreezetime > 0 && freezeTime > 0) {
+      setTimerFreeze(Math.trunc(freezeTime))
+    }
+  }, [])
 
-    let days: number | string = Math.floor(timestamp / 86400)
+  // new Date((1698081835 + 103800) * 1000) - new Date(1698081835 * 1000)
+  // 103800000
+  // (103800000 - (Date.now() - new Date(1698081835 * 1000))) / 1000
+
+  useEffect(() => {
+    if (timerBurn > 0) {
+      const timeout = setTimeout(() => {
+        setTimerBurn(timerBurn - 1)
+      }, 1000)
+    }
+  }, [timerBurn])
+
+  useEffect(() => {
+    if (timerFreeze > 0) {
+      const timeout = setTimeout(() => {
+        setTimerFreeze(timerFreeze - 1)
+      }, 1000)
+    }
+  }, [timerFreeze])
+
+  const makeTimer = (timer: number) => {
+    let timestamp = timer
+
+    const days = Math.floor(timestamp / 86400)
     timestamp -= days * 86400
-    let hours: number | string = Math.floor(timestamp / 3600) % 24
+    const hours = Math.floor(timestamp / 3600) % 24
     timestamp -= hours * 3600;
-    let minutes: number | string = Math.floor(timestamp / 60) % 60
+    const minutes = Math.floor(timestamp / 60) % 60
     timestamp -= minutes * 60
-    let seconds: number | string = timestamp % 60
+    const seconds = timestamp % 60
 
     let final = ''
     if (days > 0) {
@@ -72,13 +80,12 @@ export const NFT = ({ nft }: INFT) => {
         <div className={styles.caption}>
           <span className={styles.num}># {nft.tid}</span>
           <div style={{
-            display: timer.timestamp > 0 ? 'flex' : 'none',
-            alignItems: 'center',
+            display: timerBurn > 0 ? 'flex' : 'none',
+            alignItems: 'flex-end',
           }}
           >
-            {timer.type === 'burn' && <img src={fireIcon} alt='fire' className={styles.icon}/>}
-            {timer.type === 'freeze' && <img src={freezeIcon} alt='freeze' className={styles.icon}/>}
-            <span className={clsx(styles.num, styles[timer?.type])}>{timer?.timestamp > 0 && makeTimer()}</span>
+            <img src={fireIcon} alt='fire' className={styles.icon}/>
+            <span className={clsx(styles.num, styles.burn)}>{makeTimer(timerBurn)}</span>
           </div>
         </div>
 
@@ -130,9 +137,12 @@ export const NFT = ({ nft }: INFT) => {
       </div>
 
 
-      {forSale && <Button className={styles.button}>Buy NFT (ETH 0,025)</Button>}
+      {forSale && nft.tstake === 0
+        &&
+          <Button className={styles.button}>Buy NFT (ETH 0,025)</Button>
+      }
 
-      {!forSale && !transfer && !stake
+      {!forSale && !transfer && !stake && nft.tstake === 0
         &&
           <div className={styles.actions}>
               <Button
@@ -163,6 +173,10 @@ export const NFT = ({ nft }: INFT) => {
               <Button className={styles.button}>Transfer</Button>
               <Button className={clsx(styles.button, styles.burn)}>Burn</Button>
           </div>
+      }
+
+      {nft.tstake === 1 && nft.tfreezetime > 0 &&
+          <div>выпущен с блокировкой {makeTimer(timerFreeze)}</div>
       }
     </div>
   )

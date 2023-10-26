@@ -90,8 +90,8 @@ app.get('/api/getToken/:name/:symbol', async (req, res) => {
   res.json(await getToken(req.params.name, req.params.symbol));
 });
 
-app.post('/api/getNft/:by/:query/:sort/:position/:limit', async (req, res) => {
-  res.json(await getNft(req.params.by, req.params.query, req.params.sort, req.body.position, req.body.limit));
+app.get('/api/getNft/:by/:query/:sort/:position/:limit', async (req, res) => {
+  res.json(await getNft(req.params.by, req.params.query, req.params.sort, req.params.position, req.params.limit));
 });
 
 //app.listen(port, () => console.log('Block explorer server on explorer.globalforce.io:'+port) );
