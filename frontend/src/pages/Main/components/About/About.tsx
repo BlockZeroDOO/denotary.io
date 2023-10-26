@@ -30,29 +30,39 @@ export const About = () => {
           </div>
           <div className={styles.row}>
             <div className={styles.num}>02</div>
-            <div className={styles.rowText}>Safety</div>
+            <div className={styles.rowText}>Comfortable</div>
             <div className={styles.line}/>
           </div>
           <div className={styles.row}>
             <div className={styles.num}>03</div>
-            <div className={styles.rowText}>Opportunities for investors</div>
+            <div className={styles.rowText}>Safety</div>
+            <div className={styles.line}/>
+          </div>
+          <div className={styles.row}>
+            <div className={styles.num}>04</div>
+            <div className={styles.rowText}>eco-friendly</div>
             <div className={styles.line}/>
           </div>
         </div>
 
         <div className={styles.tableBlock}>
           <div className={clsx(styles.row, styles.rightRow)}>
-            <div className={styles.num}>04</div>
-            <div className={styles.rowText}>Developed infrastructure</div>
-            <div className={styles.line}/>
-          </div>
-          <div className={clsx(styles.row, styles.rightRow)}>
             <div className={styles.num}>05</div>
-            <div className={styles.rowText}>Low fees</div>
+            <div className={styles.rowText}>Opportunities for investors</div>
             <div className={styles.line}/>
           </div>
           <div className={clsx(styles.row, styles.rightRow)}>
             <div className={styles.num}>06</div>
+            <div className={styles.rowText}>Developed infrastructure</div>
+            <div className={styles.line}/>
+          </div>
+          <div className={clsx(styles.row, styles.rightRow)}>
+            <div className={styles.num}>07</div>
+            <div className={styles.rowText}>Low fees</div>
+            <div className={styles.line}/>
+          </div>
+          <div className={clsx(styles.row, styles.rightRow)}>
+            <div className={styles.num}>08</div>
             <div className={styles.rowText}>Developer Opportunities</div>
             <div className={styles.line}/>
           </div>

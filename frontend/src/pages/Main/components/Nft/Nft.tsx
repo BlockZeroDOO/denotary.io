@@ -1,7 +1,7 @@
 import React from "react";
 
 import { Card } from "../../../../components";
-import { clsx } from "../../../../library/clsx";
+import { clsx } from "../../../../library";
 import memoCardImg from '../../../../assets/img/memoCardImg.svg'
 
 import styles from "./Nft.module.sass";
