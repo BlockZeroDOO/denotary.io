@@ -1,23 +1,19 @@
 import React, { useEffect, useState } from "react";
 
-import { clsx } from "../../../../../library";
-import { Button, Input } from "../../../../../components";
+import { Button } from "../../../../../components";
 import { IResult } from "../../../../../api";
 import tokenIcon from "../../../../../assets/icons/tokenIcon.png";
-import pencilIcon from "../../../../../assets/icons/pencilIcon.svg";
-import fireIcon from "../../../../../assets/icons/fireIcon.svg";
 import freezeIcon from "../../../../../assets/icons/freezeIcon.svg";
+import fireIcon from "../../../../../assets/icons/fireIcon.svg";
 
 import styles from "./NFT.module.sass";
+import { clsx } from "../../../../../library";
 
 interface INFT {
   nft: IResult
 }
 
 export const NFT = ({ nft }: INFT) => {
-  const [transfer, setTransfer] = useState(false)
-  const [account, setAccount] = useState('')
-  const [stake, setStake] = useState(false)
   const [timerBurn, setTimerBurn] = useState(0)
   const [timerFreeze, setTimerFreeze] = useState(0)
 
@@ -76,108 +72,44 @@ export const NFT = ({ nft }: INFT) => {
 
   return (
     <div className={styles.container}>
-      <div className={styles.heading}>
-        <div className={styles.caption}>
-          <span className={styles.num}># {nft.tid}</span>
-          <div style={{
-            display: timerBurn > 0 ? 'flex' : 'none',
-            alignItems: 'flex-end',
-          }}
-          >
+
+      <div
+        className={styles.nft}
+        style={{ backgroundImage: `url("data:image/png;base64,${nft.base64}` }}
+      >
+        {nft.tcreatorfee > 0 &&
+            <span className={styles.commission}>{nft.tcreatorfee}%</span>
+        }
+
+        <div className={styles.iconsBox}>
+          <span className={clsx(styles.iconFrame, styles.freeze)}>
+            <img src={freezeIcon} alt='freeze' className={styles.icon}/>
+          </span>
+
+          <span className={clsx(styles.iconFrame, styles.burn)}>
             <img src={fireIcon} alt='fire' className={styles.icon}/>
-            <span className={clsx(styles.num, styles.burn)}>{makeTimer(timerBurn)}</span>
-          </div>
-        </div>
-
-        <div className={styles.title}>
-          <div className={styles.nameNFT}>{nft.tname}</div>
+          </span>
         </div>
       </div>
 
-      <div className={styles.content}>
-        <div className={styles.description}>
-          <p className={styles.collection}>{nft.cname}</p>
-          <div className={styles.edit}>
-            <img src={pencilIcon} alt='pencil' className={styles.pencil}/>
-            <span className={styles.textEdit}>edit</span>
-          </div>
-        </div>
+      <div className={styles.info}>
+        {forSale &&
+            <div className={styles.priceBox}>
+                <img src={tokenIcon} alt='token' className={styles.token}/>
+                <p className={styles.price}>{nft.price}</p>
+            </div>
+        }
 
-        <div
-          className={styles.nft}
-          style={{ backgroundImage: `url("data:image/png;base64,${nft.base64}` }}
-        >
-          {nft.tcreatorfee > 0 && <div className={styles.commission}>{nft.tcreatorfee}%</div>}
-
-          {forSale
-            &&
-              <div className={styles.price}>
-                  <img src={tokenIcon} alt='token' className={styles.token}/>
-                  <span>{nft.price}</span>
-              </div>
-          }
-        </div>
+        <span className={styles.num}># {nft.tid}</span>
       </div>
 
-      <div className={styles.owner}>
-        <div className={styles.name}>
-          <span className={styles.account}>owner</span>
-          <a
-            href={`/account/${nft.towner}/`}
-            className={styles.link}
-          >
-            {nft.towner}
-          </a>
-        </div>
-
-        <div className={styles.data}>
-          <div className={styles.avatar}/>
-          <div className={styles.avatar}/>
-        </div>
-      </div>
-
+      <a className={styles.name} href={`/nft/${nft.tid}`}>{nft.tname}</a>
 
       {forSale && nft.tstake === 0
         &&
-          <Button className={styles.button}>Buy NFT (ETH 0,025)</Button>
+          <Button className={styles.button}>Buy NFT ({nft.price})</Button>
       }
 
-      {!forSale && !transfer && !stake && nft.tstake === 0
-        &&
-          <div className={styles.actions}>
-              <Button
-                  className={clsx(styles.button, styles.action)}
-                  onClick={() => setStake(true)}
-              >
-                  Stake
-              </Button>
-              <Button
-                  className={clsx(styles.button, styles.action)}
-                  onClick={() => setTransfer(true)}
-              >
-                  Transfer
-              </Button>
-              <Button className={clsx(styles.button, styles.action)}>Sale</Button>
-              <Button className={clsx(styles.button, styles.action, styles.burn)}>Burn</Button>
-          </div>
-      }
-
-      {transfer &&
-          <div className={styles.makeAction}>
-              <Input
-                  value={account}
-                  onChange={(e) => setAccount(e.target.value)}
-                  placeholder='Name account'
-                  className={styles.input}
-              />
-              <Button className={styles.button}>Transfer</Button>
-              <Button className={clsx(styles.button, styles.burn)}>Burn</Button>
-          </div>
-      }
-
-      {nft.tstake === 1 && nft.tfreezetime > 0 &&
-          <div>выпущен с блокировкой {makeTimer(timerFreeze)}</div>
-      }
     </div>
   )
 }

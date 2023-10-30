@@ -1,0 +1,65 @@
+@import "src/media"
+
+.container
+  background: var(--white)
+  padding: 10px 10px 16px
+  border-radius: 10px
+  display: flex
+  flex-direction: column
+  gap: 10px
+
+  .timerBox
+    display: flex
+    flex-direction: column
+    gap: 4px
+    padding-bottom: 10px
+    border-bottom: 1px solid var(--lightgrey)
+
+  .priceTitle
+    color: var(--primeColor)
+    font-size: 0.875em
+    line-height: 100%
+    letter-spacing: -0.42px
+    opacity: .4
+
+  .priceBox
+    display: flex
+    gap: 8px
+    align-items: center
+
+    .token
+      width: 32px
+      height: 32px
+
+    .price
+      color: var(--primeColor)
+      font-size: 1.375em
+      font-weight: 600
+      line-height: 100%
+      letter-spacing: -0.44px
+
+  .actions
+    display: flex
+    flex-wrap: wrap
+    gap: 10px
+    margin-top: 10px
+
+    .button
+      background: var(--activeColor)
+      color: var(--secondColor)
+      border: none
+      height: 46px
+
+      &:hover
+        transition: .3s
+        opacity: .7
+        cursor: pointer
+
+@media screen and (min-width: $tablet)
+  .container
+    .actions
+      justify-content: space-between
+      gap: 0
+
+      .button
+        width: 32%

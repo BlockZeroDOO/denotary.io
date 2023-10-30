@@ -5,167 +5,95 @@
   padding: 10px
   background: var(--white)
   border-radius: 10px
+  display: flex
+  flex-direction: column
+  gap: 6px
+  height: 378px
 
-  .heading
+  .nft
+    width: 100%
+    height: 240px
+    border-radius: 4px
+    background-size: auto 100%
+    background-position: center
+    background-repeat: no-repeat
+    position: relative
+    padding: 10px
     display: flex
-    flex-direction: column
-    gap: 4px
-    padding-bottom: 8px
-    border-bottom: 1px solid var(--lightgrey)
+    align-items: flex-start
 
-    .caption
+    .commission
+      background: var(--yellow)
+      border-radius: 4px
+      height: 22px
+      padding: 0 6px
       display: flex
-      justify-content: space-between
-      width: 100%
+      align-items: center
+      justify-content: center
+      color: var(--white)
+      font-size: 0.875em
+      font-weight: 600
+      line-height: 100%
+      letter-spacing: -0.7px
 
-      .num
-        font-size: 0.874em
-        color: var(--primeColor)
-        line-height: 110%
+    .iconsBox
+      display: flex
+      gap: 2px
+      position: absolute
+      right: 0
 
-        &.burn
-          color: var(--red)
+      .iconFrame
+        width: 24px
+        height: 24px
+        display: flex
+        align-items: center
+        justify-content: center
+        border-radius: 50%
 
         &.freeze
-          color: var(--activeColor)
+          background: var(--activeColor)
 
-      .icon
-        width: 18px
-        height: 18px
+        &.burn
+          background: var(--red)
 
-    .title
-      display: flex
-      gap: 10px
-      align-items: center
+        .icon
+          width: 15px
+          height: 15px
 
-      .nameNFT
-        font-weight: 600
-        line-height: 110%
-        color: var(--primeColor)
-
-  .content
-    padding: 10px 0
+  .info
+    position: relative
+    height: 25px
     display: flex
-    gap: 10px
-    flex-direction: column
+    align-items: center
 
-    .description
+    .priceBox
       display: flex
-      gap: 4px
+      gap: 8px
       align-items: center
 
-      .collection
-        font-size: 0.75em
-        color: var(--primeColor)
-        line-height: 110%
-
-      .edit
-        display: flex
-        gap: 2px
-        align-items: center
-
-        &:hover
-          cursor: pointer
-          opacity: .7
-          transition: .3s
-
-        .pencil
-          width: 12px
-          height: 12px
-
-        .textEdit
-          color: var(--blueGrey)
-          font-size: 0.875em
-          line-height: 110%
-          border-bottom: 1px solid var(--blueGrey)
-
-    .nft
-      width: 100%
-      height: 160px
-      border-radius: 4px
-      background-size: auto 100%
-      background-position: center
-      background-repeat: no-repeat
-      padding: 10px
-      position: relative
-
-      .commission
-        border-radius: 4px
-        padding: 6px 0
-        background: var(--red)
-        color: var(--white)
-        font-size: 0.75em
-        font-weight: 600
-        line-height: 100%
-        letter-spacing: -0.6px
-        width: 32px
-        display: flex
-        justify-content: center
+      .token
+        width: 25px
+        height: 25px
 
       .price
-        display: flex
-        align-items: center
-        gap: 8px
-        color: var(--secondColor)
-        font-size: 0.875em
-        font-weight: 600
-        line-height: 100%
-        letter-spacing: -0.28px
-        position: absolute
-        bottom: 10px
-
-        .token
-          width: 25px
-          height: 25px
-
-  .owner
-    padding-bottom: 20px
-    display: flex
-    justify-content: space-between
-
-    .name
-      display: flex
-      flex-direction: column
-      color: var(--primeColor)
-
-      .account
-        font-size: 0.75em
-        opacity: 0.4
-        line-height: 100%
-        letter-spacing: -0.36px
-
-      .link
-        font-weight: 600
-        line-height: 100%
-        letter-spacing: -0.48px
         color: var(--primeColor)
+        font-weight: 600
+        line-height: 100%
+        letter-spacing: -0.32px
+        font-size: 0.875em
 
-    .data
-      display: flex
-      gap: 4px
+    .num
+      font-size: 0.874em
+      color: var(--primeColor)
+      line-height: 110%
+      position: absolute
+      right: 0
 
-      .avatar
-        border-radius: 50%
-        width: 32px
-        height: 32px
-        background: var(--lightgrey)
-
-  .actions
-    display: flex
-    flex-wrap: wrap
-    gap: 2px
-    row-gap: 4px
-
-  .makeAction
-    display: grid
-    gap: 4px
-    row-gap: 10px
-    grid-template-rows: repeat(2, 1fr)
-    grid-template-columns: 1fr 100px
-    width: 100%
-
-    .input
-      border-bottom: 1px solid rgba(27, 29, 31, 0.50)
+  .name
+    font-weight: 600
+    line-height: 110%
+    color: var(--primeColor)
+    margin-top: 4px
 
 .button
   border: none
@@ -173,67 +101,21 @@
   color: var(--secondColor)
   -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
   font-size: 1em
+  margin-top: 14px
 
   &:hover
     opacity: .7
     background: var(--activeColor)
     transition: .3s
 
-  &.action
-    width: 49%
-
-  &.burn
-    background: var(--red)
-    max-width: 160px
-
 @media screen and (min-width: $tablet)
   .container
     width: 236px
-
-    .content
-      gap: 20px
 
 @media screen and (min-width: $midWidth)
   .container
     width: 312px
 
-    .heading
-      .num
-        font-size: 1em
-
-      .title
-        font-size: 1.125em
-
-    .content
-      gap: 16px
-
-      .collection
-        font-size: 0.875em
-
-      .nft
-        height: 210px
-
-        .commission
-          font-size: 0.875em
-
-        .price
-          font-size: 1em
-
-    .owner
-      .name
-        .account
-          font-size: 0.875em
-
-        .link
-          font-size: 1.125em
-
 @media screen and (min-width: $bigWidth)
   .container
     width: 336px
-
-    .content
-      .nft
-        height: 240px
-
-        .commission
-          width: 36px

@@ -27,8 +27,8 @@ export interface IResult {
   last_update: number
 }
 
-export const getNFT = async (account: string) => {
-  return fetch(`/api/getNft/towner/${account}/desc/0/100`)
+export const getNFT = async (by: string, query: string) => {
+  return fetch(`/api/getNft/${by}/${query}/desc/0/100`)
     .then(r => r.json())
     .then(r => {
       if ('statusCode' in r)

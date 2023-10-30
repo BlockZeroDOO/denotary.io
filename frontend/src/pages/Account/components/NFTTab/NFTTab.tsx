@@ -15,7 +15,7 @@ export const NFTTab = ({ account }: INFTTab) => {
   const [NFTs, setNFTs] = useState<IResult[]>([])
 
   const getNFTData = async (account: string) => {
-    await getNFT(account)
+    await getNFT('towner', account)
       .then((response) => {
         if (response.total > 0) {
           setNFTs(response.result)
