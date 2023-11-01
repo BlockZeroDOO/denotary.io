@@ -39,6 +39,7 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
       const message = JSON.parse(lastMessage.data)
       if (message.action === 'auth' && message.res === true) {
         setAuthorized(true)
+        localStorage.setItem('account', message.result)
       }
       if (message.action === transmissionState?.action) {
         clearTimeout(transmissionState?.timeoutId)

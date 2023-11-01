@@ -8,35 +8,39 @@
   flex-direction: column
   gap: 10px
 
-  .timerBox
+  .timerBlock
     display: flex
     flex-direction: column
     gap: 4px
     padding-bottom: 10px
-    border-bottom: 1px solid var(--lightgrey)
 
-  .priceTitle
-    color: var(--primeColor)
-    font-size: 0.875em
-    line-height: 100%
-    letter-spacing: -0.42px
-    opacity: .4
-
-  .priceBox
+  .priceBlock
     display: flex
-    gap: 8px
-    align-items: center
+    flex-direction: column
+    gap: 10px
 
-    .token
-      width: 32px
-      height: 32px
-
-    .price
+    .priceTitle
       color: var(--primeColor)
-      font-size: 1.375em
-      font-weight: 600
+      font-size: 0.875em
       line-height: 100%
-      letter-spacing: -0.44px
+      letter-spacing: -0.42px
+      opacity: .4
+
+    .priceBox
+      display: flex
+      gap: 8px
+      align-items: center
+
+      .token
+        width: 32px
+        height: 32px
+
+      .price
+        color: var(--primeColor)
+        font-size: 1.375em
+        font-weight: 600
+        line-height: 100%
+        letter-spacing: -0.44px
 
   .actions
     display: flex
@@ -49,6 +53,7 @@
       color: var(--secondColor)
       border: none
       height: 46px
+      font-size: 1.125em
 
       &:hover
         transition: .3s

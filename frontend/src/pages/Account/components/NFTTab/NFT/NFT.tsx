@@ -1,13 +1,14 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 
 import { Button } from "../../../../../components";
 import { IResult } from "../../../../../api";
 import tokenIcon from "../../../../../assets/icons/tokenIcon.png";
 import freezeIcon from "../../../../../assets/icons/freezeIcon.svg";
 import fireIcon from "../../../../../assets/icons/fireIcon.svg";
+import { clsx } from "../../../../../library";
+import { WSContext } from "../../../../../App";
 
 import styles from "./NFT.module.sass";
-import { clsx } from "../../../../../library";
 
 interface INFT {
   nft: IResult
@@ -16,6 +17,11 @@ interface INFT {
 export const NFT = ({ nft }: INFT) => {
   const [timerBurn, setTimerBurn] = useState(0)
   const [timerFreeze, setTimerFreeze] = useState(0)
+  const [isOwner, setIsOwner] = useState(false)
+
+  const { connected, authorized } = useContext(WSContext) as any
+
+  const account = localStorage.getItem('account')
 
   useEffect(() => {
     const burnTime = (nft.last_update + nft.tlifetime) - Date.now() / 1000
@@ -27,27 +33,40 @@ export const NFT = ({ nft }: INFT) => {
     if (nft.tfreezetime > 0 && freezeTime > 0) {
       setTimerFreeze(Math.trunc(freezeTime))
     }
+
+    if (authorized && connected) {
+      setIsOwner(account === nft.towner)
+    }
   }, [])
+
+  useEffect(() => {
+    if (!connected) {
+      setIsOwner(false)
+    } else if (authorized && (account === nft.towner)) {
+      setIsOwner(true)
+    }
+  }, [connected])
+
 
   // new Date((1698081835 + 103800) * 1000) - new Date(1698081835 * 1000)
   // 103800000
   // (103800000 - (Date.now() - new Date(1698081835 * 1000))) / 1000
 
-  useEffect(() => {
-    if (timerBurn > 0) {
-      const timeout = setTimeout(() => {
-        setTimerBurn(timerBurn - 1)
-      }, 1000)
-    }
-  }, [timerBurn])
-
-  useEffect(() => {
-    if (timerFreeze > 0) {
-      const timeout = setTimeout(() => {
-        setTimerFreeze(timerFreeze - 1)
-      }, 1000)
-    }
-  }, [timerFreeze])
+  // useEffect(() => {
+  //   if (timerBurn > 0) {
+  //     const timeout = setTimeout(() => {
+  //       setTimerBurn(timerBurn - 1)
+  //     }, 1000)
+  //   }
+  // }, [timerBurn])
+  //
+  // useEffect(() => {
+  //   if (timerFreeze > 0) {
+  //     const timeout = setTimeout(() => {
+  //       setTimerFreeze(timerFreeze - 1)
+  //     }, 1000)
+  //   }
+  // }, [timerFreeze])
 
   const makeTimer = (timer: number) => {
     let timestamp = timer
@@ -68,7 +87,7 @@ export const NFT = ({ nft }: INFT) => {
     return final
   }
 
-  const forSale = nft.sell === 1
+  const forSale = nft.sell === 1 && nft.tstake === 0
 
   return (
     <div className={styles.container}>
@@ -82,13 +101,19 @@ export const NFT = ({ nft }: INFT) => {
         }
 
         <div className={styles.iconsBox}>
-          <span className={clsx(styles.iconFrame, styles.freeze)}>
-            <img src={freezeIcon} alt='freeze' className={styles.icon}/>
-          </span>
+          {timerFreeze > 0
+            &&
+              <span className={clsx(styles.iconFrame, styles.freeze)}>
+                <img src={freezeIcon} alt='freeze' className={styles.icon}/>
+              </span>
+          }
 
-          <span className={clsx(styles.iconFrame, styles.burn)}>
-            <img src={fireIcon} alt='fire' className={styles.icon}/>
-          </span>
+          {timerBurn > 0
+            &&
+              <span className={clsx(styles.iconFrame, styles.burn)}>
+                <img src={fireIcon} alt='fire' className={styles.icon}/>
+              </span>
+          }
         </div>
       </div>
 
@@ -100,16 +125,13 @@ export const NFT = ({ nft }: INFT) => {
             </div>
         }
 
+        <a className={styles.name} href={`/nft/${nft.tid}/`}>{nft.tname}</a>
+
         <span className={styles.num}># {nft.tid}</span>
       </div>
 
-      <a className={styles.name} href={`/nft/${nft.tid}`}>{nft.tname}</a>
-
-      {forSale && nft.tstake === 0
-        &&
-          <Button className={styles.button}>Buy NFT ({nft.price})</Button>
-      }
-
+      {forSale && !isOwner && <Button className={styles.button}>Buy NFT ({nft.price})</Button>}
+      {forSale && isOwner && <Button className={styles.button}>Take OFF</Button>}
     </div>
   )
 }

@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom"
 
 import { Actions } from "./components";
 
-import { makeApp } from "../../App";
+import { makeApp, WSContext } from "../../App";
 import { getNFT, IResult } from "../../api";
 import pencilIcon from "../../assets/icons/pencilIcon.svg";
 import eyeIcon from '../../assets/icons/eyeIcon.svg'
@@ -15,9 +15,14 @@ import { base64Andrey } from "../Account/components/NFTTab/NFT/base64";
 
 export const NFTPage = makeApp(() => {
   const [NFT, setNFT] = useState<IResult>()
+  const [isOwner, setIsOwner] = useState(false)
+
+  const { connected, authorized } = useContext(WSContext) as any
 
   const { id } = useParams()
   const navigate = useNavigate()
+
+  const account = localStorage.getItem('account')
 
   const getNFTData = async () => {
     if (id) {
@@ -36,13 +41,27 @@ export const NFTPage = makeApp(() => {
     getNFTData()
   }, [])
 
+  useEffect(() => {
+    if (authorized && connected && NFT) {
+      setIsOwner(account === NFT.towner)
+    }
+  }, [NFT])
+
+  useEffect(() => {
+    if (!connected) {
+      setIsOwner(false)
+    } else if (NFT && authorized && (account === NFT.towner)) {
+      setIsOwner(true)
+    }
+  }, [connected])
+
   if (NFT) {
     return (
       <div className={styles.container}>
         <div
           className={styles.nft}
-          // style={{ backgroundImage: `url("data:image/png;base64,${NFT.base64}` }}
-          style={{ backgroundImage: `${base64Andrey}` }}
+          style={{ backgroundImage: `url("data:image/png;base64,${NFT.base64}` }}
+          // style={{ backgroundImage: `${base64Andrey}` }}
         />
 
         <div className={styles.content}>
@@ -78,19 +97,22 @@ export const NFTPage = makeApp(() => {
               </Button>
             </div>
 
-            <Button className={clsx(styles.button, styles.burn)}>burn NFT</Button>
+            {isOwner && <Button className={clsx(styles.button, styles.burn)}>burn NFT</Button>}
           </div>
 
           <div className={styles.description}>
             <p className={styles.collection}>{NFT.cname}</p>
 
-            <div className={styles.edit}>
-              <img src={pencilIcon} alt='pencil' className={styles.pencil}/>
-              <span className={styles.textEdit}>edit</span>
-            </div>
+            {isOwner
+              &&
+                <div className={styles.edit}>
+                    <img src={pencilIcon} alt='pencil' className={styles.pencil}/>
+                    <span className={styles.textEdit}>edit</span>
+                </div>
+            }
           </div>
 
-          <Actions/>
+          <Actions nft={NFT} isOwner={isOwner}/>
         </div>
       </div>
     )
