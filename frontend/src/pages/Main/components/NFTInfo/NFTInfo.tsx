@@ -4,9 +4,9 @@ import { Card } from "../../../../components";
 import { clsx } from "../../../../library";
 import memoCardImg from '../../../../assets/img/memoCardImg.svg'
 
-import styles from "./Nft.module.sass";
+import styles from "./NFTInfo.module.sass";
 
-export const Nft = () => {
+export const NFTInfo = () => {
   return (
     <div className={styles.container}>
       <div className={styles.chapter}>/ NFT</div>

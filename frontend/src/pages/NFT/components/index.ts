@@ -1,1 +1,1 @@
-export { Actions } from './Actions'
+export { NFTActions } from './NFTActions'

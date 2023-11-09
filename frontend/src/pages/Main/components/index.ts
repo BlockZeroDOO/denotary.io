@@ -1,5 +1,5 @@
 export { About } from './About'
 export { Wallet } from './Wallet'
 export { Exchange } from './Exchange'
-export { Nft } from './Nft'
+export { NFTInfo } from './NFTInfo'
 export { Bridges } from './Bridges'

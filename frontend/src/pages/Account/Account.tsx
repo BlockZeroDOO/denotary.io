@@ -10,7 +10,7 @@ import { getAccount, IAccount } from "../../api";
 import styles from "./Account.module.sass";
 
 export const AccountPage = makeApp(() => {
-  const [tab, setTab] = useState<'account' | 'contract' | 'NFT'>('account')
+  const [tab, setTab] = useState<'account' | 'contract' | 'NFTItem'>('account')
   const [account, setAccount] = useState<IAccount>()
 
   const { id } = useParams()
@@ -54,8 +54,8 @@ export const AccountPage = makeApp(() => {
             </span>
         }
         <span
-          className={clsx(styles.title, [styles.active, tab === 'NFT'])}
-          onClick={() => setTab('NFT')}
+          className={clsx(styles.title, [styles.active, tab === 'NFTItem'])}
+          onClick={() => setTab('NFTItem')}
         >
           NFT
         </span>
@@ -63,7 +63,7 @@ export const AccountPage = makeApp(() => {
 
       {tab === 'account' && <AccountTab account={account}/>}
       {tab === 'contract' && <ContractTab contract={account.contract} name={account.account.account_name}/>}
-      {tab === 'NFT' && <NFTTab account={account.account.account_name}/>}
+      {tab === 'NFTItem' && <NFTTab account={account.account.account_name}/>}
     </div>
   )
 })
