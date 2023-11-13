@@ -38,7 +38,7 @@ const TransactionsTable = makeTable<IBlock['transactions'][0]>([
     value: e => e.net_usage_words
   },
   {
-    head: 'NFTActions Votes',
+    head: 'Actions Votes',
     value: e => e.trx.transaction.actions[0]?.name
   }
 ]);

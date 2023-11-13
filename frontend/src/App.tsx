@@ -1,7 +1,7 @@
-import { createContext, createElement, FC, ReactNode, useEffect, useState } from "react";
+import React, { createContext, createElement, FC, ReactNode, useEffect, useState } from "react";
 import useWebSocket, { ReadyState } from "react-use-websocket";
 
-import { Cookie, Footer, Header, Layout } from "./components";
+import { Footer, Header, Layout, Modal } from "./components";
 
 export const WSContext = createContext({})
 
@@ -14,6 +14,7 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
   const [session, setSession] = useState<string | null>(null)
   const [authorized, setAuthorized] = useState(false)
   const [transmissionState, setTransmissionState] = useState<RequestInformation | null>(null)
+  const [openCookie, setOpenCookie] = useState(!localStorage.getItem('acceptedCookie'))
 
   const { sendMessage, lastMessage, readyState } = useWebSocket<string>('ws://127.0.0.1:28000', {
     shouldReconnect: (closeEvent) => true,
@@ -57,7 +58,10 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
     }
   }, [connected])
 
-  const isNewUser = !localStorage.getItem('acceptedCookie')
+  const onCloseCookie = () => {
+    setOpenCookie(false)
+    localStorage.setItem('acceptedCookie', 'true')
+  }
 
   const data = {
     connected,
@@ -71,7 +75,24 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
   return (
     <div>
       <Layout>
-        <Cookie isOpen={isNewUser}/>
+        <Modal
+          isOpen={openCookie}
+          title='Cookie'
+          windowStyle={{
+            bottom: '50px',
+            right: '16px',
+            width: '342px',
+            left: 'unset',
+            marginLeft: '0',
+            top: 'unset'
+          }}
+          onClose={onCloseCookie}
+        >
+          <p style={{ margin: '10px', }}>
+            The site uses cookies technology. If you do not agree to the use of this technology, please leave this site.
+          </p>
+        </Modal>
+
         <WSContext.Provider value={data}>
           <Header/>
           {children}

@@ -1,21 +1,23 @@
 import React, { useContext, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom"
 
-import { Actions } from "./components";
+import { NFTActions } from "./components";
+import { EditCollection, Idata, Mdata } from "./modalContent";
 
 import { makeApp, WSContext } from "../../App";
 import { getNFT, IResult } from "../../api";
 import pencilIcon from "../../assets/icons/pencilIcon.svg";
 import eyeIcon from '../../assets/icons/eyeIcon.svg'
-import { Button } from "../../components";
+import { Button, Modal } from "../../components";
 import { clsx } from "../../library";
 
 import styles from "./NFT.module.sass";
-import { base64Andrey } from "../Account/components/NFTTab/NFT/base64";
 
 export const NFTPage = makeApp(() => {
   const [NFT, setNFT] = useState<IResult>()
   const [isOwner, setIsOwner] = useState(false)
+  const [openModal, setOpenModal] = useState(false)
+  const [action, setAction] = useState<'Editing' | 'I:data' | 'M:data' | 'Transfer'>('Editing')
 
   const { connected, authorized } = useContext(WSContext) as any
 
@@ -55,13 +57,46 @@ export const NFTPage = makeApp(() => {
     }
   }, [connected])
 
+  const makeModalContent = (action: string) => {
+    switch (action) {
+      case 'Editing':
+        return <EditCollection/>
+      case 'I:data':
+        if (NFT) {
+          return <Idata data={NFT.idata}/>
+        } else {
+          return <></>
+        }
+      case 'M:data':
+        if (NFT) {
+          return <Mdata data={NFT.mdata}/>
+        } else {
+          return <></>
+        }
+    }
+  }
+
   if (NFT) {
     return (
       <div className={styles.container}>
         <div
+          className={styles.modalBackground}
+          style={{ display: openModal ? 'block' : 'none' }}
+        >
+          <div className={styles.modalActive}>
+            <Modal
+              isOpen={openModal}
+              title={action}
+              onClose={() => setOpenModal(false)}
+            >
+              {makeModalContent(action)}
+            </Modal>
+          </div>
+        </div>
+
+        <div
           className={styles.nft}
           style={{ backgroundImage: `url("data:image/png;base64,${NFT.base64}` }}
-          // style={{ backgroundImage: `${base64Andrey}` }}
         />
 
         <div className={styles.content}>
@@ -84,35 +119,55 @@ export const NFTPage = makeApp(() => {
             </div>
           </div>
 
-          <div className={styles.additional}>
-            <div className={styles.data}>
-              <Button className={clsx(styles.button, styles.data)}>
-                I:data
-                <img src={eyeIcon} alt='eye' className={styles.eyeIcon}/>
-              </Button>
+          {isOwner &&
+              <div className={styles.additional}>
+                  <div className={styles.data}>
+                      <Button
+                          className={clsx(styles.button, styles.data)}
+                          onClick={() => {
+                            setAction('I:data')
+                            setOpenModal(true)
+                          }}
+                      >
+                          I:data
+                          <img src={eyeIcon} alt='eye' className={styles.eyeIcon}/>
+                      </Button>
 
-              <Button className={clsx(styles.button, styles.data)}>
-                M:data
-                <img src={eyeIcon} alt='eye' className={styles.eyeIcon}/>
-              </Button>
-            </div>
+                      <Button
+                          className={clsx(styles.button, styles.data)}
+                          onClick={() => {
+                            setAction('M:data')
+                            setOpenModal(true)
+                          }}
+                      >
+                          M:data
+                          <img src={eyeIcon} alt='eye' className={styles.eyeIcon}/>
+                      </Button>
+                  </div>
 
-            {isOwner && <Button className={clsx(styles.button, styles.burn)}>burn NFT</Button>}
-          </div>
+                  <Button className={clsx(styles.button, styles.burn)}>burn NFT</Button>
+              </div>
+          }
 
           <div className={styles.description}>
             <p className={styles.collection}>{NFT.cname}</p>
 
             {isOwner
               &&
-                <div className={styles.edit}>
+                <div
+                    className={styles.edit}
+                    onClick={() => {
+                      setAction('Editing')
+                      setOpenModal(true)
+                    }}
+                >
                     <img src={pencilIcon} alt='pencil' className={styles.pencil}/>
                     <span className={styles.textEdit}>edit</span>
                 </div>
             }
           </div>
 
-          <Actions nft={NFT} isOwner={isOwner}/>
+          <NFTActions nft={NFT} isOwner={isOwner}/>
         </div>
       </div>
     )

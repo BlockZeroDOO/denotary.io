@@ -1,19 +1,22 @@
 @import "src/media"
 
-.cookie
-  width: 342px
-  height: 173px
+.container
   padding: 10px
   background: var(--white)
   z-index: 999
   position: fixed
-  bottom: 50px
-  right: 16px
   border-radius: 14px
   display: flex
   flex-direction: column
   justify-content: space-between
   border: 1px solid var(--borderGreyColor)
+  font-size: 1.125em
+  color: var(--primeColor)
+  line-height: 120%
+  width: 354px
+  left: 50%
+  margin-left: -177px
+  top: 20%
 
   &.closed
     display: none
@@ -21,6 +24,7 @@
   .titleBox
     display: flex
     justify-content: space-between
+    margin-bottom: 34px
 
     .title
       font-size: 1.5em
@@ -49,12 +53,7 @@
         background: var(--totalblack)
         border-radius: 25px
 
-  .text
-    font-size: 1.125em
-    color: var(--primeColor)
-    line-height: 120%
-    margin: 10px
-
-@media screen and (min-width: $bigWidth)
-  .cookie
-    right: 100px
+@media screen and (min-width: $tablet)
+  .container
+    width: 600px
+    margin-left: -300px
