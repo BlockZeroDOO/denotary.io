@@ -1,3 +1,4 @@
+import colors from "colors";
 import { getHold, getNetworkStats, sleep } from "../helpers/index.js";
 import { getBlockList, startBlocksDaemon } from "./blocks.daemon.js";
 import { getGlobalInfo, startGlobalDaemon } from "./global.daemon.js";
@@ -5,6 +6,7 @@ import { getMarket, startMarketUpdate } from "./market.daemon.js";
 import { getProducerList, startProducersDaemon } from "./producers.daemon.js";
 import { getTransactionList, startTransactionsDaemon } from "./transactions.daemon.js";
 import { startVotersDaemon } from "./voters.daemon.js";
+import { startPriceDaemon } from "./prices.daemon.js";
 
 let infoData = {};
 let MaxTrx = 0;
@@ -37,33 +39,29 @@ const prepareData = async () => {
     });
     infoData.network_stats.max_trx = MaxTrx;
   } catch (e) {
-    console.log('[server/daemons/index.js prepareData] CATCH: ', e.message);
+    console.log('[daemons/index.js prepareData] CATCH:'.red, e.message);
     infoData = {};
   }
 };
 
 export const getInfo = () => {
-  return infoData;
+	return infoData;
 };
 
 export const startInfoDaemon = async () => {
-  await startGlobalDaemon();
-  await startBlocksDaemon();
-  await startTransactionsDaemon();
-  await startProducersDaemon();
-  prepareData();
-  await sleep(1000);
-  startInfoDaemon();
-};
-
-export const startMarketDaemon = async () => {
-  await startMarketUpdate();
-  await sleep(1000 * 60); //1m
-  startMarketDaemon();
+	await startGlobalDaemon();
+	await startBlocksDaemon();
+	await startTransactionsDaemon();
+	await startProducersDaemon();
+	prepareData();
+	await sleep(1000);
+	startInfoDaemon();
 };
 
 export const startSlowDaemon = async () => {
-  await startVotersDaemon();
-  await sleep(1000 * 15 * 60); //15m
-  startSlowDaemon();
+	await startMarketUpdate();
+	await startVotersDaemon();
+	await startPriceDaemon();
+	await sleep(1000 * 1 * 60); //1m
+	startSlowDaemon();
 };

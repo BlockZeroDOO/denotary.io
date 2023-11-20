@@ -25,6 +25,7 @@ export interface IResult {
   idata: string
   mdata: string
   last_update: number
+  usdt: string
 }
 
 export const getNFT = async (by: string, query: string) => {

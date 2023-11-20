@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom"
+import { useDispatch, useSelector } from "react-redux";
 
 import { NFTActions } from "./components";
 import { EditCollection, Idata, Mdata } from "./modalContent";
@@ -10,6 +11,7 @@ import pencilIcon from "../../assets/icons/pencilIcon.svg";
 import eyeIcon from '../../assets/icons/eyeIcon.svg'
 import { Button, Modal } from "../../components";
 import { clsx } from "../../library";
+import { RootState } from "../../store/store";
 
 import styles from "./NFT.module.sass";
 
@@ -23,6 +25,8 @@ export const NFTPage = makeApp(() => {
 
   const { id } = useParams()
   const navigate = useNavigate()
+  const collection = useSelector((state: RootState) => state.modalContent.collection)
+  const dispatch = useDispatch()
 
   const account = localStorage.getItem('account')
 
@@ -60,7 +64,7 @@ export const NFTPage = makeApp(() => {
   const makeModalContent = (action: string) => {
     switch (action) {
       case 'Editing':
-        return <EditCollection/>
+        return <EditCollection onClose={onClose}/>
       case 'I:data':
         if (NFT) {
           return <Idata data={NFT.idata}/>
@@ -76,6 +80,11 @@ export const NFTPage = makeApp(() => {
     }
   }
 
+  const onClose = () => {
+    setOpenModal(false)
+    // dispatch(setCollection(''))
+  }
+
   if (NFT) {
     return (
       <div className={styles.container}>
@@ -87,7 +96,7 @@ export const NFTPage = makeApp(() => {
             <Modal
               isOpen={openModal}
               title={action}
-              onClose={() => setOpenModal(false)}
+              onClose={onClose}
             >
               {makeModalContent(action)}
             </Modal>
@@ -150,7 +159,8 @@ export const NFTPage = makeApp(() => {
           }
 
           <div className={styles.description}>
-            <p className={styles.collection}>{NFT.cname}</p>
+            {/*<p className={styles.collection}>{NFT.cname}</p>*/}
+            <p className={styles.collection}>{collection}</p>
 
             {isOwner
               &&

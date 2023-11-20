@@ -97,6 +97,7 @@ export const NFTActions = ({ nft, isOwner }: INFTActions) => {
               <div className={styles.priceBox}>
                   <img src={tokenIcon} alt='token' className={styles.token}/>
                   <p className={styles.price}>{nft.price}</p>
+                  <p className={styles.usdtPrice}>${nft.usdt.slice(0, -5)}</p>
               </div>
           </div>
       }

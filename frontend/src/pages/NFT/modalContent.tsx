@@ -1,19 +1,37 @@
 import React, { useState } from "react";
+import { useDispatch } from "react-redux";
+
+import { setCollection } from "./modalContent.slice";
 
 import { Button, Input } from "../../components";
 
 import styles from "./NFT.module.sass";
 
-export const EditCollection = () => {
+interface IEditCollection {
+  onClose: () => void
+}
+
+export const EditCollection = ({ onClose }: IEditCollection) => {
+  const [newCollection, setNewCollection] = useState('')
+
+  const dispatch = useDispatch()
+
   return (
     <div className={styles.modalContent}>
       <Input
-        value=''
+        value={newCollection}
         placeholder='Description...'
-        onChange={(e) => console.log(e.target.value)}
+        onChange={(e) => setNewCollection(e.target.value)}
         className={styles.input}
       />
-      <Button>Save</Button>
+      <Button
+        onClick={() => {
+          dispatch(setCollection(newCollection))
+          onClose()
+        }}
+      >
+        Save
+      </Button>
     </div>
   )
 }

@@ -1,3 +1,4 @@
+import colors from "colors";
 import { api } from "../helpers/index.js";
 
 let NEW_BLOCKS = [];
@@ -13,12 +14,10 @@ export const startBlocksDaemon = async () => {
     }
     const blockInfo = await api('POST', 'chain', 'get_block', '{"block_num_or_id":"' + chainInfo.head_block_num + '"}');
     NEW_BLOCKS.push(blockInfo);
-
     for (var i = 0; i < 7; i++) {
       const lastItem = NEW_BLOCKS.slice(-1)[0];
       const newBlockNum = lastItem.block_num - 1;
       const alreadyExist = BLOCK_LIST.find(block => block.block_num == newBlockNum);
-
       if (alreadyExist) {
         break;
       } else {
@@ -29,14 +28,14 @@ export const startBlocksDaemon = async () => {
     BLOCK_LIST = NEW_BLOCKS.concat(BLOCK_LIST);
     BLOCK_LIST = BLOCK_LIST.slice(0, 8);
   } catch (e) {
-    console.log('[server/daemons startBlocksDaemon] CATCH: ', e.message);
+    console.log('[daemons startBlocksDaemon] CATCH:'.red, e.message);
   }
 };
 
 export const getBlockList = () => {
-  return BLOCK_LIST;
+	return BLOCK_LIST;
 };
 
 export const getNewBlockList = () => {
-  return NEW_BLOCKS;
+	return NEW_BLOCKS;
 };
