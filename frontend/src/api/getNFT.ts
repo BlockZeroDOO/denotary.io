@@ -10,6 +10,7 @@ export interface IResult {
   cid: number
   tname: string
   cname: string
+  cdesc: string
   towner: string
   tcreator: string
   tcreatorfee: number

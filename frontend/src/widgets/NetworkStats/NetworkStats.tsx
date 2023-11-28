@@ -52,16 +52,16 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
             <IconBox/>
             <NumberValue
               title="Total Blocks [Max trx:26]"
-              value={+(info.last_block_number ?? 0)}/>
+              value={+(info.last_block_number ?? 0)}
+            />
           </Card>
 
           <Card isDark className={clsx(styles.item, styles.card)}>
             <IconWallet/>
-            <NumberValue
-              title="globalforce hold"
-              value={+((info.chain_hold.total_staked ?? '').split(/\s+/)[0] ?? 0)}
-              precision={4}
-              sufix="GFL"/>
+            <div className={styles.cardContent}>
+              <p className={styles.cardTitle}>globalforce hold</p>
+              <p className={styles.cardText}>{info.chain_hold.total_staked}</p>
+            </div>
           </Card>
 
           <Card isDark className={clsx(styles.item, styles.card)}>

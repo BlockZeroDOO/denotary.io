@@ -14,6 +14,7 @@ import { clsx } from "../../library";
 import { RootState } from "../../store/store";
 
 import styles from "./NFT.module.sass";
+import { formatFormData } from "../Account/components/ContractTab/ActionsTab/utils/formatType";
 
 export const NFTPage = makeApp(() => {
   const [NFT, setNFT] = useState<IResult>()
@@ -22,7 +23,6 @@ export const NFTPage = makeApp(() => {
   const [action, setAction] = useState<'Editing' | 'I:data' | 'M:data' | 'Transfer'>('Editing')
 
   const { connected, authorized } = useContext(WSContext) as any
-
   const { id } = useParams()
   const navigate = useNavigate()
   const collection = useSelector((state: RootState) => state.modalContent.collection)
@@ -83,6 +83,30 @@ export const NFTPage = makeApp(() => {
   const onClose = () => {
     setOpenModal(false)
     // dispatch(setCollection(''))
+  }
+
+  const { sendCommand, session } = useContext(WSContext) as any
+
+  const makeAction = (action: string, actionData: any) => {
+    if (session) {
+      const data = {
+        req: true,
+        session,
+        action: 'transaction',
+        data: {
+          account: 'gf.nft',
+          name: action,
+          data: actionData
+        }
+      };
+      sendCommand(data)
+
+      if (action === 'burnnft') {
+        navigate(`account/${NFT?.towner}/`)
+      } else {
+        navigate(0)
+      }
+    }
   }
 
   if (NFT) {
@@ -154,13 +178,17 @@ export const NFTPage = makeApp(() => {
                       </Button>
                   </div>
 
-                  <Button className={clsx(styles.button, styles.burn)}>burn NFT</Button>
+                  <Button
+                      className={clsx(styles.button, styles.burn)}
+                      onClick={() => makeAction('burnnft', { id: NFT?.tid })}
+                  >
+                      burn NFT
+                  </Button>
               </div>
           }
 
           <div className={styles.description}>
-            {/*<p className={styles.collection}>{NFT.cname}</p>*/}
-            <p className={styles.collection}>{collection}</p>
+            <p className={styles.collection}>{NFT.cname}</p>
 
             {isOwner
               &&
@@ -169,6 +197,7 @@ export const NFTPage = makeApp(() => {
                     onClick={() => {
                       setAction('Editing')
                       setOpenModal(true)
+                      makeAction('cnedit', { id: NFT?.cid, cname: 'new collection 2 name', desc: NFT?.cdesc })
                     }}
                 >
                     <img src={pencilIcon} alt='pencil' className={styles.pencil}/>
