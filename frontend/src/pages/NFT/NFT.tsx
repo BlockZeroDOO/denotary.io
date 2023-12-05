@@ -15,6 +15,7 @@ import { RootState } from "../../store/store";
 
 import styles from "./NFT.module.sass";
 import { formatFormData } from "../Account/components/ContractTab/ActionsTab/utils/formatType";
+import { base64Test } from "./base64";
 
 export const NFTPage = makeApp(() => {
   const [NFT, setNFT] = useState<IResult>()
@@ -104,7 +105,8 @@ export const NFTPage = makeApp(() => {
       if (action === 'burnnft') {
         navigate(`account/${NFT?.towner}/`)
       } else {
-        navigate(0)
+        // setTimeout(() => navigate(0), 10000)
+
       }
     }
   }
@@ -190,14 +192,13 @@ export const NFTPage = makeApp(() => {
           <div className={styles.description}>
             <p className={styles.collection}>{NFT.cname}</p>
 
-            {isOwner
+            {isOwner && account === NFT.cowner
               &&
                 <div
                     className={styles.edit}
                     onClick={() => {
                       setAction('Editing')
                       setOpenModal(true)
-                      makeAction('cnedit', { id: NFT?.cid, cname: 'new collection 2 name', desc: NFT?.cdesc })
                     }}
                 >
                     <img src={pencilIcon} alt='pencil' className={styles.pencil}/>
@@ -205,6 +206,24 @@ export const NFTPage = makeApp(() => {
                 </div>
             }
           </div>
+
+          {/*<Button onClick={() => makeAction('issuenft', {*/}
+          {/*  id: 3,*/}
+          {/*  tname: 'testdexacco2 NFT',*/}
+          {/*  creatorfee: 0,*/}
+          {/*  url: 'http://',*/}
+          {/*  asset_id: 17,*/}
+          {/*  freezetime: 0,*/}
+          {/*  lifetime: 0,*/}
+          {/*  immutable: '{}',*/}
+          {/*  mutables: '{}',*/}
+          {/*})}>create nft</Button>*/}
+
+          {/*<Button onClick={() => makeAction('store', {*/}
+          {/*  issuer: 'testdexacco2',*/}
+          {/*  owner: 'testdexacco2',*/}
+          {/*  base64: base64Test*/}
+          {/*})}>create image</Button>*/}
 
           <NFTActions nft={NFT} isOwner={isOwner}/>
         </div>

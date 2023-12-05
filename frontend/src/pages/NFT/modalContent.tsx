@@ -9,9 +9,10 @@ import styles from "./NFT.module.sass";
 
 interface IEditCollection {
   onClose: () => void
+  makeAction: (action: string, actionData: any) => void
 }
 
-export const EditCollection = ({ onClose }: IEditCollection) => {
+export const EditCollection = ({ onClose, makeAction }: IEditCollection) => {
   const [newCollection, setNewCollection] = useState('')
 
   const dispatch = useDispatch()
@@ -20,13 +21,17 @@ export const EditCollection = ({ onClose }: IEditCollection) => {
     <div className={styles.modalContent}>
       <Input
         value={newCollection}
-        placeholder='Description...'
+        placeholder='Collection name...'
         onChange={(e) => setNewCollection(e.target.value)}
         className={styles.input}
       />
       <Button
         onClick={() => {
-          dispatch(setCollection(newCollection))
+          makeAction('cnedit', {
+            id: NFT?.cid,
+            cname: 'new collection 7 name',
+            desc: NFT?.cdesc
+          })
           onClose()
         }}
       >

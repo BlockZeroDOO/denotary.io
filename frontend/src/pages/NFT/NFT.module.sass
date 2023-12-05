@@ -181,10 +181,58 @@
   .container
     grid-template-columns: 235px 1fr
     grid-template-rows: 1fr
+    gap: 10px
 
     .nft
       height: 235px
 
     .content
       width: unset
+
+      .description
+        flex-direction: row
+        justify-content: space-between
+        align-items: flex-start
+
+        .edit
+          margin-top: -4px
+
+@media screen and (min-width: $midWidth)
+  .container
+    grid-template-columns: 310px 1fr
+
+    .nft
+      height: 310px
+
+@media screen and (min-width: $bigWidth)
+  .container
+    width: 1400px
+    margin: 0 auto
+    grid-template-columns: 554px 1fr
+
+    .nft
+      height: 554px
+
+    .content
+      .info
+        .nameTitle
+          font-size: 1.25em
+
+        .nameBox
+          .name
+            font-size: 2em
+
+        .ownerBox
+          .ownerTitle
+            font-size: 1em
+
+          .owner
+            font-size: 1.25em
+
+      .description
+        gap: 100px
+        margin-bottom: 28px
+
+        .collection
+          font-size: 1em
 
