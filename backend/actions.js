@@ -32,12 +32,12 @@ export const getActions = async (id, from, offset/*, position*/) => {
 	try {
 		/*const from = position ? position : 0;
 		const offset = position ? 8 : 7;*/
-		return await api(`POST`, `history`, `get_actions`, `{
-			"pos":"${from}",
-			"offset":"${offset}",
-			"account_name":"${id}",
-			"sort":"desc"
-		}`);
+		return await api('POST', 'history', 'get_actions', {
+			pos: from,
+			offset: offset,
+			account_name: id,
+			sort: desc
+		});
 	} catch (e) {
 		console.log('[action.js getActions] CATCH:'.red, e.message);
 	}
@@ -46,16 +46,16 @@ export const getActions = async (id, from, offset/*, position*/) => {
 //https://dev.globalforce.io/api/getTable/gf.price/prices/gf.price/2
 export const getTable = async (code, table, scope, index_position = 1, upper_bound, lower_bound/*, table_key = '', key_type = ''*/, limit) => {
 	try {
-		return await api(`POST`, `chain`, `get_table_rows`, `{
-			"code": "${code}",
-			"table": "${table}",
-			"scope": "${scope}",
-			"index_position": "${index_position}",
-			"upper_bound": "${upper_bound}",
-			"lower_bound": "${lower_bound}",
-			"limit": "${limit}",
-			"json": true
-		}`);
+		return await api('POST', 'chain', 'get_table_rows', {
+			code: code,
+			table: table,
+			scope: scope,
+			index_position: index_position,
+			upper_bound: upper_bound,
+			lower_bound: lower_bound,
+			limit: limit,
+			json: true
+		});
 	} catch (e) {
 		console.log('[action.js getTable] CATCH:'.red, e.message);
 	}
@@ -97,13 +97,13 @@ export const getProducer = async (url) => {
 
 export const getVoters = async () => {
     try {
-        return await api(`POST`, `chain`, `get_table_rows`, `{
-			"json": true,
-			"code": "${process.env.REACT_APP_SYSTEM_ACCOUNT}",
-			"scope": "${process.env.REACT_APP_SYSTEM_ACCOUNT}",
-			"table": "voters",
-			"limit": "500"
-		}`);
+        return await api('POST', 'chain', 'get_table_rows', {
+			json: true,
+			code: process.env.REACT_APP_SYSTEM_ACCOUNT,
+			scope: process.env.REACT_APP_SYSTEM_ACCOUNT,
+			table: voters,
+			limit: 500
+		});
     } catch (e) {
         console.log('[action.js getVoters] CATCH:'.red, e.message);
         return {};
