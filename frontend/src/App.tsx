@@ -2,7 +2,7 @@ import React, { createContext, createElement, FC, ReactNode, useEffect, useState
 import useWebSocket, { ReadyState } from "react-use-websocket";
 import { Provider } from "react-redux";
 
-import { Footer, Header, Layout, Modal } from "./components";
+import { Cookie, Footer, Header, Layout } from "./components";
 import { store } from "./store";
 
 export const WSContext = createContext({})
@@ -71,6 +71,7 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
     session,
     setSession,
     authorized,
+    lastMessage,
     sendCommand
   }
 
@@ -78,24 +79,10 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
     <div>
       <Provider store={store}>
         <Layout>
-          <Modal
+          <Cookie
             isOpen={openCookie}
-            title='Cookie'
-            windowStyle={{
-              bottom: '50px',
-              right: '16px',
-              width: '342px',
-              left: 'unset',
-              marginLeft: '0',
-              top: 'unset'
-            }}
             onClose={onCloseCookie}
-          >
-            <p style={{ margin: '10px', }}>
-              The site uses cookies technology. If you do not agree to the use of this technology, please leave this
-              site.
-            </p>
-          </Modal>
+          />
 
           <WSContext.Provider value={data}>
             <Header/>

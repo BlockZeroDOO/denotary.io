@@ -1,15 +1,17 @@
 import React, { useContext, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom"
 import { useDispatch, useSelector } from "react-redux";
+import { Modal } from "@mui/material";
 
 import { NFTActions } from "./components";
 import { EditCollection, Idata, Mdata } from "./modalContent";
+import { setNft } from "./NFT.slice";
 
 import { makeApp, WSContext } from "../../App";
 import { getNFT, IResult } from "../../api";
 import pencilIcon from "../../assets/icons/pencilIcon.svg";
 import eyeIcon from '../../assets/icons/eyeIcon.svg'
-import { Button, Modal } from "../../components";
+import { Button, ModalWindow } from "../../components";
 import { clsx } from "../../library";
 import { RootState } from "../../store/store";
 
@@ -21,12 +23,13 @@ export const NFTPage = makeApp(() => {
   const [NFT, setNFT] = useState<IResult>()
   const [isOwner, setIsOwner] = useState(false)
   const [openModal, setOpenModal] = useState(false)
-  const [action, setAction] = useState<'Editing' | 'I:data' | 'M:data' | 'Transfer'>('Editing')
+  const [action, setAction] = useState<'Editing' | 'I:data' | 'M:data' | 'Transfer' | 'Error'>('Editing')
+  const [error, setError] = useState('')
 
-  const { connected, authorized } = useContext(WSContext) as any
+  const { connected, authorized, lastMessage } = useContext(WSContext) as any
   const { id } = useParams()
   const navigate = useNavigate()
-  const collection = useSelector((state: RootState) => state.modalContent.collection)
+
   const dispatch = useDispatch()
 
   const account = localStorage.getItem('account')
@@ -37,6 +40,7 @@ export const NFTPage = makeApp(() => {
         .then((response) => {
           if (response.total > 0) {
             setNFT(response.result[0])
+            dispatch(setNft(response.result[0]))
           } else {
             navigate('/404')
           }
@@ -62,10 +66,25 @@ export const NFTPage = makeApp(() => {
     }
   }, [connected])
 
+  useEffect(() => {
+    if (lastMessage !== null) {
+      const message = JSON.parse(lastMessage.data)
+
+      if (message.action === 'transaction' && message.result !== false) {
+        setTimeout(() => navigate(0), 5000)
+
+      } else if (message.action === 'transaction' && message.result === false) {
+        setAction('Error')
+        setError(message.error)
+        setOpenModal(true)
+      }
+    }
+  }, [lastMessage]);
+
   const makeModalContent = (action: string) => {
     switch (action) {
       case 'Editing':
-        return <EditCollection onClose={onClose}/>
+        return <EditCollection onSubmit={onClose} makeAction={makeAction}/>
       case 'I:data':
         if (NFT) {
           return <Idata data={NFT.idata}/>
@@ -78,12 +97,13 @@ export const NFTPage = makeApp(() => {
         } else {
           return <></>
         }
+      case 'Error':
+        return <Idata data={error}/>
     }
   }
 
   const onClose = () => {
     setOpenModal(false)
-    // dispatch(setCollection(''))
   }
 
   const { sendCommand, session } = useContext(WSContext) as any
@@ -104,9 +124,6 @@ export const NFTPage = makeApp(() => {
 
       if (action === 'burnnft') {
         navigate(`account/${NFT?.towner}/`)
-      } else {
-        // setTimeout(() => navigate(0), 10000)
-
       }
     }
   }
@@ -114,20 +131,11 @@ export const NFTPage = makeApp(() => {
   if (NFT) {
     return (
       <div className={styles.container}>
-        <div
-          className={styles.modalBackground}
-          style={{ display: openModal ? 'block' : 'none' }}
-        >
-          <div className={styles.modalActive}>
-            <Modal
-              isOpen={openModal}
-              title={action}
-              onClose={onClose}
-            >
-              {makeModalContent(action)}
-            </Modal>
-          </div>
-        </div>
+        <Modal open={openModal}>
+          <ModalWindow onClose={onClose} title={action}>
+            {makeModalContent(action)}
+          </ModalWindow>
+        </Modal>
 
         <div
           className={styles.nft}

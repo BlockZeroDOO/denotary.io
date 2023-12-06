@@ -1,10 +1,12 @@
 import { configureStore } from "@reduxjs/toolkit";
 
 import modalContentReducer from '../pages/NFT/modalContent.slice'
+import NFTReducer from '../pages/NFT/NFT.slice'
 
 export const store = configureStore({
   reducer: {
-    modalContent: modalContentReducer
+    modalContent: modalContentReducer,
+    NFT: NFTReducer
   },
 })
 
