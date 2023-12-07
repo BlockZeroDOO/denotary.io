@@ -287,5 +287,5 @@ export const getPrice = async (contract, symbol) => {
     } catch (e) {
         console.log('[actions.js getPrice] CATCH:'.red, e.message);
     }
-       return {};
+    return {};
 };

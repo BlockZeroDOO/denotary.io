@@ -8,7 +8,7 @@ import { EditCollection, Idata, Mdata } from "./modalContent";
 import { setNft } from "./NFT.slice";
 
 import { makeApp, WSContext } from "../../App";
-import { getNFT, IResult } from "../../api";
+import { getNFT } from "../../api";
 import pencilIcon from "../../assets/icons/pencilIcon.svg";
 import eyeIcon from '../../assets/icons/eyeIcon.svg'
 import { Button, ModalWindow } from "../../components";
@@ -20,7 +20,6 @@ import { formatFormData } from "../Account/components/ContractTab/ActionsTab/uti
 import { base64Test } from "./base64";
 
 export const NFTPage = makeApp(() => {
-  const [NFT, setNFT] = useState<IResult>()
   const [isOwner, setIsOwner] = useState(false)
   const [openModal, setOpenModal] = useState(false)
   const [action, setAction] = useState<'Editing' | 'I:data' | 'M:data' | 'Transfer' | 'Error'>('Editing')
@@ -31,6 +30,7 @@ export const NFTPage = makeApp(() => {
   const navigate = useNavigate()
 
   const dispatch = useDispatch()
+  const NFT = useSelector((state: RootState) => state.NFT.nft)
 
   const account = localStorage.getItem('account')
 
@@ -39,7 +39,6 @@ export const NFTPage = makeApp(() => {
       await getNFT('tid', id)
         .then((response) => {
           if (response.total > 0) {
-            setNFT(response.result[0])
             dispatch(setNft(response.result[0]))
           } else {
             navigate('/404')
@@ -71,7 +70,7 @@ export const NFTPage = makeApp(() => {
       const message = JSON.parse(lastMessage.data)
 
       if (message.action === 'transaction' && message.result !== false) {
-        setTimeout(() => navigate(0), 5000)
+        setTimeout(() => navigate(0), 6000)
 
       } else if (message.action === 'transaction' && message.result === false) {
         setAction('Error')
@@ -93,7 +92,7 @@ export const NFTPage = makeApp(() => {
         }
       case 'M:data':
         if (NFT) {
-          return <Mdata data={NFT.mdata}/>
+          return <Mdata data={NFT.mdata} onSubmit={onClose} makeAction={makeAction}/>
         } else {
           return <></>
         }
@@ -233,7 +232,7 @@ export const NFTPage = makeApp(() => {
           {/*  base64: base64Test*/}
           {/*})}>create image</Button>*/}
 
-          <NFTActions nft={NFT} isOwner={isOwner}/>
+          <NFTActions nft={NFT} isOwner={isOwner} makeAction={makeAction}/>
         </div>
       </div>
     )
