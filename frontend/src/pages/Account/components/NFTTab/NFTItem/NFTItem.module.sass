@@ -1,0 +1,124 @@
+@import "src/media"
+
+.container
+  width: 100%
+  padding: 10px
+  background: var(--white)
+  border-radius: 10px
+  display: flex
+  flex-direction: column
+  gap: 6px
+  height: 378px
+
+  .nft
+    width: 100%
+    height: 240px
+    border-radius: 4px
+    background-size: auto 100%
+    background-position: center
+    background-repeat: no-repeat
+    position: relative
+    padding: 10px
+    display: flex
+    align-items: flex-start
+
+    .commission
+      background: var(--yellow)
+      border-radius: 4px
+      height: 22px
+      padding: 0 6px
+      display: flex
+      align-items: center
+      justify-content: center
+      color: var(--white)
+      font-size: 0.875em
+      font-weight: 600
+      line-height: 100%
+      letter-spacing: -0.7px
+
+    .iconsBox
+      display: flex
+      gap: 2px
+      position: absolute
+      right: 0
+
+      .iconFrame
+        width: 24px
+        height: 24px
+        display: flex
+        align-items: center
+        justify-content: center
+        border-radius: 50%
+
+        &.freeze
+          background: var(--activeColor)
+
+        &.burn
+          background: var(--red)
+
+        .icon
+          width: 15px
+          height: 15px
+          fill: var(--white)
+
+  .info
+    position: relative
+    display: flex
+    flex-direction: column
+    gap: 10px
+
+    .priceBox
+      display: flex
+      gap: 8px
+      align-items: center
+
+      .token
+        width: 25px
+        height: 25px
+
+      .price
+        color: var(--primeColor)
+        font-weight: 600
+        line-height: 100%
+        letter-spacing: -0.32px
+
+    .name
+      font-weight: 600
+      line-height: 110%
+      color: var(--primeColor)
+
+    .num
+      font-size: 0.874em
+      color: var(--primeColor)
+      line-height: 110%
+      position: absolute
+      right: 0
+
+  .button
+    border: none
+    background: var(--activeColor)
+    color: var(--secondColor)
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
+    font-size: 1em
+    margin-top: 14px
+
+    &:hover
+      opacity: .7
+      background: var(--activeColor)
+      transition: .3s
+
+@media screen and (min-width: $tablet)
+  .container
+    width: 236px
+
+@media screen and (min-width: $midWidth)
+  .container
+    width: 312px
+
+    .info
+      .name
+        font-size: 1.125em
+
+@media screen and (min-width: $bigWidth)
+  .container
+    width: 336px

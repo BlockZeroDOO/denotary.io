@@ -1,6 +1,6 @@
 import React from "react";
 
-import { IAccount } from "../../../../../../api/getAccount";
+import { IAccount } from "../../../../../../api";
 import { formatDate } from "../../../../../../library";
 import { Tag, TagColor } from "../../../../../../components";
 

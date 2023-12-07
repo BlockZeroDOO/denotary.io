@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-import { IActionDetailed } from "../../api/getActions";
+import { IActionDetailed } from "../../api";
 import { Tag, TagColor } from "../Tag";
 import { clsx } from "../../library";
 

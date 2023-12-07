@@ -2,7 +2,7 @@ import React from "react";
 
 import { Block, Tag, TagColor } from "../../../../../components";
 import { clsx } from "../../../../../library";
-import { IAccount } from "../../../../../api/getAccount";
+import { IAccount } from "../../../../../api";
 
 import styles from "./ProducerInfo.module.sass";
 

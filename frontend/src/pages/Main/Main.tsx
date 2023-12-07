@@ -1,6 +1,6 @@
 import React from "react";
 
-import { About, Bridges, Exchange, Nft, Wallet } from "./components";
+import { About, Bridges, Exchange, NFTInfo, Wallet } from "./components";
 
 import { makeApp } from "../../App";
 import { Button, Card } from "../../components";
@@ -68,7 +68,7 @@ export const MainPage = makeApp(
             <img className={styles.gearImg} src={GearImg} alt="gearImg"/>
           </div>
           <Exchange/>
-          <Nft/>
+          <NFTInfo/>
           <Bridges/>
         </div>
       </div>

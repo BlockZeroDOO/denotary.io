@@ -1,10 +1,10 @@
-export interface ITokens {
+interface ITokens {
   account: string
   tokens: ITokenInfo[]
   query_time_ms: number
 }
 
-export interface ITokenInfo {
+interface ITokenInfo {
   symbol: string
   precision: number
   amount: number

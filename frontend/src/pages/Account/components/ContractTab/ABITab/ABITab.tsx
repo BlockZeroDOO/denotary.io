@@ -1,7 +1,7 @@
 import React from "react";
 
 import { ObjectViewer } from "../../../../../components";
-import { IContract } from "../../../../../api/getContract";
+import { IContract } from "../../../../../api";
 
 interface IABITab {
   contract: IContract

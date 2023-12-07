@@ -75,7 +75,7 @@ export interface IAccountDetailed {
   }
 }
 
-export interface IBalance {
+interface IBalance {
   staked: number
   unstaked: number
   unstaking: number
@@ -84,7 +84,7 @@ export interface IBalance {
   total_usd_value: string
 }
 
-export interface IProducer {
+interface IProducer {
   owner: string
   total_votes: number
   producer_key: string
@@ -119,7 +119,7 @@ export interface IAddress {
   last_update: number
 }
 
-export interface IContract {
+interface IContract {
   actions: {
     name: string
     type: string

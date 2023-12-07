@@ -6,7 +6,7 @@ import { Permissions } from "./Permissions";
 import { ProducerInfo } from "./ProducerInfo";
 import { Actions } from "./Actions";
 
-import { IAccount } from "../../../../api/getAccount";
+import { IAccount } from "../../../../api";
 
 import styles from "./AccountTab.module.sass";
 

@@ -1,0 +1,60 @@
+@import "src/media"
+
+.container
+  padding: 20px
+  background: var(--white)
+  border-radius: 14px
+  display: flex
+  flex-direction: column
+  justify-content: space-between
+  border: 1px solid var(--borderGreyColor)
+  font-size: 1.125em
+  color: var(--primeColor)
+  line-height: 120%
+  width: 354px
+  position: absolute
+  top: 50%
+  left: 50%
+  transform: translate(-50%, -50%)
+  position: relative
+
+  &.closed
+    display: none
+
+  .title
+    font-size: 1.125em
+    font-weight: 600
+    line-height: 100%
+    color: var(--primeColor)
+    letter-spacing: -0.54px
+
+  .button
+    border-radius: 25px
+    border: 1px solid rgba(27, 29, 31, 0.10)
+    width: 42px
+    height: 42px
+    display: flex
+    justify-content: center
+    padding: 10px
+    opacity: 1
+    position: absolute
+    top: 10px
+    right: 10px
+
+    &:hover
+      .bar
+        background: var(--white)
+
+    .bar
+      width: 2px
+      height: 20px
+      background: var(--totalblack)
+      border-radius: 25px
+
+@media screen and (min-width: $tablet)
+  .container
+    width: 600px
+    padding: 20px 150px
+
+    .title
+      font-size: 1.5em

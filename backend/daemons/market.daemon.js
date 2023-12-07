@@ -1,3 +1,4 @@
+import colors from "colors";
 import moment from "moment";
 
 import { LoadMarketPriceMain, LoadMarketPricePancake } from "../helpers/index.js";
@@ -72,7 +73,7 @@ export const startMarketUpdate = async () => {
 			}
 		};
 	} catch (e) {
-		console.log('[server/daemons startMarketUpdate] CATCH: ', e.message);
+		console.log('[daemons startMarketUpdate] CATCH:'.red, e.message);
 	}
 };
 

@@ -15,18 +15,23 @@ const asyncRequest = (options) => {
                 try {
                     resolve(JSON.parse(body));
                 } catch (e) {
-                    console.log('[server/helpers asyncRequest] --> CATCH: ', e.message, error, response, body);
+                    console.log('[helpers asyncRequest] --> CATCH:'.red, e.message, options, error, response, body);
                     reject(error);
                 }
             });
         } catch (e) {
-            console.log('[server/helpers asyncRequest] CATCH: ', e.message);
+            console.log('[helpers asyncRequest] CATCH:'.red, e.message);
         }
     });
 }
 
 export const api = async (method, type, action, body, version) => {
     if (typeof version !== 'string') { version = 'v1' }
+	try{
+		if (typeof body !== 'string'){
+			body = JSON.stringify(body);
+		}
+	}catch(e){}
     var options = {
         method: method,
         url: `${process.env.REACT_APP_NODE_API_URI}/${version}/${type}/${action}`,
@@ -37,8 +42,40 @@ export const api = async (method, type, action, body, version) => {
     try {
         return await asyncRequest(options)
     } catch (e) {
-        console.log('[server/helpers api] CATCH: ', e.message, options);
+        console.log('[helpers api] CATCH:'.red, e.message, options);
         return false
+    }
+};
+
+//https://history.dev.globalforce.io/api/nft/search?by=cid&query=2&limit=2&position=0&sort=desc
+export const getNfts = async (getPriceInfo, req) => {
+	let data = {
+		total : 0,
+		result : [],
+		LIMIT : req.limit,
+		POSITION : req.position
+	};
+    var options = {
+        method: 'GET',
+        url: process.env.REACT_APP_NODE_API_URI+'/api/nft/search?by='+req.by+'&query='+req.query+'&limit='+req.limit+'&position='+req.position+'&sort='+req.sort,
+        timeout: 3000
+    };
+    try {
+        var load = await asyncRequest(options);
+		for (let i = 0; i < load.result.length; i++) {
+			load.result[i].usdt = '0.0000 USDT';
+			if(load.result[i].sell == 1){
+				var c = load.result[i].price.split(' ')[0];
+				var t = load.result[i].price.split(' ')[1];
+				var usdt = getPriceInfo(load.result[i].token, t);
+				var p = usdt.price.split(' ')[0];
+				load.result[i].usdt = parseFloat( parseFloat(p) * parseFloat(c) ).toFixed(4)+' USDT';
+			}
+		}
+		return load;
+    } catch (e) {
+        console.log('[helpers getNfts] CATCH:'.red, e.message, options);
+		return data;
     }
 };
 
@@ -54,14 +91,15 @@ export const getHold = async () => {
         url: process.env.REACT_APP_NODE_API_URI+'/v1/chain/get_table_rows?code=gf.hold&scope=gf.hold&table=stakeconfig&index_position=1&json=true&limit=1',
         timeout: 3000
     };
+	var res = {};
     try {
-        var res = await asyncRequest(options);
+        res = await asyncRequest(options);
         data.total_accounts = res.rows[0].total_accounts;
         data.total_staked = res.rows[0].total_staked;
         data.total_rewards = res.rows[0].total_rewards;
         data.total_claimed = res.rows[0].total_claimed;
     } catch (e) {
-        console.log('[server/helpers getHold] CATCH: ', e.message, options, res);
+        console.log('[helpers getHold] CATCH:'.red, e.message, options, res);
     }
     return data;
 };
@@ -81,7 +119,7 @@ export const getNetworkStats = async () => {
         var res = await asyncRequest(options);
         NetworkStat.user_count = res;
     } catch (e) {
-        console.log('[server/helpers getNetworkStats user_count] CATCH: ', e.message, options);
+        console.log('[helpers getNetworkStats user_count] CATCH:'.red, e.message, options);
     }
     var options = {
         method: 'GET',
@@ -92,7 +130,7 @@ export const getNetworkStats = async () => {
         var res = await asyncRequest(options);
         NetworkStat.supply = parseFloat(res[process.env.REACT_APP_SYSTEM_TOKEN_NAME].supply.split(' ')[0]).toFixed(4);
     } catch (e) {
-        console.log('[server/helpers getNetworkStats supply] CATCH: ', e.message, options);
+        console.log('[helpers getNetworkStats supply] CATCH:'.red, e.message, options);
     }
     return NetworkStat;
 };
@@ -106,7 +144,7 @@ export const LoadMarketPricePancake = async () => {
     try {
         return await asyncRequest(options);
     } catch (e) {
-        console.log('[server/helpers LoadMarketPricePancake] CATCH: ', e.message, options);
+        console.log('[helpers LoadMarketPricePancake] CATCH:'.red, e.message, options);
         return 0;
     }
 };
@@ -120,7 +158,7 @@ export const LoadMarketPriceMain = async () => {
     try {
         return await asyncRequest(options);
     } catch (e) {
-        console.log('[server/helpers LoadMarketPriceMain] CATCH: ', e.message, options);
+        console.log('[helpers LoadMarketPriceMain] CATCH:'.red, e.message, options);
         return 0;
     }
 };
@@ -134,7 +172,7 @@ export const producerInfo = async (url) => {
     try {
         return await asyncRequest(options);
     } catch (e) {
-        console.log('[server/helpers producerInfo] CATCH: ', e.message, options);
+        console.log('[helpers producerInfo] CATCH:'.red, e.message, options);
         return false
     }
 };

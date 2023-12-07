@@ -4,9 +4,7 @@ import { Table } from "antd";
 
 import { clsx } from "../../../../../library";
 import { Button, Input } from "../../../../../components";
-import { getTable } from "../../../../../api";
-import { IContract } from "../../../../../api/getContract";
-import { ITable } from "../../../../../api/getTable";
+import { getTable, IContract, ITable } from "../../../../../api";
 
 import styles from "./TableTab.module.sass";
 

@@ -9,7 +9,8 @@ import {
   TransactionPage,
   TransactionsPage,
   NotFoundPage,
-  AccountPage
+  AccountPage,
+  NFTPage
 } from "./pages";
 
 export const router = createBrowserRouter([
@@ -44,6 +45,10 @@ export const router = createBrowserRouter([
   {
     path: 'account/:id',
     element: <AccountPage/>
+  },
+  {
+    path: 'nft/:id',
+    element: <NFTPage/>
   },
   {
     path: '404',

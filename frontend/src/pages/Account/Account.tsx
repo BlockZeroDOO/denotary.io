@@ -1,17 +1,16 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
-import { AccountTab, ContractTab } from "./components";
+import { AccountTab, ContractTab, NFTTab } from "./components";
 
 import { makeApp } from "../../App";
 import { clsx } from "../../library";
-import { getAccount } from "../../api";
-import { IAccount } from "../../api/getAccount";
+import { getAccount, IAccount } from "../../api";
 
 import styles from "./Account.module.sass";
 
 export const AccountPage = makeApp(() => {
-  const [accountTab, setAccountTab] = useState(true)
+  const [tab, setTab] = useState<'account' | 'contract' | 'NFTItem'>('account')
   const [account, setAccount] = useState<IAccount>()
 
   const { id } = useParams()
@@ -40,26 +39,31 @@ export const AccountPage = makeApp(() => {
     <div className={styles.container}>
       <div className={styles.titleBox}>
         <span
-          className={clsx(styles.title, [styles.active, accountTab])}
-          onClick={() => setAccountTab(true)}
+          className={clsx(styles.title, [styles.active, tab === 'account'])}
+          onClick={() => setTab('account')}
         >
           Account
         </span>
         {account.contract.tables
           &&
             <span
-                className={clsx(styles.title, [styles.active, !accountTab])}
-                onClick={() => setAccountTab(false)}
+                className={clsx(styles.title, [styles.active, tab === 'contract'])}
+                onClick={() => setTab('contract')}
             >
               Contract
             </span>
         }
+        <span
+          className={clsx(styles.title, [styles.active, tab === 'NFTItem'])}
+          onClick={() => setTab('NFTItem')}
+        >
+          NFT
+        </span>
       </div>
 
-      {accountTab
-        ? <AccountTab account={account}/>
-        : <ContractTab contract={account.contract} name={account.account.account_name}/>
-      }
+      {tab === 'account' && <AccountTab account={account}/>}
+      {tab === 'contract' && <ContractTab contract={account.contract} name={account.account.account_name}/>}
+      {tab === 'NFTItem' && <NFTTab account={account.account.account_name}/>}
     </div>
   )
 })

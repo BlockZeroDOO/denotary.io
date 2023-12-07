@@ -1,7 +1,9 @@
-import { createContext, createElement, FC, ReactNode, useEffect, useState } from "react";
+import React, { createContext, createElement, FC, ReactNode, useEffect, useState } from "react";
 import useWebSocket, { ReadyState } from "react-use-websocket";
+import { Provider } from "react-redux";
 
 import { Cookie, Footer, Header, Layout } from "./components";
+import { store } from "./store";
 
 export const WSContext = createContext({})
 
@@ -14,6 +16,7 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
   const [session, setSession] = useState<string | null>(null)
   const [authorized, setAuthorized] = useState(false)
   const [transmissionState, setTransmissionState] = useState<RequestInformation | null>(null)
+  const [openCookie, setOpenCookie] = useState(!localStorage.getItem('acceptedCookie'))
 
   const { sendMessage, lastMessage, readyState } = useWebSocket<string>('ws://127.0.0.1:28000', {
     shouldReconnect: (closeEvent) => true,
@@ -39,6 +42,7 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
       const message = JSON.parse(lastMessage.data)
       if (message.action === 'auth' && message.res === true) {
         setAuthorized(true)
+        localStorage.setItem('account', message.result)
       }
       if (message.action === transmissionState?.action) {
         clearTimeout(transmissionState?.timeoutId)
@@ -56,7 +60,10 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
     }
   }, [connected])
 
-  const isNewUser = !localStorage.getItem('acceptedCookie')
+  const onCloseCookie = () => {
+    setOpenCookie(false)
+    localStorage.setItem('acceptedCookie', 'true')
+  }
 
   const data = {
     connected,
@@ -64,19 +71,26 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
     session,
     setSession,
     authorized,
+    lastMessage,
     sendCommand
   }
 
   return (
     <div>
-      <Layout>
-        <Cookie isOpen={isNewUser}/>
-        <WSContext.Provider value={data}>
-          <Header/>
-          {children}
-        </WSContext.Provider>
-        <Footer/>
-      </Layout>
+      <Provider store={store}>
+        <Layout>
+          <Cookie
+            isOpen={openCookie}
+            onClose={onCloseCookie}
+          />
+
+          <WSContext.Provider value={data}>
+            <Header/>
+            {children}
+          </WSContext.Provider>
+          <Footer/>
+        </Layout>
+      </Provider>
     </div>
   )
 }
