@@ -16,7 +16,7 @@ export const startPriceDaemon = async () => {
 				table:"prices",
 				lower_bound: lower_bound,
 				upper_bound: null,
-				limit:3
+				limit:100
 			});
 			more = load.more;
 			if (load.rows.length > 0) {
@@ -39,5 +39,5 @@ export const getPriceInfo = (contract, symbol) => {
 		return item.contract === contract && item.trade === symbol;
 	});
 	if (price.length) { return price[0]; }
-	return {};
+	return null;
 };

@@ -68,8 +68,10 @@ export const getNfts = async (getPriceInfo, req) => {
 				var c = load.result[i].price.split(' ')[0];
 				var t = load.result[i].price.split(' ')[1];
 				var usdt = getPriceInfo(load.result[i].token, t);
-				var p = usdt.price.split(' ')[0];
-				load.result[i].usdt = parseFloat( parseFloat(p) * parseFloat(c) ).toFixed(4)+' USDT';
+				if(usdt){
+					var p = usdt.price.split(' ')[0];
+					load.result[i].usdt = parseFloat( parseFloat(p) * parseFloat(c) ).toFixed(4)+' USDT';
+				}
 			}
 		}
 		return load;

@@ -10,10 +10,11 @@ import styles from "./NFTActions.module.sass";
 
 interface INFTActions {
   nft: IResult,
-  isOwner: boolean
+  isOwner: boolean,
+  makeAction: (action: string, actionData: any) => void
 }
 
-export const NFTActions = ({ nft, isOwner }: INFTActions) => {
+export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
   const [timerBurn, setTimerBurn] = useState(0)
   const [timerFreeze, setTimerFreeze] = useState(0)
 
@@ -107,13 +108,35 @@ export const NFTActions = ({ nft, isOwner }: INFTActions) => {
           <div className={styles.actions}>
               <Button className={styles.button}>stake</Button>
               <Button className={styles.button}>transfer</Button>
-              <Button className={styles.button}>sale</Button>
+              <Button
+                  className={styles.button}
+                // onClick={() => makeAction(
+                //   'sellnft',
+                //   {
+                //     id: nft.tid,
+                //     price: '1.0000 GFT',
+                //     token: 'eosio.token'
+                //   }
+                // )}
+              >
+                  sale
+              </Button>
           </div>
       }
       {isOwner && forSale
         &&
           <div className={styles.actions}>
-              <Button className={styles.button}>Take OFF</Button>
+              <Button
+                  className={styles.button}
+                // onClick={() => makeAction(
+                //   'unsellnft',
+                //   {
+                //     id: 18
+                //   }
+                // )}
+              >
+                  Take OFF
+              </Button>
           </div>
       }
       {!isOwner && forSale
