@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useSelector } from "react-redux";
+import { Option, Select } from "@mui/base";
 
 import { Button, Input } from "../../components";
 import { RootState } from "../../store/store";
@@ -86,7 +87,6 @@ export const Mdata = ({ data, onSubmit, makeAction }: IMdata) => {
                 mutables: mdata
               })
               onSubmit()
-              console.log('click')
             }}
           >
             Save
@@ -102,4 +102,28 @@ export const Mdata = ({ data, onSubmit, makeAction }: IMdata) => {
       </div>
     )
   }
+}
+
+export const SellNft = ({ onSubmit, makeAction }: IEditCollection) => {
+  const [price, setPrice] = useState('')
+
+  const NFT = useSelector((state: RootState) => state.NFT.nft)
+
+  return (
+    <div className={styles.modalContent}>
+      <Select>
+        <Option value={'GFT'}>eosio.token</Option>
+        <Option value={'GFL'}>contract 2</Option>
+        <Option value={'USDT'}>contract 3</Option>
+      </Select>
+
+      <Input
+        value={price}
+        placeholder='Price...'
+        onChange={(e) => setPrice(e.target.value)}
+        className={styles.input}
+      />
+      <Button>Save</Button>
+    </div>
+  )
 }

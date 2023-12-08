@@ -35,8 +35,7 @@ export const getActions = async (id, from, offset/*, position*/) => {
 		return await api('POST', 'history', 'get_actions', {
 			pos: from,
 			offset: offset,
-			account_name: id,
-			sort: desc
+			account_name: id
 		});
 	} catch (e) {
 		console.log('[action.js getActions] CATCH:'.red, e.message);

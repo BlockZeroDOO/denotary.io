@@ -126,7 +126,17 @@ export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
       {isOwner && forSale
         &&
           <div className={styles.actions}>
-              <Button className={styles.button}>Take OFF</Button>
+              <Button
+                  className={styles.button}
+                // onClick={() => makeAction(
+                //   'unsellnft',
+                //   {
+                //     id: 18
+                //   }
+                // )}
+              >
+                  Take OFF
+              </Button>
           </div>
       }
       {!isOwner && forSale
