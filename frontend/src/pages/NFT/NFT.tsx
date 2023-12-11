@@ -4,8 +4,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { Modal } from "@mui/material";
 
 import { NFTActions } from "./components";
-import { EditCollection, Idata, Mdata } from "./modalContent";
-import { setNft } from "./NFT.slice";
+import { EditCollection, Idata, Mdata, SellNft } from "./modalContent";
+import { setModalType, setNft, showModal } from "./NFT.slice";
 
 import { makeApp, WSContext } from "../../App";
 import { getNFT } from "../../api";
@@ -21,16 +21,19 @@ import { base64Test } from "./base64";
 
 export const NFTPage = makeApp(() => {
   const [isOwner, setIsOwner] = useState(false)
-  const [openModal, setOpenModal] = useState(false)
-  const [action, setAction] = useState<'Editing' | 'I:data' | 'M:data' | 'Transfer' | 'Error'>('Editing')
+  // const [openModal, setOpenModal] = useState(false)
+  // const [action, setAction] = useState<ActionType>('EditCollection')
   const [error, setError] = useState('')
 
   const { connected, authorized, lastMessage } = useContext(WSContext) as any
+
   const { id } = useParams()
   const navigate = useNavigate()
 
   const dispatch = useDispatch()
   const NFT = useSelector((state: RootState) => state.NFT.nft)
+  const isModalOpen = useSelector((state: RootState) => state.NFT.modal)
+  const modalType = useSelector((state: RootState) => state.NFT.modalType)
 
   const account = localStorage.getItem('account')
 
@@ -73,16 +76,16 @@ export const NFTPage = makeApp(() => {
         setTimeout(() => navigate(0), 6000)
 
       } else if (message.action === 'transaction' && message.result === false) {
-        setAction('Error')
+        dispatch(setModalType('Error'))
         setError(message.error)
-        setOpenModal(true)
+        dispatch(showModal())
       }
     }
   }, [lastMessage]);
 
-  const makeModalContent = (action: string) => {
-    switch (action) {
-      case 'Editing':
+  const makeModalContent = (modalType: string) => {
+    switch (modalType) {
+      case 'EditCollection':
         return <EditCollection onSubmit={onClose} makeAction={makeAction}/>
       case 'I:data':
         if (NFT) {
@@ -96,6 +99,8 @@ export const NFTPage = makeApp(() => {
         } else {
           return <></>
         }
+      case 'Sale':
+        return <SellNft onSubmit={onClose} makeAction={makeAction}/>
       case 'Error':
         return <Idata data={error}/>
     }
@@ -204,7 +209,7 @@ export const NFTPage = makeApp(() => {
                 <div
                     className={styles.edit}
                     onClick={() => {
-                      setAction('Editing')
+                      setAction('EditCollection')
                       setOpenModal(true)
                     }}
                 >

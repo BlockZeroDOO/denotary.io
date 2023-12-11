@@ -11,6 +11,7 @@ interface IInput {
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void,
   style?: {},
   className?: string
+  type?: string
 }
 
 export const Input = (
@@ -20,12 +21,13 @@ export const Input = (
     name,
     onChange,
     style = {},
-    className
+    className,
+    type
   }: IInput) => {
 
   return (
     <input
-      type='text'
+      type={type}
       value={value}
       placeholder={placeholder}
       name={name}

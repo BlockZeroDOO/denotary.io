@@ -113,8 +113,10 @@ export const SellNft = ({ onSubmit, makeAction }: IEditCollection) => {
     <div className={styles.modalContent}>
       <Select>
         <Option value={'GFT'}>eosio.token</Option>
-        <Option value={'GFL'}>contract 2</Option>
-        <Option value={'USDT'}>contract 3</Option>
+        <Option value={'CDT'}>gf.cdt</Option>
+        <Option value={'FAA'}>testdextknaa</Option>
+        <Option value={'FBB'}>testdextknbb</Option>
+        <Option value={'FLA'}>testswapsfla</Option>
       </Select>
 
       <Input

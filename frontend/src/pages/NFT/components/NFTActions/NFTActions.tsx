@@ -11,7 +11,7 @@ import styles from "./NFTActions.module.sass";
 interface INFTActions {
   nft: IResult,
   isOwner: boolean,
-  makeAction: (action: string, actionData: any) => void
+  makeAction: (action: string, actionData: any) => void,
 }
 
 export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
