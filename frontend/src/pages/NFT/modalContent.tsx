@@ -1,39 +1,42 @@
 import React, { useState } from "react";
-import { useSelector } from "react-redux";
-import { Option, Select } from "@mui/base";
+import { useDispatch, useSelector } from "react-redux";
+import { MenuItem, Select, SelectChangeEvent } from "@mui/material";
+
+import { hideModal } from "./NFT.slice";
 
 import { Button, Input } from "../../components";
 import { RootState } from "../../store/store";
 import { clsx } from "../../library";
 
 import styles from "./NFT.module.sass";
+import { tokens } from "./utils";
 
 interface IEditCollection {
-  onSubmit: () => void
   makeAction: (action: string, actionData: any) => void
 }
 
-export const EditCollection = ({ onSubmit, makeAction }: IEditCollection) => {
-  const [newCollection, setNewCollection] = useState('')
+export const EditCollection = ({ makeAction }: IEditCollection) => {
+  const [collection, setCollection] = useState('')
 
+  const dispatch = useDispatch()
   const NFT = useSelector((state: RootState) => state.NFT.nft)
 
   return (
     <div className={styles.modalContent}>
       <Input
-        value={newCollection}
+        value={collection}
         placeholder='Collection name...'
-        onChange={(e) => setNewCollection(e.target.value)}
+        onChange={(e) => setCollection(e.target.value)}
         className={styles.input}
       />
       <Button
         onClick={() => {
           makeAction('cnedit', {
             id: NFT?.cid,
-            cname: newCollection,
+            cname: collection,
             desc: NFT?.cdesc
           })
-          onSubmit()
+          dispatch(hideModal())
         }}
       >
         Save
@@ -58,14 +61,14 @@ export const Idata = ({ data }: IIdata) => {
 
 interface IMdata {
   data: string,
-  onSubmit: () => void
   makeAction: (action: string, actionData: any) => void
 }
 
-export const Mdata = ({ data, onSubmit, makeAction }: IMdata) => {
+export const Mdata = ({ data, makeAction }: IMdata) => {
   const [edit, setEdit] = useState(false)
   const [mdata, setMdata] = useState('')
 
+  const dispatch = useDispatch()
   const NFT = useSelector((state: RootState) => state.NFT.nft)
 
   if (edit) {
@@ -86,7 +89,7 @@ export const Mdata = ({ data, onSubmit, makeAction }: IMdata) => {
                 id: NFT?.tid,
                 mutables: mdata
               })
-              onSubmit()
+              dispatch(hideModal())
             }}
           >
             Save
@@ -104,19 +107,27 @@ export const Mdata = ({ data, onSubmit, makeAction }: IMdata) => {
   }
 }
 
-export const SellNft = ({ onSubmit, makeAction }: IEditCollection) => {
+export const SellNft = ({ makeAction }: IEditCollection) => {
+  const [token, setToken] = useState(tokens[0])
   const [price, setPrice] = useState('')
 
+  const dispatch = useDispatch()
   const NFT = useSelector((state: RootState) => state.NFT.nft)
+
+  const handleChange = (event: SelectChangeEvent) => {
+    const newToken = tokens.find((token) => token.symbol === event.target.value)
+
+    if (newToken) {
+      setToken(newToken)
+    }
+  };
 
   return (
     <div className={styles.modalContent}>
-      <Select>
-        <Option value={'GFT'}>eosio.token</Option>
-        <Option value={'CDT'}>gf.cdt</Option>
-        <Option value={'FAA'}>testdextknaa</Option>
-        <Option value={'FBB'}>testdextknbb</Option>
-        <Option value={'FLA'}>testswapsfla</Option>
+      <Select value={token.symbol} onChange={handleChange}>
+        {tokens.map((token) =>
+          <MenuItem value={token.symbol} key={token.symbol}>{token.contract}</MenuItem>
+        )}
       </Select>
 
       <Input
@@ -124,8 +135,24 @@ export const SellNft = ({ onSubmit, makeAction }: IEditCollection) => {
         placeholder='Price...'
         onChange={(e) => setPrice(e.target.value)}
         className={styles.input}
+        type='number'
       />
-      <Button>Save</Button>
+      <Button
+        disabled={price === ''}
+        onClick={() => {
+          makeAction(
+            'sellnft',
+            {
+              id: NFT?.tid,
+              price: `${Number.parseFloat(price).toFixed(4)} ${token.symbol}`,
+              token: token.contract
+            }
+          )
+          dispatch(hideModal())
+        }}
+      >
+        Save
+      </Button>
     </div>
   )
 }

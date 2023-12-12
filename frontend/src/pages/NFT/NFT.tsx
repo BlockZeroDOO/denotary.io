@@ -5,7 +5,7 @@ import { Modal } from "@mui/material";
 
 import { NFTActions } from "./components";
 import { EditCollection, Idata, Mdata, SellNft } from "./modalContent";
-import { setModalType, setNft, showModal } from "./NFT.slice";
+import { hideModal, setModalType, setNft, showModal } from "./NFT.slice";
 
 import { makeApp, WSContext } from "../../App";
 import { getNFT } from "../../api";
@@ -21,11 +21,15 @@ import { base64Test } from "./base64";
 
 export const NFTPage = makeApp(() => {
   const [isOwner, setIsOwner] = useState(false)
-  // const [openModal, setOpenModal] = useState(false)
-  // const [action, setAction] = useState<ActionType>('EditCollection')
   const [error, setError] = useState('')
 
-  const { connected, authorized, lastMessage } = useContext(WSContext) as any
+  const {
+    connected,
+    authorized,
+    lastMessage,
+    sendCommand,
+    session
+  } = useContext(WSContext) as any
 
   const { id } = useParams()
   const navigate = useNavigate()
@@ -85,8 +89,8 @@ export const NFTPage = makeApp(() => {
 
   const makeModalContent = (modalType: string) => {
     switch (modalType) {
-      case 'EditCollection':
-        return <EditCollection onSubmit={onClose} makeAction={makeAction}/>
+      case 'Editing':
+        return <EditCollection makeAction={makeAction}/>
       case 'I:data':
         if (NFT) {
           return <Idata data={NFT.idata}/>
@@ -95,22 +99,16 @@ export const NFTPage = makeApp(() => {
         }
       case 'M:data':
         if (NFT) {
-          return <Mdata data={NFT.mdata} onSubmit={onClose} makeAction={makeAction}/>
+          return <Mdata data={NFT.mdata} makeAction={makeAction}/>
         } else {
           return <></>
         }
       case 'Sale':
-        return <SellNft onSubmit={onClose} makeAction={makeAction}/>
+        return <SellNft makeAction={makeAction}/>
       case 'Error':
         return <Idata data={error}/>
     }
   }
-
-  const onClose = () => {
-    setOpenModal(false)
-  }
-
-  const { sendCommand, session } = useContext(WSContext) as any
 
   const makeAction = (action: string, actionData: any) => {
     if (session) {
@@ -135,9 +133,9 @@ export const NFTPage = makeApp(() => {
   if (NFT) {
     return (
       <div className={styles.container}>
-        <Modal open={openModal}>
-          <ModalWindow onClose={onClose} title={action}>
-            {makeModalContent(action)}
+        <Modal open={isModalOpen}>
+          <ModalWindow onClose={() => dispatch(hideModal())} title={modalType}>
+            {makeModalContent(modalType)}
           </ModalWindow>
         </Modal>
 
@@ -172,8 +170,8 @@ export const NFTPage = makeApp(() => {
                       <Button
                           className={clsx(styles.button, styles.data)}
                           onClick={() => {
-                            setAction('I:data')
-                            setOpenModal(true)
+                            dispatch(setModalType('I:data'))
+                            dispatch(showModal())
                           }}
                       >
                           I:data
@@ -183,8 +181,8 @@ export const NFTPage = makeApp(() => {
                       <Button
                           className={clsx(styles.button, styles.data)}
                           onClick={() => {
-                            setAction('M:data')
-                            setOpenModal(true)
+                            dispatch(setModalType('M:data'))
+                            dispatch(showModal())
                           }}
                       >
                           M:data
@@ -209,8 +207,8 @@ export const NFTPage = makeApp(() => {
                 <div
                     className={styles.edit}
                     onClick={() => {
-                      setAction('EditCollection')
-                      setOpenModal(true)
+                      dispatch(setModalType('Editing'))
+                      dispatch(showModal())
                     }}
                 >
                     <img src={pencilIcon} alt='pencil' className={styles.pencil}/>

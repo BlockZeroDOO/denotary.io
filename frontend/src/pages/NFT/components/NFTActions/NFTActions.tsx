@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 
 import tokenIcon from "../../../../assets/icons/tokenIcon.png";
 import { Button } from "../../../../components";
 import { IResult } from "../../../../api";
 import { ReactComponent as FireIcon } from "../../../../assets/icons/fireIcon.svg";
 import { ReactComponent as FreezeIcon } from "../../../../assets/icons/freezeIcon.svg";
+import { setModalType, showModal } from "../../NFT.slice";
 
 import styles from "./NFTActions.module.sass";
 
@@ -17,6 +19,8 @@ interface INFTActions {
 export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
   const [timerBurn, setTimerBurn] = useState(0)
   const [timerFreeze, setTimerFreeze] = useState(0)
+
+  const dispatch = useDispatch()
 
   useEffect(() => {
     const burnTime = (nft.last_update + nft.tlifetime) - Date.now() / 1000
@@ -110,14 +114,10 @@ export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
               <Button className={styles.button}>transfer</Button>
               <Button
                   className={styles.button}
-                // onClick={() => makeAction(
-                //   'sellnft',
-                //   {
-                //     id: nft.tid,
-                //     price: '1.0000 GFT',
-                //     token: 'eosio.token'
-                //   }
-                // )}
+                  onClick={() => {
+                    dispatch(setModalType('Sale'))
+                    dispatch(showModal())
+                  }}
               >
                   sale
               </Button>
@@ -128,12 +128,12 @@ export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
           <div className={styles.actions}>
               <Button
                   className={styles.button}
-                // onClick={() => makeAction(
-                //   'unsellnft',
-                //   {
-                //     id: 18
-                //   }
-                // )}
+                  onClick={() => makeAction(
+                    'unsellnft',
+                    {
+                      id: nft.tid
+                    }
+                  )}
               >
                   Take OFF
               </Button>
