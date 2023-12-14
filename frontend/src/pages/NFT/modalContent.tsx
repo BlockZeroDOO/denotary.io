@@ -10,6 +10,7 @@ import { clsx } from "../../library";
 
 import styles from "./NFT.module.sass";
 import { tokens } from "./utils";
+import { DatePicker, DatePickerProps } from "antd";
 
 interface IEditCollection {
   makeAction: (action: string, actionData: any) => void
@@ -124,19 +125,22 @@ export const SellNft = ({ makeAction }: IEditCollection) => {
 
   return (
     <div className={styles.modalContent}>
-      <Select value={token.symbol} onChange={handleChange}>
-        {tokens.map((token) =>
-          <MenuItem value={token.symbol} key={token.symbol}>{token.contract}</MenuItem>
-        )}
-      </Select>
+      <div className={styles.form}>
+        <Select value={token.symbol} onChange={handleChange}>
+          {tokens.map((token) =>
+            <MenuItem value={token.symbol} key={token.symbol}>{token.contract}</MenuItem>
+          )}
+        </Select>
 
-      <Input
-        value={price}
-        placeholder='Price...'
-        onChange={(e) => setPrice(e.target.value)}
-        className={styles.input}
-        type='number'
-      />
+        <Input
+          value={price}
+          placeholder='Price...'
+          onChange={(e) => setPrice(e.target.value)}
+          className={styles.input}
+          type='number'
+        />
+      </div>
+
       <Button
         disabled={price === ''}
         onClick={() => {
@@ -153,6 +157,28 @@ export const SellNft = ({ makeAction }: IEditCollection) => {
       >
         Save
       </Button>
+    </div>
+  )
+}
+
+export const StakeNft = () => {
+  const [date, setDate] = useState('')
+
+  const onChange: DatePickerProps['onChange'] = (date, dateString) => {
+    setDate(dateString)
+    console.log(date.unix());
+  };
+
+  return (
+    <div className={styles.modalContent}>
+      <DatePicker
+        onChange={onChange}
+        getPopupContainer={(triggerNode) => {
+          return triggerNode.parentNode as HTMLElement;
+        }}
+        className={styles.date}
+      />
+      <Button>Save</Button>
     </div>
   )
 }

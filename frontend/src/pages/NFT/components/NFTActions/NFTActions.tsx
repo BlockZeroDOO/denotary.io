@@ -110,7 +110,15 @@ export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
       {isOwner && !forSale
         &&
           <div className={styles.actions}>
-              <Button className={styles.button}>stake</Button>
+              <Button
+                  className={styles.button}
+                  onClick={() => {
+                    dispatch(setModalType('Stake'))
+                    dispatch(showModal())
+                  }}
+              >
+                  stake
+              </Button>
               <Button className={styles.button}>transfer</Button>
               <Button
                   className={styles.button}

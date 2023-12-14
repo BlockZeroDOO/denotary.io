@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Modal } from "@mui/material";
 
 import { NFTActions } from "./components";
-import { EditCollection, Idata, Mdata, SellNft } from "./modalContent";
+import { EditCollection, Idata, Mdata, SellNft, StakeNft } from "./modalContent";
 import { hideModal, setModalType, setNft, showModal } from "./NFT.slice";
 
 import { makeApp, WSContext } from "../../App";
@@ -105,6 +105,8 @@ export const NFTPage = makeApp(() => {
         }
       case 'Sale':
         return <SellNft makeAction={makeAction}/>
+      case 'Stake':
+        return <StakeNft/>
       case 'Error':
         return <Idata data={error}/>
     }
