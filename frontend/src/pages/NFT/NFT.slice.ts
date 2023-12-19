@@ -2,7 +2,7 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 import { IResult as NFT } from "../../api";
 
-type ModalType = 'Editing' | 'I:data' | 'M:data' | 'Sale' | 'Stake' | 'Error'
+type ModalType = 'Editing' | 'I:data' | 'M:data' | 'Sale' | 'Stake' | 'Transfer' | 'Error'
 
 export interface NFTState {
   nft: NFT | null,

@@ -71,6 +71,8 @@ export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
 
   const forSale = nft.sell === 1 && nft.tstake === 0
 
+  // const tokens = fetch('https://raw.githubusercontent.com/GlobalForceIO/wallet_config/testnet/config.json').then((r) => console.log(r))
+
   return (
     <div className={styles.container}>
       <div
@@ -81,7 +83,7 @@ export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
           &&
             <div className={styles.timer}>
                 <FreezeIcon className={styles.icon} style={{ fill: 'var(--activeColor' }}/>
-                <p>{makeTimer(timerFreeze)}</p>
+                <p style={{ color: 'var(--activeColor)' }}>{makeTimer(timerFreeze)}</p>
             </div>
         }
 
@@ -89,7 +91,7 @@ export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
           &&
             <div className={styles.timer}>
                 <FireIcon className={styles.icon} style={{ fill: 'var(--red' }}/>
-                <p>{makeTimer(timerBurn)}</p>
+                <p style={{ color: 'var(--red)' }}>{makeTimer(timerBurn)}</p>
             </div>
         }
       </div>
@@ -107,7 +109,7 @@ export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
           </div>
       }
 
-      {isOwner && !forSale
+      {isOwner && !forSale && nft.tstake === 0
         &&
           <div className={styles.actions}>
               <Button
@@ -119,7 +121,15 @@ export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
               >
                   stake
               </Button>
-              <Button className={styles.button}>transfer</Button>
+              <Button
+                  className={styles.button}
+                  onClick={() => {
+                    dispatch(setModalType('Transfer'))
+                    dispatch(showModal())
+                  }}
+              >
+                  transfer
+              </Button>
               <Button
                   className={styles.button}
                   onClick={() => {
@@ -150,7 +160,35 @@ export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
       {!isOwner && forSale
         &&
           <div className={styles.actions}>
-              <Button className={styles.button}>Buy NFT ({nft.price})</Button>
+              <Button
+                  className={styles.button}
+                  onClick={() =>
+                    makeAction('transfer', {
+                      from: 'testdexacco2',
+                      to: 'gf.nft',
+                      quantity: nft.price,
+                      memo: '23'
+                    })
+                  }
+              >
+                  Buy NFT ({nft.price})
+              </Button>
+          </div>
+      }
+      {isOwner && nft.tstake === 1 && !(timerFreeze > 0)
+        &&
+          <div className={styles.actions}>
+              <Button
+                  className={styles.button}
+                  onClick={() => makeAction(
+                    'unstakenft',
+                    {
+                      id: nft.tid
+                    }
+                  )}
+              >
+                  Unstake
+              </Button>
           </div>
       }
     </div>

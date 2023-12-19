@@ -4,7 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { Modal } from "@mui/material";
 
 import { NFTActions } from "./components";
-import { EditCollection, Idata, Mdata, SellNft, StakeNft } from "./modalContent";
+import { EditCollection, Idata, Mdata, SellNft, StakeNft, TransferNft } from "./modalContent";
 import { hideModal, setModalType, setNft, showModal } from "./NFT.slice";
 
 import { makeApp, WSContext } from "../../App";
@@ -16,8 +16,8 @@ import { clsx } from "../../library";
 import { RootState } from "../../store/store";
 
 import styles from "./NFT.module.sass";
-import { formatFormData } from "../Account/components/ContractTab/ActionsTab/utils/formatType";
 import { base64Test } from "./base64";
+import { Transfer } from "antd";
 
 export const NFTPage = makeApp(() => {
   const [isOwner, setIsOwner] = useState(false)
@@ -93,33 +93,31 @@ export const NFTPage = makeApp(() => {
         return <EditCollection makeAction={makeAction}/>
       case 'I:data':
         if (NFT) {
-          return <Idata data={NFT.idata}/>
+          return <Idata data={NFT?.idata}/>
         } else {
           return <></>
         }
       case 'M:data':
-        if (NFT) {
-          return <Mdata data={NFT.mdata} makeAction={makeAction}/>
-        } else {
-          return <></>
-        }
+        return <Mdata makeAction={makeAction}/>
       case 'Sale':
         return <SellNft makeAction={makeAction}/>
       case 'Stake':
-        return <StakeNft/>
+        return <StakeNft makeAction={makeAction}/>
+      case 'Transfer':
+        return <TransferNft makeAction={makeAction}/>
       case 'Error':
         return <Idata data={error}/>
     }
   }
 
-  const makeAction = (action: string, actionData: any) => {
+  const makeAction = (account: string, action: string, actionData: any) => {
     if (session) {
       const data = {
         req: true,
         session,
         action: 'transaction',
         data: {
-          account: 'gf.nft',
+          account,
           name: action,
           data: actionData
         }
@@ -127,7 +125,7 @@ export const NFTPage = makeApp(() => {
       sendCommand(data)
 
       if (action === 'burnnft') {
-        navigate(`account/${NFT?.towner}/`)
+        // navigate(`account/${NFT?.towner}/`)
       }
     }
   }
@@ -135,7 +133,7 @@ export const NFTPage = makeApp(() => {
   if (NFT) {
     return (
       <div className={styles.container}>
-        <Modal open={isModalOpen}>
+        <Modal open={isModalOpen} disableEnforceFocus>
           <ModalWindow onClose={() => dispatch(hideModal())} title={modalType}>
             {makeModalContent(modalType)}
           </ModalWindow>
@@ -194,7 +192,7 @@ export const NFTPage = makeApp(() => {
 
                   <Button
                       className={clsx(styles.button, styles.burn)}
-                      onClick={() => makeAction('burnnft', { id: NFT?.tid })}
+                      onClick={() => makeAction('gf.nft', 'burnnft', { id: NFT?.tid })}
                   >
                       burn NFT
                   </Button>
