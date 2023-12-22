@@ -5,7 +5,7 @@ import { Modal } from "@mui/material";
 
 import { NFTActions } from "./components";
 import { EditCollection, Idata, Mdata, SellNft, StakeNft, TransferNft } from "./modalContent";
-import { hideModal, setModalType, setNft, showModal } from "./NFT.slice";
+import { hideModal, setModalType, setNft, showModal } from "../NFT.slice";
 
 import { makeApp, WSContext } from "../../App";
 import { getNFT } from "../../api";
@@ -14,10 +14,10 @@ import eyeIcon from '../../assets/icons/eyeIcon.svg'
 import { Button, ModalWindow } from "../../components";
 import { clsx } from "../../library";
 import { RootState } from "../../store/store";
+import { makeNftAction } from "../../utils";
 
 import styles from "./NFT.module.sass";
 import { base64Test } from "./base64";
-import { Transfer } from "antd";
 
 export const NFTPage = makeApp(() => {
   const [isOwner, setIsOwner] = useState(false)
@@ -90,7 +90,7 @@ export const NFTPage = makeApp(() => {
   const makeModalContent = (modalType: string) => {
     switch (modalType) {
       case 'Editing':
-        return <EditCollection makeAction={makeAction}/>
+        return <EditCollection/>
       case 'I:data':
         if (NFT) {
           return <Idata data={NFT?.idata}/>
@@ -98,37 +98,40 @@ export const NFTPage = makeApp(() => {
           return <></>
         }
       case 'M:data':
-        return <Mdata makeAction={makeAction}/>
+        return <Mdata/>
       case 'Sale':
-        return <SellNft makeAction={makeAction}/>
+        return <SellNft/>
       case 'Stake':
-        return <StakeNft makeAction={makeAction}/>
+        return <StakeNft/>
       case 'Transfer':
-        return <TransferNft makeAction={makeAction}/>
+        return <TransferNft/>
       case 'Error':
         return <Idata data={error}/>
     }
   }
 
-  const makeAction = (account: string, action: string, actionData: any) => {
-    if (session) {
-      const data = {
-        req: true,
-        session,
-        action: 'transaction',
-        data: {
-          account,
-          name: action,
-          data: actionData
-        }
-      };
-      sendCommand(data)
+  // const makeAction = (account: string, action: string, actionData: any) => {
+  //   if (session) {
+  //     const data = {
+  //       req: true,
+  //       session,
+  //       action: 'transaction',
+  //       data: {
+  //         account,
+  //         name: action,
+  //         data: actionData
+  //       }
+  //     };
+  //     sendCommand(data)
+  //
+  //     if (action === 'burnnft') {
+  //       console.log('nft with tId', NFT?.tid, 'burned')
+  //       // navigate(`account/${NFT?.towner}/`)
+  //     }
+  //   }
+  // }
 
-      if (action === 'burnnft') {
-        // navigate(`account/${NFT?.towner}/`)
-      }
-    }
-  }
+  const Blocked = NFT && NFT.tfreezetime > Date.now() / 1000
 
   if (NFT) {
     return (
@@ -190,12 +193,14 @@ export const NFTPage = makeApp(() => {
                       </Button>
                   </div>
 
-                  <Button
-                      className={clsx(styles.button, styles.burn)}
-                      onClick={() => makeAction('gf.nft', 'burnnft', { id: NFT?.tid })}
-                  >
-                      burn NFT
-                  </Button>
+                {!Blocked &&
+                    <Button
+                        className={clsx(styles.button, styles.burn)}
+                        onClick={() => makeNftAction('gf.nft', 'burnnft', { id: NFT?.tid })}
+                    >
+                        burn NFT
+                    </Button>
+                }
               </div>
           }
 
@@ -217,25 +222,25 @@ export const NFTPage = makeApp(() => {
             }
           </div>
 
-          {/*<Button onClick={() => makeAction('issuenft', {*/}
+          {/*<Button onClick={() => makeNftAction('gf.nft', 'issuenft', {*/}
           {/*  id: 3,*/}
-          {/*  tname: 'testdexacco2 NFT',*/}
+          {/*  tname: 'testdexacco2 lifetime NFT',*/}
           {/*  creatorfee: 0,*/}
           {/*  url: 'http://',*/}
-          {/*  asset_id: 17,*/}
-          {/*  freezetime: 0,*/}
-          {/*  lifetime: 0,*/}
+          {/*  asset_id: 60,*/}
+          {/*  freezetime: 1703192400,*/}
+          {/*  lifetime: 34135,*/}
           {/*  immutable: '{}',*/}
           {/*  mutables: '{}',*/}
           {/*})}>create nft</Button>*/}
 
-          {/*<Button onClick={() => makeAction('store', {*/}
+          {/*<Button onClick={() => makeNftAction('gf.asset', 'store', {*/}
           {/*  issuer: 'testdexacco2',*/}
           {/*  owner: 'testdexacco2',*/}
           {/*  base64: base64Test*/}
           {/*})}>create image</Button>*/}
 
-          <NFTActions nft={NFT} isOwner={isOwner} makeAction={makeAction}/>
+          {/*<NFTActions nft={NFT} isOwner={isOwner} makeAction={makeNftAction}/>*/}
         </div>
       </div>
     )

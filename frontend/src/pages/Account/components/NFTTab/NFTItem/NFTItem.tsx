@@ -11,10 +11,11 @@ import { ReactComponent as FreezeIcon } from "../../../../../assets/icons/freeze
 import styles from "./NFTItem.module.sass";
 
 interface INFTItem {
-  nft: IResult
+  nft: IResult,
+  openModal: () => void
 }
 
-export const NFTItem = ({ nft }: INFTItem) => {
+export const NFTItem = ({ nft, openModal }: INFTItem) => {
   const [timerBurn, setTimerBurn] = useState(0)
   const [timerFreeze, setTimerFreeze] = useState(0)
   const [isOwner, setIsOwner] = useState(false)
@@ -91,7 +92,14 @@ export const NFTItem = ({ nft }: INFTItem) => {
       </div>
 
       {forSale && !isOwner && <Button className={styles.button}>Buy NFT ({nft.price})</Button>}
-      {forSale && isOwner && <Button className={styles.button}>Take OFF</Button>}
+      {forSale && isOwner
+        &&
+          <Button
+              className={styles.button}
+              onClick={openModal}
+          >
+              Take OFF
+          </Button>}
     </div>
   )
 }

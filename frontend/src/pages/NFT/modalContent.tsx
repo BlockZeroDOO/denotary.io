@@ -5,20 +5,17 @@ import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs, { Dayjs } from "dayjs";
 
-import { hideModal } from "./NFT.slice";
+import { hideModal } from "../NFT.slice";
 import { tokens } from "./utils";
 
 import { Button, Input } from "../../components";
 import { RootState } from "../../store/store";
 import { clsx } from "../../library";
+import { makeNftAction } from "../../utils";
 
 import styles from "./NFT.module.sass";
 
-interface IEditCollection {
-  makeAction: (action: string, actionData: any) => void
-}
-
-export const EditCollection = ({ makeAction }: IEditCollection) => {
+export const EditCollection = () => {
   const [collection, setCollection] = useState('')
 
   const dispatch = useDispatch()
@@ -34,7 +31,7 @@ export const EditCollection = ({ makeAction }: IEditCollection) => {
       />
       <Button
         onClick={() => {
-          makeAction('cnedit', {
+          makeNftAction('gf.nft', 'cnedit', {
             id: NFT?.cid,
             cname: collection,
             desc: NFT?.cdesc
@@ -50,13 +47,7 @@ export const EditCollection = ({ makeAction }: IEditCollection) => {
 
 const bigText = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pretium eu erat vitae eleifend. Mauris sed erat nisi. In rhoncus eleifend magna, in gravida tellus ullamcorper et. Nullam venenatis quis orci quis vulputate. Vestibulum ac magna at sem varius condimentum sed at mi. Donec posuere mauris nec egestas lobortis. In hac habitasse platea dictumst.Nullam euismod elit cursus, aliquet nisi ut, luctus lectus. Maecenas ac lobortis tellus. Vivamus auctor lorem ut dolor mattis, in consequat massa ultricies. Ut sagittis ac neque in blandit. Quisque tincidunt, erat a ornare tincidunt, enim ex fringilla mi, vehicula congue sem metus id ligula. Interdum et malesuada fames ac ante ipsum primis in faucibus. Quisque placerat fringilla neque, eget efficitur leo ullamcorper eu.Mauris sed aliquam felis. Aenean elit dui, porttitor non semper at, auctor eget augue. Pellentesque finibus blandit lobortis. In id diam ut orci interdum venenatis vestibulum a tortor. Suspendisse sit amet turpis tempor, dapibus tortor eget, aliquet est. Fusce vulputate, eros sit amet placerat mollis, mi magna scelerisque dui, ac dictum mauris ex nec magna. Praesent mattis erat ac arcu vulputate, non tristique ex ultricies. Fusce id orci pellentesque, elementum erat at, consequat est. Sed feugiat sollicitudin ornare. Praesent ac venenatis lectus. Vivamus eu suscipit justo, ac cursus metus. Sed aliquet ipsum dignissim imperdiet maximus. Mauris nulla ligula, tincidunt sed lectus id, sodales porta est. Curabitur egestas felis ut nisl hendrerit, at lacinia quam commodo. Vestibulum eu imperdiet orci, sed lacinia enim.'
 
-interface IIdata {
-  data: string
-}
-
-export const Idata = ({ data }: IIdata) => {
-  const NFT = useSelector((state: RootState) => state.NFT.nft)
-
+export const Idata = ({ data }: { data: string }) => {
   return (
     <div className={styles.modalContent}>
       <div className={styles.bigText}>{data}</div>
@@ -64,7 +55,7 @@ export const Idata = ({ data }: IIdata) => {
   )
 }
 
-export const Mdata = ({ makeAction }: IEditCollection) => {
+export const Mdata = () => {
   const [edit, setEdit] = useState(false)
   const [mdata, setMdata] = useState('')
 
@@ -85,7 +76,7 @@ export const Mdata = ({ makeAction }: IEditCollection) => {
           <Button onClick={() => setEdit(false)}>Cancel</Button>
           <Button
             onClick={() => {
-              makeAction('setnftmdata', {
+              makeNftAction('gf.nft', 'setnftmdata', {
                 id: NFT?.tid,
                 mutables: mdata
               })
@@ -107,7 +98,7 @@ export const Mdata = ({ makeAction }: IEditCollection) => {
   }
 }
 
-export const SellNft = ({ makeAction }: IEditCollection) => {
+export const SellNft = () => {
   const [token, setToken] = useState(tokens[0])
   const [price, setPrice] = useState('')
 
@@ -143,9 +134,7 @@ export const SellNft = ({ makeAction }: IEditCollection) => {
       <Button
         disabled={price === ''}
         onClick={() => {
-          makeAction(
-            'sellnft',
-            {
+          makeNftAction('gf.nft', 'sellnft', {
               id: NFT?.tid,
               price: `${Number.parseFloat(price).toFixed(4)} ${token.symbol}`,
               token: token.contract
@@ -160,11 +149,13 @@ export const SellNft = ({ makeAction }: IEditCollection) => {
   )
 }
 
-export const StakeNft = ({ makeAction }: IEditCollection) => {
+export const StakeNft = () => {
   const [date, setDate] = useState<Dayjs | null>(dayjs())
 
   const dispatch = useDispatch()
   const NFT = useSelector((state: RootState) => state.NFT.nft)
+
+  console.log(date?.unix())
 
   return (
     <div className={styles.modalContent}>
@@ -177,9 +168,7 @@ export const StakeNft = ({ makeAction }: IEditCollection) => {
 
       <Button
         onClick={() => {
-          makeAction(
-            'stakenft',
-            {
+          makeNftAction('gf.nft', 'stakenft', {
               id: NFT?.tid,
               stake: 1,
               freezetime: date?.unix()
@@ -194,7 +183,7 @@ export const StakeNft = ({ makeAction }: IEditCollection) => {
   )
 }
 
-export const TransferNft = ({ makeAction }: IEditCollection) => {
+export const TransferNft = () => {
   const [owner, setOwner] = useState('')
 
   const dispatch = useDispatch()
@@ -210,7 +199,7 @@ export const TransferNft = ({ makeAction }: IEditCollection) => {
       />
       <Button
         onClick={() => {
-          makeAction('setnftowner', {
+          makeNftAction('gf.nft', 'setnftowner', {
             id: NFT?.tid,
             owner
           })

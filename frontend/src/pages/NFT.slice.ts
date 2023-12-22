@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-import { IResult as NFT } from "../../api";
+import { IResult as NFT } from "../api";
 
 type ModalType = 'Editing' | 'I:data' | 'M:data' | 'Sale' | 'Stake' | 'Transfer' | 'Error'
 
@@ -8,6 +8,11 @@ export interface NFTState {
   nft: NFT | null,
   modal: boolean,
   modalType: ModalType
+}
+
+interface MakeAction {
+  account: string,
+  
 }
 
 const initialState: NFTState = {
@@ -32,6 +37,26 @@ export const NFTSlice = createSlice({
     setModalType: (state, action: PayloadAction<ModalType>) => {
       state.modalType = action.payload
     },
+    makeAction: (state, action: PayloadAction) => {
+      if (session) {
+        const data = {
+          req: true,
+          session,
+          action: 'transaction',
+          data: {
+            account,
+            name: action,
+            data: actionData
+          }
+        };
+        sendCommand(data)
+
+        if (action === 'burnnft') {
+          console.log('nft with tId', state.nft?.tid, 'burned')
+          // navigate(`account/${NFT?.towner}/`)
+        }
+      }
+    }
   }
 })
 
