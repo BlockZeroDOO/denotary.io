@@ -11,16 +11,15 @@ import { ReactComponent as FreezeIcon } from "../../../../../assets/icons/freeze
 import styles from "./NFTItem.module.sass";
 
 interface INFTItem {
-  nft: IResult,
-  openModal: () => void
+  nft: IResult
 }
 
-export const NFTItem = ({ nft, openModal }: INFTItem) => {
+export const NFTItem = ({ nft }: INFTItem) => {
   const [timerBurn, setTimerBurn] = useState(0)
   const [timerFreeze, setTimerFreeze] = useState(0)
   const [isOwner, setIsOwner] = useState(false)
 
-  const { connected, authorized } = useContext(WSContext) as any
+  const { connected, authorized, sendAction } = useContext(WSContext) as any
 
   const account = localStorage.getItem('account')
 
@@ -91,12 +90,33 @@ export const NFTItem = ({ nft, openModal }: INFTItem) => {
         <span className={styles.num}># {nft.tid}</span>
       </div>
 
-      {forSale && !isOwner && <Button className={styles.button}>Buy NFT ({nft.price})</Button>}
+      {forSale && !isOwner
+        &&
+          <Button
+              className={styles.button}
+              onClick={() => sendAction({
+                account: nft.token,
+                action: 'transfer',
+                actionData: {
+                  from: account,
+                  to: 'gf.nft',
+                  quantity: nft.price,
+                  memo: nft.order_id
+                }
+              })}
+          >
+              Buy NFT ({nft.price})
+          </Button>
+      }
       {forSale && isOwner
         &&
           <Button
               className={styles.button}
-              onClick={openModal}
+              onClick={() => sendAction({
+                account: 'gf.nft',
+                action: 'unsellnft',
+                actionData: { id: nft.tid }
+              })}
           >
               Take OFF
           </Button>}

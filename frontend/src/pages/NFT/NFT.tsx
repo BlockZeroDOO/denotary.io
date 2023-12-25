@@ -5,7 +5,7 @@ import { Modal } from "@mui/material";
 
 import { NFTActions } from "./components";
 import { EditCollection, Idata, Mdata, SellNft, StakeNft, TransferNft } from "./modalContent";
-import { hideModal, setModalType, setNft, showModal } from "../NFT.slice";
+import { hideModal, setModalType, setNft, showModal } from "./NFT.slice";
 
 import { makeApp, WSContext } from "../../App";
 import { getNFT } from "../../api";
@@ -14,7 +14,6 @@ import eyeIcon from '../../assets/icons/eyeIcon.svg'
 import { Button, ModalWindow } from "../../components";
 import { clsx } from "../../library";
 import { RootState } from "../../store/store";
-import { makeNftAction } from "../../utils";
 
 import styles from "./NFT.module.sass";
 import { base64Test } from "./base64";
@@ -27,8 +26,7 @@ export const NFTPage = makeApp(() => {
     connected,
     authorized,
     lastMessage,
-    sendCommand,
-    session
+    sendAction
   } = useContext(WSContext) as any
 
   const { id } = useParams()
@@ -196,7 +194,14 @@ export const NFTPage = makeApp(() => {
                 {!Blocked &&
                     <Button
                         className={clsx(styles.button, styles.burn)}
-                        onClick={() => makeNftAction('gf.nft', 'burnnft', { id: NFT?.tid })}
+                        onClick={() =>
+                          sendAction({
+                            account: 'gf.nft',
+                            action: 'burnnft',
+                            actionData: { id: NFT?.tid },
+                            owner: NFT.towner
+                          })
+                        }
                     >
                         burn NFT
                     </Button>
@@ -240,7 +245,7 @@ export const NFTPage = makeApp(() => {
           {/*  base64: base64Test*/}
           {/*})}>create image</Button>*/}
 
-          {/*<NFTActions nft={NFT} isOwner={isOwner} makeAction={makeNftAction}/>*/}
+          <NFTActions nft={NFT} isOwner={isOwner}/>
         </div>
       </div>
     )

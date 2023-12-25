@@ -1,24 +1,23 @@
 import React, { useContext, useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 import tokenIcon from "../../../../assets/icons/tokenIcon.png";
 import { Button } from "../../../../components";
 import { IResult } from "../../../../api";
 import { ReactComponent as FireIcon } from "../../../../assets/icons/fireIcon.svg";
 import { ReactComponent as FreezeIcon } from "../../../../assets/icons/freezeIcon.svg";
-import { setModalType, showModal } from "../../../NFT.slice";
+import { setModalType, showModal } from "../../NFT.slice";
+import { WSContext } from "../../../../App";
 
 import styles from "./NFTActions.module.sass";
-import { useNavigate } from "react-router-dom";
-import { WSContext } from "../../../../App";
 
 interface INFTActions {
   nft: IResult,
   isOwner: boolean,
-  makeAction: (account: string, action: string, actionData: any) => void,
 }
 
-export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
+export const NFTActions = ({ nft, isOwner }: INFTActions) => {
   const [timerBurn, setTimerBurn] = useState(-1)
   const [timerFreeze, setTimerFreeze] = useState(0)
 
@@ -26,13 +25,7 @@ export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
 
   const dispatch = useDispatch()
 
-  const {
-    connected,
-    authorized,
-    // lastMessage,
-    // sendCommand,
-    // session
-  } = useContext(WSContext) as any
+  const { sendAction } = useContext(WSContext) as any
 
   const account = localStorage.getItem('account')
 
@@ -165,10 +158,11 @@ export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
           <div className={styles.actions}>
               <Button
                   className={styles.button}
-                  onClick={() => makeAction('gf.nft', 'unsellnft', {
-                      id: nft.tid
-                    }
-                  )}
+                  onClick={() => sendAction({
+                    account: 'gf.nft',
+                    action: 'unsellnft',
+                    actionData: { id: nft.tid }
+                  })}
               >
                   Take OFF
               </Button>
@@ -179,14 +173,16 @@ export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
           <div className={styles.actions}>
               <Button
                   className={styles.button}
-                  onClick={() =>
-                    makeAction(nft.token, 'transfer', {
+                  onClick={() => sendAction({
+                    account: nft.token,
+                    action: 'transfer',
+                    actionData: {
                       from: account,
                       to: 'gf.nft',
                       quantity: nft.price,
                       memo: nft.order_id
-                    })
-                  }
+                    }
+                  })}
               >
                   Buy NFT ({nft.price})
               </Button>
@@ -197,10 +193,11 @@ export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
           <div className={styles.actions}>
               <Button
                   className={styles.button}
-                  onClick={() => makeAction('gf.nft', 'unstakenft', {
-                      id: nft.tid
-                    }
-                  )}
+                  onClick={() => sendAction({
+                    account: 'gf.nft',
+                    action: 'unstakenft',
+                    actionData: { id: nft.tid }
+                  })}
               >
                   Unstake
               </Button>

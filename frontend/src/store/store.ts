@@ -1,6 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
 
-import NFTReducer from '../pages/NFT.slice'
+import NFTReducer from '../pages/NFT/NFT.slice'
 
 export const store = configureStore({
   reducer: {

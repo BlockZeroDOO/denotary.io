@@ -12,6 +12,13 @@ interface RequestInformation {
   action: string;
 }
 
+interface ISendAction {
+  account: string,
+  action: string,
+  actionData: any,
+  owner?: string
+}
+
 export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
   const [session, setSession] = useState<string | null>(null)
   const [authorized, setAuthorized] = useState(false)
@@ -34,6 +41,27 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
         setTransmissionState({ timeoutId: timeout, action: data.action });
       }
       sendMessage(JSON.stringify(data));
+    }
+  }
+
+  const sendAction = ({ account, action, actionData, owner }: ISendAction) => {
+    if (session) {
+      const data = {
+        req: true,
+        session,
+        action: 'transaction',
+        data: {
+          account,
+          name: action,
+          data: actionData
+        }
+      };
+      sendCommand(data)
+
+      if (action === 'burnnft') {
+        console.log('nft burned', owner)
+        // navigate(`account/${NFT?.towner}/`)
+      }
     }
   }
 
@@ -72,7 +100,8 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
     setSession,
     authorized,
     lastMessage,
-    sendCommand
+    sendCommand,
+    sendAction
   }
 
   return (
