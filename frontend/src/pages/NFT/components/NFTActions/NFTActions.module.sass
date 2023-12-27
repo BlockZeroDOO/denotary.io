@@ -2,35 +2,56 @@
 
 .container
   background: var(--white)
-  padding: 10px 10px 16px
   border-radius: 10px
   display: flex
   flex-direction: column
   gap: 10px
 
-  .timerBlock
+  .info
     display: flex
-    flex-direction: column
-    gap: 4px
-    padding-bottom: 10px
+    justify-content: space-between
+    width: 100%
+    position: relative
+    align-items: center
 
-    .timer
+    .timerBlock
       display: flex
-      gap: 8px
-      align-items: flex-end
-      color: var(--primeColor)
-      font-size: 0.875em
-      line-height: 100%
-      letter-spacing: -0.42px
+      gap: 15px
 
-      .icon
-        width: 18px
-        height: 18px
+      .timer
+        display: flex
+        gap: 8px
+        align-items: center
+        color: var(--primeColor)
+        font-size: 0.875em
+        line-height: 100%
+        letter-spacing: -0.42px
+
+        .icon
+          width: 18px
+          height: 18px
+
+    .lockIconBox
+      border: 1px solid var(--blueGrey)
+      width: 26px
+      height: 26px
+      border-radius: 50%
+      display: flex
+      align-items: center
+      justify-content: center
+      position: absolute
+      right: 10px
+      bottom: 5px
+
+      .lockIcon
+        width: 13px
+        height: 13px
 
   .priceBlock
     display: flex
     flex-direction: column
     gap: 10px
+    padding: 0 10px
 
     .priceTitle
       color: var(--primeColor)
@@ -66,7 +87,7 @@
     display: flex
     flex-wrap: wrap
     gap: 10px
-    margin-top: 10px
+    padding: 10px
 
     .button
       background: var(--activeColor)
@@ -82,6 +103,9 @@
 
 @media screen and (min-width: $tablet)
   .container
+    .priceBlock
+      margin-bottom: 6px
+
     .actions
       justify-content: space-between
       gap: 0
@@ -91,6 +115,9 @@
 
 @media screen and (min-width: $bigWidth)
   .container
+    .priceBlock
+      margin-bottom: 20px
+
     .actions
       .button
         height: 58px

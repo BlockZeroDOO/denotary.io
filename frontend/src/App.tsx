@@ -1,6 +1,7 @@
 import React, { createContext, createElement, FC, ReactNode, useEffect, useState } from "react";
 import useWebSocket, { ReadyState } from "react-use-websocket";
 import { Provider } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 import { Cookie, Footer, Header, Layout } from "./components";
 import { store } from "./store";
@@ -12,11 +13,20 @@ interface RequestInformation {
   action: string;
 }
 
+interface ISendAction {
+  account: string,
+  action: string,
+  actionData: any,
+  owner?: string
+}
+
 export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
   const [session, setSession] = useState<string | null>(null)
   const [authorized, setAuthorized] = useState(false)
   const [transmissionState, setTransmissionState] = useState<RequestInformation | null>(null)
   const [openCookie, setOpenCookie] = useState(!localStorage.getItem('acceptedCookie'))
+
+  const navigate = useNavigate()
 
   const { sendMessage, lastMessage, readyState } = useWebSocket<string>('ws://127.0.0.1:28000', {
     shouldReconnect: (closeEvent) => true,
@@ -34,6 +44,26 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
         setTransmissionState({ timeoutId: timeout, action: data.action });
       }
       sendMessage(JSON.stringify(data));
+    }
+  }
+
+  const sendAction = ({ account, action, actionData, owner }: ISendAction) => {
+    if (session) {
+      const data = {
+        req: true,
+        session,
+        action: 'transaction',
+        data: {
+          account,
+          name: action,
+          data: actionData
+        }
+      };
+      sendCommand(data)
+
+      if (action === 'burnnft') {
+        navigate(`/account/${owner}/`)
+      }
     }
   }
 
@@ -72,7 +102,8 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
     setSession,
     authorized,
     lastMessage,
-    sendCommand
+    sendCommand,
+    sendAction
   }
 
   return (

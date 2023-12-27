@@ -1,11 +1,14 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { Modal } from "@mui/material";
 
 import { NFTItem } from "./NFTItem";
 
 import { getNFT, IResult } from "../../../../api";
+import { Button, Card, ModalWindow } from "../../../../components";
+import { WSContext } from "../../../../App";
 
 import styles from "./NFTTab.module.sass";
-import { Button, Card } from "../../../../components";
 
 interface INFTTab {
   account: string
@@ -13,6 +16,12 @@ interface INFTTab {
 
 export const NFTTab = ({ account }: INFTTab) => {
   const [NFTs, setNFTs] = useState<IResult[]>([])
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [error, setError] = useState('')
+
+  const { lastMessage } = useContext(WSContext) as any
+
+  const navigate = useNavigate()
 
   const getNFTData = async (account: string) => {
     await getNFT('towner', account)
@@ -27,8 +36,34 @@ export const NFTTab = ({ account }: INFTTab) => {
     getNFTData(account)
   }, [])
 
+  useEffect(() => {
+    if (lastMessage !== null) {
+      const message = JSON.parse(lastMessage.data)
+
+      if (message.action === 'transaction' && message.result !== false) {
+        setTimeout(() => navigate(0), 6000)
+
+      } else if (message.action === 'transaction' && message.result === false) {
+        setError(message.error)
+        setIsModalOpen(true)
+      }
+    }
+  }, [lastMessage]);
+
+  const openModal = () => {
+    setIsModalOpen(true)
+  }
+
   return (
-    <div>
+    <div style={{ position: 'relative' }}>
+      <Modal open={isModalOpen}>
+        <ModalWindow onClose={() => setIsModalOpen(false)} title='Error'>
+          <div className={styles.modalContent}>
+            <div className={styles.bigText}>{error}</div>
+          </div>
+        </ModalWindow>
+      </Modal>
+
       {NFTs.length > 0
         ?
         <div className={styles.NFTBox}>

@@ -1,22 +1,34 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 import tokenIcon from "../../../../assets/icons/tokenIcon.png";
 import { Button } from "../../../../components";
 import { IResult } from "../../../../api";
 import { ReactComponent as FireIcon } from "../../../../assets/icons/fireIcon.svg";
 import { ReactComponent as FreezeIcon } from "../../../../assets/icons/freezeIcon.svg";
+import { ReactComponent as LockIcon } from "../../../../assets/icons/lockIcon.svg";
+import { setModalType, showModal } from "../../NFT.slice";
+import { WSContext } from "../../../../App";
 
 import styles from "./NFTActions.module.sass";
 
 interface INFTActions {
   nft: IResult,
   isOwner: boolean,
-  makeAction: (action: string, actionData: any) => void
 }
 
-export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
-  const [timerBurn, setTimerBurn] = useState(0)
+export const NFTActions = ({ nft, isOwner }: INFTActions) => {
+  const [timerBurn, setTimerBurn] = useState(-1)
   const [timerFreeze, setTimerFreeze] = useState(0)
+
+  const navigate = useNavigate()
+
+  const dispatch = useDispatch()
+
+  const { sendAction, connected, authorized } = useContext(WSContext) as any
+
+  const account = localStorage.getItem('account')
 
   useEffect(() => {
     const burnTime = (nft.last_update + nft.tlifetime) - Date.now() / 1000
@@ -35,6 +47,8 @@ export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
       const timeout = setTimeout(() => {
         setTimerBurn(timerBurn - 1)
       }, 1000)
+    } else if (timerBurn === 0) {
+      navigate(`/account/${nft.towner}/`)
     }
   }, [timerBurn])
 
@@ -66,26 +80,45 @@ export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
   }
 
   const forSale = nft.sell === 1 && nft.tstake === 0
+  const noBorder = timerFreeze > 0 || (timerFreeze <= 0 && timerBurn < 0 && nft.tstake === 0) || (nft.tstake === 1 && !connected)
+  const hasTimers = !(timerFreeze <= 0 && timerBurn < 0)
 
   return (
     <div className={styles.container}>
+
       <div
-        className={styles.timerBlock}
-        style={{ borderBottom: !isOwner && !forSale ? 'none' : '1px solid var(--lightgrey)' }}
+        className={styles.info}
+        style={{
+          borderBottom: noBorder ? 'none' : '1px solid var(--lightgrey)',
+          height: (hasTimers || nft.tstake === 1) ? '38px' : '0',
+          padding: (hasTimers || nft.tstake === 1) ? '10px' : '0'
+        }}
       >
-        {timerFreeze > 0
-          &&
-            <div className={styles.timer}>
-                <FreezeIcon className={styles.icon} style={{ fill: 'var(--activeColor' }}/>
-                <p>{makeTimer(timerFreeze)}</p>
+        {hasTimers &&
+            <div
+                className={styles.timerBlock}
+            >
+              {timerFreeze > 0
+                &&
+                  <div className={styles.timer}>
+                      <FreezeIcon className={styles.icon} style={{ fill: 'var(--activeColor' }}/>
+                      <p style={{ color: 'var(--activeColor)' }}>{makeTimer(timerFreeze)}</p>
+                  </div>
+              }
+
+              {timerBurn > 0
+                &&
+                  <div className={styles.timer}>
+                      <FireIcon className={styles.icon} style={{ fill: 'var(--red' }}/>
+                      <p style={{ color: 'var(--red)' }}>{makeTimer(timerBurn)}</p>
+                  </div>
+              }
             </div>
         }
 
-        {timerBurn > 0
-          &&
-            <div className={styles.timer}>
-                <FireIcon className={styles.icon} style={{ fill: 'var(--red' }}/>
-                <p>{makeTimer(timerBurn)}</p>
+        {nft.tstake === 1 &&
+            <div className={styles.lockIconBox}>
+                <LockIcon className={styles.lockIcon}/>
             </div>
         }
       </div>
@@ -103,46 +136,86 @@ export const NFTActions = ({ nft, isOwner, makeAction }: INFTActions) => {
           </div>
       }
 
-      {isOwner && !forSale
+      {isOwner && !forSale && nft.tstake === 0 && timerFreeze <= 0 && connected && authorized
         &&
           <div className={styles.actions}>
-              <Button className={styles.button}>stake</Button>
-              <Button className={styles.button}>transfer</Button>
               <Button
                   className={styles.button}
-                // onClick={() => makeAction(
-                //   'sellnft',
-                //   {
-                //     id: nft.tid,
-                //     price: '1.0000 GFT',
-                //     token: 'eosio.token'
-                //   }
-                // )}
+                  onClick={() => {
+                    dispatch(setModalType('Stake'))
+                    dispatch(showModal())
+                  }}
+              >
+                  stake
+              </Button>
+              <Button
+                  className={styles.button}
+                  onClick={() => {
+                    dispatch(setModalType('Transfer'))
+                    dispatch(showModal())
+                  }}
+              >
+                  transfer
+              </Button>
+              <Button
+                  className={styles.button}
+                  onClick={() => {
+                    dispatch(setModalType('Sale'))
+                    dispatch(showModal())
+                  }}
               >
                   sale
               </Button>
           </div>
       }
-      {isOwner && forSale
+      {isOwner && forSale && connected && authorized
         &&
           <div className={styles.actions}>
               <Button
                   className={styles.button}
-                // onClick={() => makeAction(
-                //   'unsellnft',
-                //   {
-                //     id: 18
-                //   }
-                // )}
+                  onClick={() => sendAction({
+                    account: 'gf.nft',
+                    action: 'unsellnft',
+                    actionData: { id: nft.tid }
+                  })}
               >
                   Take OFF
               </Button>
           </div>
       }
-      {!isOwner && forSale
+      {!isOwner && forSale && connected && authorized
         &&
           <div className={styles.actions}>
-              <Button className={styles.button}>Buy NFT ({nft.price})</Button>
+              <Button
+                  className={styles.button}
+                  onClick={() => sendAction({
+                    account: nft.token,
+                    action: 'transfer',
+                    actionData: {
+                      from: account,
+                      to: 'gf.nft',
+                      quantity: nft.price,
+                      memo: nft.order_id
+                    }
+                  })}
+              >
+                  Buy NFT ({nft.price})
+              </Button>
+          </div>
+      }
+      {isOwner && nft.tstake === 1 && !(timerFreeze > 0) && connected && authorized
+        &&
+          <div className={styles.actions}>
+              <Button
+                  className={styles.button}
+                  onClick={() => sendAction({
+                    account: 'gf.nft',
+                    action: 'unstakenft',
+                    actionData: { id: nft.tid }
+                  })}
+              >
+                  Unstake
+              </Button>
           </div>
       }
     </div>

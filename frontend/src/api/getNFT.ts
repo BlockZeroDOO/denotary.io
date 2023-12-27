@@ -21,6 +21,7 @@ export interface IResult {
   sell: number
   price: string
   token: string
+  order_id: string
   tstake: number
   tfreezetime: number
   tlifetime: number

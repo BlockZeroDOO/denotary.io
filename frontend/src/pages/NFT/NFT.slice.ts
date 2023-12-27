@@ -1,13 +1,19 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+
 import { IResult as NFT } from "../../api";
-import { modalContentSlice } from "./modalContent.slice";
+
+type ModalType = 'Editing' | 'I:data' | 'M:data' | 'Sale' | 'Stake' | 'Transfer' | 'Error'
 
 export interface NFTState {
-  nft: NFT | null
+  nft: NFT | null,
+  modal: boolean,
+  modalType: ModalType
 }
 
 const initialState: NFTState = {
-  nft: null
+  nft: null,
+  modal: false,
+  modalType: 'Editing'
 }
 
 export const NFTSlice = createSlice({
@@ -17,9 +23,18 @@ export const NFTSlice = createSlice({
     setNft: (state, action: PayloadAction<NFT>) => {
       state.nft = action.payload
     },
+    showModal: (state) => {
+      state.modal = true
+    },
+    hideModal: (state) => {
+      state.modal = false
+    },
+    setModalType: (state, action: PayloadAction<ModalType>) => {
+      state.modalType = action.payload
+    },
   }
 })
 
-export const { setNft } = NFTSlice.actions
+export const { setNft, showModal, hideModal, setModalType } = NFTSlice.actions
 
 export default NFTSlice.reducer

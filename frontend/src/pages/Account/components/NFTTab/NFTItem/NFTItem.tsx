@@ -19,7 +19,7 @@ export const NFTItem = ({ nft }: INFTItem) => {
   const [timerFreeze, setTimerFreeze] = useState(0)
   const [isOwner, setIsOwner] = useState(false)
 
-  const { connected, authorized } = useContext(WSContext) as any
+  const { connected, authorized, sendAction } = useContext(WSContext) as any
 
   const account = localStorage.getItem('account')
 
@@ -90,8 +90,37 @@ export const NFTItem = ({ nft }: INFTItem) => {
         <span className={styles.num}># {nft.tid}</span>
       </div>
 
-      {forSale && !isOwner && <Button className={styles.button}>Buy NFT ({nft.price})</Button>}
-      {forSale && isOwner && <Button className={styles.button}>Take OFF</Button>}
+      {forSale && !isOwner && connected && authorized
+        &&
+          <Button
+              className={styles.button}
+              onClick={() => sendAction({
+                account: nft.token,
+                action: 'transfer',
+                actionData: {
+                  from: account,
+                  to: 'gf.nft',
+                  quantity: nft.price,
+                  memo: nft.order_id
+                }
+              })}
+          >
+              Buy NFT ({nft.price})
+          </Button>
+      }
+      {forSale && isOwner && connected && authorized
+        &&
+          <Button
+              className={styles.button}
+              onClick={() => sendAction({
+                account: 'gf.nft',
+                action: 'unsellnft',
+                actionData: { id: nft.tid }
+              })}
+          >
+              Take OFF
+          </Button>
+      }
     </div>
   )
 }

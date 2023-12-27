@@ -40,6 +40,20 @@
     opacity: .7
     transition: .3s
 
+.modalContent
+  display: flex
+  flex-direction: column
+  gap: 144px
+  margin-top: 136px
+
+  .bigText
+    max-height: 300px
+    overflow-y: auto
+    margin-top: -100px
+    border-left: 1px solid var(--blueGrey)
+    border-right: 1px solid var(--blueGrey)
+    padding: 6px
+
 @media screen and (min-width: $tablet)
   .NFTBox
     row-gap: 20px
@@ -49,6 +63,10 @@
 
   .button
     width: 236px
+
+  .modalContent
+    .bigText
+      margin: -100px -100px 0
 
 @media screen and (min-width: $midWidth)
   .button
