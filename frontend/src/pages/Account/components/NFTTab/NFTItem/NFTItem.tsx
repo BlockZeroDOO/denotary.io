@@ -90,7 +90,7 @@ export const NFTItem = ({ nft }: INFTItem) => {
         <span className={styles.num}># {nft.tid}</span>
       </div>
 
-      {forSale && !isOwner
+      {forSale && !isOwner && connected && authorized
         &&
           <Button
               className={styles.button}
@@ -108,7 +108,7 @@ export const NFTItem = ({ nft }: INFTItem) => {
               Buy NFT ({nft.price})
           </Button>
       }
-      {forSale && isOwner
+      {forSale && isOwner && connected && authorized
         &&
           <Button
               className={styles.button}
@@ -119,7 +119,8 @@ export const NFTItem = ({ nft }: INFTItem) => {
               })}
           >
               Take OFF
-          </Button>}
+          </Button>
+      }
     </div>
   )
 }

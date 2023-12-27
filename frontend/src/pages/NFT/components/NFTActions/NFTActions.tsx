@@ -7,6 +7,7 @@ import { Button } from "../../../../components";
 import { IResult } from "../../../../api";
 import { ReactComponent as FireIcon } from "../../../../assets/icons/fireIcon.svg";
 import { ReactComponent as FreezeIcon } from "../../../../assets/icons/freezeIcon.svg";
+import { ReactComponent as LockIcon } from "../../../../assets/icons/lockIcon.svg";
 import { setModalType, showModal } from "../../NFT.slice";
 import { WSContext } from "../../../../App";
 
@@ -25,7 +26,7 @@ export const NFTActions = ({ nft, isOwner }: INFTActions) => {
 
   const dispatch = useDispatch()
 
-  const { sendAction } = useContext(WSContext) as any
+  const { sendAction, connected, authorized } = useContext(WSContext) as any
 
   const account = localStorage.getItem('account')
 
@@ -47,8 +48,7 @@ export const NFTActions = ({ nft, isOwner }: INFTActions) => {
         setTimerBurn(timerBurn - 1)
       }, 1000)
     } else if (timerBurn === 0) {
-      console.log('nft with tId:', nft.tid, 'burned')
-      // navigate(`account/${nft.towner}/`)
+      navigate(`/account/${nft.towner}/`)
     }
   }, [timerBurn])
 
@@ -80,33 +80,48 @@ export const NFTActions = ({ nft, isOwner }: INFTActions) => {
   }
 
   const forSale = nft.sell === 1 && nft.tstake === 0
-  const noBorder = timerFreeze > 0 || (timerFreeze <= 0 && timerBurn < 0)
+  const noBorder = timerFreeze > 0 || (timerFreeze <= 0 && timerBurn < 0 && nft.tstake === 0) || (nft.tstake === 1 && !connected)
   const hasTimers = !(timerFreeze <= 0 && timerBurn < 0)
 
   return (
     <div className={styles.container}>
-      {hasTimers &&
-          <div
-              className={styles.timerBlock}
-              style={{ borderBottom: noBorder ? 'none' : '1px solid var(--lightgrey)' }}
-          >
-            {timerFreeze > 0
-              &&
-                <div className={styles.timer}>
-                    <FreezeIcon className={styles.icon} style={{ fill: 'var(--activeColor' }}/>
-                    <p style={{ color: 'var(--activeColor)' }}>{makeTimer(timerFreeze)}</p>
-                </div>
-            }
 
-            {timerBurn > 0
-              &&
-                <div className={styles.timer}>
-                    <FireIcon className={styles.icon} style={{ fill: 'var(--red' }}/>
-                    <p style={{ color: 'var(--red)' }}>{makeTimer(timerBurn)}</p>
-                </div>
-            }
-          </div>
-      }
+      <div
+        className={styles.info}
+        style={{
+          borderBottom: noBorder ? 'none' : '1px solid var(--lightgrey)',
+          height: (hasTimers || nft.tstake === 1) ? '38px' : '0',
+          padding: (hasTimers || nft.tstake === 1) ? '10px' : '0'
+        }}
+      >
+        {hasTimers &&
+            <div
+                className={styles.timerBlock}
+            >
+              {timerFreeze > 0
+                &&
+                  <div className={styles.timer}>
+                      <FreezeIcon className={styles.icon} style={{ fill: 'var(--activeColor' }}/>
+                      <p style={{ color: 'var(--activeColor)' }}>{makeTimer(timerFreeze)}</p>
+                  </div>
+              }
+
+              {timerBurn > 0
+                &&
+                  <div className={styles.timer}>
+                      <FireIcon className={styles.icon} style={{ fill: 'var(--red' }}/>
+                      <p style={{ color: 'var(--red)' }}>{makeTimer(timerBurn)}</p>
+                  </div>
+              }
+            </div>
+        }
+
+        {nft.tstake === 1 &&
+            <div className={styles.lockIconBox}>
+                <LockIcon className={styles.lockIcon}/>
+            </div>
+        }
+      </div>
 
       {forSale
         &&
@@ -121,7 +136,7 @@ export const NFTActions = ({ nft, isOwner }: INFTActions) => {
           </div>
       }
 
-      {isOwner && !forSale && nft.tstake === 0 && timerFreeze <= 0
+      {isOwner && !forSale && nft.tstake === 0 && timerFreeze <= 0 && connected && authorized
         &&
           <div className={styles.actions}>
               <Button
@@ -153,7 +168,7 @@ export const NFTActions = ({ nft, isOwner }: INFTActions) => {
               </Button>
           </div>
       }
-      {isOwner && forSale
+      {isOwner && forSale && connected && authorized
         &&
           <div className={styles.actions}>
               <Button
@@ -168,7 +183,7 @@ export const NFTActions = ({ nft, isOwner }: INFTActions) => {
               </Button>
           </div>
       }
-      {!isOwner && forSale
+      {!isOwner && forSale && connected && authorized
         &&
           <div className={styles.actions}>
               <Button
@@ -188,7 +203,7 @@ export const NFTActions = ({ nft, isOwner }: INFTActions) => {
               </Button>
           </div>
       }
-      {isOwner && nft.tstake === 1 && !(timerFreeze > 0)
+      {isOwner && nft.tstake === 1 && !(timerFreeze > 0) && connected && authorized
         &&
           <div className={styles.actions}>
               <Button

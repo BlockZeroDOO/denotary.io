@@ -51,12 +51,10 @@ export const EditCollection = () => {
   )
 }
 
-const bigText = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam pretium eu erat vitae eleifend. Mauris sed erat nisi. In rhoncus eleifend magna, in gravida tellus ullamcorper et. Nullam venenatis quis orci quis vulputate. Vestibulum ac magna at sem varius condimentum sed at mi. Donec posuere mauris nec egestas lobortis. In hac habitasse platea dictumst.Nullam euismod elit cursus, aliquet nisi ut, luctus lectus. Maecenas ac lobortis tellus. Vivamus auctor lorem ut dolor mattis, in consequat massa ultricies. Ut sagittis ac neque in blandit. Quisque tincidunt, erat a ornare tincidunt, enim ex fringilla mi, vehicula congue sem metus id ligula. Interdum et malesuada fames ac ante ipsum primis in faucibus. Quisque placerat fringilla neque, eget efficitur leo ullamcorper eu.Mauris sed aliquam felis. Aenean elit dui, porttitor non semper at, auctor eget augue. Pellentesque finibus blandit lobortis. In id diam ut orci interdum venenatis vestibulum a tortor. Suspendisse sit amet turpis tempor, dapibus tortor eget, aliquet est. Fusce vulputate, eros sit amet placerat mollis, mi magna scelerisque dui, ac dictum mauris ex nec magna. Praesent mattis erat ac arcu vulputate, non tristique ex ultricies. Fusce id orci pellentesque, elementum erat at, consequat est. Sed feugiat sollicitudin ornare. Praesent ac venenatis lectus. Vivamus eu suscipit justo, ac cursus metus. Sed aliquet ipsum dignissim imperdiet maximus. Mauris nulla ligula, tincidunt sed lectus id, sodales porta est. Curabitur egestas felis ut nisl hendrerit, at lacinia quam commodo. Vestibulum eu imperdiet orci, sed lacinia enim.'
-
 export const Idata = ({ data }: { data: string }) => {
   return (
     <div className={styles.modalContent}>
-      <div className={styles.bigText}>{data}</div>
+      <div className={styles.bigText} style={{ marginBottom: '60px' }}>{data}</div>
     </div>
   )
 }

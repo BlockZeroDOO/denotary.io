@@ -1,6 +1,7 @@
 import React, { createContext, createElement, FC, ReactNode, useEffect, useState } from "react";
 import useWebSocket, { ReadyState } from "react-use-websocket";
 import { Provider } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 import { Cookie, Footer, Header, Layout } from "./components";
 import { store } from "./store";
@@ -24,6 +25,8 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
   const [authorized, setAuthorized] = useState(false)
   const [transmissionState, setTransmissionState] = useState<RequestInformation | null>(null)
   const [openCookie, setOpenCookie] = useState(!localStorage.getItem('acceptedCookie'))
+
+  const navigate = useNavigate()
 
   const { sendMessage, lastMessage, readyState } = useWebSocket<string>('ws://127.0.0.1:28000', {
     shouldReconnect: (closeEvent) => true,
@@ -59,8 +62,7 @@ export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
       sendCommand(data)
 
       if (action === 'burnnft') {
-        console.log('nft burned', owner)
-        // navigate(`account/${NFT?.towner}/`)
+        navigate(`/account/${owner}/`)
       }
     }
   }
