@@ -1,12 +1,10 @@
 version: '3'
 services:
   back:
-    image: node
+    build:
+      dockerfile: backend/DockerBackend
     working_dir: /app
     entrypoint: npm run run-dev
-    volumes:
-      - ./backend:/app
-      - ./tmp/backend:/app/node_modules
     environment:
       API_HOST: back
       API_PORT: 14701
@@ -23,12 +21,10 @@ services:
       - 14701:14701
 
   front:
-    image: node
+    build:
+      dockerfile: frontend/DockerFrontend
     working_dir: /app
     entrypoint: npm run run-dev
-    volumes:
-      - ./frontend:/app
-      - ./tmp/frontend:/app/node_modules
     depends_on:
       - back
     environment:
