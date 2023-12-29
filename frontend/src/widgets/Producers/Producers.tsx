@@ -16,8 +16,7 @@ interface IProducerItem {
   name: string;
   link: string;
   status: string;
-  totalVotes: number;
-  rate: number;
+  unclaimed: string;
   unpaidBlocks: number;
 }
 
@@ -57,12 +56,8 @@ const ProducersTable = makeTable<IProducerItem>([
     />
   },
   {
-    head: 'Total Votes',
-    value: e => <Number value={e.totalVotes}/>
-  },
-  {
-    head: 'Rate',
-    value: e => <><Number value={e.rate} precision={4}/>%</>
+    head: 'Unclaimed',
+    value: e => <p>{e.unclaimed}</p>
   },
   {
     head: 'Unpaid Blocks',
@@ -102,7 +97,7 @@ export const Producers = forwardRef<HTMLDivElement, TProducersProps>(
                   link: prod.url,
                   status: prod.tag?.toLowerCase() ?? 'unknow',
                   totalVotes: prod.total_votes,
-                  rate: prod.rate,
+                  unclaimed: prod.unclaimed,
                   unpaidBlocks: prod.unpaid_blocks
                 }))}/>
             </div>

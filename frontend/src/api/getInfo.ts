@@ -17,10 +17,11 @@ export interface IProducer {
   location: number,
   tag: string;
   index: number,
-  rate: number,
   rewards: number,
-  incoming_blocks: number;
+  approve_date: number,
+  unclaimed: string
 }
+
 
 export interface IGlobal {
   max_block_net_usage: number;

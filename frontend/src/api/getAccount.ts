@@ -102,9 +102,9 @@ interface IProducer {
   }]
   tag: string
   index: number
-  rate: number
   rewards: number
-  incoming_blocks: number
+  approve_date: number
+  unclaimed: string
   position: number
   bp: boolean
 }
