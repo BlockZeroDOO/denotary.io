@@ -207,32 +207,6 @@ export const NFTPage = makeApp(() => {
             }
           </div>
 
-          {/*<Button onClick={() => sendAction({*/}
-          {/*  account: 'gf.nft',*/}
-          {/*  action: 'issuenft',*/}
-          {/*  actionData: {*/}
-          {/*    id: 3,*/}
-          {/*    tname: 'testdexacco2 lifetime NFT',*/}
-          {/*    creatorfee: 0,*/}
-          {/*    url: 'http://',*/}
-          {/*    asset_id: 65,*/}
-          {/*    freezetime: 0,*/}
-          {/*    lifetime: 60,*/}
-          {/*    immutable: '{}',*/}
-          {/*    mutables: '{}',*/}
-          {/*  }*/}
-          {/*})}>create nft</Button>*/}
-
-          {/*<Button onClick={() => sendAction({*/}
-          {/*  account: 'gf.asset',*/}
-          {/*  action: 'store',*/}
-          {/*  actionData: {*/}
-          {/*    issuer: 'testdexacco2',*/}
-          {/*    owner: 'testdexacco2',*/}
-          {/*    base64: base64Test*/}
-          {/*  }*/}
-          {/*})}>create image</Button>*/}
-
           {!(connected && authorized) && (hasTimers || forSale) && <NFTActions nft={NFT} isOwner={isOwner}/>}
 
           {connected && authorized && <NFTActions nft={NFT} isOwner={isOwner}/>}

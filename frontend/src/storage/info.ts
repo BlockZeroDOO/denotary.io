@@ -10,7 +10,8 @@ export const infoStorage = new Shared<IInfo>({
   last_block_number: 0,
   chain_hold: {},
   network_stats: {},
-  market: {}
+  market: {},
+  network: ''
 });
 
 const sleep = (n = 0) => new Promise(r => setTimeout(r, n));

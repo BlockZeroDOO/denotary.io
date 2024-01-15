@@ -1,7 +1,7 @@
 import colors from "colors";
 import { api } from "../helpers/index.js";
 
-let GLOBAL_INFO = [];
+let GLOBAL_INFO = {};
 
 export const startGlobalDaemon = async () => {
   try {

@@ -18,6 +18,8 @@ const prepareData = async () => {
     try {
       infoData.network_stats.market_cap = parseFloat(parseFloat(infoData.network_stats.supply) * parseFloat(infoData.market.price)).toFixed(4);
     } catch (e) { }
+	let syst = process.env.REACT_APP_SYSTEM_TOKEN_NAME;
+    infoData.network = syst == 'GFT' ? 'testnet' : 'mainnet';
     infoData.last_block_number = getBlockList()[0].block_num;
     infoData.producer = getBlockList()[0].producer;
     infoData.transactions = getTransactionList();

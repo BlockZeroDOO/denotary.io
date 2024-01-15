@@ -142,6 +142,7 @@ export interface IInfo {
   chain_hold: Partial<IChainHold>,
   network_stats: Partial<INetworkStats>,
   market: Partial<IMarket>;
+  network: string
 }
 
 export const getInfo = async () => {

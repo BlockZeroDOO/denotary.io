@@ -4,10 +4,13 @@ import { useParams } from "react-router-dom";
 import tokenIcon from '../../../../../../assets/icons/tokenIcon.png'
 import { useAsync } from "../../../../../../hooks/useAsync";
 import { getTokens } from "../../../../../../api";
+import { infoStorage } from "../../../../../../storage/info";
 
 import styles from "./Tokens.module.sass";
 
 export const Tokens = () => {
+  const [info] = infoStorage.useState();
+
   const { id } = useParams()
 
   const [tokens] = useAsync(async () => (
@@ -24,7 +27,7 @@ export const Tokens = () => {
           return (
             <div className={styles.token} key={index}>
               <img
-                src={`https://raw.githubusercontent.com/coffeio/ASSETS/globalforce/TOKEN_ICONS/${token.contract}/${token.symbol}.png`}
+                src={`https://raw.githubusercontent.com/GlobalforceIO/ASSETS/${info.network}/TOKEN_ICONS/${token.contract}/${token.symbol}.png`}
                 onError={({ currentTarget }) => {
                   currentTarget.onerror = null
                   currentTarget.src = tokenIcon

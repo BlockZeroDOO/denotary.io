@@ -32,16 +32,16 @@ export const startProducersDaemon = async () => {
 			for (var i = 0; i < BP_LIST.length; i++) {
 				for (var ii = 0; ii < _BP_LIST.length; ii++) {
 					let info = BP_INFO.filter(item => {
-						return item.producer === _BP_LIST[i].owner;
+						return item.producer === _BP_LIST[ii].owner;
 					});
 					if (info.length) {
-						_BP_LIST[i].approve_date = info[0].approve_date;
-						_BP_LIST[i].unclaimed = info[0].unclaimed;
+						_BP_LIST[ii].approve_date = info[0].approve_date;
+						_BP_LIST[ii].unclaimed = info[0].unclaimed;
 					}
 					if (BP_LIST[i].owner === _BP_LIST[ii].owner) {
-						if ((_BP_LIST[i].unpaid_blocks - BP_LIST[ii].unpaid_blocks) > 0) {
-							_BP_LIST[i].unpaid_blocks = _BP_LIST[i].unpaid_blocks - BP_LIST[ii].unpaid_blocks;
-							_BP_LIST[i].tag = 'Produced';
+						if ((_BP_LIST[ii].unpaid_blocks - BP_LIST[i].unpaid_blocks) > 0) {
+							_BP_LIST[ii].unpaid_blocks = _BP_LIST[ii].unpaid_blocks - BP_LIST[i].unpaid_blocks;
+							_BP_LIST[ii].tag = 'Produced';
 						}
 					}
 				}

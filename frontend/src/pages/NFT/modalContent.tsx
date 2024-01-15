@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { MenuItem, Select, SelectChangeEvent } from "@mui/material";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
@@ -6,12 +6,12 @@ import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs, { Dayjs } from "dayjs";
 
 import { hideModal } from "./NFT.slice";
-import { tokens } from "./utils";
 
 import { Button, Input } from "../../components";
 import { RootState } from "../../store/store";
 import { clsx } from "../../library";
 import { WSContext } from "../../App";
+import { infoStorage } from "../../storage/info";
 
 import styles from "./NFT.module.sass";
 
@@ -108,28 +108,51 @@ export const Mdata = () => {
   }
 }
 
+interface IToken {
+  contract: string
+  decimal: number
+  symbol: string
+  networks: string[]
+}
+
 export const SellNft = () => {
-  const [token, setToken] = useState(tokens[0])
+  const [tokens, setTokens] = useState([])
+  const [currentToken, setCurrentToken] = useState<IToken>(tokens[0])
   const [price, setPrice] = useState('')
+  const [info] = infoStorage.useState();
 
   const { sendAction } = useContext(WSContext) as any
 
   const dispatch = useDispatch()
   const NFT = useSelector((state: RootState) => state.NFT.nft)
 
-  const handleChange = (event: SelectChangeEvent) => {
-    const newToken = tokens.find((token) => token.symbol === event.target.value)
+  const getTokens = async () => {
+    const response = await fetch(`https://raw.githubusercontent.com/GlobalForceIO/wallet_config/${info.network}/config.json`)
+    const data = await response.json()
+    setTokens(data.tokens)
+    setCurrentToken(data.tokens[0])
+  }
 
-    if (newToken) {
-      setToken(newToken)
+  useEffect(() => {
+    getTokens()
+  }, [])
+
+  const handleChange = (event: SelectChangeEvent) => {
+    const newCurrentToken = tokens.find((token: IToken) => token.symbol === event.target.value)
+
+    if (newCurrentToken) {
+      setCurrentToken(newCurrentToken)
     }
   };
 
+  if (!currentToken) {
+    return <></>
+  }
   return (
     <div className={styles.modalContent}>
       <div className={styles.form}>
-        <Select value={token.symbol} onChange={handleChange}>
-          {tokens.map((token) =>
+        <Select value={currentToken.symbol} onChange={handleChange}>
+          {tokens.map((token: IToken) =>
             <MenuItem value={token.symbol} key={token.symbol}>{token.contract}</MenuItem>
           )}
         </Select>
@@ -151,8 +174,8 @@ export const SellNft = () => {
               action: 'sellnft',
               actionData: {
                 id: NFT?.tid,
-                price: `${Number.parseFloat(price).toFixed(4)} ${token.symbol}`,
-                token: token.contract
+                price: `${Number.parseFloat(price).toFixed(4)} ${currentToken.symbol}`,
+                token: currentToken.contract
               }
             }
           )
@@ -172,8 +195,6 @@ export const StakeNft = () => {
 
   const dispatch = useDispatch()
   const NFT = useSelector((state: RootState) => state.NFT.nft)
-
-  console.log(date?.unix())
 
   return (
     <div className={styles.modalContent}>
