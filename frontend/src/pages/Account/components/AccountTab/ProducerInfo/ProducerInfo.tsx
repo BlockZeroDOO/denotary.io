@@ -37,7 +37,7 @@ export const ProducerInfo = ({ account }: IProducerInfo) => {
 
           <div className={styles.row}>
             <p className={styles.text}>Rate</p>
-            <p className={styles.text}>{account.producer?.rate}%</p>
+            <p className={styles.text}>{account.producer?.unclaimed}%</p>
           </div>
 
           <div className={styles.row}>
