@@ -124,6 +124,7 @@ export const TableTab = ({ contract, name }: ITableTab) => {
                 onClick={() => {
                   setActiveIndex(index)
                   setCurrentPage(1)
+                  setRows([])
                   setScope(id ? id : '')
                   setUserLowerBound('')
                   setLowerBound('')
