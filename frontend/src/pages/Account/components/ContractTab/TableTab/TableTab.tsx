@@ -19,7 +19,6 @@ export const TableTab = ({ contract, name }: ITableTab) => {
   const [table, setTable] = useState<ITable>()
   const [rows, setRows] = useState<any[]>([])
   const [activeIndex, setActiveIndex] = useState(0)
-  const [currentPage, setCurrentPage] = useState(1);
 
   const [scope, setScope] = useState(id ? id : '')
   const [lowerBound, setLowerBound] = useState('')
@@ -74,6 +73,11 @@ export const TableTab = ({ contract, name }: ITableTab) => {
       return columns
     }
 
+    columns.push({
+      title: '#',
+      dataIndex: 'index',
+      key: 'index'
+    })
     struct.fields.forEach((field) =>
       columns.push({
         title: field.name,
@@ -99,14 +103,11 @@ export const TableTab = ({ contract, name }: ITableTab) => {
         return ({
           ...row,
           key: index,
+          index: index + 1
         })
       })
     }
   }
-
-  const changePage: PaginationProps['onChange'] = (page) => {
-    setCurrentPage(page)
-  };
 
   return (
     <div className={styles.container}>
@@ -123,7 +124,6 @@ export const TableTab = ({ contract, name }: ITableTab) => {
                 key={index}
                 onClick={() => {
                   setActiveIndex(index)
-                  setCurrentPage(1)
                   setRows([])
                   setScope(id ? id : '')
                   setUserLowerBound('')
@@ -210,10 +210,7 @@ export const TableTab = ({ contract, name }: ITableTab) => {
                 <Table
                     dataSource={makeRows()}
                     columns={makeColumns()}
-                    pagination={{
-                      current: currentPage,
-                      onChange: changePage
-                    }}
+                    pagination={false}
                 />
             </div>
         }
