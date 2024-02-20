@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { Table } from "antd";
+import { PaginationProps, Table } from "antd";
 
 import { clsx } from "../../../../../library";
 import { Button, Input } from "../../../../../components";
@@ -17,32 +17,52 @@ export const TableTab = ({ contract, name }: ITableTab) => {
   const { id } = useParams()
 
   const [table, setTable] = useState<ITable>()
+  const [rows, setRows] = useState<any[]>([])
   const [activeIndex, setActiveIndex] = useState(0)
+  const [currentPage, setCurrentPage] = useState(1);
 
   const [scope, setScope] = useState(id ? id : '')
   const [lowerBound, setLowerBound] = useState('')
+  const [userLowerBound, setUserLowerBound] = useState('')
   const [upperBound, setUpperBound] = useState('')
-  const [limit, setLimit] = useState('100')
+  const [limit, setLimit] = useState('10')
 
-  const getTableRows = async () => {
+  const getTableRows = async (lowerBound: string) => {
     if (id && contract.tables) {
       await getTable(
         name,
         contract ? contract?.tables[activeIndex].name : '',
         scope,
-        limit === '' ? '100' : limit,
+        limit === '' ? '10' : limit,
         upperBound,
         lowerBound
       )
         .then((response) => {
           setTable(response)
+          setRows(response.rows)
         })
     }
   }
 
   useEffect(() => {
-    getTableRows()
+    getTableRows(lowerBound)
   }, [activeIndex, contract])
+
+  useEffect(() => {
+    if (id && contract.tables) {
+      getTable(
+        name,
+        contract ? contract?.tables[activeIndex].name : '',
+        scope,
+        limit === '' ? '10' : limit,
+        upperBound,
+        lowerBound
+      )
+        .then((response) => {
+          setRows([...rows, ...response.rows])
+        })
+    }
+  }, [lowerBound])
 
   const makeColumns = () => {
     const tableType = contract.tables[activeIndex].type
@@ -64,8 +84,8 @@ export const TableTab = ({ contract, name }: ITableTab) => {
   }
 
   const makeRows = () => {
-    if (table?.rows) {
-      return table?.rows.map((row, index) => {
+    if (rows.length > 0) {
+      return rows.map((row, index) => {
         for (const [key, value] of Object.entries(row)) {
           try {
             if (typeof value === 'object') {
@@ -83,6 +103,10 @@ export const TableTab = ({ contract, name }: ITableTab) => {
     }
   }
 
+  const changePage: PaginationProps['onChange'] = (page) => {
+    setCurrentPage(page)
+  };
+
   return (
     <div className={styles.container}>
       <div className={styles.item}>
@@ -96,7 +120,15 @@ export const TableTab = ({ contract, name }: ITableTab) => {
               <div
                 className={clsx(styles.tag, [styles.activeTag, index === activeIndex])}
                 key={index}
-                onClick={() => setActiveIndex(index)}
+                onClick={() => {
+                  setActiveIndex(index)
+                  setCurrentPage(1)
+                  setScope(id ? id : '')
+                  setUserLowerBound('')
+                  setLowerBound('')
+                  setUpperBound('')
+                  setLimit('10')
+                }}
               >
                 {table.name}
               </div>
@@ -114,7 +146,7 @@ export const TableTab = ({ contract, name }: ITableTab) => {
           className={styles.form}
           onSubmit={(event) => {
             if (scope !== '') {
-              getTableRows()
+              getTableRows(userLowerBound)
             }
             event.preventDefault()
           }}
@@ -127,19 +159,20 @@ export const TableTab = ({ contract, name }: ITableTab) => {
               onChange={(e) => setScope(e.target.value)}
             />
           </div>
-
           <div className={styles.input}>
             <p className={styles.inputTitle}>Lower Bound</p>
             <Input
+              type="number"
               placeholder='Search'
-              value={lowerBound}
-              onChange={(e) => setLowerBound(e.target.value)}
+              value={userLowerBound}
+              onChange={(e) => setUserLowerBound(e.target.value)}
             />
           </div>
 
           <div className={styles.input}>
             <p className={styles.inputTitle}>Upper Bound</p>
             <Input
+              type="number"
               placeholder='Search'
               value={upperBound}
               onChange={(e) => setUpperBound(e.target.value)}
@@ -149,6 +182,7 @@ export const TableTab = ({ contract, name }: ITableTab) => {
           <div className={styles.input}>
             <p className={styles.inputTitle}>Limit</p>
             <Input
+              type="number"
               placeholder='Search'
               value={limit}
               onChange={(e) => setLimit(e.target.value)}
@@ -171,7 +205,19 @@ export const TableTab = ({ contract, name }: ITableTab) => {
         {contract.tables
           &&
             <div style={{ overflowX: 'auto' }}>
-                <Table dataSource={makeRows()} columns={makeColumns()}/>
+                <Table
+                    dataSource={makeRows()}
+                    columns={makeColumns()}
+                    pagination={{
+                      current: currentPage,
+                      onChange: changePage
+                    }}
+                />
+            </div>
+        }
+        {table?.more &&
+            <div className={styles.buttonLoad}>
+                <Button onClick={() => setLowerBound(table.next_key)}>load more data</Button>
             </div>
         }
       </div>
