@@ -26,8 +26,14 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
       <Block ref={ref} {...props}>
         <div className={styles.grid}>
 
-          <div className={styles.item}>
+          <div className={clsx(styles.item, styles.heading)}>
             <p className={styles.title}>network stats</p>
+            {info.network === 'testnet' &&
+                <div className={styles.networkWrap}>
+                    <p className={styles.network}>TestNet</p>
+                    <div className={styles.networkIcon}/>
+                </div>
+            }
           </div>
 
           <div className={clsx(styles.item, styles.big)}>
@@ -51,7 +57,7 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
           <Card isDark className={clsx(styles.item, styles.card)}>
             <IconBox/>
             <NumberValue
-              title="Total Blocks [Max trx:26]"
+              title={`Total Blocks [Max trx:${info.network_stats.max_trx ?? 0}]`}
               value={+(info.last_block_number ?? 0)}
             />
           </Card>
@@ -60,7 +66,7 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
             <IconWallet/>
             <div className={styles.cardContent}>
               <p className={styles.cardTitle}>globalforce hold</p>
-              <p className={styles.cardText}>{info.chain_hold.total_staked}</p>
+              <p className={styles.cardText}>{info.chain_hold.total_staked ?? 0}</p>
             </div>
           </Card>
 

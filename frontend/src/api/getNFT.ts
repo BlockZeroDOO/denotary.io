@@ -32,7 +32,7 @@ export interface IResult {
 }
 
 export const getNFT = async (by: string, query: string) => {
-  return fetch(`/api/getNft/${by}/${query}/desc/0/100`)
+  return fetch(`/api/getNft/${by}/${query}/desc/0/20`)
     .then(r => r.json())
     .then(r => {
       if ('statusCode' in r)

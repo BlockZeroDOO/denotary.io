@@ -2,22 +2,44 @@
 
 .grid
   display: grid
-  grid-template-rows: 25px 60px 1fr 1fr 1fr 1fr
+  grid-template-rows: auto 1fr
   grid-template-columns: 1fr
   gap: 10px
-  height: 430px
-
-  .title
-    font-size: 1.875em
-    font-weight: 600
-    line-height: 100%
-    text-transform: uppercase
-    color: var(--primeColor)
 
   .item
     width: 100%
     height: 100%
     display: flex
+
+    &.heading
+      flex-direction: column
+      gap: 10px
+
+      .title
+        font-size: 1.875em
+        font-weight: 600
+        line-height: 100%
+        text-transform: uppercase
+        color: var(--primeColor)
+
+      .networkWrap
+        display: flex
+        gap: 6px
+        align-items: center
+
+        .network
+          font-size: 1.125em
+          font-weight: 500
+          letter-spacing: -5%
+          color: var(--primeColor)
+          opacity: .5
+
+        .networkIcon
+          height: 8px
+          width: 8px
+          border-top: 1px solid var(--activeColor)
+          border-right: 1px solid var(--activeColor)
+          transform: rotate(45deg)
 
     &.card
       display: flex
@@ -49,8 +71,6 @@
 @media screen and (min-width: $tablet)
   .grid
     grid-template-columns: repeat(2, 1fr)
-    grid-template-rows: 25px 70px 1fr 1fr
-    height: 392px
 
     .item
       &.card
@@ -68,8 +88,6 @@
 @media screen and (min-width: $midWidth)
   .grid
     grid-template-columns: repeat(4, 1fr)
-    grid-template-rows: 69px 1fr
-    height: 213px
 
     .big
       padding-top: 0
@@ -84,8 +102,6 @@
 
 @media screen and (min-width: $bigWidth)
   .grid
-    height: 223px
-
     .title
       font-size: 2.5em
 

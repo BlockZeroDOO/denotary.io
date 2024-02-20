@@ -15,6 +15,7 @@ export const getTable = async (
   return fetch(`/api/getTable/${code}/${table}/${scope}/${limit}`,
     {
       method: 'POST',
+	  headers: {'content-type': 'application/json'},
       body: JSON.stringify({
         upper_bound: upper_bound,
         lower_bound: lower_bound
