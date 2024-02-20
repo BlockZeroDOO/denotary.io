@@ -59,6 +59,7 @@ export const TableTab = ({ contract, name }: ITableTab) => {
         lowerBound
       )
         .then((response) => {
+          setTable(response)
           setRows([...rows, ...response.rows])
         })
     }
