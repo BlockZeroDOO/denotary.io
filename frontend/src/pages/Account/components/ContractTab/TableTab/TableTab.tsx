@@ -19,6 +19,7 @@ export const TableTab = ({ contract, name }: ITableTab) => {
   const [table, setTable] = useState<ITable>()
   const [rows, setRows] = useState<any[]>([])
   const [activeIndex, setActiveIndex] = useState(0)
+  const [currentPage, setCurrentPage] = useState(1);
 
   const [scope, setScope] = useState(id ? id : '')
   const [lowerBound, setLowerBound] = useState('')
@@ -38,7 +39,9 @@ export const TableTab = ({ contract, name }: ITableTab) => {
       )
         .then((response) => {
           setTable(response)
-          setRows(response.rows)
+          if(response.rows) {
+            setRows(response.rows)
+          }
         })
     }
   }
@@ -59,7 +62,9 @@ export const TableTab = ({ contract, name }: ITableTab) => {
       )
         .then((response) => {
           setTable(response)
-          setRows([...rows, ...response.rows])
+          if(response.rows) {
+            setRows([...rows, ...response.rows])
+          }
         })
     }
   }, [lowerBound])
@@ -108,6 +113,10 @@ export const TableTab = ({ contract, name }: ITableTab) => {
       })
     }
   }
+
+  const changePage: PaginationProps['onChange'] = (page) => {
+    setCurrentPage(page)
+  };
 
   return (
     <div className={styles.container}>
@@ -210,11 +219,16 @@ export const TableTab = ({ contract, name }: ITableTab) => {
                 <Table
                     dataSource={makeRows()}
                     columns={makeColumns()}
-                    pagination={false}
+                    pagination={{
+                      current: currentPage,
+                      onChange: changePage,
+                      showSizeChanger: true,
+                    }}
+
                 />
             </div>
         }
-        {table?.more &&
+        {contract.structs && table?.more &&
             <div className={styles.buttonLoad}>
                 <Button onClick={() => setLowerBound(table.next_key)}>load more data</Button>
             </div>

@@ -3,6 +3,7 @@ import { forwardRef } from "react";
 import { clsx } from "library/clsx";
 import { infoStorage } from "storage/info";
 import { Block, Card, NumberValue } from "../../components";
+import { ReactComponent as UserIcon } from "../../assets/icons/userIcon.svg";
 
 import { ReactComponent as IconBox } from "./img/iconBox.svg";
 import { ReactComponent as IconTick } from "./img/iconTick.svg";
@@ -56,6 +57,7 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
 
           <Card isDark className={clsx(styles.item, styles.card)}>
             <IconBox/>
+
             <NumberValue
               title={`Total Blocks [Max trx:${info.network_stats.max_trx ?? 0}]`}
               value={+(info.last_block_number ?? 0)}
@@ -64,9 +66,15 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
 
           <Card isDark className={clsx(styles.item, styles.card)}>
             <IconWallet/>
-            <div className={styles.cardContent}>
+
+            <div className={styles.cardText}>
               <p className={styles.cardTitle}>globalforce hold</p>
-              <p className={styles.cardText}>{info.chain_hold.total_staked ?? 0}</p>
+              <p className={styles.cardValue}>{info.chain_hold.total_staked ?? 0}</p>
+            </div>
+
+            <div className={styles.usersCount}>
+              <div className={styles.userIcon}><UserIcon/></div>
+              <p className={styles.count}>{info.chain_hold.total_accounts ?? 0}</p>
             </div>
           </Card>
 
