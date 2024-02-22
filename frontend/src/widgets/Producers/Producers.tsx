@@ -96,7 +96,6 @@ export const Producers = forwardRef<HTMLDivElement, TProducersProps>(
                   name: prod.owner,
                   link: prod.url,
                   status: prod.tag?.toLowerCase() ?? 'unknow',
-                  totalVotes: prod.total_votes,
                   unclaimed: prod.unclaimed,
                   unpaidBlocks: prod.unpaid_blocks
                 }))}/>

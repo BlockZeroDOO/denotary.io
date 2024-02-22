@@ -25,15 +25,15 @@ export const ProducerInfo = ({ account }: IProducerInfo) => {
             </p>
           </div>
 
-          <div className={styles.row}>
-            <p className={styles.text}>Position</p>
-            <p className={styles.text}>#{account.producer?.position}</p>
-          </div>
+          {/*<div className={styles.row}>*/}
+          {/*  <p className={styles.text}>Position</p>*/}
+          {/*  <p className={styles.text}>#{account.producer?.position}</p>*/}
+          {/*</div>*/}
 
-          <div className={styles.row}>
-            <p className={styles.text}>Votes</p>
-            <p className={styles.text}>{account.producer?.total_votes}</p>
-          </div>
+          {/*<div className={styles.row}>*/}
+          {/*  <p className={styles.text}>Votes</p>*/}
+          {/*  <p className={styles.text}>{account.producer?.total_votes}</p>*/}
+          {/*</div>*/}
 
           <div className={styles.row}>
             <p className={styles.text}>Rate</p>
@@ -45,19 +45,19 @@ export const ProducerInfo = ({ account }: IProducerInfo) => {
             <p className={styles.text}>{account.producer?.producer_key}</p>
           </div>
 
-          <div className={styles.row}>
-            <p className={styles.text}>Voted By</p>
-            <p className={clsx(styles.text, styles.voted)}>
-              {account.account.voter_info.votedBy?.map((voted, index) =>
-                <a
-                  href={`/account/${voted}/`}
-                  className={styles.link} key={index}
-                >
-                  {voted}
-                </a>
-              )}
-            </p>
-          </div>
+          {/*<div className={styles.row}>*/}
+          {/*  <p className={styles.text}>Voted By</p>*/}
+          {/*  <p className={clsx(styles.text, styles.voted)}>*/}
+          {/*    {account.account.voter_info.votedBy?.map((voted, index) =>*/}
+          {/*      <a*/}
+          {/*        href={`/account/${voted}/`}*/}
+          {/*        className={styles.link} key={index}*/}
+          {/*      >*/}
+          {/*        {voted}*/}
+          {/*      </a>*/}
+          {/*    )}*/}
+          {/*  </p>*/}
+          {/*</div>*/}
         </div>
       </div>
     </Block>

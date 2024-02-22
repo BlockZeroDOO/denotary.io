@@ -18,7 +18,7 @@ export const Info = ({ account }: IInfo) => {
     <Block>
       <Card className={styles.container}>
         <DetailedInfo account={account}/>
-        <Stats accountDetailed={account.account}/>
+        {/*<Stats accountDetailed={account.account}/>*/}
         <Tokens/>
       </Card>
     </Block>

@@ -59,9 +59,9 @@ export const Stats = ({ accountDetailed }: IStats) => {
     }
   }
 
-  const ramPercent = accountDetailed && percent(accountDetailed.ram_usage / accountDetailed.ram_quota * 100)
-  const cpuPercent = accountDetailed && percent(accountDetailed.cpu_limit.used / accountDetailed.cpu_limit.max * 100)
-  const netPercent = accountDetailed && percent(accountDetailed.net_limit.used / accountDetailed.net_limit.max * 100)
+  // const ramPercent = accountDetailed && percent(accountDetailed.ram_usage / accountDetailed.ram_quota * 100)
+  // const cpuPercent = accountDetailed && percent(accountDetailed.cpu_limit.used / accountDetailed.cpu_limit.max * 100)
+  // const netPercent = accountDetailed && percent(accountDetailed.net_limit.used / accountDetailed.net_limit.max * 100)
 
   return (
     <div className={styles.container}>
@@ -70,17 +70,15 @@ export const Stats = ({ accountDetailed }: IStats) => {
         <div className={styles.content}>
           <div className={styles.titleBox}>
             <div className={styles.iconWrap}><RAMIcon className={styles.icon}/></div>
-            <p className={styles.title}>
-              RAM - {ramPercent}%
-            </p>
+            {/*<p className={styles.title}>RAM - {ramPercent}%</p>*/}
           </div>
           <span className={styles.text}>
-            {formatBytes(accountDetailed.ram_usage)} / {formatBytes(accountDetailed.ram_quota)}
+            {/*{formatBytes(accountDetailed.ram_usage)} / {formatBytes(accountDetailed.ram_quota)}*/}
           </span>
         </div>
 
         <div className={styles.progressBar}>
-          <div className={clsx(styles.progress, styles.ram)} style={{ width: `${ramPercent}%` }}/>
+          {/*<div className={clsx(styles.progress, styles.ram)} style={{ width: `${ramPercent}%` }}/>*/}
         </div>
       </div>
 
@@ -88,15 +86,15 @@ export const Stats = ({ accountDetailed }: IStats) => {
         <div className={styles.content}>
           <div className={styles.titleBox}>
             <div className={styles.iconWrap}><CPUIcon className={styles.icon}/></div>
-            <p className={styles.title}>CPU - {cpuPercent}%</p>
+            {/*<p className={styles.title}>CPU - {cpuPercent}%</p>*/}
           </div>
           <span className={styles.text}>
-            {timeConversion(total(accountDetailed.cpu_limit.used / 1000000))} / {timeConversion(accountDetailed.cpu_limit.max / 1000000)}
+            {/*{timeConversion(total(accountDetailed.cpu_limit.used / 1000000))} / {timeConversion(accountDetailed.cpu_limit.max / 1000000)}*/}
           </span>
         </div>
 
         <div className={styles.progressBar}>
-          <div className={clsx(styles.progress, styles.cpu)} style={{ width: `${cpuPercent}%` }}/>
+          {/*<div className={clsx(styles.progress, styles.cpu)} style={{ width: `${cpuPercent}%` }}/>*/}
         </div>
       </div>
 
@@ -104,15 +102,15 @@ export const Stats = ({ accountDetailed }: IStats) => {
         <div className={styles.content}>
           <div className={styles.titleBox}>
             <div className={styles.iconWrap}><NETIcon className={styles.icon}/></div>
-            <p className={styles.title}>NET - {netPercent}%</p>
+            {/*<p className={styles.title}>NET - {netPercent}%</p>*/}
           </div>
           <span className={styles.text}>
-            {formatBytes(accountDetailed.net_limit.used)} / {formatBytes(accountDetailed.net_limit.max)}
+            {/*{formatBytes(accountDetailed.net_limit.used)} / {formatBytes(accountDetailed.net_limit.max)}*/}
           </span>
         </div>
 
         <div className={styles.progressBar}>
-          <div className={clsx(styles.progress, styles.net)} style={{ width: `${netPercent}%` }}/>
+          {/*<div className={clsx(styles.progress, styles.net)} style={{ width: `${netPercent}%` }}/>*/}
         </div>
       </div>
 

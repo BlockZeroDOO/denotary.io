@@ -14,19 +14,6 @@ export interface IAccountDetailed {
   last_code_update: string
   created: string
   core_liquid_balance: string
-  ram_quota: number
-  net_weight: number
-  cpu_weight: number
-  net_limit: {
-    used: number
-    available: number
-    max: number
-  }
-  cpu_limit: {
-    used: number
-    available: number
-    max: number
-  }
   ram_usage: number
   permissions: {
     perm_name: string
@@ -41,12 +28,6 @@ export interface IAccountDetailed {
       waits: any[]
     }
   }[]
-  total_resources: {
-    owner: string
-    net_weight: string
-    cpu_weight: string
-    ram_bytes: number
-  }
   self_delegated_bandwidth: {
     from: string
     to: string
@@ -54,19 +35,6 @@ export interface IAccountDetailed {
     cpu_weight: string
   }
   refund_request: any
-  voter_info: {
-    owner: string
-    proxy: string
-    producers: string[]
-    staked: number
-    last_vote_weight: string
-    proxied_vote_weight: string
-    is_proxy: number
-    flags1: number
-    reserved2: number
-    reserved3: string
-    votedBy: string[]
-  }
   rex_info: any
   subjective_cpu_bill_limit: {
     used: number
@@ -86,7 +54,6 @@ interface IBalance {
 
 interface IProducer {
   owner: string
-  total_votes: number
   producer_key: string
   is_active: number
   url: string
@@ -105,7 +72,6 @@ interface IProducer {
   rewards: number
   approve_date: number
   unclaimed: string
-  position: number
   bp: boolean
 }
 

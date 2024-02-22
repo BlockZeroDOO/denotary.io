@@ -18,7 +18,7 @@ export const AccountTab = ({ account }: IAccountTab) => {
   return (
     <div className={styles.container}>
       <Info account={account}/>
-      <Address address={account.address}/>
+      {account.address && <Address address={account.address}/>}
       <Permissions account={account.account}/>
       {account.producer && <ProducerInfo account={account}/>}
       <Actions/>

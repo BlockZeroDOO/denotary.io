@@ -165,23 +165,16 @@ export const LoadMarketPriceMain = async () => {
     }
 };
 
-export const producerInfo = async (url) => {
+export const getProducerJson = async (url) => {
     var options = {
         method: 'GET',
-        url: url,
+        url: url + "/bp.json",
         timeout: 3000
     };
     try {
         return await asyncRequest(options);
     } catch (e) {
-        console.log('[helpers producerInfo] CATCH:'.red, e.message, options);
-        return false
+        console.log('[helpers getProducerJson] CATCH:'.red, e.message, options);
+        return {}
     }
 };
-
-export const DifferenceInDays = (d1, d2) => {
-    const data2 = new Date(d2 + 'Z')
-    const DifferenceInTime = d1.getTime() - data2.getTime();
-    const DifferenceInDays = DifferenceInTime / (1000 * 3600 * 24);
-    return DifferenceInDays
-}

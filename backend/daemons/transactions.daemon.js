@@ -11,16 +11,16 @@ const checkTransaction = (transaction) => {
 
 export const startTransactionsDaemon = async () => {
 	const blocks = getNewBlockList();
-	if (blocks.length && !INITIAL_BLOCK)
+	if (blocks.length && !INITIAL_BLOCK){
 		INITIAL_BLOCK = blocks.pop().block_num;
-
+	}
 	blocks.forEach(function(item) {
 		try {
 			TRANSACTION_LIST = item.transactions.filter(checkTransaction).concat(TRANSACTION_LIST);
+			TRANSACTION_LIST = TRANSACTION_LIST.slice(0, 30);
 		} catch (e) {
 			console.log('[daemons startTransactionsDaemon] CATCH:'.red, e.message, item);
 		}
-		TRANSACTION_LIST = TRANSACTION_LIST.slice(0, 30);
 	});
 }
 
