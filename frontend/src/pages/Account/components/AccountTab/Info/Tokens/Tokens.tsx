@@ -17,38 +17,42 @@ export const Tokens = () => {
     id ? getTokens(id) : null
   ), [id]);
 
-  return (
-    <div className={styles.container}>
-      <p>Account tokens</p>
+  if (tokens && tokens.tokens.length > 0) {
+    return (
+      <div className={styles.container}>
+        <p>Account tokens</p>
 
-      <div className={styles.tokenContainer}>
+        <div className={styles.tokenContainer}>
 
-        {tokens && tokens.tokens.map((token, index) => {
-          return (
-            <div className={styles.token} key={index}>
-              <img
-                src={`https://raw.githubusercontent.com/GlobalforceIO/ASSETS/${info.network}/TOKEN_ICONS/${token.contract}/${token.symbol}.png`}
-                onError={({ currentTarget }) => {
-                  currentTarget.onerror = null
-                  currentTarget.src = tokenIcon
-                }}
-                alt='token'
-                className={styles.icon}
-              />
-              <div className={styles.textBox}>
-                <a
-                  href={`/account/${token.contract}/`}
-                  className={styles.link}
-                >
-                  {token.contract}
-                </a>
-                <span style={{ opacity: '.5' }}>{token.amount} {token.symbol}</span>
+          {tokens && tokens.tokens.map((token, index) => {
+            return (
+              <div className={styles.token} key={index}>
+                <img
+                  src={`https://raw.githubusercontent.com/GlobalforceIO/ASSETS/${info.network}/TOKEN_ICONS/${token.contract}/${token.symbol}.png`}
+                  onError={({ currentTarget }) => {
+                    currentTarget.onerror = null
+                    currentTarget.src = tokenIcon
+                  }}
+                  alt='token'
+                  className={styles.icon}
+                />
+                <div className={styles.textBox}>
+                  <a
+                    href={`/account/${token.contract}/`}
+                    className={styles.link}
+                  >
+                    {token.contract}
+                  </a>
+                  <span style={{ opacity: '.5' }}>{token.amount} {token.symbol}</span>
+                </div>
               </div>
-            </div>
-          )
-        })}
+            )
+          })}
 
+        </div>
       </div>
-    </div>
-  )
+    )
+  } else {
+    return <></>
+  }
 }

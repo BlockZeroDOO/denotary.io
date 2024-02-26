@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { io } from "socket.io-client";
 
 import { AccountTab, ContractTab, NFTTab } from "./components";
 
@@ -8,13 +9,18 @@ import { clsx } from "../../library";
 import { getAccount, IAccount } from "../../api";
 
 import styles from "./Account.module.sass";
+import { infoStorage } from "../../storage/info";
 
 export const AccountPage = makeApp(() => {
   const [tab, setTab] = useState<'account' | 'contract' | 'NFTItem'>('account')
   const [account, setAccount] = useState<IAccount>()
 
+  const [info] = infoStorage.useState();
+
   const { id } = useParams()
   const navigate = useNavigate()
+
+  const URL = info.network === 'testnet' ? 'https://history.dev.globalforce.io/wssbot' : 'https://history.globalforce.io/wssbot'
 
   useEffect(() => {
     if (id) {
@@ -28,6 +34,22 @@ export const AccountPage = makeApp(() => {
   useEffect(() => {
     if (account && !account.account) {
       navigate('/404')
+    }
+
+    const socket = io(URL);
+
+    if (account?.contract.tables) {
+      socket.on(`dapps_subscribe_${account.account.account_name}`, function (event: any) {
+        console.log('dapps_subscribe', event)
+      });
+    } else {
+      socket.on('full_subscribe', function (event: any) {
+        console.log('full_subscribe', event)
+      });
+    }
+
+    return () => {
+      socket.close()
     }
   }, [account])
 
@@ -44,6 +66,7 @@ export const AccountPage = makeApp(() => {
         >
           Account
         </span>
+
         {account.contract.tables
           &&
             <span
@@ -53,6 +76,7 @@ export const AccountPage = makeApp(() => {
               Contract
             </span>
         }
+
         <span
           className={clsx(styles.title, [styles.active, tab === 'NFTItem'])}
           onClick={() => setTab('NFTItem')}
