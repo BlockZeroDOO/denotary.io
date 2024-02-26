@@ -20,7 +20,7 @@ export const AccountPage = makeApp(() => {
   const { id } = useParams()
   const navigate = useNavigate()
 
-  const URL = info.network === 'testnet' ? 'https://history.dev.globalforce.io/wssbot' : 'https://history.globalforce.io/wssbot'
+  const URL = info.network === 'testnet' ? 'https://history.dev.globalforce.io' : 'https://history.globalforce.io'
 
   useEffect(() => {
     if (id) {
@@ -36,7 +36,7 @@ export const AccountPage = makeApp(() => {
       navigate('/404')
     }
 
-    const socket = io(URL);
+    const socket = io(URL, { path: '/wssbot' });
 
     if (account?.contract.tables) {
       socket.on(`dapps_subscribe_${account.account.account_name}`, function (event: any) {
