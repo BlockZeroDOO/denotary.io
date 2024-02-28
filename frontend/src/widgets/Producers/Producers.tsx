@@ -93,7 +93,7 @@ export const Producers = forwardRef<HTMLDivElement, TProducersProps>(
             <div style={{ overflowX: 'auto' }}>
                 <ProducersTable items={(limit ? info.producers.slice(0, limit) : info.producers).map(prod => ({
                   id: prod.index,
-                  name: prod.owner,
+                  name: prod.producer,
                   link: prod.url,
                   status: prod.tag?.toLowerCase() ?? 'unknow',
                   unclaimed: prod.unclaimed,

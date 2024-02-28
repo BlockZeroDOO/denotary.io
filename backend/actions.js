@@ -117,8 +117,6 @@ const calcBalance = (account, balance) => {
         if (account.refund_request) {
             accInfo.unstaking = Number(account.refund_request.resource_amount.split(` `)[0]);
         }
-        const total_resources = Number(account.total_resources.cpu_weight.split(` `)[0]);
-        const self_delegated_bandwidth = account.self_delegated_bandwidth ? (Number(account.self_delegated_bandwidth.cpu_weight.split(` `)[0])) : 0;
         accInfo.total_balance = round(accInfo.unstaked + accInfo.staked + accInfo.unstaking, 4);
         return accInfo;
     } catch (e) {

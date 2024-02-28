@@ -2,16 +2,16 @@ import { getInfo, IInfo } from "api/getInfo";
 import { Shared } from "library/Shared";
 
 export const infoStorage = new Shared<IInfo>({
-  blocks: [],
-  producers: [],
-  global: {},
-  transactions: [],
-  producer: '',
-  last_block_number: 0,
-  chain_hold: {},
-  network_stats: {},
   market: {},
-  network: ''
+  network_stats: {},
+  chain_hold: {},
+  network: '',
+  last_block_number: 0,
+  producer: '',
+  transactions: [],
+  producers: [],
+  network_config: {},
+  blocks: []
 });
 
 const sleep = (n = 0) => new Promise(r => setTimeout(r, n));

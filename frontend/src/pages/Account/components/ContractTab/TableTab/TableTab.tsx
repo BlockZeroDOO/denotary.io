@@ -39,7 +39,7 @@ export const TableTab = ({ contract, name }: ITableTab) => {
       )
         .then((response) => {
           setTable(response)
-          if(response.rows) {
+          if (response.rows) {
             setRows(response.rows)
           }
         })
@@ -62,7 +62,7 @@ export const TableTab = ({ contract, name }: ITableTab) => {
       )
         .then((response) => {
           setTable(response)
-          if(response.rows) {
+          if (response.rows) {
             setRows([...rows, ...response.rows])
           }
         })
@@ -173,7 +173,6 @@ export const TableTab = ({ contract, name }: ITableTab) => {
           <div className={styles.input}>
             <p className={styles.inputTitle}>Lower Bound</p>
             <Input
-              type="number"
               placeholder='Search'
               value={userLowerBound}
               onChange={(e) => setUserLowerBound(e.target.value)}
@@ -183,7 +182,6 @@ export const TableTab = ({ contract, name }: ITableTab) => {
           <div className={styles.input}>
             <p className={styles.inputTitle}>Upper Bound</p>
             <Input
-              type="number"
               placeholder='Search'
               value={upperBound}
               onChange={(e) => setUpperBound(e.target.value)}
@@ -224,7 +222,6 @@ export const TableTab = ({ contract, name }: ITableTab) => {
                       onChange: changePage,
                       showSizeChanger: true,
                     }}
-
                 />
             </div>
         }

@@ -80,9 +80,9 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
 
           <Card isDark className={clsx(styles.item, styles.card)}>
             <IconUser/>
-            <NumberValue
-              title="Total Producers"
-              value={+(info.global.last_producer_schedule_size ?? 0)}/>
+            {/*<NumberValue*/}
+            {/*  title="Total Producers"*/}
+            {/*  value={+(info.global.last_producer_schedule_size ?? 0)}/>*/}
           </Card>
 
           <Card isDark className={clsx(styles.item, styles.card)}>

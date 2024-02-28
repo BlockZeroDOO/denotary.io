@@ -1,7 +1,6 @@
 import React from "react";
 
 import { Block, Tag, TagColor } from "../../../../../components";
-import { clsx } from "../../../../../library";
 import { IAccount } from "../../../../../api";
 
 import styles from "./ProducerInfo.module.sass";
@@ -25,24 +24,14 @@ export const ProducerInfo = ({ account }: IProducerInfo) => {
             </p>
           </div>
 
-          {/*<div className={styles.row}>*/}
-          {/*  <p className={styles.text}>Position</p>*/}
-          {/*  <p className={styles.text}>#{account.producer?.position}</p>*/}
-          {/*</div>*/}
-
-          {/*<div className={styles.row}>*/}
-          {/*  <p className={styles.text}>Votes</p>*/}
-          {/*  <p className={styles.text}>{account.producer?.total_votes}</p>*/}
-          {/*</div>*/}
-
           <div className={styles.row}>
             <p className={styles.text}>Rate</p>
-            <p className={styles.text}>{account.producer?.unclaimed}%</p>
+            <p className={styles.text}>{account.producer?.unclaimed}</p>
           </div>
 
           <div className={styles.row}>
             <p className={styles.text}>Public Key</p>
-            <p className={styles.text}>{account.producer?.producer_key}</p>
+            <p className={styles.text}>*******</p>
           </div>
 
           {/*<div className={styles.row}>*/}

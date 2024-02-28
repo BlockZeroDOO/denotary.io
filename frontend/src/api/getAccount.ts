@@ -1,11 +1,3 @@
-export interface IAccount {
-  account: IAccountDetailed
-  balance: IBalance
-  producer?: IProducer
-  address: IAddress
-  contract: IContract
-}
-
 export interface IAccountDetailed {
   account_name: string
   head_block_num: number
@@ -41,9 +33,11 @@ export interface IAccountDetailed {
     available: number
     max: number
   }
+  fee_config_cpu: number
+  fee_config_ram: number
 }
 
-interface IBalance {
+export interface IBalance {
   staked: number
   unstaked: number
   unstaking: number
@@ -53,26 +47,22 @@ interface IBalance {
 }
 
 interface IProducer {
-  owner: string
-  producer_key: string
+  producer: string
   is_active: number
-  url: string
-  unpaid_blocks: number
-  last_claim_time: string
-  location: number
-  producer_authority: [string, {
-    threshold: number
-    keys: {
-      key: string
-      weight: number
-    }[]
-  }]
-  tag: string
-  index: number
-  rewards: number
+  round_id: number
+  join_rounds: number
+  skip_rounds: number
+  blk: number
+  rnd: number
+  last_update: number
+  approve: string
   approve_date: number
   unclaimed: string
+  unpaid_blocks: number
+  url: string
+  tag: string
   bp: boolean
+  index: number
 }
 
 export interface IAddress {
@@ -85,7 +75,7 @@ export interface IAddress {
   last_update: number
 }
 
-interface IContract {
+export interface IContract {
   actions: {
     name: string
     type: string
@@ -107,6 +97,14 @@ interface IContract {
     type: string
   }[]
   types: any[]
+}
+
+export interface IAccount {
+  account: IAccountDetailed
+  balance: IBalance
+  producer?: IProducer
+  address: IAddress
+  contract: IContract
 }
 
 export const getAccount = async (id: string) => {
