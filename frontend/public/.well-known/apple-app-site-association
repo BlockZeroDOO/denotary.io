@@ -1,0 +1,20 @@
+{
+  "activitycontinuation": {
+    "apps": [
+      "UDX67RAD4A.com.globalforcewallet.app"
+    ]
+  },
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": [
+          "UDX67RAD4A.com.globalforcewallet.app"
+        ],
+        "paths": [
+          "/app/*"
+        ]
+      }
+    ]
+  }
+}
