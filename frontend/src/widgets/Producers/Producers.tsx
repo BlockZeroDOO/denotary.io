@@ -18,6 +18,10 @@ interface IProducerItem {
   status: string;
   unclaimed: string;
   unpaidBlocks: number;
+  rnd: string;
+  produce: number;
+  join: number;
+  skip: number
 }
 
 const ProducersTable = makeTable<IProducerItem>([
@@ -63,6 +67,22 @@ const ProducersTable = makeTable<IProducerItem>([
     head: 'Unpaid Blocks',
     value: e => <Number value={e.unpaidBlocks}/>
   },
+  {
+    head: 'Rnd',
+    value: e => <p>{e.rnd}</p>
+  },
+  {
+    head: 'Produce',
+    value: e => <Number value={e.produce}/>
+  },
+  {
+    head: 'Join',
+    value: e => <Number value={e.join}/>
+  },
+  {
+    head: 'Skip',
+    value: e => <Number value={e.skip}/>
+  },
 ], {
   itemKey: (item) => item.id?.toString() ?? 'unknow'
 });
@@ -91,13 +111,17 @@ export const Producers = forwardRef<HTMLDivElement, TProducersProps>(
 
         {info.producers &&
             <div style={{ overflowX: 'auto' }}>
-                <ProducersTable items={(limit ? info.producers.slice(0, limit) : info.producers).map(prod => ({
-                  id: prod.index,
+                <ProducersTable items={(limit ? info.producers.slice(0, limit) : info.producers).map((prod, index) => ({
+                  id: index,
                   name: prod.producer,
                   link: prod.url,
                   status: prod.tag?.toLowerCase() ?? 'unknow',
                   unclaimed: prod.unclaimed,
-                  unpaidBlocks: prod.unpaid_blocks
+                  unpaidBlocks: prod.unpaid_blocks,
+                  rnd: prod.rnd,
+                  produce: prod.blk,
+                  join: prod.join_rounds,
+                  skip: prod.skip_rounds
                 }))}/>
             </div>
         }

@@ -4,7 +4,7 @@ import { useLocation } from "react-router-dom";
 import { clsx } from "../../../../library";
 import { ReactComponent as DashboardIcon } from "../../../../assets/icons/dashboardIcon.svg";
 import { ReactComponent as WalletIcon } from "../../../../assets/icons/walletIcon.svg";
-import { ReactComponent as ProducersIcon } from "../../../../assets/icons/producersIcon.svg";
+import { ReactComponent as TickIcon } from "../../../../assets/icons/tickIcon.svg";
 import { ReactComponent as BridgesIcon } from "../../../../assets/icons/bridgesIcon.svg";
 import { ReactComponent as CallIcon } from "../../../../assets/icons/callIcon.svg";
 import { ReactComponent as MailIcon } from "../../../../assets/icons/mailIcon.svg";
@@ -18,7 +18,7 @@ import styles from "./NavMobile.module.sass";
 
 export const NavMobile = () => {
   const [open, setOpen] = useState(false)
-  
+
   const location = useLocation()
 
   useEffect(() => {
@@ -52,7 +52,7 @@ export const NavMobile = () => {
             className={clsx(styles.navItem, [styles.dark, isDark])}
             href={'/producers'}
           >
-            <ProducersIcon className={styles.icon}/> Producers
+            <TickIcon className={styles.icon}/> Producers
           </a>
 
           <a className={clsx(styles.navItem, [styles.dark, isDark])}><BridgesIcon className={styles.icon}/> Bridges</a>

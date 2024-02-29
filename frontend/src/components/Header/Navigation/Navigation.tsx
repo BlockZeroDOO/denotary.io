@@ -5,7 +5,7 @@ import { NavMobile } from "./NavMobile";
 
 import { ReactComponent as DashboardIcon } from "../../../assets/icons/dashboardIcon.svg";
 import { ReactComponent as WalletIcon } from "../../../assets/icons/walletIcon.svg";
-import { ReactComponent as ProducersIcon } from "../../../assets/icons/producersIcon.svg";
+import { ReactComponent as TickIcon } from "../../../assets/icons/tickIcon.svg";
 import { ReactComponent as BridgesIcon } from "../../../assets/icons/bridgesIcon.svg";
 import { clsx } from "../../../library";
 
@@ -34,7 +34,7 @@ export const Navigation = () => {
           className={clsx(styles.navItem, [styles.active, isProducers])}
           href={'/producers'}
         >
-          <ProducersIcon className={styles.icon}/> Producers
+          <TickIcon className={styles.icon}/> Producers
         </a>
 
         <a className={styles.navItem}><BridgesIcon className={styles.icon}/> Bridges</a>
