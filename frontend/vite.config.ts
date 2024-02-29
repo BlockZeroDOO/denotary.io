@@ -2,12 +2,14 @@ import react from "@vitejs/plugin-react-swc";
 import { defineConfig } from "vite";
 import svgr from "vite-plugin-svgr";
 import paths from "vite-tsconfig-paths";
+import pluginRewriteAll from 'vite-plugin-rewrite-all';
 
 export default defineConfig({
   plugins: [
     react(),
     paths(),
-    svgr()
+    svgr(),
+    pluginRewriteAll()
   ],
   envPrefix: [
     "REACT",
