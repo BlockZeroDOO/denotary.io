@@ -80,7 +80,7 @@ export interface IProducer {
   join_rounds: number
   skip_rounds: number
   blk: number
-  rnd: number
+  rnd: string
   last_update: number
   approve: string
   approve_date: number

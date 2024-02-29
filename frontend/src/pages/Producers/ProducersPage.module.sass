@@ -3,17 +3,179 @@
 .container
   padding: 64px 10px 54px
   flex: 1 0 auto
+  display: flex
+  flex-direction: column
+  gap: 80px
+
+  .configuration
+    display: flex
+    flex-direction: column
+    gap: 10px
+
+    .sectionName
+      font-size: 1.5em
+      font-weight: 600
+      color: var(--primeColor)
+      letter-spacing: -3%
+      margin-bottom: 10px
+      text-transform: uppercase
+
+    .stats
+      display: grid
+      grid-template-rows: auto 1fr
+      grid-template-columns: 1fr
+      gap: 10px
+
+      .statItem
+        display: flex
+        flex-direction: column
+        gap: 30px
+        padding: 10px 10px 24px
+        border: 1px solid rgba(27, 29, 31, 0.1)
+        background: var(--white)
+        border-radius: 14px
+
+        .statTitle
+          font-size: 1.25em
+          font-weight: 600
+          color: var(--primeColor)
+
+        .statContent
+          display: flex
+          flex-direction: column
+          gap: 14px
+
+          .stat
+            display: flex
+            align-items: center
+            gap: 6px
+
+            .statInfo
+              display: flex
+              gap: 6px
+
+              .statText
+                font-weight: 500
+                font-size: 1.125em
+                color: var(--primeColor)
+
+    .blocks
+      display: grid
+      grid-template-rows: auto 1fr
+      grid-template-columns: 1fr
+      gap: 10px
+
+      .blockItem
+        background: var(--primeColor)
+        border-radius: 14px
+        padding: 14px 20px
+        display: flex
+        flex-direction: column
+        gap: 20px
+
+        .blockText
+          display: flex
+          gap: 6px
+          align-items: center
+
+          .blockTitle
+            font-weight: 500
+            font-size: 1em
+            letter-spacing: -5%
+            color: var(--secondColor)
+            opacity: .5
+            text-transform: uppercase
+
+          .blockValue
+            font-weight: 600
+            font-size: 1.25em
+            color: var(--secondColor)
+
+.iconWrap
+  border-radius: 50%
+  width: 30px
+  height: 30px
+  background: var(--activeColor)
+  display: flex
+  align-items: center
+  justify-content: center
+  flex: 0 0 auto
+
+  .icon
+    width: 18px
+    fill: var(--secondColor)
 
 @media screen and (min-width: $tablet)
   .container
     padding-bottom: 70px
 
+    .configuration
+      .stats
+        grid-template-columns: repeat(3, 1fr)
+        row-gap: 0
+
+        .statItem
+          padding-bottom: 30px
+
+          .statContent
+            .stat
+              .statInfo
+                flex-direction: column
+
+      .blocks
+        grid-template-columns: repeat(2, 1fr)
+
 @media screen and (min-width: $midWidth)
   .container
     padding-bottom: 98px
+
+    .configuration
+      .sectionName
+        font-size: 1.875em
+
+      .stats
+        .statItem
+          padding-bottom: 22px
+          gap: 24px
+
+          .statTitle
+            font-size: 1.5em
+
+          .statContent
+            .stat
+              .statInfo
+                flex-direction: row
+                flex-wrap: wrap
+
+      .blocks
+        grid-template-columns: repeat(4, 1fr)
 
 @media screen and (min-width: $bigWidth)
   .container
     padding-bottom: 124px
     width: 1400px
     margin: 0 auto
+    gap: 130px
+
+    .configuration
+      .sectionName
+        font-size: 2.5em
+
+      .stats
+        .statItem
+          padding: 20px 20px 34px
+
+          .statContent
+            .stat
+              .statInfo
+                .statText
+                  font-size: 1.25em
+
+      .blocks
+        .blockItem
+          .blockText
+            .blockTitle
+              font-size: 1.125em
+
+            .blockValue
+              font-size: 1.375em
