@@ -1,0 +1,15 @@
+[
+    {
+       "relation": [
+          "delegate_permission/common.handle_all_urls"
+       ],
+       "target": {
+          "namespace": "android_app",
+          "package_name": "com.globalforcewallet.app",
+          "sha256_cert_fingerprints": [
+             "22:94:FB:EB:2B:CB:EC:F7:C5:72:60:D6:9F:2B:F2:97:13:0B:4F:4B:1A:81:48:78:AD:37:6F:EF:3B:6B:41:2B",
+             "F8:15:84:48:7A:83:8A:1B:42:46:E9:F3:5D:5F:A4:54:80:7A:93:B2:E8:0D:CC:45:89:A2:22:32:28:E6:B3:BD"
+          ]
+       }
+    }
+ ]
