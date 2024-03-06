@@ -1,18 +1,17 @@
 import React, { useState } from "react";
+import { useSelector } from "react-redux";
 
 import { Block, Card, ObjectViewer } from "../../../../../components";
-import { IAccountDetailed } from "../../../../../api";
 import { clsx } from "../../../../../library";
+import { RootState } from "../../../../../store/store";
 
 import styles from "./Permissions.module.sass";
 
-interface IPermissions {
-  account: IAccountDetailed
-}
-
-export const Permissions = ({ account }: IPermissions) => {
+export const Permissions = () => {
   const [openData, setOpenData] = useState(false)
   const [openPermissions, setOpenPermissions] = useState(false)
+
+  const account = useSelector((state: RootState) => state.account.account)
 
   return (
     <Block title='account permissions'>
@@ -40,12 +39,12 @@ export const Permissions = ({ account }: IPermissions) => {
             onClick={() => setOpenPermissions(!openPermissions)}
           >
             <span className={styles.vector}/>
-            Account Permissions ({account.permissions.length})
+            Account Permissions ({account?.account.permissions.length})
           </div>
 
           <ObjectViewer
             defaultOpen='open'
-            data={account?.permissions}
+            data={account?.account.permissions}
             className={clsx(styles.object, [styles.objOpen, openPermissions])}
           />
         </div>

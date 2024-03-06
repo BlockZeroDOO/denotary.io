@@ -1,24 +1,28 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { io } from "socket.io-client";
 
 import { AccountTab, ContractTab, NFTTab } from "./components";
 
 import { makeApp } from "../../App";
 import { clsx } from "../../library";
-import { getAccount, IAccount } from "../../api";
+import { getAccount } from "../../api";
+import { infoStorage } from "../../storage/info";
+import { RootState } from "../../store/store";
+import { setAccount } from "./Account.slice";
 
 import styles from "./Account.module.sass";
-import { infoStorage } from "../../storage/info";
 
 export const AccountPage = makeApp(() => {
   const [tab, setTab] = useState<'account' | 'contract' | 'NFTItem'>('account')
-  const [account, setAccount] = useState<IAccount>()
-
   const [info] = infoStorage.useState();
 
   const { id } = useParams()
   const navigate = useNavigate()
+
+  const dispatch = useDispatch()
+  const account = useSelector((state: RootState) => state.account.account)
 
   const URL = info.network === 'testnet' ? 'https://history.dev.globalforce.io' : 'https://history.globalforce.io'
 
@@ -26,13 +30,13 @@ export const AccountPage = makeApp(() => {
     if (id) {
       getAccount(id)
         .then((response) => {
-          setAccount(response)
+          dispatch(setAccount(response))
         })
     }
   }, [])
 
   useEffect(() => {
-    if (account && !account.account) {
+    if (account && (account.account.code || account.account.statusCode)) {
       navigate('/404')
     }
 
@@ -53,8 +57,9 @@ export const AccountPage = makeApp(() => {
     }
   }, [account])
 
-  if (!account?.account) {
-    return <></>
+  if (account?.account.code || account?.account.statusCode) {
+    // return <></>
+    navigate('/404')
   }
 
   return (
@@ -67,7 +72,7 @@ export const AccountPage = makeApp(() => {
           Account
         </span>
 
-        {account.contract.tables
+        {account?.contract.tables
           &&
             <span
                 className={clsx(styles.title, [styles.active, tab === 'contract'])}
@@ -85,9 +90,9 @@ export const AccountPage = makeApp(() => {
         </span>
       </div>
 
-      {tab === 'account' && <AccountTab account={account}/>}
-      {tab === 'contract' && <ContractTab contract={account.contract} name={account.account.account_name}/>}
-      {tab === 'NFTItem' && <NFTTab account={account.account.account_name}/>}
+      {tab === 'account' && <AccountTab/>}
+      {tab === 'contract' && <ContractTab/>}
+      {tab === 'NFTItem' && <NFTTab/>}
     </div>
   )
 })

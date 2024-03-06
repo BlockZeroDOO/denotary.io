@@ -1,4 +1,6 @@
 export interface IAccountDetailed {
+  code?: number
+  statusCode?: number
   account_name: string
   head_block_num: number
   head_block_time: string
@@ -105,6 +107,7 @@ export interface IAccount {
   producer?: IProducer
   address: IAddress
   contract: IContract
+  swap_token: boolean
 }
 
 export const getAccount = async (id: string) => {

@@ -7,11 +7,15 @@ import { getTokens } from "../../../../../../api";
 import { infoStorage } from "../../../../../../storage/info";
 
 import styles from "./Tokens.module.sass";
+import { useSelector } from "react-redux";
+import { RootState } from "../../../../../../store/store";
 
 export const Tokens = () => {
   const [info] = infoStorage.useState();
 
   const { id } = useParams()
+
+  const account = useSelector((state: RootState) => state.account.account)
 
   const [tokens] = useAsync(async () => (
     id ? getTokens(id) : null
@@ -38,7 +42,7 @@ export const Tokens = () => {
                 />
                 <div className={styles.textBox}>
                   <a
-                    href={`/account/${token.contract}/`}
+                    href={account?.swap_token ? '/token' : `/account/${token.contract}/`}
                     className={styles.link}
                   >
                     {token.contract}

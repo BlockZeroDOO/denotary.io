@@ -1,4 +1,7 @@
 import React from "react";
+import { useSelector } from "react-redux";
+
+import { RootState } from "../../../../store/store";
 
 import { Info } from "./Info";
 import { Address } from "./Address";
@@ -6,21 +9,17 @@ import { Permissions } from "./Permissions";
 import { ProducerInfo } from "./ProducerInfo";
 import { Actions } from "./Actions";
 
-import { IAccount } from "../../../../api";
-
 import styles from "./AccountTab.module.sass";
 
-interface IAccountTab {
-  account: IAccount
-}
+export const AccountTab = () => {
+  const account = useSelector((state: RootState) => state.account.account)
 
-export const AccountTab = ({ account }: IAccountTab) => {
   return (
     <div className={styles.container}>
-      <Info account={account}/>
-      {account.address && <Address address={account.address}/>}
-      <Permissions account={account.account}/>
-      {account.producer && <ProducerInfo account={account}/>}
+      <Info/>
+      {account?.address && <Address/>}
+      <Permissions/>
+      {account?.producer && <ProducerInfo/>}
       <Actions/>
     </div>
   )

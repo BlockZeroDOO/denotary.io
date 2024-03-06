@@ -1,25 +1,24 @@
 import React, { useEffect, useState } from "react";
-
-import { TableTab } from "./TableTab";
-import { ActionsTab } from "./ActionsTab";
-import { ABITab } from "./ABITab";
+import { useSelector } from "react-redux";
 
 import { Button, Card, Input, Popup } from "../../../../components";
 import { ReactComponent as SearchIcon } from "../../../../assets/icons/searchIcon.svg";
 import { getContract, IContract } from "../../../../api";
 import { clsx } from "../../../../library";
+import { RootState } from "../../../../store/store";
+
+import { TableTab } from "./TableTab";
+import { ActionsTab } from "./ActionsTab";
+import { ABITab } from "./ABITab";
 
 import styles from "./ContractTab.module.sass";
 
-interface IContractTab {
-  contract: IContract
-  name: string
-}
+export const ContractTab = () => {
+  const account = useSelector((state: RootState) => state.account.account)
 
-export const ContractTab = ({ name, contract }: IContractTab) => {
-  const [inputValue, setInputValue] = useState(name)
+  const [inputValue, setInputValue] = useState(account?.account.account_name ?? '')
   const [tab, setTab] = useState<'table' | 'actions' | 'ABI'>('table')
-  const [contractData, setContractData] = useState<IContract>(contract)
+  const [contractData, setContractData] = useState<IContract>()
 
   const getContractData = async (name: string) => {
     await getContract(name)
@@ -29,7 +28,9 @@ export const ContractTab = ({ name, contract }: IContractTab) => {
   }
 
   useEffect(() => {
-    getContractData(name)
+    if (account) {
+      getContractData(account.account.account_name)
+    }
   }, [])
 
   const searchContract = async () => {
@@ -98,11 +99,11 @@ export const ContractTab = ({ name, contract }: IContractTab) => {
         </div>
       </div>
 
-      {tab === 'table' && <TableTab contract={contractData} name={inputValue}/>}
-      {tab === 'actions' && <ActionsTab contract={contractData} account={inputValue}/>}
-      {tab === 'ABI' && <ABITab contract={contractData}/>}
+      {contractData && tab === 'table' && <TableTab contract={contractData} name={inputValue}/>}
+      {contractData && tab === 'actions' && <ActionsTab contract={contractData} account={inputValue}/>}
+      {contractData && tab === 'ABI' && <ABITab contract={contractData}/>}
 
-      {!contractData.tables && <Popup>Contract {inputValue} cannot be retrieved</Popup>}
+      {contractData && !contractData.tables && <Popup>Contract {inputValue} cannot be retrieved</Popup>}
     </Card>
   )
 }

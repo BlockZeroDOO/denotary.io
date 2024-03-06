@@ -10,7 +10,8 @@ import {
   TransactionsPage,
   NotFoundPage,
   AccountPage,
-  NFTPage
+  NFTPage,
+  TokenPage
 } from "./pages";
 
 export const router = createBrowserRouter([
@@ -49,6 +50,10 @@ export const router = createBrowserRouter([
   {
     path: 'nft/:id',
     element: <NFTPage/>
+  },
+  {
+    path: 'token',
+    element: <TokenPage/>
   },
   {
     path: '404',

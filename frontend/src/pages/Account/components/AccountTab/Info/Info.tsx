@@ -1,23 +1,22 @@
 import React from "react";
+import { useSelector } from "react-redux";
+
+import { Block, Card } from "../../../../../components";
+import { RootState } from "../../../../../store/store";
 
 import { DetailedInfo } from "./DetailedInfo";
 import { Stats } from "./Stats";
 import { Tokens } from "./Tokens";
 
-import { Block, Card } from "../../../../../components";
-import { IAccount } from "../../../../../api";
-
 import styles from "./Info.module.sass";
 
-interface IInfo {
-  account: IAccount
-}
+export const Info = () => {
+  const account = useSelector((state: RootState) => state.account.account)
 
-export const Info = ({ account }: IInfo) => {
   return (
     <Block>
       <Card className={styles.container}>
-        <DetailedInfo account={account}/>
+        <DetailedInfo/>
         {/*<Stats accountDetailed={account.account}/>*/}
         <Tokens/>
       </Card>
