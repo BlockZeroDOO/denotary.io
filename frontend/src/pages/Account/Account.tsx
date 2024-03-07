@@ -3,13 +3,13 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { io } from "socket.io-client";
 
-import { AccountTab, ContractTab, NFTTab } from "./components";
-
 import { makeApp } from "../../App";
 import { clsx } from "../../library";
 import { getAccount } from "../../api";
 import { infoStorage } from "../../storage/info";
-import { RootState } from "../../store/store";
+import { RootState } from "../../store";
+
+import { AccountTab, ContractTab, NFTTab } from "./components";
 import { setAccount } from "./Account.slice";
 
 import styles from "./Account.module.sass";

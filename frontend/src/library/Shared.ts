@@ -1,5 +1,6 @@
-import { useRerender } from "hooks/useRerender";
 import { useLayoutEffect } from "react";
+
+import { useRerender } from "../hooks";
 
 import { fc } from "./fc";
 

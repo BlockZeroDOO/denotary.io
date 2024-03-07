@@ -38,8 +38,8 @@ export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
         {info.blocks &&
             <div className={styles.container}>
 
-              {(limit ? info.blocks.slice(0, limit) : info.blocks).map((block) => (
-                <div key={block.id} className={styles.child}>
+              {(limit ? info.blocks.slice(0, limit) : info.blocks).map((block, index) => (
+                <div key={index} className={styles.child}>
 
                   <div className={styles.content}>
                     <a className={clsx(styles.link)} href={`/block/${block.block_num}`}>

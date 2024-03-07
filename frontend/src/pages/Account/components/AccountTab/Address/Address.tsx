@@ -3,7 +3,7 @@ import { useSelector } from "react-redux";
 
 import { Block } from "../../../../../components";
 import { ReactComponent as AddressIcon } from '../../../../../assets/icons/blockIcon.svg'
-import { RootState } from "../../../../../store/store";
+import { RootState } from "../../../../../store";
 
 import styles from "./Address.module.sass";
 

@@ -6,7 +6,7 @@ import { Modal } from "@mui/material";
 import { getNFT, IResult } from "../../../../api";
 import { Button, Card, ModalWindow } from "../../../../components";
 import { WSContext } from "../../../../App";
-import { RootState } from "../../../../store/store";
+import { RootState } from "../../../../store";
 
 import { NFTItem } from "./NFTItem";
 

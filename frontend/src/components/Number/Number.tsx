@@ -1,5 +1,6 @@
-import { useObject } from "hooks/useObject";
-import { FC, forwardRef, useCallback, useEffect, useRef } from "react";
+import { FC, useCallback, useEffect, useRef } from "react";
+
+import { useObject } from "../../hooks";
 
 import styles from "./Number.module.sass";
 
@@ -11,10 +12,10 @@ export type TNumber = {
 
 export const Number: FC<TNumber> =
   ({
-    value,
-    precision = 0,
-    speed = 100
-  }) => {
+     value,
+     precision = 0,
+     speed = 100
+   }) => {
     const ref = useRef<HTMLSpanElement>(null);
 
     const valueState = useObject({

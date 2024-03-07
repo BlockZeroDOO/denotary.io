@@ -18,6 +18,5 @@ export const getTokens = async (id: string) => {
       if ('statusCode' in r)
         throw r;
       return r as ITokens;
-      // return r
     });
 };

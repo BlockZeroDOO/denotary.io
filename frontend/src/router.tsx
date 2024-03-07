@@ -52,7 +52,7 @@ export const router = createBrowserRouter([
     element: <NFTPage/>
   },
   {
-    path: 'token',
+    path: 'token/:id',
     element: <TokenPage/>
   },
   {

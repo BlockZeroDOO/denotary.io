@@ -2,7 +2,7 @@ import React from "react";
 import { useSelector } from "react-redux";
 
 import { Block, Tag, TagColor } from "../../../../../components";
-import { RootState } from "../../../../../store/store";
+import { RootState } from "../../../../../store";
 
 import styles from "./ProducerInfo.module.sass";
 

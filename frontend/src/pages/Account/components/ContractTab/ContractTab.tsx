@@ -5,7 +5,7 @@ import { Button, Card, Input, Popup } from "../../../../components";
 import { ReactComponent as SearchIcon } from "../../../../assets/icons/searchIcon.svg";
 import { getContract, IContract } from "../../../../api";
 import { clsx } from "../../../../library";
-import { RootState } from "../../../../store/store";
+import { RootState } from "../../../../store";
 
 import { TableTab } from "./TableTab";
 import { ActionsTab } from "./ActionsTab";

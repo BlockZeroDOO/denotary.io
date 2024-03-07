@@ -3,7 +3,7 @@ import { useSelector } from "react-redux";
 
 import { formatDate } from "../../../../../../library";
 import { Tag, TagColor } from "../../../../../../components";
-import { RootState } from "../../../../../../store/store";
+import { RootState } from "../../../../../../store";
 
 import styles from "./DetailedInfo.module.sass";
 

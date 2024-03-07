@@ -2,20 +2,16 @@ import React from "react";
 import { useParams } from "react-router-dom";
 
 import tokenIcon from '../../../../../../assets/icons/tokenIcon.png'
-import { useAsync } from "../../../../../../hooks/useAsync";
+import { useAsync } from "../../../../../../hooks";
 import { getTokens } from "../../../../../../api";
 import { infoStorage } from "../../../../../../storage/info";
 
 import styles from "./Tokens.module.sass";
-import { useSelector } from "react-redux";
-import { RootState } from "../../../../../../store/store";
 
 export const Tokens = () => {
   const [info] = infoStorage.useState();
 
   const { id } = useParams()
-
-  const account = useSelector((state: RootState) => state.account.account)
 
   const [tokens] = useAsync(async () => (
     id ? getTokens(id) : null
@@ -31,18 +27,22 @@ export const Tokens = () => {
           {tokens && tokens.tokens.map((token, index) => {
             return (
               <div className={styles.token} key={index}>
-                <img
-                  src={`https://raw.githubusercontent.com/GlobalforceIO/ASSETS/${info.network}/TOKEN_ICONS/${token.contract}/${token.symbol}.png`}
-                  onError={({ currentTarget }) => {
-                    currentTarget.onerror = null
-                    currentTarget.src = tokenIcon
-                  }}
-                  alt='token'
-                  className={styles.icon}
-                />
+                <a href={`/token/${token.contract}?symbol=${token.symbol}`}>
+                  <img
+                    src={`https://raw.githubusercontent.com/GlobalforceIO/ASSETS/${info.network}/TOKEN_ICONS/${token.contract}/${token.symbol}.png`}
+                    onError={({ currentTarget }) => {
+                      currentTarget.onerror = null
+                      currentTarget.src = tokenIcon
+                    }}
+                    alt='token'
+                    className={styles.icon}
+                  />
+                </a>
+
+
                 <div className={styles.textBox}>
                   <a
-                    href={account?.swap_token ? '/token' : `/account/${token.contract}/`}
+                    href={`/token/${token.contract}?symbol=${token.symbol}`}
                     className={styles.link}
                   >
                     {token.contract}
