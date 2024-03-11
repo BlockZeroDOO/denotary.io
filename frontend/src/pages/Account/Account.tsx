@@ -32,10 +32,6 @@ export const AccountPage = makeApp(() => {
   }, [])
 
   useEffect(() => {
-    if (account && !account.account) {
-      navigate('/404')
-    }
-
     const socket = io(URL, { path: '/wssbot' });
 
     if (account?.contract.tables) {
@@ -53,10 +49,13 @@ export const AccountPage = makeApp(() => {
     }
   }, [account])
 
-  if (!account?.account) {
-    return <></>
+  if (account?.error) {
+    navigate('/404')
   }
 
+  if (!account) {
+    return <></>
+  }
   return (
     <div className={styles.container}>
       <div className={styles.titleBox}>
@@ -67,7 +66,7 @@ export const AccountPage = makeApp(() => {
           Account
         </span>
 
-        {account.contract.tables
+        {account?.contract.tables
           &&
             <span
                 className={clsx(styles.title, [styles.active, tab === 'contract'])}
