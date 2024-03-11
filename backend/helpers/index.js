@@ -11,6 +11,32 @@ const asyncRequest = (options) => {
     return new Promise(function (resolve, reject) {
         try {
             request(options, function (error, response, body) {
+				try{
+					if(response.statusCode != 200){
+					/*
+					500 {"code":500,"message":"Internal Service Error","error":{"code":0,"name":"exception","what":"unspecified","details":[{"message":"unknown key (boost::tuples::tuple<bool, eosio::chain::name, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type>): (0 eosdio)","file":"http_plugin.cpp","line_number":968,"method":"handle_exception"}]}}
+					
+					400 {"statusCode":400,"error":"Bad Request","message":"body.code should match pattern \"^(eosio[\\.][a-z1-5]{1,6})([a-j]{1})?$\", body.code should match pattern \"^([a-z]{1}[a-z1-5]{11})([a-j]{1})?$\", body.code should match pattern \"^([a-z1-5]{1,12})([a-j]{1})?$\", body.code should match pattern \"^([a-z1-5]{1}[a-z1-5\\.]{0,10}[a-z1-5]{1})([a-j]{1})?$\", body.code should match some schema in anyOf"}
+					*/
+						var err = JSON.parse(body);
+						//NODEOS
+						if(err.code && err.message && err.error){
+							resolve({
+								error: true,
+								code: err.code,
+								message: err.error.details[0].message
+							});
+						}
+						//HTTP
+						if(err.statusCode && err.message){
+							resolve({
+								error: true,
+								code: err.statusCode,
+								message: err.message
+							});
+						}
+					}
+				}catch(e){}
                 if (error) { reject(error); }
                 try {
                     resolve(JSON.parse(body));
