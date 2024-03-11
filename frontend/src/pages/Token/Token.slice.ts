@@ -11,7 +11,7 @@ const initialState: TokenState = {
 }
 
 export const TokenSlice = createSlice({
-  name: 'account',
+  name: 'token',
   initialState,
   reducers: {
     setToken: (state, action: PayloadAction<IToken>) => {

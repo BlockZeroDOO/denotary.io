@@ -9,7 +9,7 @@ import { RootState } from "../../store";
 import { clsx } from "../../library";
 
 import { setToken } from "./Token.slice";
-import { TokenInfo } from "./components";
+import { NetworkStatus, TokenInfo } from "./components";
 
 import styles from "./Token.module.sass";
 
@@ -66,6 +66,8 @@ export const TokenPage = makeApp(() => {
 
         <TokenInfo/>
       </div>
+
+      <NetworkStatus/>
     </div>
   )
 })

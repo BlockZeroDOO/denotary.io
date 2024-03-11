@@ -1,0 +1,44 @@
+@import 'src/media'
+
+.container
+  display: flex
+  flex-direction: column
+  gap: 20px
+
+  .title
+    color: var(--primeColor)
+    font-size: 1.5em
+    letter-spacing: -3%
+    font-weight: 600
+    text-transform: uppercase
+
+  .info
+    display: flex
+    flex-direction: column
+    padding: 20px 10px
+
+    .infoNetwork
+      color: var(--primeColor)
+      font-weight: 500
+      letter-spacing: -5%
+      margin-bottom: 10px
+
+    .tags
+      display: flex
+      gap: 6px
+      flex-wrap: wrap
+      margin-bottom: 20px
+
+      .tag
+        border: 1px solid var(--primeColor)
+        border-radius: 6px
+        padding: 10px
+        color: var(--primeColor)
+        font-weight: 500
+        letter-spacing: -5%
+        text-transform: uppercase
+
+        &.activeTag
+          border: 1px solid var(--activeColor)
+          color: var(--activeColor)
+

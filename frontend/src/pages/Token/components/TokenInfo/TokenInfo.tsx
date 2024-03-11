@@ -27,7 +27,7 @@ export const TokenInfo = () => {
     }
   }, [token])
 
-  console.log(fromUnixTime(1692709682).getDate())
+  // console.log(fromUnixTime(1692709682).getDate())
 
   const data = [
     {

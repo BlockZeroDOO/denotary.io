@@ -36,10 +36,6 @@ export const AccountPage = makeApp(() => {
   }, [])
 
   useEffect(() => {
-    if (account && (account.account.code || account.account.statusCode)) {
-      navigate('/404')
-    }
-
     const socket = io(URL, { path: '/wssbot' });
 
     if (account?.contract.tables) {
@@ -57,8 +53,7 @@ export const AccountPage = makeApp(() => {
     }
   }, [account])
 
-  if (account?.account.code || account?.account.statusCode) {
-    // return <></>
+  if (account?.error) {
     navigate('/404')
   }
 
