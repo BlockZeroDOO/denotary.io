@@ -6,7 +6,15 @@ import { api, getNfts, getProducerJson } from "./helpers/index.js";
 
 export const getTokens = async (account) => {
     try {
-        return await api(`GET`, `state`, `get_tokens?account=${account}`, `{}`, `v2`);
+        var tokens = await api(`GET`, `state`, `get_tokens?account=${account}`, `{}`, `v2`);
+		if(tokens.tokens){
+			for(var i = 0; i < tokens.tokens.length; i++){
+				tokens.tokens[i].swap_token = false;
+				var token = getPriceInfo(tokens.tokens[i].contract, tokens.tokens[i].symbol);
+				if(token.contract){ tokens.tokens[i].swap_token = true; }
+			}
+		}
+		return tokens;
     } catch (e) {
         console.log('[action.js getTokens] CATCH:', e.message);
 		return {};
@@ -61,7 +69,6 @@ export const getTable = async (code, table, scope, index_position = 1, key_type 
 			limit: limit,
 			json: true
 		}
-		console.log(data)
 		return await api('POST', 'chain', 'get_table_rows', data);
 	} catch (e) {
 		console.log('[action.js getTable] CATCH:'.red, e.message);
@@ -80,6 +87,7 @@ export const getContract = async (account_name) => {
 				types: contract.abi.types
 			};
 		}
+		return {};
 	} catch (e) {
 		console.log('[action.js getContract] CATCH:'.red, e.message);
 		return {};
@@ -125,12 +133,16 @@ const calcBalance = (account, balance) => {
     }
 };
 
+/*
+http://127.0.0.1:14701/api/getAccount/eosio
+*/
 export const getAccount = async (id) => {
     try {
         const chainInfo = getInfo();
         const market = chainInfo.market;
         let accountInfo = { swap_token: false };
         const account = await api(`POST`, `chain`, `get_account`, `{"account_name":"${id}"}`);
+		if(account.error){ return account; }
         accountInfo.account = account;
         const balanceInfo = await api(`POST`, `chain`, `get_currency_balance`, `{"code":"${process.env.REACT_APP_SYSTEM_TOKEN_NAME}", "symbol":"${process.env.REACT_APP_SYSTEM_TOKEN_NAME}", "account":"${id}"}`);
         accountInfo.balance = calcBalance(accountInfo.account, balanceInfo);
@@ -173,6 +185,16 @@ export const getToken = async (name, symbol) => {
         tokenInfo.token_contract = name;
         tokenInfo.token_symbol = symbol;
 		tokenInfo.swap_token = false;
+		tokenInfo.account = {
+			name: name,
+			created_time: '',
+			balance: '0.0000 '+process.env.REACT_APP_SYSTEM_TOKEN_NAME
+			
+		};
+        let account = await api(`POST`, `chain`, `get_account`, `{"account_name":"${name}"}`);
+		if(account.error){ return account; }
+        tokenInfo.account.created_time = account.created;
+        tokenInfo.account.balance = account.core_liquid_balance;
 		let holders = await api(`GET`, `topholders`, `gf/${name}/${symbol}/100`, `{}`, `api`);
         tokenInfo.holders = holders ? holders : [];
 		let tokens = await api(`GET`, `state`, `get_tokens?account=${name}`, `{}`, `v2`);
