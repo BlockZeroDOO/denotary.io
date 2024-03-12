@@ -68,6 +68,12 @@ export const TokenPage = makeApp(() => {
       </div>
 
       <NetworkStatus/>
+
+      <div className={styles.transactions}>
+        <h3 className={styles.title}>transactions</h3>
+
+        <div className={styles.table}></div>
+      </div>
     </div>
   )
 })

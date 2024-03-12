@@ -5,52 +5,38 @@ import { LineChart, CartesianGrid, XAxis, YAxis, Line, ResponsiveContainer } fro
 
 import { Card, Tag, TagColor } from "../../../../components";
 import { RootState } from "../../../../store";
-import tokenIcon from "../../../../assets/icons/tokenIcon.png";
 import { infoStorage } from "../../../../storage/info";
 import { formatDate } from "../../../../library";
+import tokenIcon from "../../../../assets/icons/tokenIcon.png";
 
 import styles from "./TokenInfo.module.sass";
 
+interface IChartData {
+  price: number,
+  last_update: string
+}
+
 export const TokenInfo = () => {
-  const [chartData, setChartData] = useState([])
+  const [chartData, setChartData] = useState<IChartData[]>([])
   const [info] = infoStorage.useState();
 
   const token = useSelector((state: RootState) => state.token.token)
 
-  const priceDate = token ? fromUnixTime(token.price.last_update).toString() : ''
-
   useEffect(() => {
     if (token && token.rates.length > 0) {
-      for (let i = 0; i <= token.rates.length; i++) {
+      const newChartData: IChartData[] = []
 
+      for (let i = 0; i < token.rates.length; i++) {
+        newChartData.push({
+          price: Number(token.rates[i].price.split(' ')[0]),
+          last_update: `${formatDate(fromUnixTime(token.rates[i].last_update).toString(), 'd MMM')}`
+        })
       }
+      setChartData(newChartData)
     }
   }, [token])
 
-  // console.log(fromUnixTime(1692709682).getDate())
-
-  const data = [
-    {
-      "contract": "eosio.token",
-      "price": "0.0010 USDT",
-      "last_update": 1692709682
-    },
-    {
-      "contract": "eosio.token",
-      "price": "0.0011 USDT",
-      "last_update": 1692709682
-    },
-    {
-      "contract": "eosio.token",
-      "price": "0.0012 USDT",
-      "last_update": 1692709683
-    },
-    {
-      "contract": "eosio.token",
-      "price": "0.0012 USDT",
-      "last_update": 1696621193
-    }
-  ]
+  const priceDate = token ? fromUnixTime(token.price.last_update).toString() : ''
 
   return (
     <Card className={styles.container}>
@@ -140,10 +126,29 @@ export const TokenInfo = () => {
 
         <div className={styles.chart}>
           <ResponsiveContainer>
-            <LineChart data={data}>
-              <CartesianGrid strokeDasharray={'1'}/>
-              <XAxis dataKey="last_update" padding={{ left: 30 }}/>
-              <YAxis/>
+            <LineChart data={chartData}>
+              <CartesianGrid vertical={false} strokeDasharray='100% 1' strokeOpacity={0.3}/>
+              <XAxis
+                axisLine={false}
+                tickLine={false}
+                tick={{
+                  opacity: '.5',
+                  fontSize: '12px',
+                  fontWeight: '500'
+                }}
+                dataKey="last_update"
+                padding={{ left: 30 }}
+              />
+              <YAxis
+                domain={["dataMin", 'dataMax']}
+                axisLine={false}
+                tickLine={false}
+                tick={{
+                  opacity: '.5',
+                  fontSize: '12px',
+                  fontWeight: '500'
+                }}
+              />
               <Line type="monotone" dataKey='price' stroke="#0EA4F5" dot={false}/>
             </LineChart>
           </ResponsiveContainer>

@@ -3,7 +3,7 @@
 .container
   display: flex
   flex-direction: column
-  padding: 16px 12px 20px
+  padding: 16px 12px
 
   .heading
     display: flex
@@ -90,3 +90,65 @@
       width: 100%
       height: 182px
 
+@media screen and (min-width: $tablet)
+  .container
+    padding: 16px 30px
+
+    .heading
+      padding-bottom: 26px
+
+    .tokens
+      padding-top: 34px
+
+      .tokensTitle
+        font-size: 1.125em
+
+    .info
+      .infoPrice
+        .priceRow
+          grid-template-columns: repeat(3, 1fr)
+
+      .chart
+        width: 66.66%
+
+@media screen and (min-width: $midWidth)
+  .container
+    .heading
+      padding-bottom: 16px
+      row-gap: 0
+      gap: 0
+      flex-wrap: nowrap
+      justify-content: space-between
+
+    .info
+      grid-template-columns: repeat(2, 1fr)
+      column-gap: 20px
+      grid-template-rows: 1fr
+      row-gap: 0
+
+      .infoPrice
+        .priceRow
+          grid-template-columns: repeat(2, 1fr)
+
+      .chart
+        width: 100%
+        height: 100%
+        padding-top: 10px
+
+@media screen and (min-width: $bigWidth)
+  .container
+    .heading
+      justify-content: unset
+      gap: 50px
+
+      .headingItem
+        font-size: 1.125em
+
+    .info
+      padding-top: 40px
+      column-gap: 308px
+
+      .infoPrice
+        .priceRow
+          grid-template-columns: repeat(3, 1fr)
+          font-size: 1.125em

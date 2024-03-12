@@ -1,16 +1,17 @@
 import React from "react";
 import { useSelector } from "react-redux";
+import { fromUnixTime } from "date-fns";
 
 import { Card, makeTable } from "../../../../components";
 import { RootState } from "../../../../store";
-import { clsx } from "../../../../library";
+import { clsx, formatDate } from "../../../../library";
 import { infoStorage } from "../../../../storage/info";
 import tokenIcon from "../../../../assets/icons/tokenIcon.png";
 
 import styles from "./NetworkStatus.module.sass";
 
 interface INetworkItem {
-  currentNetwork: string
+  globalNetwork: string
   network: string;
   liquidity: string;
   minSwapin: string;
@@ -21,34 +22,35 @@ interface INetworkItem {
 const NetworksTable = makeTable<INetworkItem>([
   {
     head: 'Network',
-    value: network => <div style={{ display: 'flex' }}>
-      <img
-        src={`https://raw.githubusercontent.com/GlobalforceIO/ASSETS/testnet/NETWORKS_ICONS/${network.network}.png`}
-        onError={({ currentTarget }) => {
-          currentTarget.onerror = null
-          currentTarget.src = tokenIcon
-        }}
-        alt='network'
-        style={{ width: '42px' }}
-      />
-      {network.network}
-    </div>
+    value: network =>
+      <div className={styles.cell}>
+        <img
+          src={`https://raw.githubusercontent.com/GlobalforceIO/ASSETS/${network.globalNetwork}/NETWORKS_ICONS/${network.network}.png`}
+          onError={({ currentTarget }) => {
+            currentTarget.onerror = null
+            currentTarget.src = tokenIcon
+          }}
+          alt='network'
+          className={styles.networkIcon}
+        />
+        {network.network}
+      </div>
   },
   {
     head: 'Liquidity',
-    value: network => <p>{network.liquidity}</p>
+    value: network => <div className={styles.cell}>6168456.0200 GFT </div>
   },
   {
     head: 'Min. Swapin',
-    value: network => <p>{network.minSwapin}</p>
+    value: network => <div className={styles.cell}>15.0000 GFT</div>
   },
   {
     head: 'Transfer fee',
-    value: network => <p>{network.transferFee}</p>
+    value: network => <div className={styles.cell}>{network.transferFee}</div>
   },
   {
     head: 'Swapout fee',
-    value: network => <p>{network.swapoutFee}</p>
+    value: network => <div className={styles.cell}>{network.swapoutFee}</div>
   },
 ]);
 
@@ -56,6 +58,8 @@ export const NetworkStatus = () => {
   const [info] = infoStorage.useState();
 
   const token = useSelector((state: RootState) => state.token.token)
+
+  const lastDate = token && token.swap_config.global_last_swap > 0 ? fromUnixTime(token.swap_config.global_last_swap).toString() : ''
 
   return (
     <div className={styles.container}>
@@ -74,17 +78,31 @@ export const NetworkStatus = () => {
           <div className={clsx(styles.tag, [styles.activeTag, !!token?.swap_config.global_swap_period_enabled])}>global
             swap
           </div>
+
+          <div className={styles.period}>
+            <p>LAST {formatDate(lastDate, 'MM/dd/yyyy HH:mm')}</p>
+            <p>PERIOD {token?.swap_config.global_swap_period}s</p>
+          </div>
+        </div>
+
+        <div className={styles.accountPeriod}>
+          <div
+            className={clsx(styles.tag, [styles.activeTag, !!token?.swap_config.account_swap_period_enabled])}>account
+          </div>
+          <p>PERIOD: {token?.swap_config.account_swap_period}s</p>
         </div>
       </Card>
 
-      {token && <NetworksTable items={(token.swap_config.networks).map((network) => ({
-        currentNetwork: info.network,
-        network: network.network,
-        liquidity: network.network,
-        minSwapin: network.network,
-        transferFee: network.transfer.toString(),
-        swapoutFee: network.swapout.toString()
-      }))}/>}
+      <div className={styles.table}>
+        {token && <NetworksTable items={(token.swap_config.networks).map((network) => ({
+          globalNetwork: info.network,
+          network: network.network,
+          liquidity: network.network,
+          minSwapin: network.network,
+          transferFee: network.transfer.toString(),
+          swapoutFee: network.swapout.toString()
+        }))}/>}
+      </div>
     </div>
   )
 }
