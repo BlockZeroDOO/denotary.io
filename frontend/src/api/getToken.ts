@@ -10,6 +10,7 @@ export interface IToken {
   swap_config: ISwapConfig
   swap_liquidity: ISwapLiquidity
   rates: IRate[]
+  error?: boolean
 }
 
 interface ITokenDetailed {

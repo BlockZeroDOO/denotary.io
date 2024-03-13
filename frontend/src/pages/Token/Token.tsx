@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
 import { makeApp } from "../../App";
@@ -15,10 +15,12 @@ import styles from "./Token.module.sass";
 
 export const TokenPage = makeApp(() => {
   const { id } = useParams()
-  const query = useQuery()
+  const navigate = useNavigate()
 
   const dispatch = useDispatch()
   const token = useSelector((state: RootState) => state.token.token)
+
+  const query = useQuery()
 
   const symbol = query.get('symbol')
 
@@ -34,6 +36,10 @@ export const TokenPage = makeApp(() => {
   useEffect(() => {
     getTokenData()
   }, [])
+
+  if (token && token.error) {
+    navigate('/404')
+  }
 
   return (
     <div className={styles.container}>

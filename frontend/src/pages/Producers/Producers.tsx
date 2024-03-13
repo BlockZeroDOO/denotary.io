@@ -1,6 +1,6 @@
 import { makeApp } from "App";
-import { Producers } from "widgets/Producers";
 import { infoStorage } from "../../storage/info";
+import { Producers } from "../../widgets";
 import { ReactComponent as RAMIcon } from '../../assets/icons/RAMIcon.svg'
 import { ReactComponent as SecurityIcon } from '../../assets/icons/securityIcon.svg'
 import { ReactComponent as TicketIcon } from '../../assets/icons/ticketIcon.svg'
