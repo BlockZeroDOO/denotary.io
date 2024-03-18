@@ -1,4 +1,5 @@
 export interface IToken {
+  account: IAccount
   token_contract: string
   token_symbol: string
   swap_token: boolean
@@ -13,11 +14,33 @@ export interface IToken {
   error?: boolean
 }
 
+interface IAccount {
+  balance: string
+  created_time: string
+  name: string
+  usdt: string
+  permissions: {
+    perm_name: string
+    parent: string
+    required_auth: {
+      threshold: number
+      keys: {
+        key: string
+        weight: number
+      }[]
+      accounts: any[]
+      waits: any[]
+    }
+  }[]
+}
+
 interface ITokenDetailed {
   symbol: string
   precision: number
   amount: number
   contract: string
+  swap_token: boolean
+  usdt: string
 }
 
 interface IStat {

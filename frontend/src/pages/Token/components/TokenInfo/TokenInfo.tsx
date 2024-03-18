@@ -53,17 +53,17 @@ export const TokenInfo = () => {
 
         <div className={styles.headingItem}>
           <p className={styles.itemTitle}>Created time</p>
-          2020-05-02 01:57
+          {token && formatDate(token.account.created_time, 'yyyy-MM-dd HH:mm')}
         </div>
 
         <div className={styles.headingItem}>
           <p className={styles.itemTitle}>Balance</p>
-          70 GFL
+          {token?.account.balance}
         </div>
 
         <div className={styles.headingItem}>
           <p className={styles.itemTitle}>USD Value</p>
-          0.0070$
+          {token && token?.account.usdt.split(' ')[0]} $
         </div>
       </div>
 
@@ -86,7 +86,10 @@ export const TokenInfo = () => {
                       />
 
                       <div className={styles.tokenTextBox}>
-                        {tokenItem.contract}
+                        <div className={styles.tokenTitleBox}>
+                          {tokenItem.swap_token && <div className={styles.trusted}/>}
+                          {tokenItem.contract}
+                        </div>
                         <p className={styles.tokenBalance}>{tokenItem.amount} {tokenItem.symbol}</p>
                       </div>
                     </div>

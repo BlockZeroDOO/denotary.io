@@ -30,8 +30,20 @@
         flex-direction: column
         gap: 8px
 
-        .link
-          color: var(--activeColor)
+        .titleBox
+          display: flex
+          align-items: center
+          gap: 6px
+
+          .trusted
+            height: 10px
+            width: 6px
+            border-right: 2px solid var(--activeColor)
+            border-bottom: 2px solid var(--activeColor)
+            transform: rotate(45deg)
+
+          .link
+            color: var(--activeColor)
 
 @media screen and (min-width: $tablet)
   .container
