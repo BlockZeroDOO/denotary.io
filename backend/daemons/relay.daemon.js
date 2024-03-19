@@ -5,7 +5,7 @@ import { createServer } from "http";
 import { Server } from "socket.io";
 
 let config = {
-	ws: 'dev.globalforce.io:6970/',
+	ws: 'wcs.globalforce.io/',
 	network: 'TestNet',
 	domain: 'dev.globalforce.io',
 	relayID: false,
@@ -173,6 +173,7 @@ export const initRelay = () => {
 	}
 	console.log('initRelay', config.WSRelay, config.WSRelay.readyState);
 	var url = 'wss://'+config.ws+'ws?type=dapp&network='+config.network;
+
 	if(config.relayID && config.pass){
 		url += '&relayID='+config.relayID+'&pass='+config.pass
 	}
