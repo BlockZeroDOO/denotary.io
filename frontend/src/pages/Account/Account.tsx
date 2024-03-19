@@ -57,6 +57,9 @@ export const AccountPage = makeApp(() => {
     navigate('/404')
   }
 
+  if (!account) {
+    return <></>
+  }
   return (
     <div className={styles.container}>
       <div className={styles.titleBox}>
