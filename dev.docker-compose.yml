@@ -3,7 +3,6 @@ services:
   back:
     build:
       dockerfile: backend/DockerBackend
-    image: node
     working_dir: /app
     entrypoint: npm run run-dev
     environment:
@@ -24,7 +23,6 @@ services:
   front:
     build:
       dockerfile: frontend/DockerFrontend
-    image: node
     working_dir: /app
     entrypoint: npm run run-dev
     depends_on:
