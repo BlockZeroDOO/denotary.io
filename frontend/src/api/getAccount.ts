@@ -105,7 +105,8 @@ export interface IAccount {
   producer?: IProducer
   address: IAddress
   contract: IContract
-  error: boolean
+  swap_token: boolean
+  error?: boolean
 }
 
 export const getAccount = async (id: string) => {

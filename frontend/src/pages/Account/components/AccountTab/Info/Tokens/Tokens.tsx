@@ -2,7 +2,7 @@ import React from "react";
 import { useParams } from "react-router-dom";
 
 import tokenIcon from '../../../../../../assets/icons/tokenIcon.png'
-import { useAsync } from "../../../../../../hooks/useAsync";
+import { useAsync } from "../../../../../../hooks";
 import { getTokens } from "../../../../../../api";
 import { infoStorage } from "../../../../../../storage/info";
 
@@ -27,18 +27,22 @@ export const Tokens = () => {
           {tokens && tokens.tokens.map((token, index) => {
             return (
               <div className={styles.token} key={index}>
-                <img
-                  src={`https://raw.githubusercontent.com/GlobalforceIO/ASSETS/${info.network}/TOKEN_ICONS/${token.contract}/${token.symbol}.png`}
-                  onError={({ currentTarget }) => {
-                    currentTarget.onerror = null
-                    currentTarget.src = tokenIcon
-                  }}
-                  alt='token'
-                  className={styles.icon}
-                />
+                <a href={`/token/${token.contract}?symbol=${token.symbol}`}>
+                  <img
+                    src={`https://raw.githubusercontent.com/GlobalforceIO/ASSETS/${info.network}/TOKEN_ICONS/${token.contract}/${token.symbol}.png`}
+                    onError={({ currentTarget }) => {
+                      currentTarget.onerror = null
+                      currentTarget.src = tokenIcon
+                    }}
+                    alt='token'
+                    className={styles.icon}
+                  />
+                </a>
+
+
                 <div className={styles.textBox}>
                   <a
-                    href={`/account/${token.contract}/`}
+                    href={`/token/${token.contract}?symbol=${token.symbol}`}
                     className={styles.link}
                   >
                     {token.contract}

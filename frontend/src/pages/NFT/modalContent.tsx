@@ -5,13 +5,13 @@ import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs, { Dayjs } from "dayjs";
 
-import { hideModal } from "./NFT.slice";
-
 import { Button, Input } from "../../components";
-import { RootState } from "../../store/store";
+import { RootState } from "../../store";
 import { clsx } from "../../library";
 import { WSContext } from "../../App";
 import { infoStorage } from "../../storage/info";
+
+import { hideModal } from "./NFT.slice";
 
 import styles from "./NFT.module.sass";
 

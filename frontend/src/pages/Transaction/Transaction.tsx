@@ -3,7 +3,7 @@ import { useNavigate, useParams } from "react-router-dom";
 
 import { getTransaction, ITransaction } from "api/getTransaction";
 import { makeApp } from "App";
-import { useAsync } from "hooks/useAsync";
+import { useAsync } from "../../hooks";
 import { Block, Card, makeTable, ObjectViewer, Tag, TagColor } from "../../components";
 import { formatDate } from "../../library";
 

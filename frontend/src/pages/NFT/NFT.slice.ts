@@ -4,7 +4,7 @@ import { IResult as NFT } from "../../api";
 
 type ModalType = 'Editing' | 'I:data' | 'M:data' | 'Sale' | 'Stake' | 'Transfer' | 'Error'
 
-export interface NFTState {
+interface NFTState {
   nft: NFT | null,
   modal: boolean,
   modalType: ModalType

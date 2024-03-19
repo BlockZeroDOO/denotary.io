@@ -1,24 +1,28 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { io } from "socket.io-client";
-
-import { AccountTab, ContractTab, NFTTab } from "./components";
 
 import { makeApp } from "../../App";
 import { clsx } from "../../library";
-import { getAccount, IAccount } from "../../api";
+import { getAccount } from "../../api";
+import { infoStorage } from "../../storage/info";
+import { RootState } from "../../store";
+
+import { AccountTab, ContractTab, NFTTab } from "./components";
+import { setAccount } from "./Account.slice";
 
 import styles from "./Account.module.sass";
-import { infoStorage } from "../../storage/info";
 
 export const AccountPage = makeApp(() => {
   const [tab, setTab] = useState<'account' | 'contract' | 'NFTItem'>('account')
-  const [account, setAccount] = useState<IAccount>()
-
   const [info] = infoStorage.useState();
 
   const { id } = useParams()
   const navigate = useNavigate()
+
+  const dispatch = useDispatch()
+  const account = useSelector((state: RootState) => state.account.account)
 
   const URL = info.network === 'testnet' ? 'https://history.dev.globalforce.io' : 'https://history.globalforce.io'
 
@@ -26,7 +30,7 @@ export const AccountPage = makeApp(() => {
     if (id) {
       getAccount(id)
         .then((response) => {
-          setAccount(response)
+          dispatch(setAccount(response))
         })
     }
   }, [])
@@ -84,9 +88,9 @@ export const AccountPage = makeApp(() => {
         </span>
       </div>
 
-      {tab === 'account' && <AccountTab account={account}/>}
-      {tab === 'contract' && <ContractTab contract={account.contract} name={account.account.account_name}/>}
-      {tab === 'NFTItem' && <NFTTab account={account.account.account_name}/>}
+      {tab === 'account' && <AccountTab/>}
+      {tab === 'contract' && <ContractTab/>}
+      {tab === 'NFTItem' && <NFTTab/>}
     </div>
   )
 })

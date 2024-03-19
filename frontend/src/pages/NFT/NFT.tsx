@@ -3,17 +3,17 @@ import { useNavigate, useParams } from "react-router-dom"
 import { useDispatch, useSelector } from "react-redux";
 import { Modal } from "@mui/material";
 
-import { NFTActions } from "./components";
-import { EditCollection, Idata, Mdata, SellNft, StakeNft, TransferNft } from "./modalContent";
-import { hideModal, setModalType, setNft, showModal } from "./NFT.slice";
-
 import { makeApp, WSContext } from "../../App";
 import { getNFT } from "../../api";
 import pencilIcon from "../../assets/icons/pencilIcon.svg";
 import eyeIcon from '../../assets/icons/eyeIcon.svg'
 import { Button, ModalWindow } from "../../components";
 import { clsx } from "../../library";
-import { RootState } from "../../store/store";
+import { RootState } from "../../store";
+
+import { NFTActions } from "./components";
+import { EditCollection, Idata, Mdata, SellNft, StakeNft, TransferNft } from "./modalContent";
+import { hideModal, setModalType, setNft, showModal } from "./NFT.slice";
 
 import styles from "./NFT.module.sass";
 

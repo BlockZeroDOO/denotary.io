@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { makeApp } from "App";
-import { useAsync } from "hooks/useAsync";
+import { useAsync } from "../../hooks";
 import { getBlock, IBlock } from "api/getBlock";
 import { Block, Card, makeTable, ObjectViewer } from "../../components";
 import { formatDate } from "../../library";

@@ -1,20 +1,18 @@
 import React, { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 import { Modal } from "@mui/material";
-
-import { NFTItem } from "./NFTItem";
 
 import { getNFT, IResult } from "../../../../api";
 import { Button, Card, ModalWindow } from "../../../../components";
 import { WSContext } from "../../../../App";
+import { RootState } from "../../../../store";
+
+import { NFTItem } from "./NFTItem";
 
 import styles from "./NFTTab.module.sass";
 
-interface INFTTab {
-  account: string
-}
-
-export const NFTTab = ({ account }: INFTTab) => {
+export const NFTTab = () => {
   const [NFTs, setNFTs] = useState<IResult[]>([])
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [error, setError] = useState('')
@@ -22,6 +20,8 @@ export const NFTTab = ({ account }: INFTTab) => {
   const { lastMessage } = useContext(WSContext) as any
 
   const navigate = useNavigate()
+
+  const account = useSelector((state: RootState) => state.account.account)
 
   const getNFTData = async (account: string) => {
     await getNFT('towner', account)
@@ -33,7 +33,9 @@ export const NFTTab = ({ account }: INFTTab) => {
   }
 
   useEffect(() => {
-    getNFTData(account)
+    if (account) {
+      getNFTData(account.account.account_name)
+    }
   }, [])
 
   useEffect(() => {
@@ -49,10 +51,6 @@ export const NFTTab = ({ account }: INFTTab) => {
       }
     }
   }, [lastMessage]);
-
-  const openModal = () => {
-    setIsModalOpen(true)
-  }
 
   return (
     <div style={{ position: 'relative' }}>

@@ -1,23 +1,22 @@
 import React from "react";
+import { useSelector } from "react-redux";
 
 import { Block } from "../../../../../components";
 import { ReactComponent as AddressIcon } from '../../../../../assets/icons/blockIcon.svg'
-import { IAddress } from "../../../../../api";
+import { RootState } from "../../../../../store";
 
 import styles from "./Address.module.sass";
 
-interface IAddressProps {
-  address: IAddress
-}
+export const Address = () => {
+  const account = useSelector((state: RootState) => state.account.account)
 
-export const Address = ({ address }: IAddressProps) => {
-  const emptyAddress = address && Object.keys(address).length === 0
+  const emptyAddress = account?.address && Object.keys(account?.address).length === 0
 
   return (
     <Block title='Account Address'>
       <div className={styles.container}>
 
-        {!emptyAddress && address && address.address.map((address, index) =>
+        {!emptyAddress && account?.address && account?.address.address.map((address, index) =>
           <div className={styles.address} key={index}>
             <div className={styles.iconWrap}>
               <AddressIcon className={styles.icon}/>

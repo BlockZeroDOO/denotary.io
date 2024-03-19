@@ -1,4 +1,5 @@
 import colors from "colors";
+import BigNumber from "bignumber.js";
 import { getInfo } from "./daemons/index.js";
 import { getPriceInfo, getPriceContract } from "./daemons/prices.daemon.js";
 import { getProducerAccount } from "./daemons/producers.daemon.js";
@@ -8,11 +9,14 @@ export const getTokens = async (account) => {
     try {
         var tokens = await api(`GET`, `state`, `get_tokens?account=${account}`, `{}`, `v2`);
 		if(tokens.tokens){
-			for(var i = 0; i < tokens.tokens.length; i++){
-				tokens.tokens[i].swap_token = false;
-				var token = getPriceInfo(tokens.tokens[i].contract, tokens.tokens[i].symbol);
-				if(token.contract){ tokens.tokens[i].swap_token = true; }
-			}
+			tokens.tokens.forEach((token) => {
+				token.swap_token = false;
+				var tok = getPriceInfo(token.contract, token.symbol);
+				if(tok.contract){ token.swap_token = true; }
+				token.amount = decimal(token.amount, token.precision)+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
+				token.usdt = new BigNumber( new BigNumber(token.amount.split(' ')[0]) * new BigNumber(tok.price.split(' ')[0]) ).toFixed(token.precision)+' USDT';
+				return token;
+			});
 		}
 		return tokens;
     } catch (e) {
@@ -103,36 +107,6 @@ export const getAccountByPubkey = async (public_key, limit, skip) => {
     }
 };
 
-const round = (value, decimals) => {
-    return Number(Math.round(value + `e` + decimals) + `e-` + decimals);
-};
-
-const calcBalance = (account, balance) => {
-    let accInfo = {
-        staked: 0,
-        unstaked: 0,
-        unstaking: 0,
-        total_balance: 0,
-        balance: []
-    };
-    try {
-        accInfo.balance = Array.isArray(balance) ? balance : [];
-        accInfo.balance.forEach((elem) => {
-            if (elem.indexOf(process.env.REACT_APP_SYSTEM_TOKEN_NAME) !== -1) {
-                accInfo.unstaked = !isNaN(Number(elem.split(` `)[0])) ? Number(elem.split(` `)[0]) : 0;
-            }
-        });
-        if (account.refund_request) {
-            accInfo.unstaking = Number(account.refund_request.resource_amount.split(` `)[0]);
-        }
-        accInfo.total_balance = round(accInfo.unstaked + accInfo.staked + accInfo.unstaking, 4);
-        return accInfo;
-    } catch (e) {
-        console.log('[action.js calcBalance] CATCH:'.red, e.message);
-        return accInfo;
-    }
-};
-
 /*
 http://127.0.0.1:14701/api/getAccount/eosio
 */
@@ -185,23 +159,37 @@ export const getToken = async (name, symbol) => {
         tokenInfo.token_contract = name;
         tokenInfo.token_symbol = symbol;
 		tokenInfo.swap_token = false;
+        let account = await api(`POST`, `chain`, `get_account`, `{"account_name":"${name}"}`);
+		if(account.error){ return account; }
 		tokenInfo.account = {
 			name: name,
 			created_time: '',
-			balance: '0.0000 '+process.env.REACT_APP_SYSTEM_TOKEN_NAME
+			permissions: [],
+			balance: '0.0000 '+symbol,
+			usdt: '0.0000 USDT'
 			
 		};
-        let account = await api(`POST`, `chain`, `get_account`, `{"account_name":"${name}"}`);
-		if(account.error){ return account; }
         tokenInfo.account.created_time = account.created;
-        tokenInfo.account.balance = account.core_liquid_balance;
+        tokenInfo.account.permissions = account.permissions;
 		let holders = await api(`GET`, `topholders`, `gf/${name}/${symbol}/100`, `{}`, `api`);
         tokenInfo.holders = holders ? holders : [];
 		let tokens = await api(`GET`, `state`, `get_tokens?account=${name}`, `{}`, `v2`);
         tokenInfo.tokens = tokens.tokens ? tokens.tokens : [];
+		tokenInfo.tokens.forEach((token) => {
+			token.swap_token = false;
+			var tok = getPriceInfo(token.contract, token.symbol);
+			if(tok.contract){ token.swap_token = true; }
+			token.amount = decimal(token.amount, token.precision)+' '+symbol;
+			token.usdt = new BigNumber( new BigNumber(token.amount.split(' ')[0]) * new BigNumber(tok.price.split(' ')[0]) ).toFixed(token.precision)+' USDT';
+			if (token.symbol.indexOf(process.env.REACT_APP_SYSTEM_TOKEN_NAME) !== -1) {
+                tokenInfo.account.balance = token.amount;
+				tokenInfo.account.usdt = token.usdt;
+            }
+			return token
+        });
 		let stat = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_symbol}&table=stat&index_position=1&json=true&limit=1`, `{}`, `v1`);
         tokenInfo.stat = stat.rows ? stat.rows[0] : {};
-		let stake = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=stake&index_position=1&json=true&limit=100`, `{}`, `v1`);
+		let stake = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=stake&index_position=1&json=true&limit=1`, `{}`, `v1`);
         tokenInfo.stake = stake.rows ? stake.rows[0] : {};
 		tokenInfo.price = getPriceInfo(tokenInfo.token_contract, tokenInfo.token_symbol);
 		if(tokenInfo.price != null){
@@ -209,7 +197,24 @@ export const getToken = async (name, symbol) => {
 			let config = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=config&index_position=1&json=true&limit=1`, `{}`, `v1`);
 			tokenInfo.swap_config = config.rows ? config.rows[0] : {};
 			let liquidity = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=balances&index_position=1&json=true&limit=1`, `{}`, `v1`);
-			tokenInfo.swap_liquidity = liquidity.rows ? liquidity.rows[0] : {};
+			var swap_liquidity = liquidity.rows ? liquidity.rows[0] : false;
+			if(tokenInfo.swap_config != {}){
+				tokenInfo.swap_config.networks.forEach((network) => {
+					var precision = Number(tokenInfo.swap_config.token.split(',')[0])
+					var symbol = tokenInfo.swap_config.token.split(',')[1]
+					network.transfer = decimal(network.transfer, precision)+' '+symbol;
+					network.swapout = decimal(network.swapout, precision)+' '+symbol;
+					const liquid = swap_liquidity.networks.find(x => x.network === network.network)
+					if(liquid){
+						network.available = liquid.available;
+						network.min_swapin = liquid.min_swapin;
+					}else{
+						network.available = decimal(0, precision)+' '+symbol;
+						network.min_swapin = decimal(0, precision)+' '+symbol;
+					}
+					return network
+				});
+			}
 		}
         let rates = await api(`GET`, `chain`, `get_table_rows?code=gf.price&scope=gf.price&table=rates&index_position=1&json=true&limit=1&lower_bound=${tokenInfo.token_contract}&upper_bound=${tokenInfo.token_contract}`, `{}`, `v1`);
         tokenInfo.rates = rates.rows ? rates.rows[0].rate : [];
@@ -237,5 +242,43 @@ export const getPrice = async (contract, symbol) => {
     } catch (e) {
         console.log('[actions.js getPrice] CATCH:'.red, e.message);
 		return {};
+    }
+};
+
+const decimal = (value, decimals) => {
+	var precision = '1';
+	for(var i = 0; i < decimals; i++){
+		precision += '0'
+	}
+	return new BigNumber( value / Number(precision) ).toFixed(decimals)
+};
+
+const round = (value, decimals) => {
+    return Number(Math.round(value + `e` + decimals) + `e-` + decimals);
+};
+
+const calcBalance = (account, balance) => {
+    let accInfo = {
+        staked: 0,
+        unstaked: 0,
+        unstaking: 0,
+        total_balance: 0,
+        balance: []
+    };
+    try {
+        accInfo.balance = Array.isArray(balance) ? balance : [];
+        accInfo.balance.forEach((elem) => {
+            if (elem.indexOf(process.env.REACT_APP_SYSTEM_TOKEN_NAME) !== -1) {
+                accInfo.unstaked = !isNaN(Number(elem.split(` `)[0])) ? Number(elem.split(` `)[0]) : 0;
+            }
+        });
+        if (account.refund_request) {
+            accInfo.unstaking = Number(account.refund_request.resource_amount.split(` `)[0]);
+        }
+        accInfo.total_balance = round(accInfo.unstaked + accInfo.staked + accInfo.unstaking, 4);
+        return accInfo;
+    } catch (e) {
+        console.log('[action.js calcBalance] CATCH:'.red, e.message);
+        return accInfo;
     }
 };
