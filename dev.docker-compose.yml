@@ -19,6 +19,7 @@ services:
 
     ports:
       - 14701:14701
+      - 12400:12400
 
   front:
     build:
