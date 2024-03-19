@@ -6,9 +6,6 @@ services:
     image: node
     working_dir: /app
     entrypoint: npm run run-dev
-    volumes:
-      - ./backend:/app
-      - ./tmp/backend:/app/node_modules
     environment:
       API_HOST: back
       API_PORT: 14701
@@ -30,9 +27,6 @@ services:
     image: node
     working_dir: /app
     entrypoint: npm run run-dev
-    volumes:
-      - ./frontend:/app
-      - ./tmp/frontend:/app/node_modules
     depends_on:
       - back
     environment:
