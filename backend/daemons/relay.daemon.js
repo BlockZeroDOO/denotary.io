@@ -177,10 +177,16 @@ export const initRelay = () => {
 		url += '&relayID='+config.relayID+'&pass='+config.pass
 	}
 	console.log('initRelay url:', url);
+	try
+	{
 	config.WSRelay = new WebSocket(url,
 		{
 			perMessageDeflate:false
 		});
+	}
+	catch(e){
+		console.log('WSRelay initRelay catch', e.message);
+	}
 	config.WSRelay.once('open', () => {
 		console.log('Connected to WSRelay');
 	});
