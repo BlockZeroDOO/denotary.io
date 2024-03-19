@@ -184,10 +184,10 @@ export const initRelay = () => {
 		console.log('Disconnected from WSRelay');
 		wsEvent.relayDisconnect();
 	});
-	config.WSRelay.once('error', () => {
-		console.log('Disconnected with error from WSRelay');
+	config.WSRelay.once('error', (error) => {
+		console.log('Disconnected with error from WSRelay', error);
 		wsEvent.relayDisconnect();
-	});
+	  });
 	try{
 		config.WSRelay.on('message', (message) => {
 			try{
