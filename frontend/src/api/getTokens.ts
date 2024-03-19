@@ -9,6 +9,8 @@ interface ITokenInfo {
   precision: number
   amount: number
   contract: string
+  swap_token: boolean
+  usdt: string
 }
 
 export const getTokens = async (id: string) => {

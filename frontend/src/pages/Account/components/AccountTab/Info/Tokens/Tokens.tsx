@@ -41,12 +41,17 @@ export const Tokens = () => {
 
 
                 <div className={styles.textBox}>
-                  <a
-                    href={`/token/${token.contract}?symbol=${token.symbol}`}
-                    className={styles.link}
-                  >
-                    {token.contract}
-                  </a>
+                  <div className={styles.titleBox}>
+                    {token.swap_token && <div className={styles.trusted}/>}
+
+                    <a
+                      href={`/token/${token.contract}?symbol=${token.symbol}`}
+                      className={styles.link}
+                    >
+                      {token.contract}
+                    </a>
+                  </div>
+
                   <span style={{ opacity: '.5' }}>{token.amount} {token.symbol}</span>
                 </div>
               </div>
