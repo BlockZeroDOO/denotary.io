@@ -5,7 +5,7 @@ import { createServer } from "http";
 import { Server } from "socket.io";
 
 let config = {
-	ws: 'dev.globalforce.io:6970/',
+	ws: '212.8.252.205:6970/',
 	network: 'TestNet',
 	domain: 'dev.globalforce.io',
 	relayID: false,
