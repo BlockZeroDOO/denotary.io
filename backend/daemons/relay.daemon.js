@@ -177,15 +177,15 @@ export const initRelay = () => {
 		url += '&relayID='+config.relayID+'&pass='+config.pass
 	}
 	config.WSRelay = new WebSocket(url);
-	config.WSRelay.once('error', () => {
-		console.log('Error Disconnected from WSRelay');
-		wsEvent.relayDisconnect();
-	});
 	config.WSRelay.once('open', () => {
 		console.log('Connected to WSRelay');
 	});
 	config.WSRelay.once('close', () => {
 		console.log('Disconnected from WSRelay');
+		wsEvent.relayDisconnect();
+	});
+	config.WSRelay.once('error', (error) => {
+		console.log('Disconnected with error from WSRelay', error);
 		wsEvent.relayDisconnect();
 	});
 	try{

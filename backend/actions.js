@@ -13,7 +13,7 @@ export const getTokens = async (account) => {
 				token.swap_token = false;
 				var tok = getPriceInfo(token.contract, token.symbol);
 				if(tok.contract){ token.swap_token = true; }
-				token.amount = decimal(token.amount, token.precision)+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
+				token.amount = decimal(token.amount, token.precision)+' '+token.symbol;
 				token.usdt = new BigNumber( new BigNumber(token.amount.split(' ')[0]) * new BigNumber(tok.price.split(' ')[0]) ).toFixed(token.precision)+' USDT';
 				return token;
 			});
