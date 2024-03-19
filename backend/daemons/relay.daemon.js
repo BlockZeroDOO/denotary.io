@@ -176,6 +176,7 @@ export const initRelay = () => {
 	if(config.relayID && config.pass){
 		url += '&relayID='+config.relayID+'&pass='+config.pass
 	}
+	console.log('initRelay url:', url);
 	config.WSRelay = new WebSocket(url);
 	config.WSRelay.once('open', () => {
 		console.log('Connected to WSRelay');
