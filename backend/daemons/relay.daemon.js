@@ -42,11 +42,13 @@ io.use(async (ws, next) => {
 });
 io.on('connection', (ws) => {
 	console.log('RelayIO connection', ws.id, ws.data.walletID);
-	if(config.WSRelay == false){
-		ws.emit('ws_disconnect', {});
-	}else{
-		ws.emit('ws_connect', {});
-	}
+	if(config.WSRelay == false && config.relayID != false ){
+		ws.emit('ws_disconnect', { relayID: config.relayID });
+	  }else if(config.WSRelay == false && config.relayID == false ){
+		ws.emit('ws_fire', {});
+	  }else{
+		ws.emit('ws_connect', { relayID: config.relayID });
+	  }
 	ws.on('disconnect', () => {
 		console.log('RelayIO disconnect', ws.id, ws.data.walletID);
 	});
