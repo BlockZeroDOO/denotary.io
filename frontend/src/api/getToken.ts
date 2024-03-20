@@ -9,7 +9,6 @@ export interface IToken {
   stake: IStake
   price: IPrice
   swap_config: ISwapConfig
-  swap_liquidity: ISwapLiquidity
   rates: IRate[]
   error?: boolean
 }
@@ -66,9 +65,11 @@ interface ISwapConfig {
   account: string
   token: string
   networks: {
+    available: string
+    min_swapin: string
     network: string
-    transfer: number
-    swapout: number
+    transfer: string
+    swapout: string
   }[]
   fee_enabled: number
   swapin_enabled: number
@@ -78,15 +79,6 @@ interface ISwapConfig {
   global_swap_period_enabled: number
   account_swap_period: number
   account_swap_period_enabled: number
-}
-
-interface ISwapLiquidity {
-  token: string
-  networks: {
-    network: string
-    available: string
-    min_swapin: string
-  }[]
 }
 
 interface IRate {

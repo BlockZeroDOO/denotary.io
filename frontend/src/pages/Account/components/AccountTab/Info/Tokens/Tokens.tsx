@@ -52,7 +52,7 @@ export const Tokens = () => {
                     </a>
                   </div>
 
-                  <span style={{ opacity: '.5' }}>{token.amount} {token.symbol}</span>
+                  <span style={{ opacity: '.5' }}>{token.amount}</span>
                 </div>
               </div>
             )

@@ -90,7 +90,7 @@ export const TokenInfo = () => {
                           {tokenItem.swap_token && <div className={styles.trusted}/>}
                           {tokenItem.contract}
                         </div>
-                        <p className={styles.tokenBalance}>{tokenItem.amount} {tokenItem.symbol}</p>
+                        <p className={styles.tokenBalance}>{tokenItem.amount}</p>
                       </div>
                     </div>
                   )

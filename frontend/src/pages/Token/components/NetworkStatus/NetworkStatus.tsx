@@ -38,11 +38,11 @@ const NetworksTable = makeTable<INetworkItem>([
   },
   {
     head: 'Liquidity',
-    value: network => <div className={styles.cell}>6168456.0200 GFT </div>
+    value: network => <div className={styles.cell}>{network.liquidity}</div>
   },
   {
     head: 'Min. Swapin',
-    value: network => <div className={styles.cell}>15.0000 GFT</div>
+    value: network => <div className={styles.cell}>{network.minSwapin}</div>
   },
   {
     head: 'Transfer fee',
@@ -97,10 +97,10 @@ export const NetworkStatus = () => {
         {token && <NetworksTable items={(token.swap_config.networks).map((network) => ({
           globalNetwork: info.network,
           network: network.network,
-          liquidity: network.network,
-          minSwapin: network.network,
-          transferFee: network.transfer.toString(),
-          swapoutFee: network.swapout.toString()
+          liquidity: network.available,
+          minSwapin: network.min_swapin,
+          transferFee: network.transfer,
+          swapoutFee: network.swapout
         }))}/>}
       </div>
     </div>
