@@ -10,7 +10,9 @@ let config = {
 	domain: 'dev.globalforce.io',
 	relayID: false,
 	pass: false,
-	WSRelay: false
+	WSRelay: false,
+	relayTimeout: 30,
+	relayLastConnect: 0
 }
 
 const httpServer = createServer();
@@ -90,12 +92,23 @@ class wsEvents extends EventEmitter {
 	}
 	relayConnect() {
 		this.emit('relayConnect', {})
-		io.sockets.emit('ws_connect', {});
+		io.sockets.emit('ws_connect', { relayID: config.relayID });
 	}
 	relayDisconnect() {
 		config.WSRelay = false;
 		this.emit('relayDisconnect', {})
-		io.sockets.emit('ws_disconnect', {});
+		io.sockets.emit('ws_disconnect', { relayID: config.relayID });
+	}
+	relayFire(now) {
+		if(config.relayLastConnect > 0){
+			if((now - config.relayLastConnect) > config.relayTimeout){
+				config.WSRelay = false;
+				config.pass = false;
+				config.relayID = false;
+				this.emit('relayFire', {})
+				io.sockets.emit('ws_fire', {});
+			}
+		}
 	}
 	walletConnect(result) {
 		this.emit('walletConnect', result)
@@ -168,20 +181,19 @@ const wsEvent = new wsEvents();
 
 export const initRelay = () => {
 	//CONNECTING OPEN CLOSING CLOSED
+	var now = Math.round(+new Date() / 1000);
 	if(config.WSRelay !== false && config.WSRelay.readyState !== WebSocket.CLOSED && config.WSRelay.readyState !== WebSocket.CLOSING){
+		config.relayLastConnect = now;
 		return { result: 'Connected' };
 	}
-	console.log('initRelay', config.WSRelay, config.WSRelay.readyState);
+	console.log('initRelay', now, config.relayLastConnect, config.WSRelay, config.WSRelay.readyState);
+	wsEvent.relayFire(now);
 	var url = 'wss://'+config.ws+'ws?type=dapp&network='+config.network;
-
 	if(config.relayID && config.pass){
 		url += '&relayID='+config.relayID+'&pass='+config.pass
 	}
 	console.log('initRelay url:', url);
-
 	config.WSRelay = new WebSocket(url);
-	
-	
 	config.WSRelay.once('open', () => {
 		console.log('Connected to WSRelay');
 	});
