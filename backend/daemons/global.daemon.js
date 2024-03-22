@@ -18,7 +18,9 @@ export const startGlobalDaemon = async () => {
 			limit: 1,
 			json: true
 		});
-		GLOBAL_INFO = globalInfo.rows[0];
+		if(!globalInfo.error){
+			GLOBAL_INFO = globalInfo.rows[0];
+		}
 	} catch (e) {
 		console.log('[daemons startGlobalDaemon] CATCH:'.red, e.message);
 	}
