@@ -9,10 +9,9 @@ export const startBlocksDaemon = async () => {
     NEW_BLOCKS = [];
     const chainInfo = await api('GET', 'chain', 'get_info');
     const blockExist = BLOCK_LIST.find(block => block.block_num == chainInfo.head_block_num);
-    if (blockExist) {
-      return false;
-    }
+    if (blockExist) { return false; }
     const blockInfo = await api('POST', 'chain', 'get_block', '{"block_num_or_id":"' + chainInfo.head_block_num + '"}');
+	if(blockInfo.error){ return false; }
     NEW_BLOCKS.push(blockInfo);
     for (var i = 0; i < 7; i++) {
       const lastItem = NEW_BLOCKS.slice(-1)[0];
@@ -22,6 +21,7 @@ export const startBlocksDaemon = async () => {
         break;
       } else {
         const newBlockInfo = await api('POST', 'chain', 'get_block', '{"block_num_or_id":"' + newBlockNum + '"}');
+		if(newBlockInfo.error){ return false; }
         NEW_BLOCKS.push(newBlockInfo);
       }
     }

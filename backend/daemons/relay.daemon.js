@@ -3,7 +3,7 @@ import WebSocket from 'ws';
 import EventEmitter from 'events';
 import { createServer } from "http";
 import { Server } from "socket.io";
-
+import { v4 as uuidv4 } from 'uuid';
 let config = {
 	ws: 'wcs.globalforce.io/',
 	network: 'TestNet',
@@ -37,24 +37,25 @@ io.engine.on('headers', (headers, req) => {
 })
 
 io.use(async (ws, next) => {
-	ws.data.walletID = 20240000507;
+	ws.data.walletID = false;
+	ws.data.query_id = uuidv4();
 	next();
 });
 io.on('connection', (ws) => {
 	console.log('RelayIO connection', ws.id, ws.data.walletID);
 	if(config.WSRelay == false && config.relayID != false ){
 		ws.emit('ws_disconnect', { relayID: config.relayID });
-	  }else if(config.WSRelay == false && config.relayID == false ){
+	}else if(config.WSRelay == false && config.relayID == false ){
 		ws.emit('ws_fire', {});
-	  }else{
+	}else{
 		ws.emit('ws_connect', { relayID: config.relayID });
-	  }
+	}
 	ws.on('disconnect', () => {
 		console.log('RelayIO disconnect', ws.id, ws.data.walletID);
 	});
 	ws.on('create_wallet', () => {
 		console.log('RelayIO create_wallet', ws.id, ws.data.walletID);
-		createWallet()
+		createWallet(uuidv4())
 	});
 	wsEvent.on('createWallet', (result) => {
 		ws.emit('created_wallet', result)
@@ -67,7 +68,7 @@ io.on('connection', (ws) => {
 	})
 	ws.on('action_wallet', (event) => {
 		console.log('RelayIO action_wallet', ws.id, ws.data.walletID, event);
-		actionWallet(event.id, event.action)
+		actionWallet(uuidv4(), event.id, event.action)
 	});
 });
 io.listen(12400);
@@ -210,15 +211,12 @@ export const initRelay = () => {
 	try{
 		config.WSRelay.on('message', (message) => {
 			try{
-				/*
-				{"id":"0d96c39b-c176-4797-8650-30f0abf8b8dc","from":"RelayServer","to":"DappClient",
-				"message":{"action":"DappConnected","args":{"DappPass":"VXPYATYVDEYB"}},"Error":""}
-				*/
 				var data = JSON.parse(message)
-				if(data.Error){
+				if(data.Error != ''){
 					console.log('WSRelay initRelay Error', data);
 				}
 				
+				const query_id = data.query_id;
 				if(data.from == 'RelayServer' && data.to == 'DappClient'){
 					if(data.message.action == 'DappConnected' && data.message.args.DappPass){
 						console.log('WSRelay initRelay', data);
@@ -227,30 +225,42 @@ export const initRelay = () => {
 						wsEvent.relayConnect();
 					}
 					
-					if(data.Error && data.message.action == 'CreateWalletID' && data.message.args.WalletId){
-						wsEvent.createWallet({ error: data.Error });
-					}else if(data.Error != '' && data.message.action == 'CreateWalletID' && data.message.args.WalletId){
-						wsEvent.createWallet({ result: { id: data.message.args.WalletId, relayID: config.relayID } });
+					if(data.Error != '' && data.message.action == 'CreateWalletID' && data.message.args.WalletId){
+						wsEvent.createWallet({ query_id, error: true, message: data.Error });
+					}else if(data.message.action == 'CreateWalletID' && data.message.args.WalletId){
+						wsEvent.createWallet({ query_id, result: { id: data.message.args.WalletId, relayID: config.relayID } });
 					}
 					
-					if(data.Error && data.message.action == 'WalletConnected' && data.message.args.WalletId){
-						wsEvent.walletConnect({ error: data.Error, id: data.message.args.WalletId });
+					if(data.Error != '' && data.message.action == 'transaction' && data.id){
+						wsEvent.actionWallet({ query_id, error: true, message: data.Error, id: data.id });
+					}else if(data.message.action == 'transaction' && data.id){
+						wsEvent.actionWallet({ query_id, result: { id: data.id, result: data.message } });
+					}
+					
+					if(data.Error != '' && data.message.action == 'WalletConnected' && data.message.args.WalletId){
+						wsEvent.walletConnect({ query_id, error: true, message: data.Error, id: data.message.args.WalletId });
 					}else if(data.message.action == 'WalletConnected' && data.message.args.WalletId){
-						wsEvent.walletConnect({ result: { id: data.message.args.WalletId } });
+						wsEvent.walletConnect({ query_id, result: { id: data.message.args.WalletId } });
 					}
 					
-					if(data.Error && data.message.action == 'WalletDisconnected' && data.message.args.WalletId){
-						wsEvent.walletDisconnect({ error: data.Error, id: data.message.args.WalletId });
+					if(data.Error != '' && data.message.action == 'WalletDisconnected' && data.message.args.WalletId){
+						wsEvent.walletDisconnect({ query_id, error: true, message: data.Error, id: data.message.args.WalletId });
 					}else if(data.message.action == 'WalletDisconnected' && data.message.args.WalletId){
-						wsEvent.walletDisconnect({ result: { id: data.message.args.WalletId } });
+						wsEvent.walletDisconnect({ query_id, result: { id: data.message.args.WalletId } });
+					}
+					
+					if(data.Error != '' && data.message.action == 'WalletDisconnected' && data.message.args.WalletId){
+						wsEvent.walletDisconnect({ query_id, error: true, message: data.Error, id: data.message.args.WalletId });
+					}else if(data.message.action == 'WalletDisconnected' && data.message.args.WalletId){
+						wsEvent.walletDisconnect({ query_id, result: { id: data.message.args.WalletId } });
 					}
 				}
 				
 				if(data.from == 'WalletClient' && data.to == 'DappClient'){
-					if(data.Error && data.message.action == 'transaction' && data.id){
-						wsEvent.actionWallet({ error: data.Error, id: data.id });
+					if(data.Error != '' && data.message.action == 'transaction' && data.id){
+						wsEvent.actionWallet({ query_id, error: true, message: data.Error, id: data.id });
 					}else if(data.message.action == 'transaction' && data.id){
-						wsEvent.actionWallet({ result: { id: data.id, result: data.message } });
+						wsEvent.actionWallet({ query_id, result: { id: data.id, result: data.message } });
 					}
 				}
 			}catch(e){
@@ -264,14 +274,15 @@ export const initRelay = () => {
 	}
 };
 
-const createWallet = async () => {
+const createWallet = async (query_id) => {
 	try{
 		config.WSRelay.send(JSON.stringify(
 			{
+				query_id,
 				id: config.relayID, to: "RelayServer",
 				message:{
 					action: "CreateWalletID",
-					args: { }
+					args: {}
 				}
 			}
 		));
@@ -287,14 +298,15 @@ const createWallet = async () => {
 	}
 };
 
-const actionWallet = async (walletId, action) => {
+const actionWallet = async (query_id, walletId, action) => {
 	try{
 		config.WSRelay.send(JSON.stringify({
+			query_id,
 			id: walletId, to: "WalletClient",
 			message: {
 				action: "transaction",
 				status: "request",
-				data: action,
+				args: action,
 				result: {}
 			}
 		}));

@@ -63,26 +63,6 @@ export const startInfoDaemon = async () => {
 	await startTransactionsDaemon();
 	await startProducersDaemon();
 	await initRelay();
-	/*
-	await sleep(300);
-	var a = await createWallet()
-	console.log(a)
-	await sleep(300);
-	
-	var action = {
-		"account":"eosio.token",
-		"name":"transfer",
-		"data":
-		{
-			"from":"andreyaccont",
-			"to":"testtestbpb2",
-			"quantity":"1.0000 GFT",
-			"memo":"bla bla bla"
-		}
-	}
-	var b = await actionWallet(a.result.id)
-	console.log(b)
-	*/
 	await sleep(1000);
 	startInfoDaemon();
 };

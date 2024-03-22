@@ -8,12 +8,13 @@ import { api, getNfts, getProducerJson } from "./helpers/index.js";
 export const getTokens = async (account) => {
     try {
         var tokens = await api(`GET`, `state`, `get_tokens?account=${account}`, `{}`, `v2`);
+		if(tokens.error){ return token; }
 		if(tokens.tokens){
 			tokens.tokens.forEach((token) => {
 				token.swap_token = false;
 				var tok = getPriceInfo(token.contract, token.symbol);
 				if(tok.contract){ token.swap_token = true; }
-				token.amount = decimal(token.amount, token.precision)+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
+				token.amount = decimal(token.amount, token.precision)+' '+token.symbol;
 				token.usdt = new BigNumber( new BigNumber(token.amount.split(' ')[0]) * new BigNumber(tok.price.split(' ')[0]) ).toFixed(token.precision)+' USDT';
 				return token;
 			});
@@ -21,7 +22,7 @@ export const getTokens = async (account) => {
 		return tokens;
     } catch (e) {
         console.log('[action.js getTokens] CATCH:', e.message);
-		return {};
+		return {error:true, code:1001, message:'request failed'};
     }
 };
 
@@ -30,7 +31,7 @@ export const getBlock = async (id) => {
         return await api(`POST`, `chain`, `get_block`, `{"block_num_or_id":"${id}"}`);
     } catch (e) {
         console.log('[action.js getBlock] CATCH:'.red, e.message);
-		return {};
+		return {error:true, code:1001, message:'request failed'};
     }
 };
 
@@ -39,7 +40,7 @@ export const getTransaction = async (id) => {
         return await api(`GET`, `history`, `get_transaction?id=${id}`, `{}`, `v2`);
     } catch (e) {
         console.log('[action.js getTransaction] CATCH:'.red, e.message);
-		return {};
+		return {error:true, code:1001, message:'request failed'};
     }
 };
 
@@ -52,7 +53,7 @@ export const getActions = async (id, from, offset/*, position*/) => {
 		});
 	} catch (e) {
 		console.log('[action.js getActions] CATCH:'.red, e.message);
-		return {};
+		return {error:true, code:1001, message:'request failed'};
 	}
 };
 
@@ -76,7 +77,7 @@ export const getTable = async (code, table, scope, index_position = 1, key_type 
 		return await api('POST', 'chain', 'get_table_rows', data);
 	} catch (e) {
 		console.log('[action.js getTable] CATCH:'.red, e.message);
-		return {};
+		return {error:true, code:1001, message:'request failed'};
 	}
 };
 
@@ -94,7 +95,7 @@ export const getContract = async (account_name) => {
 		return {};
 	} catch (e) {
 		console.log('[action.js getContract] CATCH:'.red, e.message);
-		return {};
+		return {error:true, code:1001, message:'request failed'};
 	}
 };
 
@@ -103,7 +104,7 @@ export const getAccountByPubkey = async (public_key, limit, skip) => {
         return await api(`GET`, `state`, `get_key_accounts?limit=${limit}&skip=${skip}&public_key=${public_key}&details=false`, `{}`, `v2`);
     } catch (e) {
         console.log('[action.js getAccountByPubkey] CATCH:'.red, e.message);
-		return {};
+		return {error:true, code:1001, message:'request failed'};
     }
 };
 
@@ -146,7 +147,7 @@ export const getAccount = async (id) => {
         return accountInfo;
     } catch (e) {
         console.log('[actions.js getAccount] CATCH:'.red, e.message);
-        return {};
+		return {error:true, code:1001, message:'request failed'};
     }
 };
 
@@ -171,6 +172,10 @@ export const getToken = async (name, symbol) => {
 		};
         tokenInfo.account.created_time = account.created;
         tokenInfo.account.permissions = account.permissions;
+		let stat = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_symbol}&table=stat&index_position=1&json=true&limit=1`, `{}`, `v1`);
+		if(stat.error){ return stat; }
+		if(stat.rows && stat.rows.length == 0){ return {error:true, code:1002, message:'token not find'}; }
+        tokenInfo.stat = stat.rows ? stat.rows[0] : {};
 		let holders = await api(`GET`, `topholders`, `gf/${name}/${symbol}/100`, `{}`, `api`);
         tokenInfo.holders = holders ? holders : [];
 		let tokens = await api(`GET`, `state`, `get_tokens?account=${name}`, `{}`, `v2`);
@@ -179,7 +184,7 @@ export const getToken = async (name, symbol) => {
 			token.swap_token = false;
 			var tok = getPriceInfo(token.contract, token.symbol);
 			if(tok.contract){ token.swap_token = true; }
-			token.amount = decimal(token.amount, token.precision)+' '+symbol;
+			token.amount = decimal(token.amount, token.precision)+' '+token.symbol;
 			token.usdt = new BigNumber( new BigNumber(token.amount.split(' ')[0]) * new BigNumber(tok.price.split(' ')[0]) ).toFixed(token.precision)+' USDT';
 			if (token.symbol.indexOf(process.env.REACT_APP_SYSTEM_TOKEN_NAME) !== -1) {
                 tokenInfo.account.balance = token.amount;
@@ -187,8 +192,6 @@ export const getToken = async (name, symbol) => {
             }
 			return token
         });
-		let stat = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_symbol}&table=stat&index_position=1&json=true&limit=1`, `{}`, `v1`);
-        tokenInfo.stat = stat.rows ? stat.rows[0] : {};
 		let stake = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=stake&index_position=1&json=true&limit=1`, `{}`, `v1`);
         tokenInfo.stake = stake.rows ? stake.rows[0] : {};
 		tokenInfo.price = getPriceInfo(tokenInfo.token_contract, tokenInfo.token_symbol);
@@ -221,7 +224,7 @@ export const getToken = async (name, symbol) => {
         return tokenInfo;
     } catch (e) {
         console.log('[actions.js getToken] CATCH:'.red, e.message);
-		return {};
+		return {error:true, code:1001, message:'request failed'};
     }
 };
 
@@ -231,7 +234,7 @@ export const getNft = async (by, query, sort, position = 0, limit = 10) => {
 		return await getNfts( getPriceInfo, { by, query, sort, position, limit });
 	} catch (e) {
 		console.log('[action.js getNft] CATCH:'.red, e.message);
-		return {};
+		return {error:true, code:1001, message:'request failed'};
 	}
 };
 
@@ -241,7 +244,7 @@ export const getPrice = async (contract, symbol) => {
         return getPriceInfo(contract, symbol);
     } catch (e) {
         console.log('[actions.js getPrice] CATCH:'.red, e.message);
-		return {};
+		return {error:true, code:1001, message:'request failed'};
     }
 };
 

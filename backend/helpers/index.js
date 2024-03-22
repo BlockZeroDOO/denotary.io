@@ -13,11 +13,6 @@ const asyncRequest = (options) => {
             request(options, function (error, response, body) {
 				try{
 					if(response.statusCode != 200){
-					/*
-					500 {"code":500,"message":"Internal Service Error","error":{"code":0,"name":"exception","what":"unspecified","details":[{"message":"unknown key (boost::tuples::tuple<bool, eosio::chain::name, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type, boost::tuples::null_type>): (0 eosdio)","file":"http_plugin.cpp","line_number":968,"method":"handle_exception"}]}}
-					
-					400 {"statusCode":400,"error":"Bad Request","message":"body.code should match pattern \"^(eosio[\\.][a-z1-5]{1,6})([a-j]{1})?$\", body.code should match pattern \"^([a-z]{1}[a-z1-5]{11})([a-j]{1})?$\", body.code should match pattern \"^([a-z1-5]{1,12})([a-j]{1})?$\", body.code should match pattern \"^([a-z1-5]{1}[a-z1-5\\.]{0,10}[a-z1-5]{1})([a-j]{1})?$\", body.code should match some schema in anyOf"}
-					*/
 						var err = JSON.parse(body);
 						//NODEOS
 						if(err.code && err.message && err.error){
@@ -69,7 +64,7 @@ export const api = async (method, type, action, body, version) => {
         return await asyncRequest(options)
     } catch (e) {
         console.log('[helpers api] CATCH:'.red, e.message, options);
-        return false
+        return {error: true, code: 1001, message: 'request failed'}
     }
 };
 
@@ -88,6 +83,7 @@ export const getNfts = async (getPriceInfo, req) => {
     };
     try {
         var load = await asyncRequest(options);
+		if(load.error){ return load; }
 		for (let i = 0; i < load.result.length; i++) {
 			load.result[i].usdt = '0.0000 USDT';
 			if(load.result[i].sell == 1){
@@ -122,6 +118,7 @@ export const getHold = async () => {
 	var res = {};
     try {
         res = await asyncRequest(options);
+		if(res.error){ return res; }
         data.total_accounts = res.rows[0].total_accounts;
         data.total_staked = res.rows[0].total_staked;
         data.total_rewards = res.rows[0].total_rewards;
@@ -145,6 +142,7 @@ export const getNetworkStats = async () => {
     };
     try {
         var res = await asyncRequest(options);
+		if(res.error){ return NetworkStat; }
         NetworkStat.user_count = res;
     } catch (e) {
         console.log('[helpers getNetworkStats user_count] CATCH:'.red, e.message, options);
@@ -156,6 +154,7 @@ export const getNetworkStats = async () => {
     };
     try {
         var res = await asyncRequest(options);
+		if(res.error){ return NetworkStat; }
         NetworkStat.supply = parseFloat(res[process.env.REACT_APP_SYSTEM_TOKEN_NAME].supply.split(' ')[0]).toFixed(4);
     } catch (e) {
         console.log('[helpers getNetworkStats supply] CATCH:'.red, e.message, options);

@@ -54,6 +54,7 @@ export const startProducersDaemon = async () => {
 			lower_bound: 0,
 			limit: 1
 		});
+		if(roundsbp.error){ return; }
 		BP_ROUND = roundsbp.rows[0];
 		await loadBPjoin();
 		await loadBPapprove();
@@ -113,8 +114,9 @@ const loadBPjoin = async () => {
 				upper_bound: BP_ROUND.round_id,
 				limit: BP_ROUND.join_bp_by_round+1
 			});
+			if(load.error){ return; }
 			more = load.more;
-			if (load.rows.length > 0) {
+			if (load.rows && load.rows.length > 0) {
 				lower_bound = load.rows.slice(-1).pop()['producer'];
 				if (load.more) {
 					load.rows.pop();
@@ -145,8 +147,9 @@ const loadBPapprove = async () => {
 				upper_bound: null,
 				limit: 500
 			});
+			if(load.error){ return; }
 			more = load.more;
-			if (load.rows.length > 0) {
+			if (load.rows && load.rows.length > 0) {
 				lower_bound = load.rows.slice(-1).pop()['producer'];
 				if (load.more) {
 					load.rows.pop();
@@ -176,8 +179,9 @@ const loadBPreg = async () => {
 				lower_bound: lower_bound,
 				limit: 500
 			});
+			if(load.error){ return; }
 			more = load.more;
-			if (load.rows.length > 0) {
+			if (load.rows && load.rows.length > 0) {
 				lower_bound = load.rows.slice(-1).pop()['producer'];
 				if (load.more) {
 					load.rows.pop();
@@ -234,6 +238,7 @@ const loadBPhistory = async () => {
 			upper_bound: BP_ROUND.round_id-1,
 			limit: 1
 		});
+		if(load.error){ return; }
 		BP_HISTORY = load.rows[0];
 	} catch (e) {
 		console.log('[daemons startProducersDaemon loadBPhistory] CATCH:'.red, e);
@@ -252,6 +257,7 @@ const loadBPconfig = async () => {
 			lower_bound: 0,
 			limit: 1
 		});
+		if(load.error){ return; }
 		BP_CONFIG = load.rows[0];
 	} catch (e) {
 		console.log('[daemons startProducersDaemon loadBPconfig] CATCH:'.red, e);
@@ -270,6 +276,7 @@ const loadBPhold = async () => {
 			lower_bound: 0,
 			limit: 1
 		});
+		if(load.error){ return; }
 		BP_HOLD = load.rows[0];
 	} catch (e) {
 		console.log('[daemons startProducersDaemon loadBPhold] CATCH:'.red, e);
@@ -287,6 +294,7 @@ const loadBPfee = async () => {
 			lower_bound: 0,
 			limit: 1
 		});
+		if(load.error){ return; }
 		BP_FEE = load.rows[0];
 	} catch (e) {
 		console.log('[daemons startProducersDaemon loadBPfee] CATCH:'.red, e);
