@@ -28,7 +28,11 @@ export const TokenPage = makeApp(() => {
     if (id && symbol) {
       await getToken(id, symbol)
         .then((response) => {
-          dispatch(setToken(response))
+          if (response.error) {
+            navigate('/404')
+          } else {
+            dispatch(setToken(response))
+          }
         })
     }
   }
@@ -36,10 +40,6 @@ export const TokenPage = makeApp(() => {
   useEffect(() => {
     getTokenData()
   }, [])
-
-  if (token && token.error) {
-    navigate('/404')
-  }
 
   return (
     <div className={styles.container}>
@@ -75,11 +75,11 @@ export const TokenPage = makeApp(() => {
 
       <NetworkStatus/>
 
-      <div className={styles.transactions}>
-        <h3 className={styles.title}>transactions</h3>
+      {/*<div className={styles.transactions}>*/}
+      {/*  <h3 className={styles.title}>transactions</h3>*/}
 
-        <div className={styles.table}></div>
-      </div>
+      {/*  <div className={styles.table}></div>*/}
+      {/*</div>*/}
     </div>
   )
 })

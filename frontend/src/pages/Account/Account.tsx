@@ -30,7 +30,11 @@ export const AccountPage = makeApp(() => {
     if (id) {
       getAccount(id)
         .then((response) => {
-          dispatch(setAccount(response))
+          if (response.error) {
+            navigate('/404')
+          } else {
+            dispatch(setAccount(response))
+          }
         })
     }
   }, [])
@@ -52,10 +56,6 @@ export const AccountPage = makeApp(() => {
       socket.close()
     }
   }, [account])
-
-  if (account?.error) {
-    navigate('/404')
-  }
 
   if (!account) {
     return <></>
