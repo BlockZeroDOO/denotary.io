@@ -13,6 +13,7 @@ export const getTokens = async (account) => {
 			tokens.tokens.forEach((token) => {
 				token.swap_token = false;
 				var tok = getPriceInfo(token.contract, token.symbol);
+				if(!tok.contract){ return token; }
 				if(tok.contract){ token.swap_token = true; }
 				token.amount = decimal(token.amount, token.precision)+' '+token.symbol;
 				token.usdt = new BigNumber( new BigNumber(token.amount.split(' ')[0]) * new BigNumber(tok.price.split(' ')[0]) ).toFixed(token.precision)+' USDT';
@@ -183,7 +184,8 @@ export const getToken = async (name, symbol) => {
 		tokenInfo.tokens.forEach((token) => {
 			token.swap_token = false;
 			var tok = getPriceInfo(token.contract, token.symbol);
-			if(tok.contract){ token.swap_token = true; }
+			if(!tok.contract){ return token; }
+			token.swap_token = true;
 			token.amount = decimal(token.amount, token.precision)+' '+token.symbol;
 			token.usdt = new BigNumber( new BigNumber(token.amount.split(' ')[0]) * new BigNumber(tok.price.split(' ')[0]) ).toFixed(token.precision)+' USDT';
 			if (token.symbol.indexOf(process.env.REACT_APP_SYSTEM_TOKEN_NAME) !== -1) {
@@ -195,19 +197,20 @@ export const getToken = async (name, symbol) => {
 		let stake = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=stake&index_position=1&json=true&limit=1`, `{}`, `v1`);
         tokenInfo.stake = stake.rows ? stake.rows[0] : {};
 		tokenInfo.price = getPriceInfo(tokenInfo.token_contract, tokenInfo.token_symbol);
-		if(tokenInfo.price != null){
+		if(tokenInfo.price.contract){
 			tokenInfo.swap_token = true;
 			let config = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=config&index_position=1&json=true&limit=1`, `{}`, `v1`);
 			tokenInfo.swap_config = config.rows ? config.rows[0] : {};
 			let liquidity = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=balances&index_position=1&json=true&limit=1`, `{}`, `v1`);
-			var swap_liquidity = liquidity.rows ? liquidity.rows[0] : false;
-			if(tokenInfo.swap_config != {}){
+			var swap_liquidity = liquidity.rows ? liquidity.rows[0] : {};
+			swap_liquidity = swap_liquidity.networks ? swap_liquidity.networks : [];
+			if(tokenInfo.swap_config.networks){
 				tokenInfo.swap_config.networks.forEach((network) => {
 					var precision = Number(tokenInfo.swap_config.token.split(',')[0])
 					var symbol = tokenInfo.swap_config.token.split(',')[1]
 					network.transfer = decimal(network.transfer, precision)+' '+symbol;
 					network.swapout = decimal(network.swapout, precision)+' '+symbol;
-					const liquid = swap_liquidity.networks.find(x => x.network === network.network)
+					const liquid = swap_liquidity.find(x => x.network === network.network)
 					if(liquid){
 						network.available = liquid.available;
 						network.min_swapin = liquid.min_swapin;
