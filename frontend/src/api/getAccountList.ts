@@ -1,5 +1,6 @@
 export interface IAccountList {
   account_names: string[]
+  error?: boolean
 }
 
 export const getAccountList = async (public_key: string, limit: number, offset: number) => {

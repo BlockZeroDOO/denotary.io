@@ -1,20 +1,29 @@
-import { forwardRef, useContext, useEffect, useState } from "react";
+import React, { forwardRef, useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ClickAwayListener } from "@mui/base";
+import { Modal } from "@mui/material";
+import { QRCodeSVG } from "qrcode.react";
 
 import { Navigation } from "./Navigation";
-import { make_session } from "./utils/session";
+import { NavMobile } from "./NavMobile";
 
-import { clsx } from "library/clsx";
+import { Container, Search } from "components";
+import { clsx } from "../../library";
+import { setSocket } from "../../utils";
+import { setConnected, setTransactionResponse } from "../../store";
+import { infoStorage } from "../../storage/info";
 import { ReactComponent as SearchIcon } from "../../assets/icons/searchIcon.svg";
-import { ReactComponent as WifiIcon } from "../../assets/icons/wifiIcon.svg";
 import { ReactComponent as FingerscanIcon } from "../../assets/icons/fingerscanIcon.svg";
 import { ReactComponent as LogoIconLight } from '../../assets/icons/logoIconLight.svg'
 import { ReactComponent as LogoIconDark } from '../../assets/icons/logoIconDark.svg'
-import { Container, Search } from "components";
-import { WSContext } from "../../App";
+import { ReactComponent as RefreshIcon } from '../../assets/icons/refreshIcon.svg'
+import { ReactComponent as WalletConnectedImg } from '../../assets/img/walletConnectedImg.svg'
+import { ReactComponent as WalletDisconnectedImg } from '../../assets/img/walletDisconnectedImg.svg'
 
 import styles from "./Header.module.sass";
+
+let socket: WebSocket | null = null
 
 export type THeaderProps = TForwardProps<{}, 'div'>;
 
@@ -27,30 +36,247 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
     ref
   ) => {
     const [visibleSearch, setVisibleSearch] = useState(false)
+    const [connectionStatus, setConnectionStatus] = useState<'off' | 'ready' | 'active' | 'canReconnect'>('off')
+    const [lastMessage, setLastMessage] = useState<any>(null)
+    const [appURL, setAppURL] = useState('')
+    const [modalOpen, setModalOpen] = useState(false)
+    const [walletId, setWalletId] = useState('')
+    const [timer, setTimer] = useState(0)
+    const [timeoutId, setTimeoutId] = useState<number>()
 
-    const {
-      connected,
-      setSession,
-      authorized,
-      sendCommand
-    } = useContext(WSContext) as any
+    const [info] = infoStorage.useState()
 
-    const navigate = useNavigate();
+    const navigate = useNavigate()
     const location = useLocation()
 
-    const sendAuth = () => {
-      if (!connected) {
-        alert('нет соединения с кошельком')
-      } else if (!authorized) {
-        const newSession = make_session()
-        const data = { req: true, session: newSession, action: 'auth' };
-        sendCommand(data)
-        localStorage.setItem('session', newSession)
-        setSession(newSession)
+    const dispatch = useDispatch()
+
+    let existWalletId = localStorage.getItem('walletId')
+
+    const connectWS = () => {
+      if (socket && socket.readyState === WebSocket.OPEN) {
+        setModalOpen(true)
+        return;
+      }
+
+      const baseurl = info.network === 'mainnet' ? 'globalforce.io/wss' : 'dev.globalforce.io/wss'
+
+      if (existWalletId) {
+        socket = new WebSocket(`wss://${baseurl}?walletID=${existWalletId}`)
+      } else {
+        socket = new WebSocket(`wss://${baseurl}`)
+        setModalOpen(true)
+      }
+
+      setSocket(socket)
+
+      socket.onopen = () => {
+        setConnectionStatus('ready')
+      }
+
+      socket.onmessage = (event) => {
+        const message = JSON.parse(event.data);
+        setLastMessage(message)
+      }
+
+      socket.onclose = (event) => {
+        setConnectionStatus('off')
+        dispatch(setConnected(false))
+
+        switch (event.reason) {
+          case "WalletID not Exist":
+            setModalOpen(false)
+            localStorage.removeItem('walletId')
+            break
+
+          case "WalletDisconnected":
+            setModalOpen(false)
+            localStorage.removeItem('walletId')
+            break
+
+          case "WalletConnectTimeOut":
+            localStorage.removeItem('walletId')
+            break
+
+          case "Dispose":
+            localStorage.removeItem('walletId')
+            existWalletId = null
+            clearTimeout(timeoutId)
+            connectWS()
+            break
+
+          default:
+            connectWS()
+        }
+      }
+
+      socket.onerror = () => {
+        connectWS()
       }
     }
 
+    const makeTimer = (timer: number) => {
+      let timestamp = timer
+
+      const minutes = Math.floor(timestamp / 60) % 60
+      timestamp -= minutes * 60
+      const seconds = timestamp % 60
+
+      let final = ''
+      final += `${("0" + minutes).slice(-2)}:${("0" + seconds).slice(-2)}`
+      return final
+    }
+
+    const makeModal = () => {
+      if (connectionStatus === 'active') {
+        return (
+          <div className={styles.modalContent}>
+            <div className={styles.mainContent}>
+              <WalletConnectedImg className={styles.img}/>
+
+              <p className={styles.modalText}>Wallet is already connected to the site, but if you want to create a new
+                connection, you can click below</p>
+            </div>
+
+            <div className={styles.buttonBox} style={{ marginTop: '20px' }}>
+              <button
+                className={styles.modalButton}
+                onClick={() => {
+                  clearTimeout(timeoutId)
+                  socket?.close()
+                }}
+              >
+                New Connection
+              </button>
+            </div>
+          </div>
+        )
+
+      } else if (connectionStatus === 'canReconnect') {
+        return (
+          <div className={styles.modalContent}>
+            <div className={styles.mainContent}>
+              <WalletDisconnectedImg className={styles.img}/>
+
+              {timer > 0 && <p className={styles.timer}>{makeTimer(timer)}</p>}
+
+              <p className={styles.modalText}>GlobalForce wallet lost connection. Please open your app before the timer
+                expires, otherwise the connection will be permanently terminated.</p>
+            </div>
+
+            <div className={styles.buttonBox}>
+              <a className={styles.modalButton} href='globalforcewallet://globalforce.io/app/'>Open App</a>
+
+              <button
+                className={styles.modalButton}
+                onClick={() => {
+                  clearTimeout(timeoutId)
+                  socket?.close()
+                }}
+              >
+                New Connection
+              </button>
+            </div>
+          </div>
+        )
+
+      } else {
+        return (
+          <div className={styles.modalContent}>
+            <div className={styles.mainContent}>
+              {appURL.length > 0 && <QRCodeSVG value={appURL} className={styles.qrCode}/>}
+
+              {timer > 0
+                ? <p className={styles.timer}>{makeTimer(timer)}</p>
+                : <div className={styles.refresh} onClick={connectWS}>
+                  refresh QR-code
+                  <RefreshIcon className={styles.icon}/>
+                </div>
+              }
+
+              <p className={styles.modalText}>We have developed a decentralized exchange smart</p>
+            </div>
+
+            <div className={styles.buttonBox} style={{ marginTop: '20px' }}>
+              <a className={styles.modalButton} href={appURL}>Open App</a>
+            </div>
+          </div>
+        )
+      }
+    }
+
+    useEffect(() => {
+      if (lastMessage !== null) {
+        switch (lastMessage.action) {
+          case 'WalletIdCreated':
+            setConnectionStatus('ready')
+            dispatch(setConnected(false))
+            setWalletId(lastMessage.args.WalletId)
+
+            const url = `globalforcewallet://globalforce.io/app/relay?relayID=${lastMessage.args.RelayId}&walletID=${lastMessage.args.WalletId}&network=${info.network}`
+            setAppURL(url)
+
+            const lifeTime = lastMessage.args.WalletLifeTime - Date.now() / 1000
+            setTimer(Math.trunc(lifeTime))
+            break
+
+          case 'WalletConnected':
+            setConnectionStatus('active')
+            dispatch(setConnected(true))
+            localStorage.setItem('walletId', walletId)
+            break
+
+          case 'WalletDisconnectedCanReconnect':
+            setConnectionStatus('canReconnect')
+            dispatch(setConnected(false))
+            clearTimeout(timeoutId)
+
+            const reconnectTime = lastMessage.args.WalletLifeTime - Date.now() / 1000
+            setTimer(Math.trunc(reconnectTime))
+            break
+
+          case 'DappReconnected':
+            setConnectionStatus('active')
+            dispatch(setConnected(true))
+            break
+
+          case 'WalletReconnected':
+            setConnectionStatus('active')
+            dispatch(setConnected(true))
+            break
+
+          case "JsonInvalid":
+            break
+
+          case "MessagefromWallet":
+            dispatch(setTransactionResponse(lastMessage.args))
+            break
+
+          default:
+        }
+      }
+    }, [lastMessage])
+
+    useEffect(() => {
+      if (timer > 0) {
+        const timeout = setTimeout(() => {
+          setTimer(timer - 1)
+        }, 1000)
+        setTimeoutId(timeout)
+      } else {
+        clearTimeout(timeoutId)
+      }
+    }, [timer])
+
+    useEffect(() => {
+      setModalOpen(false)
+      if (existWalletId) {
+        connectWS()
+      }
+    }, [])
+
     const isDark = location.pathname === '/' || location.pathname === '/404'
+    const midWidth = 992
     const tablet = 768
 
     return (
@@ -60,26 +286,19 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
         {...props}
       >
         <Container className={styles.container}>
-          {isDark
-            ?
-            <span className={styles.logoBox}>
-              <LogoIconLight
-                data-click
-                onClick={() => navigate('/')}
-                className={styles.logo}
-              />
-            </span>
-            :
-            <span className={styles.logoBox}>
-              <LogoIconDark
-                data-click
-                onClick={() => navigate('/')}
-                className={styles.logo}
-              />
-            </span>
-          }
+          <a
+            className={styles.logo}
+            href={'/'}
+          >
+            {isDark ?
+              <LogoIconLight/>
+              :
+              <LogoIconDark/>
+            }
+          </a>
 
-          {visibleSearch && screen.width >= tablet
+
+          {visibleSearch && screen.width >= midWidth
             ?
             <ClickAwayListener onClickAway={() => setVisibleSearch(false)}>
               <Search/>
@@ -88,31 +307,47 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             <Navigation/>
           }
 
+          {visibleSearch && (screen.width < midWidth && screen.width >= tablet)
+            ?
+            <ClickAwayListener onClickAway={() => setVisibleSearch(false)}>
+              <Search/>
+            </ClickAwayListener>
+            :
+            <NavMobile/>
+          }
+
           <div className={styles.actionBox}>
             <SearchIcon
               className={clsx(styles.actionIcon, styles.searchIcon, [styles.darkSearch, isDark])}
               onClick={() => setVisibleSearch(!visibleSearch)}
             />
-            <WifiIcon
-              className={styles.actionIcon}
-              style={{ fill: connected ? 'var(--greenActive)' : 'var(--lightred)' }}
-            />
             <FingerscanIcon
-              className={clsx(styles.actionIcon, styles.fingerscan, [styles.darkFingerscan, isDark])}
-              onClick={sendAuth}
-              style={{ fill: authorized && connected && 'var(--greenActive)' }}
+              className={clsx(
+                styles.actionIcon,
+                styles.fingerscanIcon,
+                [styles.ready, (connectionStatus === 'ready' || connectionStatus === 'canReconnect')],
+                [styles.active, connectionStatus === 'active'],
+              )}
+              onClick={connectWS}
             />
           </div>
 
+          {visibleSearch && screen.width < tablet &&
+              <div className={styles.searchMobile}>
+                  <ClickAwayListener onClickAway={() => setVisibleSearch(false)}>
+                      <Search/>
+                  </ClickAwayListener>
+              </div>
+          }
         </Container>
 
-        {visibleSearch && screen.width < tablet &&
-            <div className={styles.searchMobile}>
-                <ClickAwayListener onClickAway={() => setVisibleSearch(false)}>
-                    <Search/>
-                </ClickAwayListener>
-            </div>
-        }
+        <Modal open={modalOpen} disableEnforceFocus>
+          <div className={styles.modal}>
+            {makeModal()}
+
+            <button className={styles.closeButton} onClick={() => setModalOpen(false)}/>
+          </div>
+        </Modal>
 
       </div>
     );

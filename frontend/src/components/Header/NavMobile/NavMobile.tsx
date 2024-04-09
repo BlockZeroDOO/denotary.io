@@ -1,18 +1,18 @@
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 
-import { clsx } from "../../../../library";
-import { ReactComponent as DashboardIcon } from "../../../../assets/icons/dashboardIcon.svg";
-import { ReactComponent as WalletIcon } from "../../../../assets/icons/walletIcon.svg";
-import { ReactComponent as TickIcon } from "../../../../assets/icons/tickIcon.svg";
-import { ReactComponent as BridgesIcon } from "../../../../assets/icons/bridgesIcon.svg";
-import { ReactComponent as CallIcon } from "../../../../assets/icons/callIcon.svg";
-import { ReactComponent as MailIcon } from "../../../../assets/icons/mailIcon.svg";
-import { ReactComponent as TelegramIcon } from "../../../../assets/icons/telegramIcon.svg";
-import { ReactComponent as TwitterIcon } from "../../../../assets/icons/twitterIcon.svg";
-import { ReactComponent as MediumIcon } from "../../../../assets/icons/mediumIcon.svg";
-import { ReactComponent as InstagramIcon } from "../../../../assets/icons/instagramIcon.svg";
-import { ReactComponent as DiscordIcon } from "../../../../assets/icons/discordIcon.svg";
+import { clsx } from "../../../library";
+import { ReactComponent as DashboardIcon } from "../../../assets/icons/dashboardIcon.svg";
+import { ReactComponent as WalletIcon } from "../../../assets/icons/walletIcon.svg";
+import { ReactComponent as TickIcon } from "../../../assets/icons/tickIcon.svg";
+import { ReactComponent as BridgesIcon } from "../../../assets/icons/bridgesIcon.svg";
+import { ReactComponent as CallIcon } from "../../../assets/icons/callIcon.svg";
+import { ReactComponent as MailIcon } from "../../../assets/icons/mailIcon.svg";
+import { ReactComponent as TelegramIcon } from "../../../assets/icons/telegramIcon.svg";
+import { ReactComponent as TwitterIcon } from "../../../assets/icons/twitterIcon.svg";
+import { ReactComponent as MediumIcon } from "../../../assets/icons/mediumIcon.svg";
+import { ReactComponent as InstagramIcon } from "../../../assets/icons/instagramIcon.svg";
+import { ReactComponent as DiscordIcon } from "../../../assets/icons/discordIcon.svg";
 
 import styles from "./NavMobile.module.sass";
 

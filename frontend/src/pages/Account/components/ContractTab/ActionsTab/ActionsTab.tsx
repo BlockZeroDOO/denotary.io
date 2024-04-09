@@ -1,4 +1,5 @@
-import React, { useContext, useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 
 import { formatFormData, formatStupidData } from "./utils/formatType";
 import { RecursiveFormComponent } from "./utils/RenderForm";
@@ -6,7 +7,12 @@ import { RecursiveFormComponent } from "./utils/RenderForm";
 import { clsx } from "../../../../../library";
 import { IContract } from "../../../../../api";
 import { Button } from "../../../../../components";
-import { WSContext } from "../../../../../App";
+import { RootState } from "../../../../../store";
+import { getSocket } from "../../../../../utils";
+import { ReactComponent as WarningIcon } from '../../../../../assets/icons/warningIcon.svg';
+import { ReactComponent as CancelIcon } from '../../../../../assets/icons/cancelIcon.svg';
+import { ReactComponent as SuccessIcon } from '../../../../../assets/icons/successIcon.svg';
+import { ReactComponent as ErrorIcon } from '../../../../../assets/icons/errorIcon.svg';
 
 import styles from "./ActionsTab.module.sass";
 
@@ -17,22 +23,49 @@ interface IActionsTab {
 
 export const ActionsTab = ({ contract, account }: IActionsTab) => {
   const [activeIndex, setActiveIndex] = useState(0)
+  const [actionStatus, setActionStatus] = useState<'' | 'sent' | 'success' | 'canceled' | 'error'>('')
 
-  const { sendCommand, session } = useContext(WSContext) as any
+  const connected = useSelector((state: RootState) => state.realtime.connected)
+  const transactionResponse = useSelector((state: RootState) => state.realtime.transactionResponse)
 
   const sendFormData = (e: any) => {
     const formData = new FormData(e.currentTarget)
-    if (session) {
-      const data = {
-        req: true, session, action: 'transaction', data: {
-          account: account,
-          name: contract.actions[activeIndex].name,
-          data: formatFormData(formData)
-        }
-      };
-      sendCommand(data)
-    }
+    const socket = getSocket()
+
+    const data = JSON.stringify({
+      action: 'transaction',
+      status: 'request',
+      args: {
+        account: account,
+        name: contract.actions[activeIndex].name,
+        data: formatFormData(formData)
+      },
+      result: {}
+    })
+
+    socket?.send(data)
   }
+
+  useEffect(() => {
+    if (transactionResponse && transactionResponse.args.name === contract.actions[activeIndex].name) {
+      switch (transactionResponse.status) {
+        case 'rejected':
+          setActionStatus('canceled')
+          break
+
+        case 'errorChain':
+          setActionStatus('error')
+          break
+
+        case 'success':
+          setActionStatus('success')
+          break
+
+        default:
+          setActionStatus('')
+      }
+    }
+  }, [transactionResponse])
 
   return (
     <div className={styles.container}>
@@ -47,7 +80,10 @@ export const ActionsTab = ({ contract, account }: IActionsTab) => {
               <div
                 className={clsx(styles.tag, [styles.activeTag, index === activeIndex])}
                 key={index}
-                onClick={() => setActiveIndex(index)}
+                onClick={() => {
+                  setActiveIndex(index)
+                  setActionStatus('')
+                }}
               >
                 {action.name}
               </div>
@@ -66,7 +102,10 @@ export const ActionsTab = ({ contract, account }: IActionsTab) => {
                   className={styles.form}
                   onSubmit={(event) => {
                     event.preventDefault()
-                    sendFormData(event)
+                    if (connected) {
+                      sendFormData(event)
+                      setActionStatus('sent')
+                    }
                   }}
               >
                   <RecursiveFormComponent
@@ -74,12 +113,47 @@ export const ActionsTab = ({ contract, account }: IActionsTab) => {
                       path=''
                   />
 
-                  <Button
-                      type="submit"
-                      className={styles.buttonSubmit}
-                  >
-                      Submit Transaction
-                  </Button>
+                  <div className={styles.formAction}>
+                      <Button
+                          type="submit"
+                          className={clsx(styles.buttonSubmit, [styles.disabled, !connected])}
+                          disabled={!connected}
+                      >
+                          Submit Transaction
+                      </Button>
+
+                    {actionStatus === 'sent' &&
+                        <div className={styles.actionResponse}>
+                            <WarningIcon className={styles.iconResponse}/>
+
+                            <p className={styles.textResponse}>Check your phone</p>
+                        </div>
+                    }
+
+                    {actionStatus === 'canceled' &&
+                        <div className={styles.actionResponse}>
+                            <CancelIcon className={styles.iconResponse}/>
+
+                            <p className={styles.textResponse}>Canceled</p>
+                        </div>
+                    }
+
+                    {actionStatus === 'success' &&
+                        <div className={styles.actionResponse}>
+                            <SuccessIcon className={styles.iconResponse}/>
+
+                            <p className={styles.textResponse}>Thanks</p>
+                        </div>
+                    }
+
+                    {actionStatus === 'error' &&
+                        <div className={styles.actionResponse}>
+                            <ErrorIcon className={styles.iconResponse}/>
+
+                            <p className={clsx(styles.textResponse, styles.error)}>Error: {transactionResponse.result.error}</p>
+                        </div>
+                    }
+                  </div>
               </form>
           </div>
       }
