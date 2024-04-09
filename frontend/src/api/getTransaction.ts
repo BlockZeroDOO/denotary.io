@@ -1,4 +1,5 @@
 export interface ITransaction {
+  error?: boolean
   query_time_ms: number;
   executed: boolean;
   cache_expires_in: number;

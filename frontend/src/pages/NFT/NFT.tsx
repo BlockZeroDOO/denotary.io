@@ -29,7 +29,6 @@ export const NFTPage = makeApp(() => {
   // } = useContext(WSContext) as any
 
   const { id } = useParams()
-  const navigate = useNavigate()
 
   const dispatch = useDispatch()
   const NFT = useSelector((state: RootState) => state.NFT.nft)
@@ -45,7 +44,7 @@ export const NFTPage = makeApp(() => {
           if (response.total > 0) {
             dispatch(setNft(response.result[0]))
           } else {
-            navigate('/404')
+            window.location.href = '/404'
           }
         })
     }

@@ -1,5 +1,5 @@
 import React, { forwardRef, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 
 import { ReactComponent as SearchIcon } from "../../assets/icons/searchIcon.svg";
 import { ReactComponent as VectorIcon } from "../../assets/icons/vectorIcon.svg";
@@ -13,7 +13,6 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
   const [accountList, setAccountList] = useState<IAccountList>()
   const [showResults, setShowResults] = useState(false)
 
-  const navigate = useNavigate()
   const location = useLocation()
 
   const onlyNumbers = /^\d+$/
@@ -22,14 +21,13 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
     if (inputValue === '') {
       return
     } else if (onlyNumbers.test(inputValue)) {
-      navigate(`/block/${inputValue}`)
+      window.location.href = `/block/${inputValue}`
     } else if (inputValue.slice(0, 3) === 'EOS') {
       searchAccounts()
     } else if (inputValue.length <= 12) {
-      navigate(`/account/${inputValue.toLowerCase()}/`)
-      navigate(0)
+      window.location.href = `/account/${inputValue.toLowerCase()}/`
     } else {
-      navigate(`/transaction/${inputValue}`)
+      window.location.href = `/transaction/${inputValue}`
     }
   }
 

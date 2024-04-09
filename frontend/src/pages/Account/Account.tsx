@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { io } from "socket.io-client";
 
@@ -19,7 +19,6 @@ export const AccountPage = makeApp(() => {
   const [info] = infoStorage.useState();
 
   const { id } = useParams()
-  const navigate = useNavigate()
 
   const dispatch = useDispatch()
   const account = useSelector((state: RootState) => state.account.account)
@@ -31,7 +30,7 @@ export const AccountPage = makeApp(() => {
       getAccount(id)
         .then((response) => {
           if (response.error) {
-            navigate('/404')
+            window.location.href = '/404'
           } else {
             dispatch(setAccount(response))
           }
@@ -39,23 +38,23 @@ export const AccountPage = makeApp(() => {
     }
   }, [])
 
-  useEffect(() => {
-    const socket = io(URL, { path: '/wssbot' });
-
-    if (account?.contract.tables) {
-      socket.on(`dapps_subscribe_${account.account.account_name}`, function (event: any) {
-        console.log('dapps_subscribe', event)
-      });
-    } else {
-      socket.on('full_subscribe', function (event: any) {
-        console.log('full_subscribe', event)
-      });
-    }
-
-    return () => {
-      socket.close()
-    }
-  }, [account])
+  // useEffect(() => {
+  //   const socket = io(URL, { path: '/wssbot' });
+  //
+  //   if (account?.contract.tables) {
+  //     socket.on(`dapps_subscribe_${account.account.account_name}`, function (event: any) {
+  //       console.log('dapps_subscribe', event)
+  //     });
+  //   } else {
+  //     socket.on('full_subscribe', function (event: any) {
+  //       console.log('full_subscribe', event)
+  //     });
+  //   }
+  //
+  //   return () => {
+  //     socket.close()
+  //   }
+  // }, [account])
 
   if (!account) {
     return <></>
