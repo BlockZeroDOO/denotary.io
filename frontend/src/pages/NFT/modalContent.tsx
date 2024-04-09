@@ -1,24 +1,23 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { MenuItem, Select, SelectChangeEvent } from "@mui/material";
 import { DateTimePicker, LocalizationProvider } from "@mui/x-date-pickers";
 import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs';
 import dayjs, { Dayjs } from "dayjs";
 
+import { hideModal } from "./NFT.slice";
+
 import { Button, Input } from "../../components";
 import { RootState } from "../../store";
 import { clsx } from "../../library";
-import { WSContext } from "../../App";
 import { infoStorage } from "../../storage/info";
-
-import { hideModal } from "./NFT.slice";
 
 import styles from "./NFT.module.sass";
 
 export const EditCollection = () => {
   const [collection, setCollection] = useState('')
 
-  const { sendAction } = useContext(WSContext) as any
+  // const { sendAction } = useContext(WSContext) as any
 
   const dispatch = useDispatch()
   const NFT = useSelector((state: RootState) => state.NFT.nft)
@@ -33,15 +32,15 @@ export const EditCollection = () => {
       />
       <Button
         onClick={() => {
-          sendAction({
-            account: 'gf.nft',
-            action: 'cnedit',
-            actionData: {
-              id: NFT?.cid,
-              cname: collection,
-              desc: NFT?.cdesc
-            }
-          })
+          // sendAction({
+          //   account: 'gf.nft',
+          //   action: 'cnedit',
+          //   actionData: {
+          //     id: NFT?.cid,
+          //     cname: collection,
+          //     desc: NFT?.cdesc
+          //   }
+          // })
           dispatch(hideModal())
         }}
       >
@@ -63,7 +62,7 @@ export const Mdata = () => {
   const [edit, setEdit] = useState(false)
   const [mdata, setMdata] = useState('')
 
-  const { sendAction } = useContext(WSContext) as any
+  // const { sendAction } = useContext(WSContext) as any
 
   const dispatch = useDispatch()
   const NFT = useSelector((state: RootState) => state.NFT.nft)
@@ -82,14 +81,14 @@ export const Mdata = () => {
           <Button onClick={() => setEdit(false)}>Cancel</Button>
           <Button
             onClick={() => {
-              sendAction({
-                account: 'gf.nft',
-                action: 'setnftmdata',
-                actionData: {
-                  id: NFT?.tid,
-                  mutables: mdata
-                }
-              })
+              // sendAction({
+              //   account: 'gf.nft',
+              //   action: 'setnftmdata',
+              //   actionData: {
+              //     id: NFT?.tid,
+              //     mutables: mdata
+              //   }
+              // })
               dispatch(hideModal())
             }}
           >
@@ -121,7 +120,7 @@ export const SellNft = () => {
   const [price, setPrice] = useState('')
   const [info] = infoStorage.useState();
 
-  const { sendAction } = useContext(WSContext) as any
+  // const { sendAction } = useContext(WSContext) as any
 
   const dispatch = useDispatch()
   const NFT = useSelector((state: RootState) => state.NFT.nft)
@@ -169,16 +168,16 @@ export const SellNft = () => {
       <Button
         disabled={price === ''}
         onClick={() => {
-          sendAction({
-              account: 'gf.nft',
-              action: 'sellnft',
-              actionData: {
-                id: NFT?.tid,
-                price: `${Number.parseFloat(price).toFixed(4)} ${currentToken.symbol}`,
-                token: currentToken.contract
-              }
-            }
-          )
+          // sendAction({
+          //     account: 'gf.nft',
+          //     action: 'sellnft',
+          //     actionData: {
+          //       id: NFT?.tid,
+          //       price: `${Number.parseFloat(price).toFixed(4)} ${currentToken.symbol}`,
+          //       token: currentToken.contract
+          //     }
+          //   }
+          // )
           dispatch(hideModal())
         }}
       >
@@ -191,7 +190,7 @@ export const SellNft = () => {
 export const StakeNft = () => {
   const [date, setDate] = useState<Dayjs | null>(dayjs())
 
-  const { sendAction } = useContext(WSContext) as any
+  // const { sendAction } = useContext(WSContext) as any
 
   const dispatch = useDispatch()
   const NFT = useSelector((state: RootState) => state.NFT.nft)
@@ -207,15 +206,15 @@ export const StakeNft = () => {
 
       <Button
         onClick={() => {
-          sendAction({
-            account: 'gf.nft',
-            action: 'stakenft',
-            actionData: {
-              id: NFT?.tid,
-              stake: 1,
-              freezetime: date?.unix()
-            }
-          })
+          // sendAction({
+          //   account: 'gf.nft',
+          //   action: 'stakenft',
+          //   actionData: {
+          //     id: NFT?.tid,
+          //     stake: 1,
+          //     freezetime: date?.unix()
+          //   }
+          // })
           dispatch(hideModal())
         }}
       >
@@ -228,7 +227,7 @@ export const StakeNft = () => {
 export const TransferNft = () => {
   const [owner, setOwner] = useState('')
 
-  const { sendAction } = useContext(WSContext) as any
+  // const { sendAction } = useContext(WSContext) as any
 
   const dispatch = useDispatch()
   const NFT = useSelector((state: RootState) => state.NFT.nft)
@@ -243,14 +242,14 @@ export const TransferNft = () => {
       />
       <Button
         onClick={() => {
-          sendAction({
-            account: 'gf.nft',
-            action: 'setnftowner',
-            actionData: {
-              id: NFT?.tid,
-              owner
-            }
-          })
+          // sendAction({
+          //   account: 'gf.nft',
+          //   action: 'setnftowner',
+          //   actionData: {
+          //     id: NFT?.tid,
+          //     owner
+          //   }
+          // })
           dispatch(hideModal())
         }}
       >

@@ -8,7 +8,6 @@
   border-radius: 25px
   border: 1px solid var(--secondColor)
   width: 100%
-  margin-top: 10px
 
   .search
     display: flex
@@ -16,7 +15,7 @@
     align-items: center
     width: 100%
     padding: 10px 0
-    height: 42px
+    height: 40px
     box-sizing: border-box
 
     .searchIcon
@@ -57,14 +56,22 @@
 @media screen and (min-width: $tablet)
   .container
     width: 350px
-    margin-top: 0
+    position: absolute
+    margin: 0 auto
+    left: 0
+    right: 0
+    top: 0
 
 @media screen and (min-width: $midWidth)
   .container
-    width: 484px
+    width: 502px
 
 @media screen and (min-width: $bigWidth)
   .container
-    width: 696px
+    width: 686px
     font-size: 1.125em
     padding: 0 24px
+    top: 26px
+
+    .search
+      height: 46px

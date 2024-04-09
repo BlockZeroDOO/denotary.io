@@ -20,7 +20,6 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
 
   const search = () => {
     if (inputValue === '') {
-
       return
     } else if (onlyNumbers.test(inputValue)) {
       navigate(`/block/${inputValue}`)
@@ -37,11 +36,12 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
   const searchAccounts = async () => {
     await getAccountList(inputValue, 100, 0)
       .then((list) => {
-        setAccountList(list)
-        setShowResults(true)
-      })
-      .catch(() => {
-        location.pathname === '/404' ? navigate(0) : navigate('/404')
+        if (list.error) {
+          location.pathname === '/404' ? navigate(0) : navigate('/404')
+        } else {
+          setAccountList(list)
+          setShowResults(true)
+        }
       })
   }
 

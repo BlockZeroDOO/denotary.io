@@ -1,11 +1,10 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { Modal } from "@mui/material";
 
 import { getNFT, IResult } from "../../../../api";
 import { Button, Card, ModalWindow } from "../../../../components";
-import { WSContext } from "../../../../App";
 import { RootState } from "../../../../store";
 
 import { NFTItem } from "./NFTItem";
@@ -17,9 +16,9 @@ export const NFTTab = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [error, setError] = useState('')
 
-  const { lastMessage } = useContext(WSContext) as any
+  // const { lastMessage } = useContext(WSContext) as any
 
-  const navigate = useNavigate()
+  // const navigate = useNavigate()
 
   const account = useSelector((state: RootState) => state.account.account)
 
@@ -38,19 +37,19 @@ export const NFTTab = () => {
     }
   }, [])
 
-  useEffect(() => {
-    if (lastMessage !== null) {
-      const message = JSON.parse(lastMessage.data)
-
-      if (message.action === 'transaction' && message.result !== false) {
-        setTimeout(() => navigate(0), 6000)
-
-      } else if (message.action === 'transaction' && message.result === false) {
-        setError(message.error)
-        setIsModalOpen(true)
-      }
-    }
-  }, [lastMessage]);
+  // useEffect(() => {
+  //   if (lastMessage !== null) {
+  //     const message = JSON.parse(lastMessage.data)
+  //
+  //     if (message.action === 'transaction' && message.result !== false) {
+  //       setTimeout(() => navigate(0), 6000)
+  //
+  //     } else if (message.action === 'transaction' && message.result === false) {
+  //       setError(message.error)
+  //       setIsModalOpen(true)
+  //     }
+  //   }
+  // }, [lastMessage]);
 
   return (
     <div style={{ position: 'relative' }}>

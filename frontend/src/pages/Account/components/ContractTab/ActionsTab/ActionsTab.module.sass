@@ -145,18 +145,47 @@
   justify-content: center
   align-items: center
 
-.buttonSubmit
-  border: none
-  background: var(--activeColor)
-  color: var(--secondColor)
-  -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
-  height: 42px
-  margin-top: 12px
-  font-size: 1em
+.formAction
+  display: flex
+  flex-direction: column
+  gap: 20px
+  align-items: center
 
-  &:hover
-    opacity: .7
-    transition: .3s
+  .buttonSubmit
+    border: none
+    background: var(--activeColor)
+    color: var(--secondColor)
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
+    height: 42px
+    margin-top: 12px
+    font-size: 1em
+
+    &:hover
+      opacity: .7
+      transition: .3s
+
+    &.disabled
+      opacity: .3
+
+      &:hover
+        background: var(--activeColor)
+        cursor: unset
+
+  .actionResponse
+    display: flex
+    gap: 6px
+    align-items: center
+
+    .iconResponse
+      width: 18px
+
+    .textResponse
+      font-weight: 500
+      font-size: 0.875em
+      color: var(--primeColor)
+
+      &.error
+        color: var(--red)
 
 @media screen and (min-width: $tablet)
   .container
@@ -171,9 +200,9 @@
       .form
         width: 384px
 
-        .button
-          margin-top: 20px
-          width: 216px
+        .formAction
+          .buttonSubmit
+            margin-top: 20px
 
 @media screen and (min-width: $midWidth)
   .container
