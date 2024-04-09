@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 import { makeApp } from "App";
 import { useAsync } from "../../hooks";
@@ -51,11 +51,9 @@ export const BlockPage = makeApp(
       id ? getBlock(+id) : null
     ), [id]);
 
-    const navigate = useNavigate()
-
     useEffect(() => {
       if (block?.code === 400 || block?.code === 500) {
-        navigate('/404')
+        window.location.href = '/404'
       }
     }, [block])
 

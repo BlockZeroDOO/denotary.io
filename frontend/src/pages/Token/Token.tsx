@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
 import { makeApp } from "../../App";
@@ -15,7 +15,6 @@ import styles from "./Token.module.sass";
 
 export const TokenPage = makeApp(() => {
   const { id } = useParams()
-  const navigate = useNavigate()
 
   const dispatch = useDispatch()
   const token = useSelector((state: RootState) => state.token.token)
@@ -29,7 +28,7 @@ export const TokenPage = makeApp(() => {
       await getToken(id, symbol)
         .then((response) => {
           if (response.error) {
-            navigate('/404')
+            window.location.href = '/404'
           } else {
             dispatch(setToken(response))
           }

@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router-dom";
 
 import { Button } from "../../../../components";
 import { IResult } from "../../../../api";
@@ -20,8 +19,6 @@ interface INFTActions {
 export const NFTActions = ({ nft, isOwner }: INFTActions) => {
   const [timerBurn, setTimerBurn] = useState(-1)
   const [timerFreeze, setTimerFreeze] = useState(0)
-
-  const navigate = useNavigate()
 
   const dispatch = useDispatch()
 
@@ -47,7 +44,7 @@ export const NFTActions = ({ nft, isOwner }: INFTActions) => {
         setTimerBurn(timerBurn - 1)
       }, 1000)
     } else if (timerBurn === 0) {
-      navigate(`/account/${nft.towner}/`)
+      window.location.href = `/account/${nft.towner}/`
     }
   }, [timerBurn])
 

@@ -1,5 +1,5 @@
 import { createElement, Fragment, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 import { getTransaction, ITransaction } from "api/getTransaction";
 import { makeApp } from "App";
@@ -48,15 +48,14 @@ const ActionsTable = makeTable<ITransaction['actions'][0]>([
 export const TransactionPage = makeApp(
   () => {
     const { id } = useParams();
-    const navigate = useNavigate();
 
     const [transaction, isLoading, error] = useAsync(async () => (
       id ? getTransaction(id) : null
     ), [id]);
 
     useEffect(() => {
-      if (transaction?.executed === false) {
-        navigate('/404')
+      if (transaction?.error || transaction?.executed === false) {
+        window.location.href = '/404'
       }
     }, [transaction])
 
