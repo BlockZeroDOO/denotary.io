@@ -1,6 +1,6 @@
 import React, { forwardRef, useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { ClickAwayListener } from "@mui/base";
 import { Modal } from "@mui/material";
 import { QRCodeSVG } from "qrcode.react";
@@ -46,7 +46,6 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
 
     const [info] = infoStorage.useState()
 
-    const navigate = useNavigate()
     const location = useLocation()
 
     const dispatch = useDispatch()

@@ -35,7 +35,7 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
     await getAccountList(inputValue, 100, 0)
       .then((list) => {
         if (list.error) {
-          location.pathname === '/404' ? navigate(0) : navigate('/404')
+          location.pathname === '/404' ? window.location.reload() : window.location.href = '/404'
         } else {
           setAccountList(list)
           setShowResults(true)
