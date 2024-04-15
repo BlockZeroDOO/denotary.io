@@ -32,6 +32,35 @@
     "noEmit": true,
     "jsx": "react-jsx",
     "baseUrl": "./src",
+    "paths": {
+      "icons/*": [
+        "assets/icons/*"
+      ],
+      "img/*": [
+        "assets/img/*"
+      ],
+      "api/*": [
+        "api/*"
+      ],
+      "components/*": [
+        "components/*"
+      ],
+      "hooks/*": [
+        "hooks/*"
+      ],
+      "library/*": [
+        "library/*"
+      ],
+      "store/*": [
+        "store/*"
+      ],
+      "utils/*": [
+        "utils/*"
+      ],
+      "widgets/*": [
+        "widgets/*"
+      ]
+    },
     "skipDefaultLibCheck": true
   },
   "include": [

@@ -1,8 +1,7 @@
 import { createElement, forwardRef, Fragment, useState } from "react";
 
 import { ReactComponent as IconArrow } from "./img/iconArrow.svg";
-import { clsx } from "library/clsx";
-import { type } from "library/type";
+import { clsx, type } from "library";
 
 import styles from "./Object.module.sass";
 

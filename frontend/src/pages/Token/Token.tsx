@@ -3,10 +3,10 @@ import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
 import { makeApp } from "../../App";
-import { getToken } from "../../api";
-import { useQuery } from "../../hooks";
-import { RootState } from "../../store";
-import { clsx } from "../../library";
+import { getToken } from "api";
+import { useQuery } from "hooks";
+import { RootState } from "store";
+import { clsx } from "library";
 
 import { setToken } from "./Token.slice";
 import { NetworkStatus, TokenInfo } from "./components";

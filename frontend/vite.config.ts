@@ -3,6 +3,7 @@ import { defineConfig } from "vite";
 import svgr from "vite-plugin-svgr";
 import paths from "vite-tsconfig-paths";
 import pluginRewriteAll from 'vite-plugin-rewrite-all';
+import * as path from "path";
 
 export default defineConfig({
   plugins: [
@@ -33,6 +34,19 @@ export default defineConfig({
     },
     hmr: {
       overlay: false
+    }
+  },
+  resolve: {
+    alias: {
+      '@icons': path.resolve(__dirname, 'src/assets/icons'),
+      '@img': path.resolve(__dirname, 'src/assets/img'),
+      '@api': path.resolve(__dirname, 'src/api'),
+      '@components': path.resolve(__dirname, 'src/components'),
+      '@hooks': path.resolve(__dirname, 'src/hooks'),
+      '@library': path.resolve(__dirname, 'src/library'),
+      '@store': path.resolve(__dirname, 'src/store'),
+      '@utils': path.resolve(__dirname, 'src/utils'),
+      '@widgets': path.resolve(__dirname, 'src/widgets'),
     }
   }
 });

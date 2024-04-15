@@ -4,10 +4,10 @@ import { useDispatch, useSelector } from "react-redux";
 import { io } from "socket.io-client";
 
 import { makeApp } from "../../App";
-import { clsx } from "../../library";
-import { getAccount } from "../../api";
+import { clsx } from "library";
+import { getAccount } from "api";
 import { infoStorage } from "../../storage/info";
-import { RootState } from "../../store";
+import { RootState } from "store";
 
 import { AccountTab, ContractTab, NFTTab } from "./components";
 import { setAccount } from "./Account.slice";

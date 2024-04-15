@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-import { IAccount } from "../../api";
+import { IAccount } from "api";
 
 interface AccountState {
   account: IAccount | null,

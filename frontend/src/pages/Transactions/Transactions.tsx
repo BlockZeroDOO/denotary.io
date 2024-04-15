@@ -1,5 +1,5 @@
 import { makeApp } from "../../App";
-import { Transactions } from "../../widgets";
+import { Transactions } from "widgets";
 
 import styles from "./TransactionsPage.module.sass";
 

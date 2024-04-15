@@ -1,5 +1,5 @@
 import { makeApp } from "../../App";
-import { Blocks } from "../../widgets";
+import { Blocks } from "widgets";
 
 import styles from "./BlocksPage.module.sass";
 

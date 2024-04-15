@@ -1,9 +1,9 @@
 import { forwardRef } from "react";
 
-import { clsx } from "library/clsx";
+import { clsx } from "library";
 import { infoStorage } from "storage/info";
-import { Block, Card, NumberValue } from "../../components";
-import { ReactComponent as AccountIcon } from "../../assets/icons/accountIcon.svg";
+import { Block, Card, NumberValue } from "components";
+import { ReactComponent as AccountIcon } from "@icons/accountIcon.svg";
 
 import { ReactComponent as IconBox } from "./img/iconBox.svg";
 import { ReactComponent as IconTick } from "./img/iconTick.svg";

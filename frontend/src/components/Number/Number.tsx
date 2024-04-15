@@ -1,6 +1,6 @@
 import { FC, useCallback, useEffect, useRef } from "react";
 
-import { useObject } from "../../hooks";
+import { useObject } from "hooks";
 
 import styles from "./Number.module.sass";
 

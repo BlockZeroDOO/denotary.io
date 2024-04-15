@@ -9,17 +9,17 @@ import { Navigation } from "./Navigation";
 import { NavMobile } from "./NavMobile";
 
 import { Container, Search } from "components";
-import { clsx } from "../../library";
-import { setSocket } from "../../utils";
-import { setConnected, setTransactionResponse } from "../../store";
+import { clsx } from "library";
+import { setSocket } from "utils";
+import { setConnected, setTransactionResponse } from "store";
 import { infoStorage } from "../../storage/info";
-import { ReactComponent as SearchIcon } from "../../assets/icons/searchIcon.svg";
-import { ReactComponent as FingerscanIcon } from "../../assets/icons/fingerscanIcon.svg";
-import { ReactComponent as LogoIconLight } from '../../assets/icons/logoIconLight.svg'
-import { ReactComponent as LogoIconDark } from '../../assets/icons/logoIconDark.svg'
-import { ReactComponent as RefreshIcon } from '../../assets/icons/refreshIcon.svg'
-import { ReactComponent as WalletConnectedImg } from '../../assets/img/walletConnectedImg.svg'
-import { ReactComponent as WalletDisconnectedImg } from '../../assets/img/walletDisconnectedImg.svg'
+import { ReactComponent as SearchIcon } from "@icons/searchIcon.svg";
+import { ReactComponent as FingerscanIcon } from "@icons/fingerscanIcon.svg";
+import { ReactComponent as LogoIconLight } from '@icons/logoIconLight.svg'
+import { ReactComponent as LogoIconDark } from '@icons/logoIconDark.svg'
+import { ReactComponent as RefreshIcon } from '@icons/refreshIcon.svg'
+import { ReactComponent as WalletConnectedImg } from '@img/walletConnectedImg.svg'
+import { ReactComponent as WalletDisconnectedImg } from '@img/walletDisconnectedImg.svg'
 
 import styles from "./Header.module.sass";
 

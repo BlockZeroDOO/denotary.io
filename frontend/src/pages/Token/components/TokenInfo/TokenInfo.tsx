@@ -4,10 +4,10 @@ import { fromUnixTime } from "date-fns";
 import { LineChart, CartesianGrid, XAxis, YAxis, Line, ResponsiveContainer } from "recharts";
 
 import { infoStorage } from "../../../../storage/info";
-import { formatDate } from "../../../../library";
-import { RootState } from "../../../../store";
-import { Card, Tag, TagColor } from "../../../../components";
-import tokenIcon from "../../../../assets/icons/tokenIcon.png";
+import { formatDate } from "library";
+import { RootState } from "store";
+import { Card, Tag, TagColor } from "components";
+import tokenIcon from "@icons/tokenIcon.png";
 
 import styles from "./TokenInfo.module.sass";
 

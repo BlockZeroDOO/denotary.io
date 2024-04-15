@@ -1,9 +1,9 @@
 import { forwardRef } from "react";
 import { useLocation } from "react-router-dom";
 
-import { clsx } from "../../library";
+import { clsx } from "library";
 import { infoStorage } from "storage/info";
-import { Block, Tag, TagColor } from "../../components";
+import { Block, Tag, TagColor } from "components";
 
 import styles from "./Transactions.module.sass";
 

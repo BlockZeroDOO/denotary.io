@@ -1,5 +1,5 @@
-import { getInfo, IInfo } from "api/getInfo";
-import { Shared } from "library/Shared";
+import { getInfo, IInfo } from "api";
+import { Shared } from "library";
 
 export const infoStorage = new Shared<IInfo>({
   market: {},

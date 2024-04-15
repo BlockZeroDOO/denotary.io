@@ -1,5 +1,6 @@
-import { clsx } from "library/clsx";
 import { forwardRef } from "react";
+
+import { clsx } from "library";
 
 import styles from "./Layout.module.sass";
 

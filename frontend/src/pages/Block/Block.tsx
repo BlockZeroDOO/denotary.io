@@ -2,10 +2,10 @@ import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 
 import { makeApp } from "App";
-import { useAsync } from "../../hooks";
-import { getBlock, IBlock } from "api/getBlock";
-import { Block, Card, makeTable, ObjectViewer } from "../../components";
-import { formatDate } from "../../library";
+import { useAsync } from "hooks";
+import { getBlock, IBlock } from "api";
+import { Block, Card, makeTable, ObjectViewer } from "components";
+import { formatDate } from "library";
 
 import styles from "./Block.module.sass";
 

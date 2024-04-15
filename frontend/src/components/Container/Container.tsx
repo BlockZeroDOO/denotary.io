@@ -1,11 +1,10 @@
-import { clsx } from "library/clsx";
 import { forwardRef } from "react";
+
+import { clsx } from "library";
 
 import styles from "./Container.module.sass";
 
-export type TContainerProps = TForwardProps<{
-
-}, 'div'>;
+export type TContainerProps = TForwardProps<{}, 'div'>;
 
 export const Container = forwardRef<HTMLDivElement, TContainerProps>(
   (

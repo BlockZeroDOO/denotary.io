@@ -7,9 +7,9 @@ import dayjs, { Dayjs } from "dayjs";
 
 import { hideModal } from "./NFT.slice";
 
-import { Button, Input } from "../../components";
-import { RootState } from "../../store";
-import { clsx } from "../../library";
+import { Button, Input } from "components";
+import { RootState } from "store";
+import { clsx } from "library";
 import { infoStorage } from "../../storage/info";
 
 import styles from "./NFT.module.sass";

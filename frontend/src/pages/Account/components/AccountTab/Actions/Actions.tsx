@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
-import { Block, Button, Card, makeTable, RenderActionData, Tag } from "../../../../../components";
-import { getActions, IActionDetailed } from "../../../../../api";
-import { formatDate } from "../../../../../library";
+import { Block, Button, Card, makeTable, RenderActionData, Tag } from "components";
+import { getActions, IActionDetailed } from "api";
+import { formatDate } from "library";
 
 import { actionColor } from "./utils/actionColor";
 

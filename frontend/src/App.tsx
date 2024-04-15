@@ -1,8 +1,8 @@
 import React, { createElement, FC, ReactNode, useState } from "react";
 import { Provider } from "react-redux";
 
-import { Cookie, Footer, Header, Layout } from "./components";
-import { store } from "./store";
+import { Cookie, Footer, Header, Layout } from "components";
+import { store } from "store";
 
 export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
   const [openCookie, setOpenCookie] = useState(!localStorage.getItem('acceptedCookie'))

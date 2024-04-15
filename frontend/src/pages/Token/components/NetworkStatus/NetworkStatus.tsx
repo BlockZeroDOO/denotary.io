@@ -2,11 +2,11 @@ import React from "react";
 import { useSelector } from "react-redux";
 import { fromUnixTime } from "date-fns";
 
-import { Card, makeTable } from "../../../../components";
-import { RootState } from "../../../../store";
-import { clsx, formatDate } from "../../../../library";
+import { Card, makeTable } from "components";
+import { RootState } from "store";
+import { clsx, formatDate } from "library";
 import { infoStorage } from "../../../../storage/info";
-import tokenIcon from "../../../../assets/icons/tokenIcon.png";
+import tokenIcon from "@icons/tokenIcon.png";
 
 import styles from "./NetworkStatus.module.sass";
 

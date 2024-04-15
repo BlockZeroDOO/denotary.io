@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
 
-import { clsx } from "library/clsx";
+import { clsx } from "library";
 
 import styles from "./Card.module.sass";
 

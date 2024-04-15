@@ -4,12 +4,12 @@ import { useDispatch, useSelector } from "react-redux";
 import { Modal } from "@mui/material";
 
 import { makeApp } from "../../App";
-import { getNFT } from "../../api";
+import { getNFT } from "api";
 import pencilIcon from "../../assets/icons/pencilIcon.svg";
 import eyeIcon from '../../assets/icons/eyeIcon.svg'
-import { Button, ModalWindow } from "../../components";
+import { Button, ModalWindow } from "components";
 import { clsx } from "../../library";
-import { RootState } from "../../store";
+import { RootState } from "store";
 
 import { NFTActions } from "./components";
 import { EditCollection, Idata, Mdata, SellNft, StakeNft, TransferNft } from "./modalContent";

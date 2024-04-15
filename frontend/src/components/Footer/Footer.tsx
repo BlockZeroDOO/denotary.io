@@ -2,16 +2,15 @@ import { forwardRef } from "react";
 import { useLocation } from "react-router-dom";
 
 import { Button } from "components";
-import { clsx } from "library/clsx";
-import { ReactComponent as MailIcon } from "../../assets/icons/mailIcon.svg";
-import { ReactComponent as CallIcon } from "../../assets/icons/callIcon.svg";
-import { ReactComponent as TelegramIcon } from "../../assets/icons/telegramIcon.svg";
-import { ReactComponent as MediumIcon } from "../../assets/icons/mediumIcon.svg";
-import { ReactComponent as TwitterIcon } from "../../assets/icons/twitterIcon.svg";
-import { ReactComponent as InstagramIcon } from "../../assets/icons/instagramIcon.svg";
-import { ReactComponent as DiscordIcon } from "../../assets/icons/discordIcon.svg";
-import { ReactComponent as LogoIcon } from "../../assets/icons/logoFooterIcon.svg";
-import { FDate } from "../../library/FDate";
+import { clsx, FDate } from "library";
+import { ReactComponent as MailIcon } from "@icons/mailIcon.svg";
+import { ReactComponent as CallIcon } from "@icons/callIcon.svg";
+import { ReactComponent as TelegramIcon } from "@icons/telegramIcon.svg";
+import { ReactComponent as MediumIcon } from "@icons/mediumIcon.svg";
+import { ReactComponent as TwitterIcon } from "@icons/twitterIcon.svg";
+import { ReactComponent as InstagramIcon } from "@icons/instagramIcon.svg";
+import { ReactComponent as DiscordIcon } from "@icons/discordIcon.svg";
+import { ReactComponent as LogoIcon } from "@icons/logoFooterIcon.svg";
 
 import styles from "./Footer.module.sass";
 

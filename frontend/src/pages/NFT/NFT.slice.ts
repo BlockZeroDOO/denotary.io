@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-import { IResult as NFT } from "../../api";
+import { IResult as NFT } from "api";
 
 type ModalType = 'Editing' | 'I:data' | 'M:data' | 'Sale' | 'Stake' | 'Transfer' | 'Error'
 

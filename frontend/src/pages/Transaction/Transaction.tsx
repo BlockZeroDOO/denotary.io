@@ -1,11 +1,11 @@
 import { createElement, Fragment, useEffect } from "react";
 import { useParams } from "react-router-dom";
 
-import { getTransaction, ITransaction } from "api/getTransaction";
+import { getTransaction, ITransaction } from "api";
 import { makeApp } from "App";
-import { useAsync } from "../../hooks";
-import { Block, Card, makeTable, ObjectViewer, Tag, TagColor } from "../../components";
-import { formatDate } from "../../library";
+import { useAsync } from "hooks";
+import { Block, Card, makeTable, ObjectViewer, Tag, TagColor } from "components";
+import { formatDate } from "library";
 
 import styles from "./Transaction.module.sass";
 

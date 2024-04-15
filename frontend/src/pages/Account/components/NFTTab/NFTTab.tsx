@@ -3,9 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { Modal } from "@mui/material";
 
-import { getNFT, IResult } from "../../../../api";
-import { Button, Card, ModalWindow } from "../../../../components";
-import { RootState } from "../../../../store";
+import { getNFT, IResult } from "api";
+import { Button, Card, ModalWindow } from "components";
+import { RootState } from "store";
 
 import { NFTItem } from "./NFTItem";
 

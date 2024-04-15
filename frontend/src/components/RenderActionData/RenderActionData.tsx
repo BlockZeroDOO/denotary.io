@@ -1,8 +1,8 @@
 import React, { useState } from "react";
 
-import { IActionDetailed } from "../../api";
+import { IActionDetailed } from "api";
 import { Tag, TagColor } from "../Tag";
-import { clsx } from "../../library";
+import { clsx } from "library";
 
 import styles from "./RenderActionData.module.sass";
 

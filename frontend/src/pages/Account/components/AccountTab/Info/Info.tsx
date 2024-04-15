@@ -1,6 +1,6 @@
 import React from "react";
 
-import { Block, Card } from "../../../../../components";
+import { Block, Card } from "components";
 
 import { DetailedInfo } from "./DetailedInfo";
 import { Stats } from "./Stats";

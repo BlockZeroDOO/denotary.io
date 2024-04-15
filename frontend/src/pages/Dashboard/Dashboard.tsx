@@ -1,5 +1,5 @@
 import { makeApp } from "App";
-import { Blocks, NetworkStats, Producers, Transactions } from "../../widgets";
+import { Blocks, NetworkStats, Producers, Transactions } from "widgets";
 
 import styles from "./Dashboard.module.sass";
 

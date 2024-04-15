@@ -2,7 +2,7 @@ import { forwardRef } from "react";
 import { useLocation } from "react-router-dom";
 
 import { infoStorage } from "storage/info";
-import { Block, makeTable, Number, Tag, TagColor } from "../../components";
+import { Block, makeTable, Number, Tag, TagColor } from "components";
 import { ReactComponent as IconLink } from "./img/iconLink.svg";
 
 import styles from "./Producers.module.sass";

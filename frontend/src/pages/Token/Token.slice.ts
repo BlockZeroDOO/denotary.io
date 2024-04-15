@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-import { IToken } from "../../api";
+import { IToken } from "api";
 
 interface TokenState {
   token: IToken | null,

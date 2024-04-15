@@ -1,9 +1,9 @@
 import React from "react";
 import { useSelector } from "react-redux";
 
-import { formatDate } from "../../../../../../library";
-import { Tag, TagColor } from "../../../../../../components";
-import { RootState } from "../../../../../../store";
+import { formatDate } from "library";
+import { Tag, TagColor } from "components";
+import { RootState } from "store";
 
 import styles from "./DetailedInfo.module.sass";
 

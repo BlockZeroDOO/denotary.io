@@ -1,8 +1,8 @@
 import React from "react";
 import ScrollContainer from "react-indiana-drag-scroll";
 
-import { clsx } from "../../../../../library/clsx";
-import { Card } from "../../../../../components";
+import { clsx } from "library";
+import { Card } from "components";
 
 import styles from "./Slider.module.sass";
 

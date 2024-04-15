@@ -1,6 +1,6 @@
 import React from "react";
 
-import { clsx } from "../../library";
+import { clsx } from "library";
 
 import styles from "./Tag.module.sass";
 

@@ -2,9 +2,9 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { PaginationProps, Table } from "antd";
 
-import { clsx } from "../../../../../library";
-import { Button, Input } from "../../../../../components";
-import { getTable, IContract, ITable } from "../../../../../api";
+import { clsx } from "library";
+import { Button, Input } from "components";
+import { getTable, IContract, ITable } from "api";
 
 import styles from "./TableTab.module.sass";
 
