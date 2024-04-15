@@ -5,8 +5,6 @@ import { getMarket, startMarketUpdate } from "./market.daemon.js";
 import { startProducersDaemon, getProducerList, getNetworkConfig } from "./producers.daemon.js";
 import { getTransactionList, startTransactionsDaemon } from "./transactions.daemon.js";
 import { startPriceDaemon } from "./prices.daemon.js";
-import { initRelay } from "./relay.daemon.js";
-
 
 let infoData = {};
 let MaxTrx = 0;
@@ -62,7 +60,6 @@ export const startInfoDaemon = async () => {
 	await startBlocksDaemon();
 	await startTransactionsDaemon();
 	await startProducersDaemon();
-	await initRelay();
 	await sleep(1000);
 	startInfoDaemon();
 };
