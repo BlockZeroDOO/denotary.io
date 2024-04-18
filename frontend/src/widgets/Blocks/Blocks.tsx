@@ -4,8 +4,8 @@ import { useLocation } from "react-router-dom";
 import { Block } from "components";
 import { infoStorage } from "storage/info";
 import { clsx, formatDate } from "library";
-import { ReactComponent as BlockIcon } from "@icons/blockIcon.svg";
-import { ReactComponent as CalendarIcon } from "@icons/calendarIcon.svg";
+import { ReactComponent as BlockIcon } from "icons/blockIcon.svg";
+import { ReactComponent as CalendarIcon } from "icons/calendarIcon.svg";
 
 import styles from "./Blocks.module.sass";
 

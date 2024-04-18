@@ -1,10 +1,10 @@
 import React from "react";
 import { useLocation } from "react-router-dom";
 
-import { ReactComponent as DashboardIcon } from "@icons/dashboardIcon.svg";
-import { ReactComponent as WalletIcon } from "@icons/walletIcon.svg";
-import { ReactComponent as TickIcon } from "@icons/tickIcon.svg";
-import { ReactComponent as BridgesIcon } from "@icons/bridgesIcon.svg";
+import { ReactComponent as DashboardIcon } from "icons/dashboardIcon.svg";
+import { ReactComponent as WalletIcon } from "icons/walletIcon.svg";
+import { ReactComponent as TickIcon } from "icons/tickIcon.svg";
+import { ReactComponent as BridgesIcon } from "icons/bridgesIcon.svg";
 import { clsx } from "library";
 
 import styles from "./Navigation.module.sass";

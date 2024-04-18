@@ -9,10 +9,10 @@ import { IContract } from "api";
 import { Button } from "components";
 import { RootState } from "store";
 import { getSocket } from "utils";
-import { ReactComponent as WarningIcon } from '@icons/warningIcon.svg';
-import { ReactComponent as CancelIcon } from '@icons/cancelIcon.svg';
-import { ReactComponent as SuccessIcon } from '@icons/successIcon.svg';
-import { ReactComponent as ErrorIcon } from '@icons/errorIcon.svg';
+import { ReactComponent as WarningIcon } from 'icons/warningIcon.svg';
+import { ReactComponent as CancelIcon } from 'icons/cancelIcon.svg';
+import { ReactComponent as SuccessIcon } from 'icons/successIcon.svg';
+import { ReactComponent as ErrorIcon } from 'icons/errorIcon.svg';
 
 import styles from "./ActionsTab.module.sass";
 

@@ -1,7 +1,7 @@
 import React from "react";
 import { useParams } from "react-router-dom";
 
-import tokenIcon from '@icons/tokenIcon.png'
+import tokenIcon from 'icons/tokenIcon.png'
 import { useAsync } from "hooks";
 import { getTokens } from "api";
 import { infoStorage } from "../../../../../../storage/info";

@@ -2,7 +2,7 @@ import React from "react";
 
 import { Card } from "components";
 import { clsx } from "library";
-import memoCardImg from '@img/memoCardImg.svg'
+import memoCardImg from 'img/memoCardImg.svg'
 
 import styles from "./NFTInfo.module.sass";
 

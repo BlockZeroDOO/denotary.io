@@ -4,10 +4,10 @@ import { About, Bridges, Exchange, NFTInfo, Wallet } from "./components";
 
 import { makeApp } from "../../App";
 import { Button, Card } from "components";
-import { ReactComponent as StarIcon } from "@icons/starIcon.svg";
-import { ReactComponent as StarIconSmall } from "@icons/starIconSmall.svg";
-import { ReactComponent as CoverImg } from "@img/coverImg.svg";
-import GearImg from "@img/gearImg.svg";
+import { ReactComponent as StarIcon } from "icons/starIcon.svg";
+import { ReactComponent as StarIconSmall } from "icons/starIconSmall.svg";
+import { ReactComponent as CoverImg } from "img/coverImg.svg";
+import GearImg from "img/gearImg.svg";
 
 import styles from "./Main.module.sass";
 

@@ -7,7 +7,7 @@ import { infoStorage } from "../../../../storage/info";
 import { formatDate } from "library";
 import { RootState } from "store";
 import { Card, Tag, TagColor } from "components";
-import tokenIcon from "@icons/tokenIcon.png";
+import tokenIcon from "icons/tokenIcon.png";
 
 import styles from "./TokenInfo.module.sass";
 

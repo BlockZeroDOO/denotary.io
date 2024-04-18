@@ -1,5 +1,5 @@
 import { makeApp } from "App";
-import { ReactComponent as NotFoundImg } from '@img/notFoundImg.svg'
+import { ReactComponent as NotFoundImg } from 'img/notFoundImg.svg'
 
 import styles from "./notFoundPage.module.sass";
 

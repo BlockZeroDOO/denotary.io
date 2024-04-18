@@ -6,7 +6,7 @@ import { Card, makeTable } from "components";
 import { RootState } from "store";
 import { clsx, formatDate } from "library";
 import { infoStorage } from "../../../../storage/info";
-import tokenIcon from "@icons/tokenIcon.png";
+import tokenIcon from "icons/tokenIcon.png";
 
 import styles from "./NetworkStatus.module.sass";
 

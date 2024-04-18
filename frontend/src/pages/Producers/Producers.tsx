@@ -1,17 +1,17 @@
 import { makeApp } from "App";
 import { infoStorage } from "../../storage/info";
 import { Producers } from "widgets";
-import { ReactComponent as RAMIcon } from '@icons/RAMIcon.svg'
-import { ReactComponent as SecurityIcon } from '@icons/securityIcon.svg'
-import { ReactComponent as TicketIcon } from '@icons/ticketIcon.svg'
-import { ReactComponent as TickIcon } from '@icons/tickIcon.svg'
-import { ReactComponent as RefreshPrevIcon } from '@icons/refreshPrevIcon.svg'
-import { ReactComponent as RefreshNextIcon } from '@icons/refreshNextIcon.svg'
-import { ReactComponent as ClockIcon } from '@icons/clockIcon.svg'
-import { ReactComponent as RoundIcon } from '@icons/roundIcon.svg'
-import { ReactComponent as UserIcon } from '@icons/userIcon.svg'
-import { ReactComponent as GroupIcon } from '@icons/groupIcon.svg'
-import { ReactComponent as FlashIcon } from '@icons/flashIcon.svg'
+import { ReactComponent as RAMIcon } from 'icons/RAMIcon.svg'
+import { ReactComponent as SecurityIcon } from 'icons/securityIcon.svg'
+import { ReactComponent as TicketIcon } from 'icons/ticketIcon.svg'
+import { ReactComponent as TickIcon } from 'icons/tickIcon.svg'
+import { ReactComponent as RefreshPrevIcon } from 'icons/refreshPrevIcon.svg'
+import { ReactComponent as RefreshNextIcon } from 'icons/refreshNextIcon.svg'
+import { ReactComponent as ClockIcon } from 'icons/clockIcon.svg'
+import { ReactComponent as RoundIcon } from 'icons/roundIcon.svg'
+import { ReactComponent as UserIcon } from 'icons/userIcon.svg'
+import { ReactComponent as GroupIcon } from 'icons/groupIcon.svg'
+import { ReactComponent as FlashIcon } from 'icons/flashIcon.svg'
 
 import styles from "./ProducersPage.module.sass";
 

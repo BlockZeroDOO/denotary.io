@@ -1,8 +1,8 @@
 import React from "react";
 
-import { ReactComponent as RAMIcon } from '@icons/RAMIcon.svg'
-import { ReactComponent as CPUIcon } from '@icons/CPUIcon.svg'
-import { ReactComponent as NETIcon } from '@icons/NETIcon.svg'
+import { ReactComponent as RAMIcon } from 'icons/RAMIcon.svg'
+import { ReactComponent as CPUIcon } from 'icons/CPUIcon.svg'
+import { ReactComponent as NETIcon } from 'icons/NETIcon.svg'
 import { clsx } from "../../../../../../library";
 import { IAccountDetailed } from "api";
 

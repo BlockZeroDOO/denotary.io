@@ -1,8 +1,8 @@
 import React, { forwardRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 
-import { ReactComponent as SearchIcon } from "@icons/searchIcon.svg";
-import { ReactComponent as VectorIcon } from "@icons/vectorIcon.svg";
+import { ReactComponent as SearchIcon } from "icons/searchIcon.svg";
+import { ReactComponent as VectorIcon } from "icons/vectorIcon.svg";
 import { Input } from "../Input";
 import { getAccountList, IAccountList } from "api";
 

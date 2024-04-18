@@ -2,7 +2,7 @@ import React from "react";
 import { useSelector } from "react-redux";
 
 import { Block } from "components";
-import { ReactComponent as AddressIcon } from '@icons/blockIcon.svg'
+import { ReactComponent as AddressIcon } from 'icons/blockIcon.svg'
 import { RootState } from "store";
 
 import styles from "./Address.module.sass";

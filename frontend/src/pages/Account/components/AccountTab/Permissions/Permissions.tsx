@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { useSelector } from "react-redux";
 
-import { Block, Card, ObjectViewer } from "../../../../../components";
-import { clsx } from "../../../../../library";
-import { RootState } from "../../../../../store";
+import { Block, Card, ObjectViewer } from "components";
+import { clsx } from "library";
+import { RootState } from "store";
 
 import styles from "./Permissions.module.sass";
 

@@ -2,10 +2,10 @@ import React from "react";
 import ScrollContainer from "react-indiana-drag-scroll";
 
 import { Card } from "components";
-import { ReactComponent as CardIcon01 } from "@icons/cardIcon01.svg";
-import { ReactComponent as CardIcon02 } from "@icons/cardIcon02.svg";
-import { ReactComponent as CardIcon03 } from "@icons/cardIcon03.svg";
-import { ReactComponent as CardIcon04 } from "@icons/cardIcon04.svg";
+import { ReactComponent as CardIcon01 } from "icons/cardIcon01.svg";
+import { ReactComponent as CardIcon02 } from "icons/cardIcon02.svg";
+import { ReactComponent as CardIcon03 } from "icons/cardIcon03.svg";
+import { ReactComponent as CardIcon04 } from "icons/cardIcon04.svg";
 
 import styles from "./Slider.module.sass";
 

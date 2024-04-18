@@ -3,10 +3,10 @@ import { useDispatch } from "react-redux";
 
 import { Button } from "../../../../components";
 import { IResult } from "api";
-import tokenIcon from "@icons/tokenIcon.png";
-import { ReactComponent as FireIcon } from "@icons/fireIcon.svg";
-import { ReactComponent as FreezeIcon } from "@icons/freezeIcon.svg";
-import { ReactComponent as LockIcon } from "@icons/lockIcon.svg";
+import tokenIcon from "icons/tokenIcon.png";
+import { ReactComponent as FireIcon } from "icons/fireIcon.svg";
+import { ReactComponent as FreezeIcon } from "icons/freezeIcon.svg";
+import { ReactComponent as LockIcon } from "icons/lockIcon.svg";
 import { setModalType, showModal } from "../../NFT.slice";
 
 import styles from "./NFTActions.module.sass";

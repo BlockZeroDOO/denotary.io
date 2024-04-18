@@ -3,9 +3,9 @@ import React, { useEffect, useState } from "react";
 import { Button } from "../../../../../components";
 import { IResult } from "api";
 import { clsx } from "library";
-import { ReactComponent as FireIcon } from "@icons/fireIcon.svg";
-import { ReactComponent as FreezeIcon } from "@icons/freezeIcon.svg";
-import tokenIcon from "@icons/tokenIcon.png";
+import { ReactComponent as FireIcon } from "icons/fireIcon.svg";
+import { ReactComponent as FreezeIcon } from "icons/freezeIcon.svg";
+import tokenIcon from "icons/tokenIcon.png";
 
 import styles from "./NFTItem.module.sass";
 

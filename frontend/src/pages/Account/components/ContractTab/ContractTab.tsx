@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 
 import { Button, Card, Input, Popup } from "components";
-import { ReactComponent as SearchIcon } from "@icons/searchIcon.svg";
+import { ReactComponent as SearchIcon } from "icons/searchIcon.svg";
 import { getContract, IContract } from "api";
 import { clsx } from "library";
 import { RootState } from "store";
