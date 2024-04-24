@@ -59,7 +59,7 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
             <IconBox/>
 
             <NumberValue
-              title={`Total Blocks [Max trx:${info.network_stats.max_trx ?? 0}]`}
+              title={`Total Blocks [Max trx:${info.network_stats?.max_trx ?? 0}]`}
               value={+(info.last_block_number ?? 0)}
             />
           </Card>
@@ -69,12 +69,12 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
 
             <div className={styles.cardText}>
               <p className={styles.cardTitle}>globalforce hold</p>
-              <p className={styles.cardValue}>{info.chain_hold.total_staked ?? 0}</p>
+              <p className={styles.cardValue}>{info.chain_hold?.total_staked ?? 0}</p>
             </div>
 
             <div className={styles.usersCount}>
               <div className={styles.userIcon}><AccountIcon/></div>
-              <p className={styles.count}>{info.chain_hold.total_accounts ?? 0}</p>
+              <p className={styles.count}>{info.chain_hold?.total_accounts ?? 0}</p>
             </div>
           </Card>
 
@@ -89,7 +89,7 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
             <IconTick/>
             <NumberValue
               title="Total Addresses"
-              value={+(info.network_stats.user_count ?? 0)}/>
+              value={+(info.network_stats?.user_count ?? 0)}/>
           </Card>
         </div>
       </Block>
