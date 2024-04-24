@@ -33,6 +33,8 @@ export const TokenPage = makeApp(() => {
             dispatch(setToken(response))
           }
         })
+    } else {
+      window.location.href = '/404'
     }
   }
 
