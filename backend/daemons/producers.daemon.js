@@ -343,3 +343,7 @@ export const getNetworkConfig = () => {
 export const getProducerList = () => {
 	return BP_LIST;
 };
+
+export const getLastProducerSize = () => {
+	return BP_ROUND.join_bp_by_round;
+};
