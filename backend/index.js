@@ -49,12 +49,8 @@ app.get('/api/getAccount/:id', async (req, res) => {
 	res.json(await getAccount(req.params.id));
 });
 
-app.get('/api/getActions/:id', async (req, res) => {
-	res.json(await getActions(req.params.id));
-});
-
-app.get('/api/getActions/:id/:from/:offset', async (req, res) => {
-	res.json(await getActions(req.params.id, req.params.from, req.params.offset));
+app.get('/api/getActions/:id/:from?/:offset?/:search?', async (req, res) => {
+	res.json(await getActions(req.params.id, req.params.from, req.params.offset, req.params.search));
 });
 
 app.get('/api/getAccountByPubkey/:id/:from/:offset', async (req, res) => {

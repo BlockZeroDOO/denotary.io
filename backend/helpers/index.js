@@ -7,6 +7,28 @@ export const sleep = (ms) => {
     })
 };
 
+export const api = async (method, type, action, body, version) => {
+    if (typeof version !== 'string') { version = 'v1' }
+	try{
+		if (typeof body !== 'string'){
+			body = JSON.stringify(body);
+		}
+	}catch(e){}
+    var options = {
+        method: method,
+        url: `${process.env.REACT_APP_NODE_API_URI}/${version}/${type}/${action}`,
+        headers: { accept: 'application/json', 'content-type': 'application/json' },
+        body: body,
+        timeout: 3000
+    };
+    try {
+        return await asyncRequest(options)
+    } catch (e) {
+        console.log('[helpers api] CATCH:'.red, e.message, options);
+        return {error: true, code: 1001, message: 'request failed'}
+    }
+};
+
 const asyncRequest = (options) => {
     return new Promise(function (resolve, reject) {
         try {
@@ -36,8 +58,12 @@ const asyncRequest = (options) => {
                 try {
                     resolve(JSON.parse(body));
                 } catch (e) {
-                    console.log('[helpers asyncRequest] --> CATCH:'.red, e.message, options, error, response, body);
-                    reject(error);
+                    console.log('[helpers asyncRequest] --> CATCH:'.red, e.message, options, error, body);
+                    resolve({
+						error: true,
+						code: 1006,
+						message: 'Fail retrieve url or read response'
+					});
                 }
             });
         } catch (e) {
@@ -45,28 +71,6 @@ const asyncRequest = (options) => {
         }
     });
 }
-
-export const api = async (method, type, action, body, version) => {
-    if (typeof version !== 'string') { version = 'v1' }
-	try{
-		if (typeof body !== 'string'){
-			body = JSON.stringify(body);
-		}
-	}catch(e){}
-    var options = {
-        method: method,
-        url: `${process.env.REACT_APP_NODE_API_URI}/${version}/${type}/${action}`,
-        headers: { accept: 'application/json', 'content-type': 'application/json' },
-        body: body,
-        timeout: 3000
-    };
-    try {
-        return await asyncRequest(options)
-    } catch (e) {
-        console.log('[helpers api] CATCH:'.red, e.message, options);
-        return {error: true, code: 1001, message: 'request failed'}
-    }
-};
 
 //https://history.dev.globalforce.io/api/nft/search?by=cid&query=2&limit=2&position=0&sort=desc
 export const getNfts = async (getPriceInfo, req) => {
