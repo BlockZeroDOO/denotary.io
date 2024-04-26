@@ -45,13 +45,16 @@ export const getTransaction = async (id) => {
     }
 };
 
-export const getActions = async (id, from, offset/*, position*/) => {
+export const getActions = async (id, from, offset, search) => {
 	try {
-		return await api('POST', 'history', 'get_actions', {
-			pos: from,
-			offset: offset,
-			account_name: id
-		});
+		var data = {
+			account_name: id,
+			sort: 'asc',//new->old desc->old->new
+		}
+		if(typeof from === 'string'){ data.pos = from; }
+		if(typeof offset === 'string'){ data.offset = offset; }
+		if(typeof search === 'string'){ data.filter = search; }
+		return await api('POST', 'history', 'get_actions', data);
 	} catch (e) {
 		console.log('[action.js getActions] CATCH:'.red, e.message);
 		return {error:true, code:1001, message:'request failed'};
@@ -126,7 +129,10 @@ export const getAccount = async (id) => {
 		const bp = getProducerAccount(accountInfo.account.account_name);
 		if(bp.producer){
 			accountInfo.producer = bp;
-			accountInfo.producer.bp = await getProducerJson(accountInfo.producer.url);
+			const bpdata = await getProducerJson(accountInfo.producer.url);
+			if(!bpdata.error){
+				accountInfo.producer.bp = bpdata;
+			}
 		}
         let address = await api(`GET`, `chain`, `get_table_rows?code=gf.address&scope=${accountInfo.account.account_name}&table=address&index_position=1&json=true&limit=1`, `{}`, `v1`);
         accountInfo.address = address.rows ? ( address.rows.length > 0 ? address.rows[0] : {} ) : {};
