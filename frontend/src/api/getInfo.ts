@@ -135,6 +135,7 @@ export interface IInfo {
   producers: IProducer[]
   network_config: Partial<INetworkConfig>
   blocks: IBlock[]
+  last_producer_size: number
 }
 
 export const getInfo = async () => {
