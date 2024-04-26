@@ -1,8 +1,11 @@
 import React, { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 
-import { Button } from "../../../../../components";
+import { Button } from "components";
 import { IResult } from "api";
 import { clsx } from "library";
+import { RootState } from "store";
+import { getSocket } from "utils";
 import { ReactComponent as FireIcon } from "icons/fireIcon.svg";
 import { ReactComponent as FreezeIcon } from "icons/freezeIcon.svg";
 import tokenIcon from "icons/tokenIcon.png";
@@ -16,11 +19,28 @@ interface INFTItem {
 export const NFTItem = ({ nft }: INFTItem) => {
   const [timerBurn, setTimerBurn] = useState(0)
   const [timerFreeze, setTimerFreeze] = useState(0)
-  // const [isOwner, setIsOwner] = useState(false)
+  const [isOwner, setIsOwner] = useState(false)
 
-  // const { connected, authorized, sendAction } = useContext(WSContext) as any
+  const connected = useSelector((state: RootState) => state.realtime.connected)
 
-  // const account = localStorage.getItem('account')
+  const account = localStorage.getItem('account')
+
+  const sendAction = (account: string, action: string, actionData: any) => {
+    const socket = getSocket()
+
+    const data = JSON.stringify({
+      action: 'transaction',
+      status: 'request',
+      args: {
+        account: account,
+        name: action,
+        data: actionData
+      },
+      result: {}
+    })
+
+    socket?.send(data)
+  }
 
   useEffect(() => {
     const burnTime = (nft.last_update + nft.tlifetime) - Date.now() / 1000
@@ -33,18 +53,18 @@ export const NFTItem = ({ nft }: INFTItem) => {
       setTimerFreeze(Math.trunc(freezeTime))
     }
 
-    // if (authorized && connected) {
-    //   setIsOwner(account === nft.towner)
-    // }
+    if (connected) {
+      setIsOwner(account === nft.towner)
+    }
   }, [])
 
-  // useEffect(() => {
-  //   if (!connected) {
-  //     setIsOwner(false)
-  //   } else if (authorized && (account === nft.towner)) {
-  //     setIsOwner(true)
-  //   }
-  // }, [connected])
+  useEffect(() => {
+    if (!connected) {
+      setIsOwner(false)
+    } else if (account === nft.towner) {
+      setIsOwner(true)
+    }
+  }, [connected])
 
   const forSale = nft.sell === 1 && nft.tstake === 0
 
@@ -108,19 +128,19 @@ export const NFTItem = ({ nft }: INFTItem) => {
       {/*    </Button>*/}
       {/*}*/}
 
-      {/*{forSale && isOwner && connected && authorized*/}
-      {/*  &&*/}
-      {/*    <Button*/}
-      {/*        className={styles.button}*/}
-      {/*        onClick={() => sendAction({*/}
-      {/*          account: 'gf.nft',*/}
-      {/*          action: 'unsellnft',*/}
-      {/*          actionData: { id: nft.tid }*/}
-      {/*        })}*/}
-      {/*    >*/}
-      {/*        Take OFF*/}
-      {/*    </Button>*/}
-      {/*}*/}
+      {forSale && isOwner && connected
+        &&
+          <Button
+              className={styles.button}
+              onClick={() => sendAction(
+                'gf.nft',
+                'unsellnft',
+                { id: nft.tid }
+              )}
+          >
+              Take OFF
+          </Button>
+      }
     </div>
   )
 }

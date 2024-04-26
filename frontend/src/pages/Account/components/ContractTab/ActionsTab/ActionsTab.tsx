@@ -1,9 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 
-import { formatFormData, formatStupidData } from "./utils/formatType";
-import { RecursiveFormComponent } from "./utils/RenderForm";
-
 import { clsx } from "library";
 import { IContract } from "api";
 import { Button } from "components";
@@ -13,6 +10,9 @@ import { ReactComponent as WarningIcon } from 'icons/warningIcon.svg';
 import { ReactComponent as CancelIcon } from 'icons/cancelIcon.svg';
 import { ReactComponent as SuccessIcon } from 'icons/successIcon.svg';
 import { ReactComponent as ErrorIcon } from 'icons/errorIcon.svg';
+
+import { formatFormData, formatStupidData } from "./utils/formatType";
+import { RecursiveFormComponent } from "./utils/RenderForm";
 
 import styles from "./ActionsTab.module.sass";
 
