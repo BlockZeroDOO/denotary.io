@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { Modal } from "@mui/material";
 
@@ -16,10 +15,7 @@ export const NFTTab = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [error, setError] = useState('')
 
-  // const { lastMessage } = useContext(WSContext) as any
-
-  // const navigate = useNavigate()
-
+  const transactionResponse = useSelector((state: RootState) => state.realtime.transactionResponse)
   const account = useSelector((state: RootState) => state.account.account)
 
   const getNFTData = async (account: string) => {
@@ -37,19 +33,17 @@ export const NFTTab = () => {
     }
   }, [])
 
-  // useEffect(() => {
-  //   if (lastMessage !== null) {
-  //     const message = JSON.parse(lastMessage.data)
-  //
-  //     if (message.action === 'transaction' && message.result !== false) {
-  //       setTimeout(() => navigate(0), 6000)
-  //
-  //     } else if (message.action === 'transaction' && message.result === false) {
-  //       setError(message.error)
-  //       setIsModalOpen(true)
-  //     }
-  //   }
-  // }, [lastMessage]);
+  useEffect(() => {
+    if (transactionResponse) {
+      if (transactionResponse.status === 'errorChain') {
+        setError(transactionResponse.result.error)
+        setIsModalOpen(true)
+
+      } else if (transactionResponse.status === 'success') {
+        setTimeout(() => location.reload(), 5000)
+      }
+    }
+  }, [transactionResponse]);
 
   return (
     <div style={{ position: 'relative' }}>
@@ -83,6 +77,7 @@ export const NFTTab = () => {
           >
             create NFT
           </Button>
+
         </Card>
       }
     </div>

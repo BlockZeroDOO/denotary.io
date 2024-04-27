@@ -5,11 +5,12 @@ import { Modal } from "@mui/material";
 
 import { makeApp } from "../../App";
 import { getNFT } from "api";
-import pencilIcon from "../../assets/icons/pencilIcon.svg";
-import eyeIcon from '../../assets/icons/eyeIcon.svg'
 import { Button, ModalWindow } from "components";
-import { clsx } from "../../library";
+import { clsx } from "library";
 import { RootState } from "store";
+import { getSocket } from "utils";
+import pencilIcon from "icons/pencilIcon.svg";
+import eyeIcon from 'icons/eyeIcon.svg'
 
 import { NFTActions } from "./components";
 import { EditCollection, Idata, Mdata, SellNft, StakeNft, TransferNft } from "./modalContent";
@@ -18,15 +19,8 @@ import { hideModal, setModalType, setNft, showModal } from "./NFT.slice";
 import styles from "./NFT.module.sass";
 
 export const NFTPage = makeApp(() => {
-  // const [isOwner, setIsOwner] = useState(false)
-  // const [error, setError] = useState('')
-
-  // const {
-  //   connected,
-  //   authorized,
-  //   lastMessage,
-  //   sendAction
-  // } = useContext(WSContext) as any
+  const [isOwner, setIsOwner] = useState(false)
+  const [error, setError] = useState('')
 
   const { id } = useParams()
 
@@ -34,8 +28,10 @@ export const NFTPage = makeApp(() => {
   const NFT = useSelector((state: RootState) => state.NFT.nft)
   const modalOpen = useSelector((state: RootState) => state.NFT.modal)
   const modalType = useSelector((state: RootState) => state.NFT.modalType)
+  const connected = useSelector((state: RootState) => state.realtime.connected)
+  const transactionResponse = useSelector((state: RootState) => state.realtime.transactionResponse)
 
-  // const account = localStorage.getItem('account')
+  const account = localStorage.getItem('account')
 
   const getNFTData = async () => {
     if (id) {
@@ -50,43 +46,61 @@ export const NFTPage = makeApp(() => {
     }
   }
 
+  const sendAction = (account: string, action: string, actionData: any) => {
+    const socket = getSocket()
+
+    const data = JSON.stringify({
+      action: 'transaction',
+      status: 'request',
+      args: {
+        account: account,
+        name: action,
+        data: actionData
+      },
+      result: {}
+    })
+
+    socket?.send(data)
+  }
+
   useEffect(() => {
     getNFTData()
   }, [])
 
-  // useEffect(() => {
-  //   if (authorized && connected && NFT) {
-  //     setIsOwner(account === NFT.towner)
-  //   }
-  // }, [NFT])
+  useEffect(() => {
+    if (connected && NFT) {
+      setIsOwner(account === NFT.towner)
+    }
+  }, [NFT])
 
-  // useEffect(() => {
-  //   if (!connected) {
-  //     setIsOwner(false)
-  //   } else if (NFT && authorized && (account === NFT.towner)) {
-  //     setIsOwner(true)
-  //   }
-  // }, [connected])
+  useEffect(() => {
+    if (!connected) {
+      setIsOwner(false)
+    } else if (NFT && (account === NFT.towner)) {
+      setIsOwner(true)
+    }
+  }, [connected])
 
-  // useEffect(() => {
-  //   if (lastMessage !== null) {
-  //     const message = JSON.parse(lastMessage.data)
-  //
-  //     if (message.action === 'transaction' && message.result !== false) {
-  //       setTimeout(() => navigate(0), 6000)
-  //
-  //     } else if (message.action === 'transaction' && message.result === false) {
-  //       dispatch(setModalType('Error'))
-  //       setError(message.error)
-  //       dispatch(showModal())
-  //     }
-  //   }
-  // }, [lastMessage]);
+  useEffect(() => {
+    if (transactionResponse) {
+      if (transactionResponse.status === 'success') {
+        if (transactionResponse.args.name === 'burnnft') {
+          window.location.href = `account/${NFT?.towner}/`
+        } else {
+          setTimeout(() => location.reload(), 5000)
+        }
+      } else if (transactionResponse.status === 'errorChain') {
+        dispatch(setModalType('Error'))
+        setError(transactionResponse.result.error)
+        dispatch(showModal())
+      }
+    }
+  }, [transactionResponse]);
 
   const makeModalContent = (modalType: string) => {
     switch (modalType) {
       case 'Editing':
-        return <EditCollection/>
+        return <EditCollection sendAction={sendAction}/>
       case 'I:data':
         if (NFT) {
           return <Idata data={NFT?.idata}/>
@@ -94,15 +108,15 @@ export const NFTPage = makeApp(() => {
           return <></>
         }
       case 'M:data':
-        return <Mdata/>
+        return <Mdata sendAction={sendAction}/>
       case 'Sale':
-        return <SellNft/>
+        return <SellNft sendAction={sendAction}/>
       case 'Stake':
-        return <StakeNft/>
+        return <StakeNft sendAction={sendAction}/>
       case 'Transfer':
-        return <TransferNft/>
+        return <TransferNft sendAction={sendAction}/>
       case 'Error':
-      // return <Idata data={error}/>
+        return <Idata data={error}/>
     }
   }
 
@@ -144,71 +158,70 @@ export const NFTPage = makeApp(() => {
             </div>
           </div>
 
-          {/*{isOwner &&*/}
-          {/*    <div className={styles.additional}>*/}
-          {/*        <div className={styles.data}>*/}
-          {/*            <Button*/}
-          {/*                className={clsx(styles.button, styles.data)}*/}
-          {/*                onClick={() => {*/}
-          {/*                  dispatch(setModalType('I:data'))*/}
-          {/*                  dispatch(showModal())*/}
-          {/*                }}*/}
-          {/*            >*/}
-          {/*                I:data*/}
-          {/*                <img src={eyeIcon} alt='eye' className={styles.eyeIcon}/>*/}
-          {/*            </Button>*/}
+          {isOwner &&
+              <div className={styles.additional}>
+                  <div className={styles.data}>
+                      <Button
+                          className={clsx(styles.button, styles.data)}
+                          onClick={() => {
+                            dispatch(setModalType('I:data'))
+                            dispatch(showModal())
+                          }}
+                      >
+                          I:data
+                          <img src={eyeIcon} alt='eye' className={styles.eyeIcon}/>
+                      </Button>
 
-          {/*            <Button*/}
-          {/*                className={clsx(styles.button, styles.data)}*/}
-          {/*                onClick={() => {*/}
-          {/*                  dispatch(setModalType('M:data'))*/}
-          {/*                  dispatch(showModal())*/}
-          {/*                }}*/}
-          {/*            >*/}
-          {/*                M:data*/}
-          {/*                <img src={eyeIcon} alt='eye' className={styles.eyeIcon}/>*/}
-          {/*            </Button>*/}
-          {/*        </div>*/}
+                      <Button
+                          className={clsx(styles.button, styles.data)}
+                          onClick={() => {
+                            dispatch(setModalType('M:data'))
+                            dispatch(showModal())
+                          }}
+                      >
+                          M:data
+                          <img src={eyeIcon} alt='eye' className={styles.eyeIcon}/>
+                      </Button>
+                  </div>
 
-          {/*      {!Blocked &&*/}
-          {/*          <Button*/}
-          {/*              className={clsx(styles.button, styles.burn)}*/}
-          {/*              // onClick={() =>*/}
-          {/*              //   sendAction({*/}
-          {/*              //     account: 'gf.nft',*/}
-          {/*              //     action: 'burnnft',*/}
-          {/*              //     actionData: { id: NFT?.tid },*/}
-          {/*              //     owner: NFT.towner*/}
-          {/*              //   })*/}
-          {/*              // }*/}
-          {/*          >*/}
-          {/*              burn NFT*/}
-          {/*          </Button>*/}
-          {/*      }*/}
-          {/*    </div>*/}
-          {/*}*/}
+                {!Blocked &&
+                    <Button
+                        className={clsx(styles.button, styles.burn)}
+                        onClick={() =>
+                          sendAction(
+                            'gf.nft',
+                            'burnnft',
+                            { id: NFT?.tid },
+                          )
+                        }
+                    >
+                        burn NFT
+                    </Button>
+                }
+              </div>
+          }
 
           <div className={styles.description}>
             <p className={styles.collection}>{NFT.cname}</p>
 
-            {/*{isOwner && account === NFT.cowner*/}
-            {/*  &&*/}
-            {/*    <div*/}
-            {/*        className={styles.edit}*/}
-            {/*        onClick={() => {*/}
-            {/*          dispatch(setModalType('Editing'))*/}
-            {/*          dispatch(showModal())*/}
-            {/*        }}*/}
-            {/*    >*/}
-            {/*        <img src={pencilIcon} alt='pencil' className={styles.pencil}/>*/}
-            {/*        <span className={styles.textEdit}>edit</span>*/}
-            {/*    </div>*/}
-            {/*}*/}
+            {isOwner && account === NFT.cowner
+              &&
+                <div
+                    className={styles.edit}
+                    onClick={() => {
+                      dispatch(setModalType('Editing'))
+                      dispatch(showModal())
+                    }}
+                >
+                    <img src={pencilIcon} alt='pencil' className={styles.pencil}/>
+                    <span className={styles.textEdit}>edit</span>
+                </div>
+            }
           </div>
 
-          {/*{!(connected && authorized) && (hasTimers || forSale) && <NFTActions nft={NFT} isOwner={isOwner}/>}*/}
+          {!connected && (hasTimers || forSale) && <NFTActions nft={NFT} isOwner={isOwner} sendAction={sendAction}/>}
 
-          {/*{connected && authorized && <NFTActions nft={NFT} isOwner={isOwner}/>}*/}
+          {connected && <NFTActions nft={NFT} isOwner={isOwner} sendAction={sendAction}/>}
         </div>
       </div>
     )

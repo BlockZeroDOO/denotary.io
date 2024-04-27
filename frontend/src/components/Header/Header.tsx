@@ -86,19 +86,23 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
           case "WalletID not Exist":
             setModalOpen(false)
             localStorage.removeItem('walletId')
+            localStorage.removeItem('account')
             break
 
           case "WalletDisconnected":
             setModalOpen(false)
             localStorage.removeItem('walletId')
+            localStorage.removeItem('account')
             break
 
           case "WalletConnectTimeOut":
             localStorage.removeItem('walletId')
+            localStorage.removeItem('account')
             break
 
           case "Dispose":
             localStorage.removeItem('walletId')
+            localStorage.removeItem('account')
             existWalletId = null
             clearTimeout(timeoutId)
             connectWS()
@@ -223,6 +227,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             setConnectionStatus('active')
             dispatch(setConnected(true))
             localStorage.setItem('walletId', walletId)
+            localStorage.setItem('account', lastMessage.args.Acc)
             break
 
           case 'WalletDisconnectedCanReconnect':
