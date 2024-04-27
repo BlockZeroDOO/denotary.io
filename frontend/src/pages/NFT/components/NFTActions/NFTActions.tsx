@@ -187,16 +187,16 @@ export const NFTActions = ({ nft, isOwner, sendAction }: INFTActions) => {
           <div className={styles.actions}>
               <Button
                   className={styles.button}
-                // onClick={() => sendAction({
-                //   account: nft.token,
-                //   action: 'transfer',
-                //   actionData: {
-                //     from: account,
-                //     to: 'gf.nft',
-                //     quantity: nft.price,
-                //     memo: nft.order_id
-                //   }
-                // })}
+                  onClick={() => sendAction(
+                    nft.token,
+                    'transfer',
+                    {
+                      from: account,
+                      to: 'gf.nft',
+                      quantity: nft.price,
+                      memo: nft.order_id
+                    }
+                  )}
               >
                   Buy NFT ({nft.price})
               </Button>

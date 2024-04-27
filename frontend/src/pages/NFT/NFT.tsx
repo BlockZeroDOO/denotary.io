@@ -100,7 +100,7 @@ export const NFTPage = makeApp(() => {
   const makeModalContent = (modalType: string) => {
     switch (modalType) {
       case 'Editing':
-        return <EditCollection/>
+        return <EditCollection sendAction={sendAction}/>
       case 'I:data':
         if (NFT) {
           return <Idata data={NFT?.idata}/>
@@ -114,7 +114,7 @@ export const NFTPage = makeApp(() => {
       case 'Stake':
         return <StakeNft sendAction={sendAction}/>
       case 'Transfer':
-        return <TransferNft/>
+        return <TransferNft sendAction={sendAction}/>
       case 'Error':
         return <Idata data={error}/>
     }

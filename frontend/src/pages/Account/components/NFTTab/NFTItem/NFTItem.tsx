@@ -109,24 +109,24 @@ export const NFTItem = ({ nft }: INFTItem) => {
         <span className={styles.num}># {nft.tid}</span>
       </div>
 
-      {/*{forSale && !isOwner && connected && authorized*/}
-      {/*  &&*/}
-      {/*    <Button*/}
-      {/*        className={styles.button}*/}
-      {/*        onClick={() => sendAction({*/}
-      {/*          account: nft.token,*/}
-      {/*          action: 'transfer',*/}
-      {/*          actionData: {*/}
-      {/*            from: account,*/}
-      {/*            to: 'gf.nft',*/}
-      {/*            quantity: nft.price,*/}
-      {/*            memo: nft.order_id*/}
-      {/*          }*/}
-      {/*        })}*/}
-      {/*    >*/}
-      {/*        Buy NFT ({nft.price})*/}
-      {/*    </Button>*/}
-      {/*}*/}
+      {forSale && !isOwner && connected
+        &&
+          <Button
+              className={styles.button}
+              onClick={() => sendAction(
+                nft.token,
+                'transfer',
+                {
+                  from: account,
+                  to: 'gf.nft',
+                  quantity: nft.price,
+                  memo: nft.order_id
+                }
+              )}
+          >
+              Buy NFT ({nft.price})
+          </Button>
+      }
 
       {forSale && isOwner && connected
         &&
