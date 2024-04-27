@@ -60,22 +60,22 @@ export const NavMobile = () => {
 
         <div className={styles.links}>
           <div className={styles.call}>
-            <div className={clsx(styles.phone, [styles.darkPhone, isDark])}>
-              <CallIcon/>
-              <a
-                className={clsx(styles.link, [styles.darkLink, isDark])}
-                href="tel:+91233455555"
-              >
-                + 9 123 345 55 55
-              </a>
-            </div>
+            {/*<div className={clsx(styles.phone, [styles.darkPhone, isDark])}>*/}
+            {/*  <CallIcon/>*/}
+            {/*  <a*/}
+            {/*    className={clsx(styles.link, [styles.darkLink, isDark])}*/}
+            {/*    href="tel:+91233455555"*/}
+            {/*  >*/}
+            {/*    + 9 123 345 55 55*/}
+            {/*  </a>*/}
+            {/*</div>*/}
             <div className={clsx(styles.phone, [styles.darkPhone, isDark])}>
               <MailIcon/>
               <a
                 className={clsx(styles.link, [styles.darkLink, isDark])}
-                href="mailto:info@globalforce.io"
+                href="mailto:info@swisstechcapital.com"
               >
-                info@globalforce.io
+                info@swisstechcapital.com
               </a>
             </div>
           </div>

@@ -49,23 +49,23 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
 
               <div className={styles.links}>
                 <div className={styles.call}>
-                  <div className={clsx(styles.phone, [styles.darkPhone, isDark])}>
-                    <CallIcon/>
-                    <a
-                      className={clsx(styles.link, [styles.darkLink, isDark])}
-                      href="tel:+91233455555"
-                    >
-                      + 9 123 345 55 55
-                    </a>
-                  </div>
+                  {/*<div className={clsx(styles.phone, [styles.darkPhone, isDark])}>*/}
+                  {/*  <CallIcon/>*/}
+                  {/*  <a*/}
+                  {/*    className={clsx(styles.link, [styles.darkLink, isDark])}*/}
+                  {/*    href="tel:+91233455555"*/}
+                  {/*  >*/}
+                  {/*    + 9 123 345 55 55*/}
+                  {/*  </a>*/}
+                  {/*</div>*/}
 
                   <div className={clsx(styles.phone, [styles.darkPhone, isDark])}>
-                    <MailIcon/>
+                    <MailIcon style={{ flex: '1 0 auto' }}/>
                     <a
                       className={clsx(styles.link, [styles.darkLink, isDark])}
-                      href="mailto:info@globalforce.io"
+                      href="mailto:info@swisstechcapital.com"
                     >
-                      info@globalforce.io
+                      info@swisstechcapital.com
                     </a>
                   </div>
                 </div>
