@@ -49,7 +49,7 @@ export const getActions = async (id, from, offset, search) => {
 	try {
 		var data = {
 			account_name: id,
-			sort: 'asc',//new->old desc->old->new
+			sort: 'desc',//asc->old->new desc->new->old
 		}
 		if(typeof from === 'string'){ data.pos = from; }
 		if(typeof offset === 'string'){ data.offset = offset; }
