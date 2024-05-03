@@ -45,16 +45,37 @@ export const getTransaction = async (id) => {
     }
 };
 
-export const getActions = async (id, from, offset, search) => {
+/*
+выдать все транзакции
+http://127.0.0.1:14701/api/getActions/gf.dex
+
+выдать все транзакции с пагинацией
+http://127.0.0.1:14701/api/getActions/gf.dex/10/5
+
+выдать все транзакции акаунта с участием eosio.token
+http://127.0.0.1:14701/api/getActions/gf.dex/10/5/eosio.token:*
+
+выдать все транзакции акаунта с экшеном transfer
+http://127.0.0.1:14701/api/getActions/gf.dex/10/5/*:transfer
+
+выдать все транзакции акаунта с участием eosio.token и экшеном transfer
+http://127.0.0.1:14701/api/getActions/gf.dex/10/5/eosio.token:transfer
+*/
+export const getActions = async (account, limit, skip, filter, sort = 'desc') => {
 	try {
 		var data = {
-			account_name: id,
-			sort: 'desc',//asc->old->new desc->new->old
+			account: account,
+			sort: sort,//asc->old->new desc->new->old
+			limit: 20,
+			skip: 0,
+			noBinary: true
 		}
-		if(typeof from === 'string'){ data.pos = from; }
-		if(typeof offset === 'string'){ data.offset = offset; }
-		if(typeof search === 'string'){ data.filter = search; }
-		return await api('POST', 'history', 'get_actions', data);
+		if(typeof limit === 'string' || typeof limit === 'number'){ data.limit = Number(limit); }
+		if(data.limit < 10){ data.limit = 20; }
+		if(typeof skip === 'string' || typeof skip === 'number'){ data.skip = Number(skip); }
+		if(typeof filter === 'string'){ data.filter = filter; }
+		var query = new URLSearchParams(data).toString();
+		return await api('GET', 'history', 'get_actions?'+query, {}, 'v2');
 	} catch (e) {
 		console.log('[action.js getActions] CATCH:'.red, e.message);
 		return {error:true, code:1001, message:'request failed'};
