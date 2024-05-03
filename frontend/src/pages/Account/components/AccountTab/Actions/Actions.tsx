@@ -14,23 +14,23 @@ const ActionsTable = makeTable<IActionDetailed>([
     head: 'TrxId',
     className: styles.link,
     value: action => <a
-      href={`/transaction/${action.action_trace.trx_id}`}
+      href={`/transaction/${action.trx_id}`}
       className={styles.link}
     >
-      {action.action_trace.trx_id.slice(0, 10)}
+      {action.trx_id.slice(0, 10)}
     </a>
   },
   {
     head: 'Date',
     className: styles.date,
-    value: action => formatDate(action.block_time, 'yyyy-MM-dd H:mm')
+    value: action => formatDate(action.timestamp, 'yyyy-MM-dd H:mm')
   },
   {
     head: 'Action',
     value: action => {
-      const color = actionColor(action.action_trace.act.name)
+      const color = actionColor(action.act?.name)
 
-      return <Tag color={color} value={action.action_trace.act.name}/>
+      return <Tag color={color} value={action.act?.name}/>
     }
   },
   {
@@ -41,18 +41,18 @@ const ActionsTable = makeTable<IActionDetailed>([
 
 export const Actions = () => {
   const [actions, setActions] = useState<IActionDetailed[]>([])
-  const [from, setFrom] = useState(0)
+  const [skip, setSkip] = useState(0)
 
   const { id } = useParams()
 
   useEffect(() => {
     if (id) {
-      getActions(id, from, 7)
+      getActions(id, 8, skip, '')
         .then((response) => {
           setActions([...actions, ...response.actions])
         })
     }
-  }, [from])
+  }, [skip])
 
 
   return (
@@ -61,7 +61,7 @@ export const Actions = () => {
         {actions && <ActionsTable items={actions}/>}
       </Card>
       <div className={styles.buttonWrap}>
-        <Button onClick={() => setFrom(from + 8)}>load more data</Button>
+        <Button onClick={() => setSkip(skip + 8)}>load more data</Button>
       </div>
     </Block>
   )

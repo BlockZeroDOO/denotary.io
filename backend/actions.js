@@ -8,22 +8,28 @@ import { api, getNfts, getProducerJson } from "./helpers/index.js";
 export const getTokens = async (account) => {
     try {
         var tokens = await api(`GET`, `state`, `get_tokens?account=${account}`, `{}`, `v2`);
-		if(tokens.error){ return token; }
-		if(tokens.tokens){
-			tokens.tokens.forEach((token) => {
-				token.swap_token = false;
-				var tok = getPriceInfo(token.contract, token.symbol);
-				if(!tok.contract){ return token; }
-				if(tok.contract){ token.swap_token = true; }
-				token.usdt = new BigNumber( new BigNumber(token.amount) * new BigNumber(tok.price.split(' ')[0]) ).toFixed(token.precision)+' USDT';
-				token.amount = new BigNumber(token.amount).toFixed(token.precision)+' '+token.symbol;
-				return token;
-			});
-		}
-		return tokens;
+        if (tokens.error) {
+            return token;
+        }
+        if (tokens.tokens) {
+            tokens.tokens.forEach((token) => {
+                token.swap_token = false;
+                var tok = getPriceInfo(token.contract, token.symbol);
+                if (!tok.contract) {
+                    return token;
+                }
+                if (tok.contract) {
+                    token.swap_token = true;
+                }
+                token.usdt = new BigNumber(new BigNumber(token.amount) * new BigNumber(tok.price.split(' ')[0])).toFixed(token.precision) + ' USDT';
+                token.amount = new BigNumber(token.amount).toFixed(token.precision) + ' ' + token.symbol;
+                return token;
+            });
+        }
+        return tokens;
     } catch (e) {
         console.log('[action.js getTokens] CATCH:', e.message);
-		return {error:true, code:1001, message:'request failed'};
+        return { error: true, code: 1001, message: 'request failed' };
     }
 };
 
@@ -32,7 +38,7 @@ export const getBlock = async (id) => {
         return await api(`POST`, `chain`, `get_block`, `{"block_num_or_id":"${id}"}`);
     } catch (e) {
         console.log('[action.js getBlock] CATCH:'.red, e.message);
-		return {error:true, code:1001, message:'request failed'};
+        return { error: true, code: 1001, message: 'request failed' };
     }
 };
 
@@ -41,66 +47,104 @@ export const getTransaction = async (id) => {
         return await api(`GET`, `history`, `get_transaction?id=${id}`, `{}`, `v2`);
     } catch (e) {
         console.log('[action.js getTransaction] CATCH:'.red, e.message);
-		return {error:true, code:1001, message:'request failed'};
+        return { error: true, code: 1001, message: 'request failed' };
     }
 };
 
-export const getActions = async (id, from, offset, search) => {
-	try {
-		var data = {
-			account_name: id,
-			sort: 'desc',//asc->old->new desc->new->old
-		}
-		if(typeof from === 'string'){ data.pos = from; }
-		if(typeof offset === 'string'){ data.offset = offset; }
-		if(typeof search === 'string'){ data.filter = search; }
-		return await api('POST', 'history', 'get_actions', data);
-	} catch (e) {
-		console.log('[action.js getActions] CATCH:'.red, e.message);
-		return {error:true, code:1001, message:'request failed'};
-	}
+/*
+выдать все транзакции
+http://127.0.0.1:14701/api/getActions/gf.dex
+
+выдать все транзакции с пагинацией
+http://127.0.0.1:14701/api/getActions/gf.dex/10/5
+
+выдать все транзакции акаунта с участием eosio.token
+http://127.0.0.1:14701/api/getActions/gf.dex/10/5/eosio.token:*
+
+выдать все транзакции акаунта с экшеном transfer
+http://127.0.0.1:14701/api/getActions/gf.dex/10/5/*:transfer
+
+выдать все транзакции акаунта с участием eosio.token и экшеном transfer
+http://127.0.0.1:14701/api/getActions/gf.dex/10/5/eosio.token:transfer
+*/
+export const getActions = async (account, limit, skip, filter, sort = 'desc') => {
+    try {
+        var data = {
+            account: account,
+            sort: sort,//asc->old->new desc->new->old
+            limit: 20,
+            skip: 0,
+            noBinary: true
+        }
+
+
+        if (typeof limit === 'string' || typeof limit === 'number') {
+            data.limit = Number(limit);
+        }
+
+        if (typeof skip === 'string' || typeof skip === 'number') {
+            data.skip = Number(skip);
+        }
+
+        if (typeof filter === 'string') {
+            data.filter = filter;
+        }
+        var query = new URLSearchParams(data).toString();
+        return await api('GET', 'history', 'get_actions?' + query, {}, 'v2');
+    } catch (e) {
+        console.log('[action.js getActions] CATCH:'.red, e.message);
+        return { error: true, code: 1001, message: 'request failed' };
+    }
 };
 
 export const getTable = async (code, table, scope, index_position = 1, key_type = 'i64', upper_bound, lower_bound, limit) => {
-	try {
-		if(typeof key_type !== 'string'){ key_type = 'i64'; }
-		if(index_position == 1){ key_type = 'i64'; }
-		if(upper_bound == ''){ upper_bound = null; }
-		if(lower_bound == ''){ lower_bound = null; }
-		var data = {
-			code: code,
-			table: table,
-			scope: scope,
-			index_position: index_position,
-			key_type: key_type,
-			upper_bound: upper_bound,
-			lower_bound: lower_bound,
-			limit: limit,
-			json: true
-		}
-		return await api('POST', 'chain', 'get_table_rows', data);
-	} catch (e) {
-		console.log('[action.js getTable] CATCH:'.red, e.message);
-		return {error:true, code:1001, message:'request failed'};
-	}
+    try {
+        if (typeof key_type !== 'string') {
+            key_type = 'i64';
+        }
+        if (index_position == 1) {
+            key_type = 'i64';
+        }
+        if (upper_bound == '') {
+            upper_bound = null;
+        }
+        if (lower_bound == '') {
+            lower_bound = null;
+        }
+        var data = {
+            code: code,
+            table: table,
+            scope: scope,
+            index_position: index_position,
+            key_type: key_type,
+            upper_bound: upper_bound,
+            lower_bound: lower_bound,
+            limit: limit,
+            json: true
+        }
+        return await api('POST', 'chain', 'get_table_rows', data);
+    } catch (e) {
+        console.log('[action.js getTable] CATCH:'.red, e.message);
+        return { error: true, code: 1001, message: 'request failed' };
+    }
 };
 
 export const getContract = async (account_name) => {
-	try{
-		let contract = await api(`GET`, `chain`, `get_abi?account_name=${account_name}`, `{}`, `v1`);
-		if (contract.abi) {
-			return {
-				actions: contract.abi.actions,
-				structs: contract.abi.structs,
-				tables: contract.abi.tables,
-				types: contract.abi.types
-			};
-		}
-		return {};
-	} catch (e) {
-		console.log('[action.js getContract] CATCH:'.red, e.message);
-		return {error:true, code:1001, message:'request failed'};
-	}
+    try {
+        let contract = await api(`GET`, `chain`, `get_abi?account_name=${account_name}`, `{}`, `v1`);
+        if (contract.abi) {
+            return {
+                actions: contract.abi.actions,
+                structs: contract.abi.structs,
+                tables: contract.abi.tables,
+                types: contract.abi.types
+            };
+        }
+        return {};
+    } catch (e) {
+        console.log('[action.js getContract] CATCH:'.red, e.message);
+        return { error: true, code: 1001, message: 'request failed' };
+    }
 };
 
 export const getAccountByPubkey = async (public_key, limit, skip) => {
@@ -108,7 +152,7 @@ export const getAccountByPubkey = async (public_key, limit, skip) => {
         return await api(`GET`, `state`, `get_key_accounts?limit=${limit}&skip=${skip}&public_key=${public_key}&details=false`, `{}`, `v2`);
     } catch (e) {
         console.log('[action.js getAccountByPubkey] CATCH:'.red, e.message);
-		return {error:true, code:1001, message:'request failed'};
+        return { error: true, code: 1001, message: 'request failed' };
     }
 };
 
@@ -121,21 +165,23 @@ export const getAccount = async (id) => {
         const market = chainInfo.market;
         let accountInfo = { swap_token: false };
         const account = await api(`POST`, `chain`, `get_account`, `{"account_name":"${id}"}`);
-		if(account.error){ return account; }
+        if (account.error) {
+            return account;
+        }
         accountInfo.account = account;
         const balanceInfo = await api(`POST`, `chain`, `get_currency_balance`, `{"code":"${process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT}", "symbol":"${process.env.REACT_APP_SYSTEM_TOKEN_NAME}", "account":"${id}"}`);
         accountInfo.balance = calcBalance(accountInfo.account, balanceInfo);
-        accountInfo.balance.total_usd_value = parseFloat(parseFloat(accountInfo.balance.total_balance) * parseFloat(market.price)).toFixed(4)+' USDT';
-		const bp = getProducerAccount(accountInfo.account.account_name);
-		if(bp.producer){
-			accountInfo.producer = bp;
-			const bpdata = await getProducerJson(accountInfo.producer.url);
-			if(!bpdata.error){
-				accountInfo.producer.bp = bpdata;
-			}
-		}
+        accountInfo.balance.total_usd_value = parseFloat(parseFloat(accountInfo.balance.total_balance) * parseFloat(market.price)).toFixed(4) + ' USDT';
+        const bp = getProducerAccount(accountInfo.account.account_name);
+        if (bp.producer) {
+            accountInfo.producer = bp;
+            const bpdata = await getProducerJson(accountInfo.producer.url);
+            if (!bpdata.error) {
+                accountInfo.producer.bp = bpdata;
+            }
+        }
         let address = await api(`GET`, `chain`, `get_table_rows?code=gf.address&scope=${accountInfo.account.account_name}&table=address&index_position=1&json=true&limit=1`, `{}`, `v1`);
-        accountInfo.address = address.rows ? ( address.rows.length > 0 ? address.rows[0] : {} ) : {};
+        accountInfo.address = address.rows ? (address.rows.length > 0 ? address.rows[0] : {}) : {};
         accountInfo.contract = {};
         let contract = await api(`GET`, `chain`, `get_abi?account_name=${accountInfo.account.account_name}`, `{}`, `v1`);
         if (contract.abi) {
@@ -146,15 +192,15 @@ export const getAccount = async (id) => {
                 types: contract.abi.types
             };
         }
-		let price = getPriceContract(accountInfo.account.account_name);
-		if(price && price.contract == accountInfo.account.account_name){
-			accountInfo.swap_token = true;
-		}
-		accountInfo.balance.total_balance = accountInfo.balance.total_balance+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
+        let price = getPriceContract(accountInfo.account.account_name);
+        if (price && price.contract == accountInfo.account.account_name) {
+            accountInfo.swap_token = true;
+        }
+        accountInfo.balance.total_balance = accountInfo.balance.total_balance + ' ' + process.env.REACT_APP_SYSTEM_TOKEN_NAME;
         return accountInfo;
     } catch (e) {
         console.log('[actions.js getAccount] CATCH:'.red, e.message);
-		return {error:true, code:1001, message:'request failed'};
+        return { error: true, code: 1001, message: 'request failed' };
     }
 };
 
@@ -166,103 +212,109 @@ export const getToken = async (name, symbol) => {
         let tokenInfo = {};
         tokenInfo.token_contract = name;
         tokenInfo.token_symbol = symbol;
-		tokenInfo.swap_token = false;
+        tokenInfo.swap_token = false;
         let account = await api(`POST`, `chain`, `get_account`, `{"account_name":"${name}"}`);
-		if(account.error){ return account; }
-		tokenInfo.account = {
-			name: name,
-			created_time: '',
-			permissions: [],
-			balance: '0.0000 '+symbol,
-			usdt: '0.0000 USDT'
-			
-		};
+        if (account.error) {
+            return account;
+        }
+        tokenInfo.account = {
+            name: name,
+            created_time: '',
+            permissions: [],
+            balance: '0.0000 ' + symbol,
+            usdt: '0.0000 USDT'
+
+        };
         tokenInfo.account.created_time = account.created;
         tokenInfo.account.permissions = account.permissions;
-		let stat = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_symbol}&table=stat&index_position=1&json=true&limit=1`, `{}`, `v1`);
-		if(stat.rows && stat.rows.length == 0){ return {error:true, code:1002, message:'token not find'}; }
-        tokenInfo.stat = stat.rows ? ( stat.rows.length > 0 ? stat.rows[0] : {} ) : {};
-		let holders = await api(`GET`, `topholders`, `gf/${name}/${symbol}/100`, `{}`, `api`);
+        let stat = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_symbol}&table=stat&index_position=1&json=true&limit=1`, `{}`, `v1`);
+        if (stat.rows && stat.rows.length == 0) {
+            return { error: true, code: 1002, message: 'token not find' };
+        }
+        tokenInfo.stat = stat.rows ? (stat.rows.length > 0 ? stat.rows[0] : {}) : {};
+        let holders = await api(`GET`, `topholders`, `gf/${name}/${symbol}/100`, `{}`, `api`);
         tokenInfo.holders = holders ? holders : [];
-		let tokens = await api(`GET`, `state`, `get_tokens?account=${name}`, `{}`, `v2`);
+        let tokens = await api(`GET`, `state`, `get_tokens?account=${name}`, `{}`, `v2`);
         tokenInfo.tokens = tokens.tokens ? tokens.tokens : [];
-		tokenInfo.tokens.forEach((token) => {
-			token.swap_token = false;
-			var tok = getPriceInfo(token.contract, token.symbol);
-			if(!tok.contract){ return token; }
-			token.swap_token = true;
-			token.usdt = new BigNumber(token.amount * new BigNumber(tok.price.split(' ')[0]) ).toFixed(token.precision)+' USDT';
-			token.amount = new BigNumber(token.amount).toFixed(token.precision)+' '+token.symbol;
-			if (token.symbol.indexOf(process.env.REACT_APP_SYSTEM_TOKEN_NAME) !== -1) {
-                tokenInfo.account.balance = token.amount;
-				tokenInfo.account.usdt = token.usdt;
+        tokenInfo.tokens.forEach((token) => {
+            token.swap_token = false;
+            var tok = getPriceInfo(token.contract, token.symbol);
+            if (!tok.contract) {
+                return token;
             }
-			return token
+            token.swap_token = true;
+            token.usdt = new BigNumber(token.amount * new BigNumber(tok.price.split(' ')[0])).toFixed(token.precision) + ' USDT';
+            token.amount = new BigNumber(token.amount).toFixed(token.precision) + ' ' + token.symbol;
+            if (token.symbol.indexOf(process.env.REACT_APP_SYSTEM_TOKEN_NAME) !== -1) {
+                tokenInfo.account.balance = token.amount;
+                tokenInfo.account.usdt = token.usdt;
+            }
+            return token
         });
-		let stake = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=stake&index_position=1&json=true&limit=1`, `{}`, `v1`);
-        tokenInfo.stake = stake.rows ? ( stake.rows.length > 0 ? stake.rows[0] : {} ) : {};
-		tokenInfo.price = getPriceInfo(tokenInfo.token_contract, tokenInfo.token_symbol);
-		if(tokenInfo.price.contract){
-			tokenInfo.swap_token = true;
-			let config = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=config&index_position=1&json=true&limit=1`, `{}`, `v1`);
-			tokenInfo.swap_config = config.rows ? ( config.rows.length > 0 ? config.rows[0] : {} ) : {};
-			let liquidity = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=balances&index_position=1&json=true&limit=1`, `{}`, `v1`);
-			var swap_liquidity = liquidity.rows ? ( liquidity.rows.length > 0 ? liquidity.rows[0] : {} ) : {};
-			swap_liquidity = swap_liquidity.networks ? swap_liquidity.networks : [];
-			if(tokenInfo.swap_config.networks){
-				tokenInfo.swap_config.networks.forEach((network) => {
-					var precision = Number(tokenInfo.swap_config.token.split(',')[0]);
-					var symbol = tokenInfo.swap_config.token.split(',')[1];
-					//TODO fix returned fee SWAPIN SWAPOUT
-					network.transfer = decimal(network.transfer, precision)+' '+symbol;
-					network.swapout = decimal(network.swapout, precision)+' '+symbol;
-					const liquid = swap_liquidity.find(x => x.network === network.network)
-					if(liquid){
-						network.available = liquid.available;
-						network.min_swapin = liquid.min_swapin;
-					}else{
-						network.available = decimal(0, precision)+' '+symbol;
-						network.min_swapin = decimal(0, precision)+' '+symbol;
-					}
-					return network
-				});
-			}
-		}
+        let stake = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=stake&index_position=1&json=true&limit=1`, `{}`, `v1`);
+        tokenInfo.stake = stake.rows ? (stake.rows.length > 0 ? stake.rows[0] : {}) : {};
+        tokenInfo.price = getPriceInfo(tokenInfo.token_contract, tokenInfo.token_symbol);
+        if (tokenInfo.price.contract) {
+            tokenInfo.swap_token = true;
+            let config = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=config&index_position=1&json=true&limit=1`, `{}`, `v1`);
+            tokenInfo.swap_config = config.rows ? (config.rows.length > 0 ? config.rows[0] : {}) : {};
+            let liquidity = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=balances&index_position=1&json=true&limit=1`, `{}`, `v1`);
+            var swap_liquidity = liquidity.rows ? (liquidity.rows.length > 0 ? liquidity.rows[0] : {}) : {};
+            swap_liquidity = swap_liquidity.networks ? swap_liquidity.networks : [];
+            if (tokenInfo.swap_config.networks) {
+                tokenInfo.swap_config.networks.forEach((network) => {
+                    var precision = Number(tokenInfo.swap_config.token.split(',')[0]);
+                    var symbol = tokenInfo.swap_config.token.split(',')[1];
+                    //TODO fix returned fee SWAPIN SWAPOUT
+                    network.transfer = decimal(network.transfer, precision) + ' ' + symbol;
+                    network.swapout = decimal(network.swapout, precision) + ' ' + symbol;
+                    const liquid = swap_liquidity.find(x => x.network === network.network)
+                    if (liquid) {
+                        network.available = liquid.available;
+                        network.min_swapin = liquid.min_swapin;
+                    } else {
+                        network.available = decimal(0, precision) + ' ' + symbol;
+                        network.min_swapin = decimal(0, precision) + ' ' + symbol;
+                    }
+                    return network
+                });
+            }
+        }
         let rates = await api(`GET`, `chain`, `get_table_rows?code=gf.price&scope=gf.price&table=rates&index_position=1&json=true&limit=1&lower_bound=${tokenInfo.token_contract}&upper_bound=${tokenInfo.token_contract}`, `{}`, `v1`);
-        tokenInfo.rates = rates.rows ? ( rates.rows.length > 0 ? rates.rows[0].rate : [] ) : [];
+        tokenInfo.rates = rates.rows ? (rates.rows.length > 0 ? rates.rows[0].rate : []) : [];
         return tokenInfo;
     } catch (e) {
         console.log('[actions.js getToken] CATCH:'.red, e);
-		return {error:true, code:1001, message:'request failed'};
+        return { error: true, code: 1001, message: 'request failed' };
     }
 };
 
 //https://history.dev.globalforce.io/api/nft/search?by=cid&query=2&limit=2&position=0&sort=desc
 export const getNft = async (by, query, sort, position = 0, limit = 10) => {
-	try {
-		return await getNfts( getPriceInfo, { by, query, sort, position, limit });
-	} catch (e) {
-		console.log('[action.js getNft] CATCH:'.red, e.message);
-		return {error:true, code:1001, message:'request failed'};
-	}
+    try {
+        return await getNfts(getPriceInfo, { by, query, sort, position, limit });
+    } catch (e) {
+        console.log('[action.js getNft] CATCH:'.red, e.message);
+        return { error: true, code: 1001, message: 'request failed' };
+    }
 };
 
 //http://127.0.0.1:14701/api/getPrice/eosio.token/GFT
 export const getPrice = async (contract, symbol) => {
-    try {		
+    try {
         return getPriceInfo(contract, symbol);
     } catch (e) {
         console.log('[actions.js getPrice] CATCH:'.red, e.message);
-		return {error:true, code:1001, message:'request failed'};
+        return { error: true, code: 1001, message: 'request failed' };
     }
 };
 
 const decimal = (value, decimals) => {
-	var precision = '1';
-	for(var i = 0; i < decimals; i++){
-		precision += '0'
-	}
-	return new BigNumber( value / Number(precision) ).toFixed(decimals)
+    var precision = '1';
+    for (var i = 0; i < decimals; i++) {
+        precision += '0'
+    }
+    return new BigNumber(value / Number(precision)).toFixed(decimals)
 };
 
 const round = (value, decimals) => {
@@ -270,7 +322,7 @@ const round = (value, decimals) => {
 };
 
 const calcBalance = (account, balance) => {
-console.log(account, balance)
+    console.log(account, balance)
     let accInfo = {
         staked: 0,
         unstaked: 0,

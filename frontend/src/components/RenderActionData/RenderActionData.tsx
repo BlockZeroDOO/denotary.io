@@ -8,8 +8,8 @@ import styles from "./RenderActionData.module.sass";
 
 export const RenderActionData = (action: IActionDetailed) => {
 
-  const actionType = action.action_trace.act.name
-  const actionData = action.action_trace.act.data
+  const actionType = action.act.name
+  const actionData = action.act.data
 
   if (actionType === 'transfer') {
     return (
