@@ -55,6 +55,18 @@
     .table
       overflow-x: auto
 
+      .link
+        color: var(--primeColor)
+
+      .name
+        color: var(--activeColor)
+
+      .bigValue
+        white-space: nowrap
+
+    .buttonWrap
+      width: 100%
+
 .title
   color: var(--primeColor)
   font-size: 1.5em
@@ -69,6 +81,10 @@
         grid-template-columns: repeat(2, 1fr)
         grid-template-rows: 1fr
         row-gap: 0
+
+    .transactions
+      .buttonWrap
+        width: 342px
 
 @media screen and (min-width: $midWidth)
   .container

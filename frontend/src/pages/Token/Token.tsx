@@ -1,12 +1,13 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
 import { makeApp } from "../../App";
-import { getToken } from "api";
+import { getActions, getToken, IActionDetailed } from "api";
 import { useQuery } from "hooks";
 import { RootState } from "store";
-import { clsx } from "library";
+import { clsx, formatDate } from "library";
+import { Button, makeTable } from "components";
 
 import { setToken } from "./Token.slice";
 import { NetworkStatus, TokenInfo } from "./components";
@@ -14,6 +15,9 @@ import { NetworkStatus, TokenInfo } from "./components";
 import styles from "./Token.module.sass";
 
 export const TokenPage = makeApp(() => {
+  const [actions, setActions] = useState<IActionDetailed[]>([])
+  const [skip, setSkip] = useState(0)
+
   const { id } = useParams()
 
   const dispatch = useDispatch()
@@ -41,6 +45,15 @@ export const TokenPage = makeApp(() => {
   useEffect(() => {
     getTokenData()
   }, [])
+
+  useEffect(() => {
+    if (id) {
+      getActions(id, 9, skip, `${id}:transfer`)
+        .then((response) => {
+          setActions([...actions, ...response.actions])
+        })
+    }
+  }, [skip])
 
   return (
     <div className={styles.container}>
@@ -76,11 +89,69 @@ export const TokenPage = makeApp(() => {
 
       <NetworkStatus/>
 
-      {/*<div className={styles.transactions}>*/}
-      {/*  <h3 className={styles.title}>transactions</h3>*/}
+      <div className={styles.transactions}>
+        <h3 className={styles.title}>transactions</h3>
 
-      {/*  <div className={styles.table}></div>*/}
-      {/*</div>*/}
+        <div className={styles.table}>
+          {actions && <TransactionsTable items={actions}/>}
+        </div>
+
+        {actions.length > 0 &&
+            <div className={styles.buttonWrap}>
+                <Button onClick={() => setSkip(skip + 9)}>load more data</Button>
+            </div>
+        }
+      </div>
     </div>
   )
 })
+
+const TransactionsTable = makeTable<IActionDetailed>([
+  {
+    head: '#',
+    value: (_, i) => i + 1
+  },
+  {
+    head: 'TrxId',
+    className: styles.link,
+    value: action =>
+      <a
+        href={`/transaction/${action.trx_id}`}
+        className={styles.link}
+      >
+        {action.trx_id.slice(0, 8)}
+      </a>
+  },
+  {
+    head: 'From',
+    className: styles.name,
+    value: action =>
+      <a
+        href={`/account/${action.act.data.from}/`}
+        className={styles.name}
+      >
+        {action.act?.data?.from}
+      </a>
+  },
+  {
+    head: 'To',
+    className: styles.name,
+    value: action =>
+      <a
+        href={`/account/${action.act.data.to}/`}
+        className={styles.name}
+      >
+        {action.act?.data?.to}
+      </a>
+  },
+  {
+    head: 'Quantity',
+    className: styles.bigValue,
+    value: action => action.act?.data?.quantity
+  },
+  {
+    head: 'Date',
+    className: styles.bigValue,
+    value: action => formatDate(action.timestamp, 'yyyy.MM.dd hh:mm:ss aa')
+  },
+]);
