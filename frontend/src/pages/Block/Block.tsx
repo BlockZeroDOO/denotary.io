@@ -16,7 +16,7 @@ const TransactionsTable = makeTable<IBlock['transactions'][0]>([
     value: e =>
       <span className={styles.split}>
         <a
-          href={`/transaction/${e.trx.id}`}
+          href={typeof e.trx !== 'string' ? `/transaction/${e.trx.id}` : `/transaction/${e.trx}`}
           style={{ color: 'var(--primeColor)' }}
         >
           {typeof e.trx !== 'string' ? e.trx?.id : e.trx}
