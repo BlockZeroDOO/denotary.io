@@ -16,18 +16,17 @@ const TransactionsTable = makeTable<IBlock['transactions'][0]>([
     value: e =>
       <span className={styles.split}>
         <a
-          data-link
           href={`/transaction/${e.trx.id}`}
           style={{ color: 'var(--primeColor)' }}
         >
-          {e.trx.id}
+          {typeof e.trx !== 'string' ? e.trx?.id : e.trx}
         </a>
       </span>
   },
   {
     head: 'Expiration',
     className: styles.expiration,
-    value: e => formatDate(e.trx.transaction.expiration, 'yyyy-MM-dd H:mm')
+    value: e => e.trx?.transaction?.expiration ? formatDate(e.trx.transaction.expiration, 'yyyy-MM-dd H:mm') : ''
   },
   {
     head: 'CPU',
@@ -39,7 +38,7 @@ const TransactionsTable = makeTable<IBlock['transactions'][0]>([
   },
   {
     head: 'Actions Votes',
-    value: e => e.trx.transaction.actions[0]?.name
+    value: e => e.trx?.transaction?.actions[0]?.name ?? ''
   }
 ]);
 
@@ -117,7 +116,7 @@ export const BlockPage = makeApp(
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>Time</p>
-                <p className={styles.text}>{formatDate(block.timestamp, 'yyyy-MM-dd H:mm')}</p>
+                <p className={styles.text}>{block.timestamp ? formatDate(block.timestamp, 'yyyy-MM-dd H:mm') : ''}</p>
               </div>
               <div className={styles.row}>
                 <p className={styles.text}>Transactions</p>
