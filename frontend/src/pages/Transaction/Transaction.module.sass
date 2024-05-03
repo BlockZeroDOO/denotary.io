@@ -21,12 +21,22 @@
         flex-direction: column
         gap: 10px
         padding: 14px 0
+        border-bottom: 1px solid var(--lightgrey)
 
-        &:not(:last-child)
-          border-bottom: 1px solid var(--lightgrey)
+      .rowTable
+        display: grid
+        grid-template-columns: repeat(3, 1fr)
+        width: 95vw
+        padding: 14px 0
+        column-gap: 30px
 
-        .text
-          color: var(--primeColor)
+        .tableItem
+          display: flex
+          justify-content: space-between
+
+          &:not(:last-child)
+            border-right: 1px solid var(--lightgrey)
+            padding-right: 30px
 
   .actions
     overflow-x: auto
@@ -42,6 +52,11 @@
       color: var(--activeColor)
       cursor: pointer
 
+.text
+  color: var(--primeColor)
+  letter-spacing: -0.05em
+  font-weight: 500
+
 @media screen and (min-width: $tablet)
   .container
     padding-bottom: 74px
@@ -55,6 +70,14 @@
           .text:first-child
             width: 200px
 
+        .rowTable
+          column-gap: 20px
+          width: 100%
+
+          .tableItem
+            &:not(:last-child)
+              padding-right: 20px
+
 @media screen and (min-width: $midWidth)
   .container
     padding-bottom: 94px
@@ -62,6 +85,15 @@
 
     .summary
       margin-top: 10px
+
+      .table
+        .rowTable
+          column-gap: 60px
+          width: 908px
+
+          .tableItem
+            &:not(:last-child)
+              padding-right: 60px
 
     .actions
       margin-top: 20px
@@ -75,6 +107,7 @@
 
     .summary
       .table
-        .row
-          .text
-            font-size: 1.125em
+        .rowTable
+          width: 950px
+  .text
+    font-size: 1.125em

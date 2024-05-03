@@ -123,19 +123,21 @@ export const TransactionPage = makeApp(
                   </p>
                 </div>
 
-                <div className={styles.row}>
-                  <p className={styles.text}>Actions</p>
-                  <p className={styles.text}>{transaction.actions?.length}</p>
-                </div>
+                <div className={styles.rowTable}>
+                  <div className={styles.tableItem}>
+                    <p className={styles.text}>Actions</p>
+                    <p className={styles.text}>{transaction.actions?.length}</p>
+                  </div>
 
-                <div className={styles.row}>
-                  <p className={styles.text}>Net</p>
-                  <p className={styles.text}>{transaction.actions ? transaction.actions[0].net_usage_words : ''}</p>
-                </div>
+                  <div className={styles.tableItem}>
+                    <p className={styles.text}>Net</p>
+                    <p className={styles.text}>{transaction.actions ? transaction.actions[0].net_usage_words : ''}</p>
+                  </div>
 
-                <div className={styles.row}>
-                  <p className={styles.text}>CPU</p>
-                  <p className={styles.text}>{transaction.actions ? transaction.actions[0].cpu_usage_us : ''}</p>
+                  <div className={styles.tableItem}>
+                    <p className={styles.text}>CPU</p>
+                    <p className={styles.text}>{transaction.actions ? transaction.actions[0].cpu_usage_us : ''}</p>
+                  </div>
                 </div>
               </div>
             </div>
