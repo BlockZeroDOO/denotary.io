@@ -5,7 +5,12 @@ let INITIAL_BLOCK = 0;
 let TRANSACTION_LIST = [];
 
 const checkTransaction = (transaction) => {
-	if (typeof transaction.trx == "object") return true
+	if (typeof transaction.trx == "object"){
+		if(transaction.trx.transaction.actions[0].name == 'setcode' || transaction.trx.packed_trx.toString().length > 30720){
+			return false;
+		}
+		return true;
+	}
 	return false;
 }
 
