@@ -25,6 +25,9 @@
       margin-top: 6px
       width: 130px
 
+    .searchWrap
+      display: none
+
     .actionBox
       display: flex
       gap: 20px
@@ -182,8 +185,12 @@
 
 @media screen and (min-width: $tablet)
   .header
-    .searchMobile
-      display: none
+    .container
+      .searchWrap
+        display: block
+
+      .searchMobile
+        display: none
 
   .modal
     padding: 70px 0

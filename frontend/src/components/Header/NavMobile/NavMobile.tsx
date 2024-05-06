@@ -30,7 +30,7 @@ export const NavMobile = () => {
   return (
     <div className={clsx(styles.container, [styles.dark, isDark])}>
 
-      <div onClick={() => setOpen(!open)}>
+      <div className={styles.navBox} onClick={() => setOpen(!open)}>
         <div className={clsx(styles.bar, [styles.barUp, open])}/>
         <div className={clsx(styles.bar, [styles.barMid, open])}/>
         <div className={clsx(styles.bar, [styles.barDown, open])}/>

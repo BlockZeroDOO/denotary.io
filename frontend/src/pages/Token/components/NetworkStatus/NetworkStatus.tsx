@@ -94,7 +94,7 @@ export const NetworkStatus = () => {
       </Card>
 
       <div className={styles.table}>
-        {token && <NetworksTable items={(token.swap_config.networks).map((network) => ({
+        {token && token.swap_config?.networks && <NetworksTable items={(token.swap_config.networks).map((network) => ({
           globalNetwork: info.network,
           network: network.network,
           liquidity: network.available,

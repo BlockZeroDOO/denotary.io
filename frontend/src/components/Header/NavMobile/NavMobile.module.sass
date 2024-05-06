@@ -19,24 +19,27 @@
     background: var(--secondColor)
     border: none
 
-  .bar
-    width: 18px
-    height: 2px
-    background-color: var(--totalblack)
-    margin: 2px 0
-    transition: 0.2s
-    border-radius: 10px
+  .navBox
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
 
-    &.barUp
-      transform: translate(0, -1px) rotate(-45deg)
-      margin-top: 14px
+    .bar
+      width: 18px
+      height: 2px
+      background-color: var(--totalblack)
+      margin: 2px 0
+      transition: 0.2s
+      border-radius: 10px
 
-    &.barMid
-      opacity: 0
-      transition: 0s
+      &.barUp
+        transform: translate(0, -1px) rotate(-45deg)
+        margin-top: 14px
 
-    &.barDown
-      transform: translate(0, -9px) rotate(45deg)
+      &.barMid
+        opacity: 0
+        transition: 0s
+
+      &.barDown
+        transform: translate(0, -9px) rotate(45deg)
 
   .menu
     display: none
@@ -50,6 +53,7 @@
       background: var(--lightThemeColor)
       padding: 80px 10px 10px
       top: 68px
+      left: 0
       flex-direction: column
       gap: 100px
 

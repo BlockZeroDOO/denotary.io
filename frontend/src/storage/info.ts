@@ -11,7 +11,8 @@ export const infoStorage = new Shared<IInfo>({
   transactions: [],
   producers: [],
   network_config: {},
-  blocks: []
+  blocks: [],
+  last_producer_size: 0
 });
 
 const sleep = (n = 0) => new Promise(r => setTimeout(r, n));
