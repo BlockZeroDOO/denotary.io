@@ -280,6 +280,8 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
     }, [])
 
     const isDark = location.pathname === '/' || location.pathname === '/404'
+    const tablet = 768
+    const midWidth = 992
 
     return (
       <div
@@ -299,21 +301,29 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             }
           </a>
 
-          {visibleSearch &&
-              <div className={styles.searchWrap}>
-                  <ClickAwayListener onClickAway={() => setVisibleSearch(false)}>
-                      <Search/>
-                  </ClickAwayListener>
-              </div>
+          {visibleSearch && screen.width >= midWidth
+            ?
+            <ClickAwayListener onClickAway={() => setVisibleSearch(false)}>
+              <Search/>
+            </ClickAwayListener>
+            :
+            <Navigation/>
           }
 
-          <Navigation/>
-          <NavMobile/>
+          {visibleSearch && (screen.width < midWidth && screen.width >= tablet)
+            ?
+            <ClickAwayListener onClickAway={() => setVisibleSearch(false)}>
+              <Search/>
+            </ClickAwayListener>
+            :
+            <NavMobile/>
+          }
+
 
           <div className={styles.actionBox}>
             <SearchIcon
               className={clsx(styles.actionIcon, styles.searchIcon, [styles.darkSearch, isDark])}
-              onClick={() => setVisibleSearch(true)}
+              onClick={() => setVisibleSearch(!visibleSearch)}
             />
             <FingerscanIcon
               className={clsx(
@@ -326,7 +336,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             />
           </div>
 
-          {visibleSearch &&
+          {visibleSearch && screen.width < tablet &&
               <div className={styles.searchMobile}>
                   <ClickAwayListener onClickAway={() => setVisibleSearch(false)}>
                       <Search/>
