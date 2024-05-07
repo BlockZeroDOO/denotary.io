@@ -17,7 +17,7 @@ export const Tokens = () => {
     id ? getTokens(id) : null
   ), [id]);
 
-  if (tokens && tokens.tokens.length > 0) {
+  if (tokens && tokens.tokens && tokens.tokens.length > 0) {
     return (
       <div className={styles.container}>
         <p>Account tokens</p>

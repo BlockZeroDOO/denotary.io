@@ -67,7 +67,7 @@ export const TokenInfo = () => {
         </div>
       </div>
 
-      {token && token.tokens.length > 0 &&
+      {token && token.tokens && token.tokens.length > 0 &&
           <div className={styles.tokens}>
               <p className={styles.tokensTitle}>Account tokens</p>
 
