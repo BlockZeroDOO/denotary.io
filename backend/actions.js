@@ -77,7 +77,7 @@ export const getActions = async (account, limit, skip, filter, sort = 'desc') =>
 		if(typeof filter === 'string'){ data.filter = filter; }
 		var query = new URLSearchParams(data).toString();
 		var trxs = await api('GET', 'history', 'get_actions?'+query, {}, 'v2');
-		return trxs.actions.forEach((action) => {
+		trxs.actions.forEach((action) => {
 			try{
 				if(action.act.name == 'swapped' && getPriceContract(action.act.account).contract ){
 					var main = getTypeByType('GF');
@@ -91,6 +91,7 @@ export const getActions = async (account, limit, skip, filter, sort = 'desc') =>
             }catch(e){}
 			return action;
 		});
+		return trxs;
 	} catch (e) {
 		console.log('[action.js getActions] CATCH:'.red, e.message);
 		return {error:true, code:1001, message:'request failed'};
