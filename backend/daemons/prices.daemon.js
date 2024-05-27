@@ -17,6 +17,7 @@ export const startPriceDaemon = async () => {
 				limit: 500,
 				json: true
 			});
+			if(load.error){ return; }
 			more = load.more;
 			if (load.rows.length > 0) {
 				lower_bound = load.rows.slice(-1).pop()['contract'];
