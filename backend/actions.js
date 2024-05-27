@@ -69,7 +69,7 @@ export const getActions = async (account, limit, skip, filter, sort = 'desc') =>
 			sort: sort,//asc->old->new desc->new->old
 			limit: 20,
 			skip: 0,
-			noBinary: true
+			noBinary: false
 		}
 		if(typeof limit === 'string' || typeof limit === 'number'){ data.limit = Number(limit); }
 		if(data.limit < 0){ data.limit = 20; }
@@ -79,7 +79,7 @@ export const getActions = async (account, limit, skip, filter, sort = 'desc') =>
 		var trxs = await api('GET', 'history', 'get_actions?'+query, {}, 'v2');
 		trxs.actions.forEach((action) => {
 			try{
-				if(action.act.name == 'swapped' && getPriceContract(action.act.account).contract ){
+				if(action.act.name == 'swapped' && getPriceContract(action.act.account).contract){
 					var main = getTypeByType('GF');
 					var swap = getTypeByType(action.act.data.network);
 					if(main.TYPE && swap.TYPE == action.act.data.network){
@@ -87,6 +87,9 @@ export const getActions = async (account, limit, skip, filter, sort = 'desc') =>
 						action.act.data.swapout = main.EXPLORER + action.act.data.swapout;
 						action.act.data.trxid = swap.EXPLORER + action.act.data.trxid;
 					}
+				}
+				if(action.act.name == 'setcode'){
+					action.act.data.code = action.act.data.code.slice(0, 32);
 				}
             }catch(e){}
 			return action;
