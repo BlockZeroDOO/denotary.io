@@ -8,7 +8,6 @@ import dayjs, { Dayjs } from "dayjs";
 import { Button, Input } from "components";
 import { RootState } from "store";
 import { clsx } from "library";
-import { infoStorage } from "../../storage/info";
 
 import { hideModal } from "./NFT.slice";
 
@@ -118,13 +117,13 @@ export const SellNft = ({ sendAction }: IModalProps) => {
   const [tokens, setTokens] = useState([])
   const [currentToken, setCurrentToken] = useState<IToken>(tokens[0])
   const [price, setPrice] = useState('')
-  const [info] = infoStorage.useState();
 
   const dispatch = useDispatch()
   const NFT = useSelector((state: RootState) => state.NFT.nft)
+  const info = useSelector((state: RootState) => state.info.info)
 
   const getTokens = async () => {
-    const response = await fetch(`https://raw.githubusercontent.com/GlobalForceIO/wallet_config/${info.network}/config.json`)
+    const response = await fetch(`https://raw.githubusercontent.com/GlobalForceIO/wallet_config/${info?.network}/config.json`)
     const data = await response.json()
     setTokens(data.tokens)
     setCurrentToken(data.tokens[0])

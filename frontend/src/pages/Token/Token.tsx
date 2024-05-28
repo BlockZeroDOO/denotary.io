@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
-import { makeApp } from "../../App";
 import { getActions, getToken, IActionDetailed } from "api";
 import { useQuery } from "hooks";
 import { RootState } from "store";
@@ -14,11 +13,12 @@ import { NetworkStatus, TokenInfo } from "./components";
 
 import styles from "./Token.module.sass";
 
-export const TokenPage = makeApp(() => {
+export const TokenPage = () => {
   const [actions, setActions] = useState<IActionDetailed[]>([])
   const [skip, setSkip] = useState(0)
 
   const { id } = useParams()
+  const navigate = useNavigate()
 
   const dispatch = useDispatch()
   const token = useSelector((state: RootState) => state.token.token)
@@ -32,13 +32,13 @@ export const TokenPage = makeApp(() => {
       await getToken(id, symbol)
         .then((response) => {
           if (response.error) {
-            window.location.href = '/404'
+            navigate('404')
           } else {
             dispatch(setToken(response))
           }
         })
     } else {
-      window.location.href = '/404'
+      navigate('404')
     }
   }
 
@@ -77,6 +77,11 @@ export const TokenPage = makeApp(() => {
               <a
                 className={clsx(styles.statText, styles.statLink)}
                 href={`/account/${token?.stat.issuer}/`}
+                onClick={(event) => {
+                  event.preventDefault()
+                  navigate(`/account/${token?.stat.issuer}/`)
+                  window.scrollTo(0, 0)
+                }}
               >
                 {token?.stat.issuer}
               </a>
@@ -104,7 +109,7 @@ export const TokenPage = makeApp(() => {
       </div>
     </div>
   )
-})
+}
 
 const TransactionsTable = makeTable<IActionDetailed>([
   {
@@ -114,35 +119,65 @@ const TransactionsTable = makeTable<IActionDetailed>([
   {
     head: 'TrxId',
     className: styles.link,
-    value: action =>
-      <a
-        href={`/transaction/${action.trx_id}`}
-        className={styles.link}
-      >
-        {action.trx_id.slice(0, 8)}
-      </a>
+    value: action => {
+      const navigate = useNavigate()
+
+      return (
+        <a
+          href={`/transaction/${action.trx_id}`}
+          onClick={(event) => {
+            event.preventDefault()
+            navigate(`/transaction/${action.trx_id}`)
+            window.scrollTo(0, 0)
+          }}
+          className={styles.link}
+        >
+          {action.trx_id.slice(0, 8)}
+        </a>
+      )
+    }
   },
   {
     head: 'From',
     className: styles.name,
-    value: action =>
-      <a
-        href={`/account/${action.act.data.from}/`}
-        className={styles.name}
-      >
-        {action.act?.data?.from}
-      </a>
+    value: action => {
+      const navigate = useNavigate()
+
+      return (
+        <a
+          href={`/account/${action.act.data.from}/`}
+          onClick={(event) => {
+            event.preventDefault()
+            navigate(`/account/${action.act.data.from}/`)
+            window.scrollTo(0, 0)
+          }}
+          className={styles.name}
+        >
+          {action.act?.data?.from}
+        </a>
+      )
+    }
   },
   {
     head: 'To',
     className: styles.name,
-    value: action =>
-      <a
-        href={`/account/${action.act.data.to}/`}
-        className={styles.name}
-      >
-        {action.act?.data?.to}
-      </a>
+    value: action => {
+      const navigate = useNavigate()
+
+      return (
+        <a
+          href={`/account/${action.act.data.to}/`}
+          onClick={(event) => {
+            event.preventDefault()
+            navigate(`/account/${action.act.data.to}/`)
+            window.scrollTo(0, 0)
+          }}
+          className={styles.name}
+        >
+          {action.act?.data?.to}
+        </a>
+      )
+    }
   },
   {
     head: 'Quantity',

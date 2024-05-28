@@ -1,6 +1,7 @@
-import { makeApp } from "App";
-import { infoStorage } from "../../storage/info";
+import { useSelector } from "react-redux";
+
 import { Producers } from "widgets";
+import { RootState } from "store";
 import { ReactComponent as RAMIcon } from 'icons/RAMIcon.svg'
 import { ReactComponent as SecurityIcon } from 'icons/securityIcon.svg'
 import { ReactComponent as TicketIcon } from 'icons/ticketIcon.svg'
@@ -15,8 +16,8 @@ import { ReactComponent as FlashIcon } from 'icons/flashIcon.svg'
 
 import styles from "./ProducersPage.module.sass";
 
-export const ProducersPage = makeApp(() => {
-  const [info] = infoStorage.useState();
+export const ProducersPage = () => {
+  const info = useSelector((state: RootState) => state.info.info)
 
   return (
     <div className={styles.container}>
@@ -33,7 +34,7 @@ export const ProducersPage = makeApp(() => {
 
                 <div className={styles.statInfo}>
                   <p className={styles.statText}>ram_fee:</p>
-                  <p className={styles.statText}>{info.network_config?.networkfee?.ram ?? 0}</p>
+                  <p className={styles.statText}>{info?.network_config?.networkfee?.ram ?? 0}</p>
                 </div>
               </div>
 
@@ -42,7 +43,7 @@ export const ProducersPage = makeApp(() => {
 
                 <div className={styles.statInfo}>
                   <p className={styles.statText}>cpu_fee:</p>
-                  <p className={styles.statText}>{info.network_config?.networkfee?.cpu ?? 0}</p>
+                  <p className={styles.statText}>{info?.network_config?.networkfee?.cpu ?? 0}</p>
                 </div>
               </div>
             </div>
@@ -57,7 +58,7 @@ export const ProducersPage = makeApp(() => {
 
                 <div className={styles.statInfo}>
                   <p className={styles.statText}>onblock:</p>
-                  <p className={styles.statText}>{info.network_config?.payproduce?.onblock ?? 0}</p>
+                  <p className={styles.statText}>{info?.network_config?.payproduce?.onblock ?? 0}</p>
                 </div>
               </div>
 
@@ -65,7 +66,7 @@ export const ProducersPage = makeApp(() => {
                 <div className={styles.iconWrap}><TicketIcon className={styles.icon}/></div>
 
                 <div className={styles.statInfo}>
-                  <p className={styles.statText}>{info.network_config?.percenthold?.percent ?? 0}% gf.hold</p>
+                  <p className={styles.statText}>{info?.network_config?.percenthold?.percent ?? 0}% gf.hold</p>
                 </div>
               </div>
 
@@ -74,7 +75,7 @@ export const ProducersPage = makeApp(() => {
 
                 <div className={styles.statInfo}>
                   <p className={styles.statText}>approved:</p>
-                  <p className={styles.statText}>{info.network_config?.payproduce?.approved ?? 0}</p>
+                  <p className={styles.statText}>{info?.network_config?.payproduce?.approved ?? 0}</p>
                 </div>
               </div>
             </div>
@@ -89,7 +90,7 @@ export const ProducersPage = makeApp(() => {
 
                 <div className={styles.statInfo}>
                   <p className={styles.statText}>prev up:</p>
-                  <p className={styles.statText}>{info.network_config?.payproduce?.last_update ?? 0} blk</p>
+                  <p className={styles.statText}>{info?.network_config?.payproduce?.last_update ?? 0} blk</p>
                 </div>
               </div>
 
@@ -98,7 +99,7 @@ export const ProducersPage = makeApp(() => {
 
                 <div className={styles.statInfo}>
                   <p className={styles.statText}>next up:</p>
-                  <p className={styles.statText}>{info.network_config?.payproduce?.next_update ?? 0} blk</p>
+                  <p className={styles.statText}>{info?.network_config?.payproduce?.next_update ?? 0} blk</p>
                 </div>
               </div>
 
@@ -107,7 +108,7 @@ export const ProducersPage = makeApp(() => {
 
                 <div className={styles.statInfo}>
                   <p className={styles.statText}>period:</p>
-                  <p className={styles.statText}>{info.network_config?.payproduce?.period ?? 0} blocks</p>
+                  <p className={styles.statText}>{info?.network_config?.payproduce?.period ?? 0} blocks</p>
                 </div>
               </div>
             </div>
@@ -120,7 +121,7 @@ export const ProducersPage = makeApp(() => {
 
             <div className={styles.blockText}>
               <p className={styles.blockTitle}>round:</p>
-              <p className={styles.blockValue}>{info.network_config?.rndproduce?.round_id ?? 0}</p>
+              <p className={styles.blockValue}>{info?.network_config?.rndproduce?.round_id ?? 0}</p>
             </div>
           </div>
 
@@ -129,7 +130,7 @@ export const ProducersPage = makeApp(() => {
 
             <div className={styles.blockText}>
               <p className={styles.blockTitle}>BPS:</p>
-              <p className={styles.blockValue}>{info.producers?.length ?? 0}</p>
+              <p className={styles.blockValue}>{info?.producers?.length ?? 0}</p>
             </div>
           </div>
 
@@ -138,7 +139,7 @@ export const ProducersPage = makeApp(() => {
 
             <div className={styles.blockText}>
               <p className={styles.blockTitle}>BPS MAX:</p>
-              <p className={styles.blockValue}>{info.network_config?.rndproduce?.join_bp_by_round ?? 0}</p>
+              <p className={styles.blockValue}>{info?.network_config?.rndproduce?.join_bp_by_round ?? 0}</p>
             </div>
           </div>
 
@@ -147,7 +148,7 @@ export const ProducersPage = makeApp(() => {
 
             <div className={styles.blockText}>
               <p className={styles.blockTitle}>Max skip rounds:</p>
-              <p className={styles.blockValue}>{info.network_config?.rndproduce?.skip_round_to_unactive ?? 0}</p>
+              <p className={styles.blockValue}>{info?.network_config?.rndproduce?.skip_round_to_unactive ?? 0}</p>
             </div>
           </div>
         </div>
@@ -156,4 +157,4 @@ export const ProducersPage = makeApp(() => {
       <Producers/>
     </div>
   )
-});
+}

@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { IActionDetailed } from "api";
 import { Tag, TagColor } from "../Tag";
@@ -7,6 +8,7 @@ import { clsx } from "library";
 import styles from "./RenderActionData.module.sass";
 
 export const RenderActionData = (action: IActionDetailed) => {
+  const navigate = useNavigate()
 
   const actionType = action.act.name
   const actionData = action.act.data
@@ -23,6 +25,12 @@ export const RenderActionData = (action: IActionDetailed) => {
         <span>
           <a
             href={`/account/${actionData.from}/`}
+            onClick={(event) => {
+              event.preventDefault()
+              navigate(`/account/${actionData.from}/`)
+              window.scrollTo(0, 0)
+            }}
+
             className={styles.name}
             style={{ color: 'var(--activeColor)' }}
           >
@@ -31,6 +39,12 @@ export const RenderActionData = (action: IActionDetailed) => {
           →
           <a
             href={`/account/${actionData.to}/`}
+            onClick={(event) => {
+              event.preventDefault()
+              navigate(`/account/${actionData.to}/`)
+              window.scrollTo(0, 0)
+            }}
+
             className={styles.name}
             style={{ color: 'var(--activeColor)' }}
           >
@@ -49,6 +63,12 @@ export const RenderActionData = (action: IActionDetailed) => {
           contract:
           <a
             href={`/account/${actionData.contract}/`}
+            onClick={(event) => {
+              event.preventDefault()
+              navigate(`/account/${actionData.contract}/`)
+              window.scrollTo(0, 0)
+            }}
+
             className={styles.name}
             style={{ color: 'var(--activeColor)' }}
           >
@@ -73,6 +93,12 @@ export const RenderActionData = (action: IActionDetailed) => {
           <span>
             <a
               href={`/account/${actionData.from}/`}
+              onClick={(event) => {
+                event.preventDefault()
+                navigate(`/account/${actionData.from}/`)
+                window.scrollTo(0, 0)
+              }}
+
               className={styles.name}
               style={{ color: 'var(--activeColor)' }}
             >
@@ -81,6 +107,12 @@ export const RenderActionData = (action: IActionDetailed) => {
             →
             <a
               href={`/account/${actionData.receiver}/`}
+              onClick={(event) => {
+                event.preventDefault()
+                navigate(`/account/${actionData.receiver}/`)
+                window.scrollTo(0, 0)
+              }}
+
               className={styles.name}
               style={{ color: 'var(--activeColor)' }}
             >
@@ -100,6 +132,12 @@ export const RenderActionData = (action: IActionDetailed) => {
           contract:
           <a
             href={`/account/${actionData.contract}/`}
+            onClick={(event) => {
+              event.preventDefault()
+              navigate(`/account/${actionData.contract}/`)
+              window.scrollTo(0, 0)
+            }}
+
             className={styles.name}
             style={{ color: 'var(--activeColor)' }}
           >
@@ -116,6 +154,12 @@ export const RenderActionData = (action: IActionDetailed) => {
           to:
           <a
             href={`/account/${actionData.to}/`}
+            onClick={(event) => {
+              event.preventDefault()
+              navigate(`/account/${actionData.to}/`)
+              window.scrollTo(0, 0)
+            }}
+
             className={styles.name}
             style={{ color: 'var(--activeColor)' }}
           >

@@ -1,8 +1,9 @@
 import { forwardRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 import { clsx } from "library";
-import { infoStorage } from "storage/info";
+import { RootState } from "store";
 import { Block, Tag, TagColor } from "components";
 
 import styles from "./Transactions.module.sass";
@@ -19,9 +20,10 @@ export const Transactions = forwardRef<HTMLDivElement, TTransactionsProps>(
     },
     ref
   ) => {
-    const [info] = infoStorage.useState();
+    const info = useSelector((state: RootState) => state.info.info)
 
     const location = useLocation()
+    const navigate = useNavigate()
 
     const isTransactionsPage = location.pathname === '/transactions'
 
@@ -30,10 +32,23 @@ export const Transactions = forwardRef<HTMLDivElement, TTransactionsProps>(
         <div className={styles.titleBox}>
           <h3 className={styles.title}>Transactions</h3>
 
-          {!isTransactionsPage && <a className={styles.link} href={'/transactions'}>View All</a>}
+          {!isTransactionsPage
+            &&
+              <a
+                  className={styles.link}
+                  href={'/transactions'}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    navigate('/transactions')
+                    window.scrollTo(0, 0)
+                  }}
+              >
+                  View All
+              </a>
+          }
         </div>
 
-        {info.transactions &&
+        {info?.transactions &&
 
             <div className={styles.container}>
 
@@ -48,6 +63,11 @@ export const Transactions = forwardRef<HTMLDivElement, TTransactionsProps>(
                     <span className={styles.title}>Name</span>
                     <a
                       href={`/transaction/${item.name}`}
+                      onClick={(event) => {
+                        event.preventDefault()
+                        navigate(`/transaction/${item.name}`)
+                        window.scrollTo(0, 0)
+                      }}
                       className={styles.link}
                     >
                       {item.name}

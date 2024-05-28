@@ -1,9 +1,10 @@
 import { forwardRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 import { Block } from "components";
-import { infoStorage } from "storage/info";
 import { clsx, formatDate } from "library";
+import { RootState } from "store";
 import { ReactComponent as BlockIcon } from "icons/blockIcon.svg";
 import { ReactComponent as CalendarIcon } from "icons/calendarIcon.svg";
 
@@ -21,9 +22,10 @@ export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
     },
     ref
   ) => {
-    const [info] = infoStorage.useState();
+    const info = useSelector((state: RootState) => state.info.info)
 
     const location = useLocation()
+    const navigate = useNavigate()
 
     const isBlocksPage = location.pathname === '/blocks'
 
@@ -32,17 +34,38 @@ export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
         <div className={styles.titleBox}>
           <h3 className={styles.title}>Blocks</h3>
 
-          {!isBlocksPage && <a className={styles.linkView} href={'/blocks'}>View All</a>}
+          {!isBlocksPage
+            &&
+              <a
+                  className={styles.linkView}
+
+                  href={'/blocks'}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    navigate('/blocks')
+                    window.scrollTo(0, 0)
+                  }}
+              >
+                  View All
+              </a>}
         </div>
 
-        {info.blocks &&
+        {info?.blocks &&
             <div className={styles.container}>
 
               {(limit ? info.blocks.slice(0, limit) : info.blocks).map((block, index) => (
                 <div key={index} className={styles.child}>
 
                   <div className={styles.content}>
-                    <a className={clsx(styles.link)} href={`/block/${block.block_num}`}>
+                    <a
+                      className={clsx(styles.link)}
+                      href={`/block/${block.block_num}`}
+                      onClick={(event) => {
+                        event.preventDefault()
+                        navigate(`/block/${block.block_num}`)
+                        window.scrollTo(0, 0)
+                      }}
+                    >
                   <span className={styles.iconBox}>
                     <span className={styles.blockIcon}><BlockIcon/></span>
                   </span>
@@ -54,6 +77,11 @@ export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
                       Producer:
                       <a
                         href={`/account/${block.producer}/`}
+                        onClick={(event) => {
+                          event.preventDefault()
+                          navigate(`/account/${block.producer}/`)
+                          window.scrollTo(0, 0)
+                        }}
                         className={styles.producerName}
                       >
                         {block.producer}

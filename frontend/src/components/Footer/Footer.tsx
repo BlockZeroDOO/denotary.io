@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { Button } from "components";
 import { clsx, FDate } from "library";
@@ -25,6 +25,7 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
     ref
   ) => {
     const location = useLocation()
+    const navigate = useNavigate()
 
     const isDark = location.pathname === '/' || location.pathname === '/404'
 
@@ -81,8 +82,26 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
 
               <div className={clsx(styles.nav, [styles.darkNav, isDark])}>
                 <div className={clsx(styles.navBlock, [styles.darkNav, isDark])}>
-                  <a href={'/dashboard'}>Dashboard</a>
-                  <a href={'/producers'}>Producers</a>
+                  <a
+                    href={'/dashboard'}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      navigate('dashboard')
+                      window.scrollTo(0, 0)
+                    }}
+                  >
+                    Dashboard
+                  </a>
+                  <a
+                    href={'/producers'}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      navigate('producers')
+                      window.scrollTo(0, 0)
+                    }}
+                  >
+                    Producers
+                  </a>
                   <a>FAQ</a>
                   {/*<a>Account</a>*/}
                 </div>

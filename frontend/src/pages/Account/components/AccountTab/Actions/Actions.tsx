@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 import { Block, Button, Card, makeTable, RenderActionData, Tag } from "components";
 import { getActions, IActionDetailed } from "api";
@@ -13,12 +13,23 @@ const ActionsTable = makeTable<IActionDetailed>([
   {
     head: 'TrxId',
     className: styles.link,
-    value: action => <a
-      href={`/transaction/${action.trx_id}`}
-      className={styles.link}
-    >
-      {action.trx_id.slice(0, 10)}
-    </a>
+    value: action => {
+      const navigate = useNavigate()
+
+      return (
+        <a
+          href={`/transaction/${action.trx_id}`}
+          onClick={(event) => {
+            event.preventDefault()
+            navigate(`/transaction/${action.trx_id}`)
+            window.scrollTo(0, 0)
+          }}
+          className={styles.link}
+        >
+          {action.trx_id.slice(0, 10)}
+        </a>
+      )
+    }
   },
   {
     head: 'Date',

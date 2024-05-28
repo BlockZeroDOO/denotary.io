@@ -1,8 +1,7 @@
 import { createElement, Fragment, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 import { getTransaction, ITransaction } from "api";
-import { makeApp } from "App";
 import { useAsync } from "hooks";
 import { Block, Card, makeTable, ObjectViewer, Tag, TagColor } from "components";
 import { formatDate } from "library";
@@ -16,23 +15,43 @@ const ActionsTable = makeTable<ITransaction['actions'][0]>([
   },
   {
     head: () => 'Account',
-    value: (v) =>
-      <a
-        href={`/account/${v.act.account}/`}
-        style={{ color: 'var(--activeColor)' }}
-      >
-        {v.act.account}
-      </a>
+    value: (v) => {
+      const navigate = useNavigate()
+
+      return (
+        <a
+          href={`/account/${v.act.account}/`}
+          onClick={(event) => {
+            event.preventDefault()
+            navigate(`/account/${v.act.account}/`)
+            window.scrollTo(0, 0)
+          }}
+          style={{ color: 'var(--activeColor)' }}
+        >
+          {v.act.account}
+        </a>
+      )
+    }
   },
   {
     head: () => 'Executor',
-    value: (v) =>
-      <a
-        href={`/account/${v.act.authorization[0]?.actor}/`}
-        style={{ color: 'var(--activeColor)' }}
-      >
-        {v.act.authorization[0]?.actor}
-      </a>
+    value: (v) => {
+      const navigate = useNavigate()
+
+      return (
+        <a
+          href={`/account/${v.act.authorization[0]?.actor}/`}
+          onClick={(event) => {
+            event.preventDefault()
+            navigate(`/account/${v.act.authorization[0]?.actor}/`)
+            window.scrollTo(0, 0)
+          }}
+          style={{ color: 'var(--activeColor)' }}
+        >
+          {v.act.authorization[0]?.actor}
+        </a>
+      )
+    }
   },
   {
     head: () => 'Data',
@@ -45,120 +64,128 @@ const ActionsTable = makeTable<ITransaction['actions'][0]>([
   }
 ]);
 
-export const TransactionPage = makeApp(
-  () => {
-    const { id } = useParams();
+export const TransactionPage = () => {
+  const { id } = useParams();
+  const navigate = useNavigate()
 
-    const [transaction, isLoading, error] = useAsync(async () => (
-      id ? getTransaction(id) : null
-    ), [id]);
+  const [transaction, isLoading, error] = useAsync(async () => (
+    id ? getTransaction(id) : null
+  ), [id]);
 
-    useEffect(() => {
-      if (transaction?.error || transaction?.executed === false) {
-        window.location.href = '/404'
-      }
-    }, [transaction])
-
-    if (isLoading) {
-      return (
-        <Block title="Loading...">
-          Data loading now
-        </Block>
-      );
+  useEffect(() => {
+    if (transaction?.error || transaction?.executed === false) {
+      navigate('404')
     }
+  }, [transaction])
 
-    if (!transaction) {
-      return (
-        <Block title="Error">
-          Empty loading data
-        </Block>
-      );
-    }
+  if (isLoading) {
+    return (
+      <Block title="Loading...">
+        Data loading now
+      </Block>
+    );
+  }
 
-    if (error)
-      return (
-        <Block title="Error">
-          Unknow server error
-        </Block>
-      );
+  if (!transaction) {
+    return (
+      <Block title="Error">
+        Empty loading data
+      </Block>
+    );
+  }
 
-    if (transaction.executed) {
+  if (error)
+    return (
+      <Block title="Error">
+        Unknow server error
+      </Block>
+    );
 
-      return (
-        <div className={styles.container}>
-          <Block title="TX" subTitle={transaction.trx_id}>
-            <div className={styles.summary}>
-              <div className={styles.table}>
+  if (transaction.executed) {
+    return (
+      <div className={styles.container}>
+        <Block title="TX" subTitle={transaction.trx_id}>
+          <div className={styles.summary}>
+            <div className={styles.table}>
 
-                <div className={styles.row}>
-                  <p className={styles.text}>Block Number</p>
-                  <a
-                    href={`/block/${transaction?.actions[0]?.block_num}`}
-                    className={styles.text}
-                  >
-                    {transaction.actions ? transaction.actions[0]?.block_num : ''}
-                  </a>
+              <div className={styles.row}>
+                <p className={styles.text}>Block Number</p>
+                <a
+                  href={`/block/${transaction?.actions[0]?.block_num}`}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    navigate(`/block/${transaction?.actions[0]?.block_num}`)
+                    window.scrollTo(0, 0)
+                  }}
+                  className={styles.text}
+                >
+                  {transaction.actions ? transaction.actions[0]?.block_num : ''}
+                </a>
+              </div>
+
+              <div className={styles.row}>
+                <p className={styles.text}>Produced by</p>
+                <a
+                  href={`/account/${transaction?.actions[0].producer}/`}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    navigate(`/account/${transaction?.actions[0].producer}/`)
+                    window.scrollTo(0, 0)
+                  }}
+                  className={styles.text}
+                  style={{ color: 'var(--activeColor)' }}
+                >
+                  {transaction.actions ? transaction?.actions[0]?.producer : ''}
+                </a>
+              </div>
+
+              <div className={styles.row}>
+                <p className={styles.text}>Hash</p>
+                <p className={styles.text}>{transaction.trx_id}</p>
+              </div>
+
+              <div className={styles.row}>
+                <p className={styles.text}>Block Time</p>
+                <p className={styles.text}>
+                  {transaction.actions ? formatDate(transaction.actions[0]?.timestamp, 'yyyy-MM-dd H:mm') : ''}
+                </p>
+              </div>
+
+              <div className={styles.rowTable}>
+                <div className={styles.tableItem}>
+                  <p className={styles.text}>Actions</p>
+                  <p className={styles.text}>{transaction.actions?.length}</p>
                 </div>
 
-                <div className={styles.row}>
-                  <p className={styles.text}>Produced by</p>
-                  <a
-                    href={`/account/${transaction?.actions[0].producer}/`}
-                    className={styles.text}
-                    style={{ color: 'var(--activeColor)' }}
-                  >
-                    {transaction.actions ? transaction?.actions[0]?.producer : ''}
-                  </a>
+                <div className={styles.tableItem}>
+                  <p className={styles.text}>Net</p>
+                  <p className={styles.text}>{transaction.actions ? transaction.actions[0].net_usage_words : ''}</p>
                 </div>
 
-                <div className={styles.row}>
-                  <p className={styles.text}>Hash</p>
-                  <p className={styles.text}>{transaction.trx_id}</p>
-                </div>
-
-                <div className={styles.row}>
-                  <p className={styles.text}>Block Time</p>
-                  <p className={styles.text}>
-                    {transaction.actions ? formatDate(transaction.actions[0]?.timestamp, 'yyyy-MM-dd H:mm') : ''}
-                  </p>
-                </div>
-
-                <div className={styles.rowTable}>
-                  <div className={styles.tableItem}>
-                    <p className={styles.text}>Actions</p>
-                    <p className={styles.text}>{transaction.actions?.length}</p>
-                  </div>
-
-                  <div className={styles.tableItem}>
-                    <p className={styles.text}>Net</p>
-                    <p className={styles.text}>{transaction.actions ? transaction.actions[0].net_usage_words : ''}</p>
-                  </div>
-
-                  <div className={styles.tableItem}>
-                    <p className={styles.text}>CPU</p>
-                    <p className={styles.text}>{transaction.actions ? transaction.actions[0].cpu_usage_us : ''}</p>
-                  </div>
+                <div className={styles.tableItem}>
+                  <p className={styles.text}>CPU</p>
+                  <p className={styles.text}>{transaction.actions ? transaction.actions[0].cpu_usage_us : ''}</p>
                 </div>
               </div>
             </div>
-          </Block>
+          </div>
+        </Block>
 
-          <Block title="Actions">
-            <div className={styles.actions}>
-              <ActionsTable items={transaction.actions}/>
-            </div>
-          </Block>
+        <Block title="Actions">
+          <div className={styles.actions}>
+            <ActionsTable items={transaction.actions}/>
+          </div>
+        </Block>
 
-          <Block title="TX Raw Data">
-            <Card className={styles.txRawData}>
-              <ObjectViewer defaultOpen='open' data={transaction}/>
-            </Card>
-          </Block>
-        </div>
-      );
-    } else {
+        <Block title="TX Raw Data">
+          <Card className={styles.txRawData}>
+            <ObjectViewer defaultOpen='open' data={transaction}/>
+          </Card>
+        </Block>
+      </div>
+    );
+  } else {
 
-      return <div/>
-    }
+    return <div/>
   }
-);
+}

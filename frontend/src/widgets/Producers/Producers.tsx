@@ -1,8 +1,9 @@
 import { forwardRef } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
-import { infoStorage } from "storage/info";
 import { Block, makeTable, Number, Tag, TagColor } from "components";
+import { RootState } from "store";
 import { ReactComponent as IconLink } from "./img/iconLink.svg";
 
 import styles from "./Producers.module.sass";
@@ -33,13 +34,23 @@ const ProducersTable = makeTable<IProducerItem>([
   },
   {
     head: 'Name',
-    value: e =>
-      <a
-        href={`/account/${e.name}/`}
-        style={{ color: 'var(--activeColor)' }}
-      >
-        {e.name}
-      </a>
+    value: e => {
+      const navigate = useNavigate()
+
+      return (
+        <a
+          href={`/account/${e.name}/`}
+          onClick={(event) => {
+            event.preventDefault()
+            navigate(`/account/${e.name}/`)
+            window.scrollTo(0, 0)
+          }}
+          style={{ color: 'var(--activeColor)' }}
+        >
+          {e.name}
+        </a>
+      )
+    }
   },
   {
     head: 'Link',
@@ -95,9 +106,10 @@ export const Producers = forwardRef<HTMLDivElement, TProducersProps>(
     },
     ref
   ) => {
-    const [info] = infoStorage.useState();
+    const info = useSelector((state: RootState) => state.info.info)
 
     const location = useLocation()
+    const navigate = useNavigate()
 
     const isProducersPage = location.pathname === '/producers'
 
@@ -106,10 +118,22 @@ export const Producers = forwardRef<HTMLDivElement, TProducersProps>(
         <div className={styles.titleBox}>
           <h3 className={styles.title}>Producers</h3>
 
-          {!isProducersPage && <a className={styles.link} href={'/producers'}>View All</a>}
+          {!isProducersPage
+            &&
+              <a
+                  className={styles.link}
+                  href={'/producers'}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    navigate('/producers')
+                    window.scrollTo(0, 0)
+                  }}
+              >
+                  View All
+              </a>}
         </div>
 
-        {info.producers &&
+        {info?.producers &&
             <div style={{ overflowX: 'auto' }}>
                 <ProducersTable items={(limit ? info.producers.slice(0, limit) : info.producers).map((prod, index) => ({
                   id: index,

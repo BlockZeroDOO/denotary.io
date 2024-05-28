@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 import { Button } from "components";
 import { IResult } from "api";
@@ -21,6 +22,8 @@ interface INFTActions {
 export const NFTActions = ({ nft, isOwner, sendAction }: INFTActions) => {
   const [timerBurn, setTimerBurn] = useState(-1)
   const [timerFreeze, setTimerFreeze] = useState(0)
+
+  const navigate = useNavigate()
 
   const dispatch = useDispatch()
   const connected = useSelector((state: RootState) => state.realtime.connected)
@@ -45,7 +48,8 @@ export const NFTActions = ({ nft, isOwner, sendAction }: INFTActions) => {
         setTimerBurn(timerBurn - 1)
       }, 1000)
     } else if (timerBurn === 0) {
-      window.location.href = `/account/${nft.towner}/`
+      navigate(`/account/${nft.towner}/`)
+      window.scrollTo(0, 0)
     }
   }, [timerBurn])
 

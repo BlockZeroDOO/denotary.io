@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom"
+import { useNavigate, useParams } from "react-router-dom"
 import { useDispatch, useSelector } from "react-redux";
 import { Modal } from "@mui/material";
 
-import { makeApp } from "../../App";
 import { getNFT } from "api";
 import { Button, ModalWindow } from "components";
 import { clsx } from "library";
@@ -18,11 +17,12 @@ import { hideModal, setModalType, setNft, showModal } from "./NFT.slice";
 
 import styles from "./NFT.module.sass";
 
-export const NFTPage = makeApp(() => {
+export const NFTPage = () => {
   const [isOwner, setIsOwner] = useState(false)
   const [error, setError] = useState('')
 
   const { id } = useParams()
+  const navigate = useNavigate()
 
   const dispatch = useDispatch()
   const NFT = useSelector((state: RootState) => state.NFT.nft)
@@ -40,7 +40,7 @@ export const NFTPage = makeApp(() => {
           if (response.total > 0) {
             dispatch(setNft(response.result[0]))
           } else {
-            window.location.href = '/404'
+            navigate('404')
           }
         })
     }
@@ -85,7 +85,8 @@ export const NFTPage = makeApp(() => {
     if (transactionResponse) {
       if (transactionResponse.status === 'success') {
         if (transactionResponse.args.name === 'burnnft') {
-          window.location.href = `account/${NFT?.towner}/`
+          navigate(`account/${NFT?.towner}/`)
+          window.scrollTo(0, 0)
         } else {
           setTimeout(() => location.reload(), 5000)
         }
@@ -152,6 +153,11 @@ export const NFTPage = makeApp(() => {
               <a
                 className={styles.owner}
                 href={`/account/${NFT.towner}/`}
+                onClick={(event) => {
+                  event.preventDefault()
+                  navigate(`/account/${NFT.towner}/`)
+                  window.scrollTo(0, 0)
+                }}
               >
                 {NFT.towner}
               </a>
@@ -228,4 +234,4 @@ export const NFTPage = makeApp(() => {
   } else {
     return <></>
   }
-})
+}
