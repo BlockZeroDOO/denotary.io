@@ -1,5 +1,5 @@
 import React, { forwardRef, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { ReactComponent as SearchIcon } from "icons/searchIcon.svg";
 import { ReactComponent as VectorIcon } from "icons/vectorIcon.svg";
@@ -14,6 +14,7 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
   const [showResults, setShowResults] = useState(false)
 
   const location = useLocation()
+  const navigate = useNavigate()
 
   const onlyNumbers = /^\d+$/
 
@@ -21,13 +22,16 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
     if (inputValue === '') {
       return
     } else if (onlyNumbers.test(inputValue)) {
-      window.location.href = `/block/${inputValue}`
+      navigate(`/block/${inputValue}`)
+      window.scrollTo(0, 0)
     } else if (inputValue.slice(0, 3) === 'EOS') {
       searchAccounts()
     } else if (inputValue.length <= 12) {
-      window.location.href = `/account/${inputValue.toLowerCase()}/`
+      navigate(`/account/${inputValue.toLowerCase()}/`)
+      window.scrollTo(0, 0)
     } else {
-      window.location.href = `/transaction/${inputValue}`
+      navigate(`/transaction/${inputValue}`)
+      window.scrollTo(0, 0)
     }
   }
 
@@ -35,7 +39,8 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
     await getAccountList(inputValue, 100, 0)
       .then((list) => {
         if (list.error) {
-          location.pathname === '/404' ? window.location.reload() : window.location.href = '/404'
+          location.pathname === '/404' ? navigate(0) : navigate('404')
+          window.scrollTo(0, 0)
         } else {
           setAccountList(list)
           setShowResults(true)
@@ -86,6 +91,10 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
                 <a
                   className={styles.name}
                   href={`/account/${account}/`}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    navigate(`/account/${account}/`)
+                  }}
                 >
                   {account}
                 </a>

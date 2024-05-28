@@ -1,12 +1,10 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { io } from "socket.io-client";
 
-import { makeApp } from "../../App";
 import { clsx } from "library";
 import { getAccount } from "api";
-import { infoStorage } from "../../storage/info";
 import { RootState } from "store";
 
 import { AccountTab, ContractTab, NFTTab } from "./components";
@@ -14,29 +12,38 @@ import { setAccount } from "./Account.slice";
 
 import styles from "./Account.module.sass";
 
-export const AccountPage = makeApp(() => {
+export const AccountPage = () => {
   const [tab, setTab] = useState<'account' | 'contract' | 'NFTItem'>('account')
-  const [info] = infoStorage.useState();
+  const info = useSelector((state: RootState) => state.info.info)
 
   const { id } = useParams()
+  const navigate = useNavigate()
 
   const dispatch = useDispatch()
   const account = useSelector((state: RootState) => state.account.account)
 
-  const URL = info.network === 'testnet' ? 'https://history.dev.globalforce.io' : 'https://history.globalforce.io'
+  const URL = info?.network === 'testnet' ? 'https://history.dev.globalforce.io' : 'https://history.globalforce.io'
 
-  useEffect(() => {
+  const getAccountData = () => {
     if (id) {
       getAccount(id)
         .then((response) => {
           if (response.error) {
-            window.location.href = '/404'
+            navigate('404')
           } else {
             dispatch(setAccount(response))
           }
         })
     }
+  }
+
+  useEffect(() => {
+    getAccountData()
   }, [])
+
+  useEffect(() => {
+    getAccountData()
+  }, [id])
 
   // useEffect(() => {
   //   const socket = io(URL, { path: '/wssbot' });
@@ -92,4 +99,4 @@ export const AccountPage = makeApp(() => {
       {tab === 'NFTItem' && <NFTTab/>}
     </div>
   )
-})
+}

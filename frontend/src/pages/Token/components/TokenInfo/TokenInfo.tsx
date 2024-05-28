@@ -3,7 +3,6 @@ import { useSelector } from "react-redux";
 import { fromUnixTime } from "date-fns";
 import { LineChart, CartesianGrid, XAxis, YAxis, Line, ResponsiveContainer } from "recharts";
 
-import { infoStorage } from "../../../../storage/info";
 import { formatDate } from "library";
 import { RootState } from "store";
 import { Card, Tag, TagColor } from "components";
@@ -18,7 +17,7 @@ interface IChartData {
 
 export const TokenInfo = () => {
   const [chartData, setChartData] = useState<IChartData[]>([])
-  const [info] = infoStorage.useState();
+  const info = useSelector((state: RootState) => state.info.info)
 
   const token = useSelector((state: RootState) => state.token.token)
 
@@ -76,7 +75,7 @@ export const TokenInfo = () => {
                   return (
                     <div className={styles.tokenItem} key={index}>
                       <img
-                        src={`https://raw.githubusercontent.com/GlobalforceIO/ASSETS/${info.network}/TOKEN_ICONS/${tokenItem.contract}/${tokenItem.symbol}.png`}
+                        src={`https://raw.githubusercontent.com/GlobalforceIO/ASSETS/${info?.network}/TOKEN_ICONS/${tokenItem.contract}/${tokenItem.symbol}.png`}
                         onError={({ currentTarget }) => {
                           currentTarget.onerror = null
                           currentTarget.src = tokenIcon

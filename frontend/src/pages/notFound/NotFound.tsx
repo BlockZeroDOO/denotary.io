@@ -1,9 +1,8 @@
-import { makeApp } from "App";
 import { ReactComponent as NotFoundImg } from 'img/notFoundImg.svg'
 
 import styles from "./notFoundPage.module.sass";
 
-export const NotFoundPage = makeApp(() => {
+export const NotFoundPage = () => {
   return (
     <div className={styles.container}>
       <h1 className={styles.title}>Ups... Page not found...</h1>
@@ -11,4 +10,4 @@ export const NotFoundPage = makeApp(() => {
       <NotFoundImg className={styles.pic}/>
     </div>
   )
-});
+}

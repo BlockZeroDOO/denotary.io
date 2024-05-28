@@ -1,39 +1,105 @@
-import React, { createElement, FC, ReactNode, useState } from "react";
-import { Provider } from "react-redux";
+import React, { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
+import { Navigate, Route, Routes } from "react-router-dom";
 
+import { getInfo } from "api";
+import { setInfo } from "store";
 import { Cookie, Footer, Header, Layout } from "components";
-import { store } from "store";
+import {
+  AccountPage,
+  BlockPage,
+  BlocksPage,
+  DashboardPage,
+  MainPage, NFTPage, NotFoundPage,
+  ProducersPage, TokenPage,
+  TransactionPage,
+  TransactionsPage
+} from "./pages";
 
-export const App: FC<{ children?: ReactNode; }> = ({ children }) => {
+export const App = () => {
   const [openCookie, setOpenCookie] = useState(!localStorage.getItem('acceptedCookie'))
+
+  const dispatch = useDispatch()
 
   const onCloseCookie = () => {
     setOpenCookie(false)
     localStorage.setItem('acceptedCookie', 'true')
   }
 
+  const getInfoData = async () => {
+    await getInfo()
+      .then((response) => {
+        dispatch(setInfo(response))
+      })
+  }
+
+  useEffect(() => {
+    getInfoData()
+  }, [])
+
   return (
     <div>
-      <Provider store={store}>
-        <Layout>
-          <Cookie
-            isOpen={openCookie}
-            onClose={onCloseCookie}
-          />
+      <Layout>
+        <Cookie
+          isOpen={openCookie}
+          onClose={onCloseCookie}
+        />
 
-          <Header/>
-          {children}
-          <Footer/>
-        </Layout>
-      </Provider>
+        <Header/>
+
+        <Routes>
+          <Route
+            path={'/'}
+            element={<MainPage/>}
+          />
+          <Route
+            path={'dashboard'}
+            element={<DashboardPage/>}
+          />
+          <Route
+            path={'transaction/:id'}
+            element={<TransactionPage/>}
+          />
+          <Route
+            path={'block/:id'}
+            element={<BlockPage/>}
+          />
+          <Route
+            path={'producers'}
+            element={<ProducersPage/>}
+          />
+          <Route
+            path={'blocks'}
+            element={<BlocksPage/>}
+          />
+          <Route
+            path={'transactions'}
+            element={<TransactionsPage/>}
+          />
+          <Route
+            path={'account/:id'}
+            element={<AccountPage/>}
+          />
+          <Route
+            path={'nft/:id'}
+            element={<NFTPage/>}
+          />
+          <Route
+            path={'token/:id'}
+            element={<TokenPage/>}
+          />
+          <Route
+            path={'404'}
+            element={<NotFoundPage/>}
+          />
+          <Route
+            path={'*'}
+            element={<Navigate to={'404'}/>}
+          />
+        </Routes>
+
+        <Footer/>
+      </Layout>
     </div>
   )
-}
-
-export function makeApp<T extends FC>(C: T): FC {
-  return () => (
-    <App>
-      {createElement(C, {})}
-    </App>
-  );
 }

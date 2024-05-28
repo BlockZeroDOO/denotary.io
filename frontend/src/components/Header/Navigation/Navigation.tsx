@@ -1,5 +1,5 @@
 import React from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { ReactComponent as DashboardIcon } from "icons/dashboardIcon.svg";
 import { ReactComponent as WalletIcon } from "icons/walletIcon.svg";
@@ -11,6 +11,7 @@ import styles from "./Navigation.module.sass";
 
 export const Navigation = () => {
   const location = useLocation()
+  const navigate = useNavigate()
 
   const isDark = location.pathname === '/' || location.pathname === '/404'
   const isDashboard = location.pathname === '/dashboard'
@@ -20,7 +21,12 @@ export const Navigation = () => {
     <nav className={clsx(styles.container, [styles.dark, isDark])}>
       <a
         className={clsx(styles.navItem, [styles.active, isDashboard])}
-        href={'/dashboard'}
+        href={'dashboard'}
+        onClick={(event) => {
+          event.preventDefault()
+          navigate('dashboard')
+          window.scrollTo(0, 0)
+        }}
       >
         <DashboardIcon className={styles.icon}/> Dashboard
       </a>
@@ -29,7 +35,12 @@ export const Navigation = () => {
 
       <a
         className={clsx(styles.navItem, [styles.active, isProducers])}
-        href={'/producers'}
+        href={'producers'}
+        onClick={(event) => {
+          event.preventDefault()
+          navigate('producers')
+          window.scrollTo(0, 0)
+        }}
       >
         <TickIcon className={styles.icon}/> Producers
       </a>

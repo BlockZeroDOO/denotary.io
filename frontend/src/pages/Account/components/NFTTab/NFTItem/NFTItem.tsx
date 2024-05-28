@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 import { Button } from "components";
 import { IResult } from "api";
@@ -20,6 +21,8 @@ export const NFTItem = ({ nft }: INFTItem) => {
   const [timerBurn, setTimerBurn] = useState(0)
   const [timerFreeze, setTimerFreeze] = useState(0)
   const [isOwner, setIsOwner] = useState(false)
+
+  const navigate = useNavigate()
 
   const connected = useSelector((state: RootState) => state.realtime.connected)
 
@@ -104,7 +107,17 @@ export const NFTItem = ({ nft }: INFTItem) => {
             </div>
         }
 
-        <a className={styles.name} href={`/nft/${nft.tid}/`}>{nft.tname}</a>
+        <a
+          className={styles.name}
+          href={`/nft/${nft.tid}/`}
+          onClick={(event) => {
+            event.preventDefault()
+            navigate(`/nft/${nft.tid}/`)
+            window.scrollTo(0, 0)
+          }}
+        >
+          {nft.tname}
+        </a>
 
         <span className={styles.num}># {nft.tid}</span>
       </div>

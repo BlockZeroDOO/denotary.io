@@ -1,8 +1,18 @@
-import { createRoot } from "react-dom/client";
-import { RouterProvider } from "react-router-dom";
+import { BrowserRouter } from "react-router-dom";
+import ReactDOM from "react-dom/client";
+import { Provider } from "react-redux";
 
-import { getElementById } from "library";
-import { router } from "router";
+import { App } from "./App";
+import { store } from "store";
 
-createRoot(getElementById('root')!)
-  .render(<RouterProvider {...{ router }} />);
+const root = ReactDOM.createRoot(
+  document.getElementById('root') as HTMLElement
+);
+
+root.render(
+  <BrowserRouter>
+    <Provider store={store}>
+      <App/>
+    </Provider>
+  </BrowserRouter>
+);

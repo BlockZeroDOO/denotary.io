@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { clsx } from "library";
 import { ReactComponent as DashboardIcon } from "icons/dashboardIcon.svg";
@@ -20,6 +20,7 @@ export const NavMobile = () => {
   const [open, setOpen] = useState(false)
 
   const location = useLocation()
+  const navigate = useNavigate()
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : 'auto'
@@ -42,6 +43,12 @@ export const NavMobile = () => {
           <a
             className={clsx(styles.navItem, [styles.dark, isDark])}
             href={'/dashboard'}
+            onClick={(event) => {
+              event.preventDefault()
+              navigate('dashboard')
+              window.scrollTo(0, 0)
+              setOpen(false)
+            }}
           >
             <DashboardIcon className={styles.icon}/> Dashboard
           </a>
@@ -51,6 +58,12 @@ export const NavMobile = () => {
           <a
             className={clsx(styles.navItem, [styles.dark, isDark])}
             href={'/producers'}
+            onClick={(event) => {
+              event.preventDefault()
+              navigate('producers')
+              window.scrollTo(0, 0)
+              setOpen(false)
+            }}
           >
             <TickIcon className={styles.icon}/> Producers
           </a>

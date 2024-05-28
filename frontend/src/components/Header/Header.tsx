@@ -1,6 +1,6 @@
 import React, { forwardRef, useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
-import { useLocation } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { useLocation, useNavigate } from "react-router-dom";
 import { ClickAwayListener } from "@mui/base";
 import { Modal } from "@mui/material";
 import { QRCodeSVG } from "qrcode.react";
@@ -11,8 +11,7 @@ import { NavMobile } from "./NavMobile";
 import { Container, Search } from "components";
 import { clsx } from "library";
 import { setSocket } from "utils";
-import { setConnected, setTransactionResponse } from "store";
-import { infoStorage } from "../../storage/info";
+import { RootState, setConnected, setTransactionResponse } from "store";
 import { ReactComponent as SearchIcon } from "icons/searchIcon.svg";
 import { ReactComponent as FingerscanIcon } from "icons/fingerscanIcon.svg";
 import { ReactComponent as LogoIconLight } from 'icons/logoIconLight.svg'
@@ -44,11 +43,11 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
     const [timer, setTimer] = useState(0)
     const [timeoutId, setTimeoutId] = useState<number>()
 
-    const [info] = infoStorage.useState()
-
     const location = useLocation()
+    const navigate = useNavigate()
 
     const dispatch = useDispatch()
+    const info = useSelector((state: RootState) => state.info.info)
 
     let existWalletId = localStorage.getItem('walletId')
 
@@ -58,7 +57,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
         return;
       }
 
-      const baseurl = info.network === 'mainnet' ? 'globalforce.io/wss' : 'dev.globalforce.io/wss'
+      const baseurl = info?.network === 'mainnet' ? 'globalforce.io/wss' : 'dev.globalforce.io/wss'
 
       if (existWalletId) {
         socket = new WebSocket(`wss://${baseurl}?walletID=${existWalletId}`)
@@ -216,7 +215,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             dispatch(setConnected(false))
             setWalletId(lastMessage.args.WalletId)
 
-            const url = `globalforcewallet://globalforce.io/app/relay?relayID=${lastMessage.args.RelayId}&walletID=${lastMessage.args.WalletId}&network=${info.network}`
+            const url = `globalforcewallet://globalforce.io/app/relay?relayID=${lastMessage.args.RelayId}&walletID=${lastMessage.args.WalletId}&network=${info?.network}`
             setAppURL(url)
 
             const lifeTime = lastMessage.args.WalletLifeTime - Date.now() / 1000
@@ -292,7 +291,10 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
         <Container className={styles.container}>
           <a
             className={styles.logo}
-            href={'/'}
+            onClick={() => {
+              navigate('/')
+              window.scrollTo(0, 0)
+            }}
           >
             {isDark ?
               <LogoIconLight/>
