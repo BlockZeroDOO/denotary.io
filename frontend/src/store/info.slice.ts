@@ -1,5 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { IInfo } from "api/getInfo";
+
+import { IInfo } from "api";
 
 interface InfoState {
   info: IInfo | null
