@@ -45,23 +45,23 @@ export const AccountPage = () => {
     getAccountData()
   }, [id])
 
-  // useEffect(() => {
-  //   const socket = io(URL, { path: '/wssbot' });
-  //
-  //   if (account?.contract.tables) {
-  //     socket.on(`dapps_subscribe_${account.account.account_name}`, function (event: any) {
-  //       console.log('dapps_subscribe', event)
-  //     });
-  //   } else {
-  //     socket.on('full_subscribe', function (event: any) {
-  //       console.log('full_subscribe', event)
-  //     });
-  //   }
-  //
-  //   return () => {
-  //     socket.close()
-  //   }
-  // }, [account])
+  useEffect(() => {
+    const socket = io(URL, { path: '/wssbot' });
+
+    if (account?.contract.tables) {
+      socket.on(`dapps_subscribe_${account.account.account_name}`, function (event: any) {
+        console.log('dapps_subscribe', event)
+      });
+    } else {
+      socket.on('full_subscribe', function (event: any) {
+        console.log('full_subscribe', event)
+      });
+    }
+
+    return () => {
+      socket.close()
+    }
+  }, [account])
 
   if (!account) {
     return <></>
