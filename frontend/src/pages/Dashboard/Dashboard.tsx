@@ -8,20 +8,20 @@ import { setInfo } from "store";
 import styles from "./Dashboard.module.sass";
 
 export const DashboardPage = () => {
-  const dispatch = useDispatch()
+  // const dispatch = useDispatch()
 
-  const getInfoData = async () => {
-    await getInfo()
-      .then((response) => {
-        dispatch(setInfo(response))
-      })
-  }
-
-  useEffect(() => {
-    const interval = setInterval(getInfoData, 1000)
-
-    return () => clearInterval(interval)
-  }, [])
+  // const getInfoData = async () => {
+  //   await getInfo()
+  //     .then((response) => {
+  //       dispatch(setInfo(response))
+  //     })
+  // }
+  //
+  // useEffect(() => {
+  //   const interval = setInterval(getInfoData, 1000)
+  //
+  //   return () => clearInterval(interval)
+  // }, [])
 
   return (
     <div className={styles.container}>
