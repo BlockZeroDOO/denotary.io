@@ -34,7 +34,9 @@ export default defineConfig({
     proxy: {
       '/api': process.env.REACT_APP_API_HOST ?? 'http://localhost:14701'
     },
-    hmr: false
+    hmr: {
+      overlay: false
+    }
   },
   resolve: {
     alias: {
