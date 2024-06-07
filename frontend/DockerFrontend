@@ -1,2 +1,3 @@
 FROM node
+RUN npm install -D typescript
 COPY ./frontend /app
