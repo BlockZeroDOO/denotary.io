@@ -2,12 +2,17 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { IActionDetailed } from "api";
-import { Tag, TagColor } from "../Tag";
 import { clsx } from "library";
+
+import { Tag, TagColor } from "../Tag";
 
 import styles from "./RenderActionData.module.sass";
 
-export const RenderActionData = (action: IActionDetailed) => {
+interface IRenderActionData {
+  action: IActionDetailed
+}
+
+export const RenderActionData = ({ action }: IRenderActionData) => {
   const navigate = useNavigate()
 
   const actionType = action.act.name
@@ -174,6 +179,33 @@ export const RenderActionData = (action: IActionDetailed) => {
         <div>
           memo: {actionData.memo}
         </div>
+      </div>
+    )
+  } else if (actionType === 'swapped') {
+    const keys = Object.keys(actionData)
+
+    return (
+      <div className={styles.box}>
+        {keys.map((key) => {
+          return (
+            <div className={styles.item} key={key}>
+              <b>{key}:</b>
+
+              {actionData[key].slice(0, 4) === 'http'
+                ?
+                <a
+                  className={styles.link}
+                  href={actionData[key]}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  {actionData[key].slice(0, 30)}...
+                </a>
+                : actionData[key]
+              }
+            </div>
+          )
+        })}
       </div>
     )
   } else {

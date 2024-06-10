@@ -24,41 +24,7 @@ export interface IActionDetailed {
       permission: string
     }[]
     data: {
-      header: {
-        timestamp: number
-        producer: string
-        confirmed: number
-        previous: string
-        transaction_mroot: string
-        action_mroot: string
-        schedule_version: number
-        new_producers: any
-      }
-      id?: string
-      cname?: string
-      desc?: string
-      from?: string
-      quantity?: string
-      memo?: string
-      mutables?: string
-      tname?: string
-      creatorfee?: string
-      url?: string
-      asset_id?: string
-      freezetime?: string
-      lifetime?: string
-      immutable?: string
-      anybody?: string
-      owner?: string
-      to?: string
-      amount?: number
-      symbol?: string
-      contract?: string
-      price?: string
-      stake_cpu_quantity?: string
-      stake_net_quantity?: string
-      receiver?: string,
-      transfer?: boolean
+      [key: string]: any,
     }
   }
   receipts: {
