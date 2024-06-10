@@ -21,10 +21,10 @@ export const Navigation = () => {
     <nav className={clsx(styles.container, [styles.dark, isDark])}>
       <a
         className={clsx(styles.navItem, [styles.active, isDashboard])}
-        href={'dashboard'}
+        href={'/dashboard'}
         onClick={(event) => {
           event.preventDefault()
-          navigate('dashboard')
+          navigate('/dashboard')
           window.scrollTo(0, 0)
         }}
       >
@@ -35,10 +35,10 @@ export const Navigation = () => {
 
       <a
         className={clsx(styles.navItem, [styles.active, isProducers])}
-        href={'producers'}
+        href={'/producers'}
         onClick={(event) => {
           event.preventDefault()
-          navigate('producers')
+          navigate('/producers')
           window.scrollTo(0, 0)
         }}
       >

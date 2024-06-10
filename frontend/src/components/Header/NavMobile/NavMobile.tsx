@@ -45,7 +45,7 @@ export const NavMobile = () => {
             href={'/dashboard'}
             onClick={(event) => {
               event.preventDefault()
-              navigate('dashboard')
+              navigate('/dashboard')
               window.scrollTo(0, 0)
               setOpen(false)
             }}
@@ -60,7 +60,7 @@ export const NavMobile = () => {
             href={'/producers'}
             onClick={(event) => {
               event.preventDefault()
-              navigate('producers')
+              navigate('/producers')
               window.scrollTo(0, 0)
               setOpen(false)
             }}

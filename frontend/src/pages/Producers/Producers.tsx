@@ -1,7 +1,9 @@
-import { useSelector } from "react-redux";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
 
 import { Producers } from "widgets";
-import { RootState } from "store";
+import { RootState, setInfo } from "store";
+import { getInfo } from "api";
 import { ReactComponent as RAMIcon } from 'icons/RAMIcon.svg'
 import { ReactComponent as SecurityIcon } from 'icons/securityIcon.svg'
 import { ReactComponent as TicketIcon } from 'icons/ticketIcon.svg'
@@ -18,6 +20,20 @@ import styles from "./ProducersPage.module.sass";
 
 export const ProducersPage = () => {
   const info = useSelector((state: RootState) => state.info.info)
+  const dispatch = useDispatch()
+
+  const getInfoData = async () => {
+    await getInfo()
+      .then((response) => {
+        dispatch(setInfo(response))
+      })
+  }
+
+  useEffect(() => {
+    const interval = setInterval(getInfoData, 1000)
+
+    return () => clearInterval(interval)
+  }, [])
 
   return (
     <div className={styles.container}>
