@@ -4,7 +4,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { getTransaction, ITransaction } from "api";
 import { useAsync } from "hooks";
 import { Block, Card, makeTable, ObjectViewer, Tag, TagColor } from "components";
-import { formatDate } from "library";
+import { clsx, formatDate } from "library";
 
 import styles from "./Transaction.module.sass";
 
@@ -109,7 +109,7 @@ export const TransactionPage = () => {
             <div className={styles.table}>
 
               <div className={styles.row}>
-                <p className={styles.text}>Block Number</p>
+                <p className={clsx(styles.text, styles.textTitle)}>Block Number</p>
                 <a
                   href={`/block/${transaction?.actions[0]?.block_num}`}
                   onClick={(event) => {
@@ -124,7 +124,7 @@ export const TransactionPage = () => {
               </div>
 
               <div className={styles.row}>
-                <p className={styles.text}>Produced by</p>
+                <p className={clsx(styles.text, styles.textTitle)}>Produced by</p>
                 <a
                   href={`/account/${transaction?.actions[0].producer}/`}
                   onClick={(event) => {
@@ -140,12 +140,12 @@ export const TransactionPage = () => {
               </div>
 
               <div className={styles.row}>
-                <p className={styles.text}>Hash</p>
+                <p className={clsx(styles.text, styles.textTitle)}>Hash</p>
                 <p className={styles.text}>{transaction.trx_id}</p>
               </div>
 
               <div className={styles.row}>
-                <p className={styles.text}>Block Time</p>
+                <p className={clsx(styles.text, styles.textTitle)}>Block Time</p>
                 <p className={styles.text}>
                   {transaction.actions ? formatDate(transaction.actions[0]?.timestamp, 'yyyy-MM-dd H:mm') : ''}
                 </p>

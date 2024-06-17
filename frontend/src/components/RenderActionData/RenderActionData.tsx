@@ -191,7 +191,7 @@ export const RenderActionData = ({ action }: IRenderActionData) => {
             <div className={styles.item} key={key}>
               <b>{key}:</b>
 
-              {actionData[key].slice(0, 4) === 'http'
+              {key === 'to' || key === 'swapout' || key === 'trxid'
                 ?
                 <a
                   className={styles.link}
