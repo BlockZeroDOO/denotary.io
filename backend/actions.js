@@ -1,6 +1,7 @@
 import colors from "colors";
 import BigNumber from "bignumber.js";
 import { getInfo } from "./daemons/index.js";
+import { getResourcesCost } from "./daemons/resources.daemon.js";
 import { getPriceInfo, getPriceContract } from "./daemons/prices.daemon.js";
 import { getProducerAccount } from "./daemons/producers.daemon.js";
 import { getTypeByType } from "./daemons/types.daemon.js";
@@ -155,6 +156,29 @@ export const getAccountByPubkey = async (public_key, limit, skip) => {
 /*
 http://127.0.0.1:14701/api/getAccount/eosio
 */
+function formatBytes(bytes, decimals = 2) {
+    if (!+bytes) return '0 Bytes'
+    const k = 1024
+    const dm = decimals < 0 ? 0 : decimals
+    const sizes = ['Bytes', 'KiB', 'MiB', 'GiB', 'TiB', 'PiB', 'EiB', 'ZiB', 'YiB']
+    const i = Math.floor(Math.log(bytes) / Math.log(k))
+    return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`
+}
+function formatTime(us) {
+	var microseconds = us;								//us
+	var milliseconds = (us / 1000).toFixed(2);				//ms
+	var seconds = ((us / 1000) / 1000 % 60).toFixed(2);		//s
+	var minutes = (((us / 1000) / (1000 * 60)) % 60).toFixed(2);		//m
+	var hours = (((us / 1000) / (1000 * 60 * 60)) % 24).toFixed(2);	//h
+	return hours > 0 ? hours+' h' : (
+		parseInt(minutes) > 2 ? minutes+' m' : (
+			parseInt(seconds) > 2 ? seconds+' s' : (
+				parseInt(milliseconds) > 2 ? milliseconds+' ms' : microseconds+' us'
+			)
+		)
+	);
+}
+
 export const getAccount = async (id) => {
     try {
         const chainInfo = getInfo();
@@ -191,9 +215,35 @@ export const getAccount = async (id) => {
 			accountInfo.swap_token = true;
 		}
 		accountInfo.balance.total_balance = accountInfo.balance.total_balance+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
+		
+		const res_cost = getResourcesCost();
+		accountInfo.resource_cost = res_cost;
+		accountInfo.resource_free = { ram: -1, cpu: -1, net: -1 };
+		if(account.billed_resources !== null){
+			var ram = account.billed_resources.ram - account.use_ram;
+			accountInfo.resource_free.ram = ram > 0 ? ram : 0;
+			var cpu = account.billed_resources.cpu - account.use_cpu;
+			accountInfo.resource_free.cpu = cpu > 0 ? cpu : 0;
+			var net = account.billed_resources.net - account.use_net;
+			accountInfo.resource_free.net = net > 0 ? net : 0;
+			
+			accountInfo.resource_free.ram = formatBytes(accountInfo.resource_free.ram, 4);
+			accountInfo.resource_free.cpu = formatTime(accountInfo.resource_free.cpu);
+			accountInfo.resource_free.net = formatBytes(accountInfo.resource_free.net, 4);
+			
+			accountInfo.account.billed_resources.ram = formatBytes(accountInfo.account.billed_resources.ram, 4);
+			accountInfo.account.billed_resources.cpu = formatTime(accountInfo.account.billed_resources.cpu);
+			accountInfo.account.billed_resources.net = formatBytes(accountInfo.account.billed_resources.net, 4);
+		}else{
+			accountInfo.account.billed_resources = { ram: -1, cpu: -1, net: -1 };
+		}
+		accountInfo.account.use_ram = formatBytes(accountInfo.account.use_ram, 4);
+		accountInfo.account.use_cpu = formatTime(accountInfo.account.use_cpu);
+		accountInfo.account.use_net = formatBytes(accountInfo.account.use_net, 4);
+		
         return accountInfo;
     } catch (e) {
-        console.log('[actions.js getAccount] CATCH:'.red, e.message);
+        console.log('[actions.js getAccount] CATCH:'.red, e);
 		return {error:true, code:1001, message:'request failed'};
     }
 };
