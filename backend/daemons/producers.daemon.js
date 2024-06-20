@@ -131,7 +131,7 @@ const loadBPjoin = async () => {
 };
 
 const loadBPapprove = async () => {
-	if((updater.loadBPapprove + 5) > updater.now){return;}
+	if((updater.loadBPapprove + 3) > updater.now){return;}
 	updater.loadBPapprove = updater.now;
 	try {
 		var data = [];
@@ -164,7 +164,7 @@ const loadBPapprove = async () => {
 };
 
 const loadBPreg = async () => {
-	if((updater.loadBPreg + 5) > updater.now){return;}
+	if((updater.loadBPreg + 3) > updater.now){return;}
 	updater.loadBPreg = updater.now;
 	try {
 		var data = [];
@@ -226,7 +226,7 @@ const loadBPreg = async () => {
 };
 
 const loadBPhistory = async () => {
-	if((updater.loadBPhistory + 10) > updater.now){return;}
+	if((updater.loadBPhistory + 2) > updater.now){return;}
 	updater.loadBPhistory = updater.now;
 	try {
 		const load = await api('POST', 'chain', 'get_table_rows', {
@@ -246,7 +246,7 @@ const loadBPhistory = async () => {
 };
 
 const loadBPconfig = async () => {
-	if((updater.loadBPconfig + 240) > updater.now){return;}
+	if((updater.loadBPconfig + 30) > updater.now){return;}
 	updater.loadBPconfig = updater.now;
 	try {
 		const load = await api('POST', 'chain', 'get_table_rows', {
@@ -265,7 +265,7 @@ const loadBPconfig = async () => {
 };
 
 const loadBPhold = async () => {
-	if((updater.loadBPhold + 240) > updater.now){return;}
+	if((updater.loadBPhold + 10) > updater.now){return;}
 	updater.loadBPhold = updater.now;
 	try {
 		const load = await api('POST', 'chain', 'get_table_rows', {
@@ -283,7 +283,7 @@ const loadBPhold = async () => {
 	}
 };
 const loadBPfee = async () => {
-	if((updater.loadBPfee + 240) > updater.now){return;}
+	if((updater.loadBPfee + 120) > updater.now){return;}
 	updater.loadBPfee = updater.now;
 	try {
 		const load = await api('POST', 'chain', 'get_table_rows', {
