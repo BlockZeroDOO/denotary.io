@@ -6,6 +6,7 @@ import { startProducersDaemon, getProducerList, getLastProducerSize, getNetworkC
 import { getTransactionList, startTransactionsDaemon } from "./transactions.daemon.js";
 import { startPriceDaemon } from "./prices.daemon.js";
 import { startTypesDaemon } from "./types.daemon.js";
+import { startResourcesDaemon } from "./resources.daemon.js";
 
 let infoData = {};
 let MaxTrx = 0;
@@ -71,6 +72,7 @@ export const startSlowDaemon = async () => {
 	await startMarketUpdate();
 	await startPriceDaemon();
 	await startTypesDaemon();
+	await startResourcesDaemon();
 	await sleep(1000 * 1 * 20); //20sec
 	startSlowDaemon();
 };
