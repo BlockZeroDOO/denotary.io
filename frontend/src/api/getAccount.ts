@@ -1,5 +1,11 @@
 export interface IAccountDetailed {
   account_name: string
+  billed_resources: null | {
+    account: string
+    cpu: string
+    net: string
+    ram: string
+  }
   head_block_num: number
   head_block_time: string
   privileged: boolean
@@ -33,8 +39,9 @@ export interface IAccountDetailed {
     available: number
     max: number
   }
-  fee_config_cpu: number
-  fee_config_ram: number
+  use_cpu: string
+  use_net: string
+  use_ram: string
 }
 
 export interface IBalance {
@@ -99,12 +106,28 @@ export interface IContract {
   types: any[]
 }
 
+
+interface IResource_cost {
+  cpu_fee: number
+  net_fee: number
+  ram_fee: number
+  version: number
+}
+
+interface IResource_free {
+  cpu: string
+  net: string
+  ram: string
+}
+
 export interface IAccount {
   account: IAccountDetailed
   balance: IBalance
   producer?: IProducer
   address: IAddress
   contract: IContract
+  resource_cost: IResource_cost
+  resource_free: IResource_free
   swap_token: boolean
   error?: boolean
 }

@@ -1,33 +1,30 @@
 @import '../../../../../../media'
 
 .container
-  padding-bottom: 20px
+  padding: 20px 0 20px 4px
   border-bottom: 1px solid var(--lightgrey)
-  display: flex
-  flex-direction: column
-  gap: 20px
-  flex-wrap: wrap
 
-  .stat
+  .statBox
     display: flex
     flex-direction: column
-    gap: 10px
+    gap: 14px
 
-    .content
+    .stat
       display: flex
-      justify-content: space-between
-      color: var(--primeColor)
-      line-height: 100%
+      gap: 60px
       align-items: center
 
-      .titleBox
+      .content
         display: flex
-        gap: 10px
+        gap: 20px
         align-items: center
 
+        &.net
+          margin-left: 102px
+
         .iconWrap
-          width: 30px
-          height: 30px
+          width: 56px
+          height: 56px
           border-radius: 50%
           background: var(--activeColor)
           display: flex
@@ -35,61 +32,92 @@
           justify-content: center
 
           .icon
-            width: 20px
-            height: 20px
+            width: 36px
 
-        .title
-          font-size: 1.125em
-          font-weight: 600
+    .line
+      width: 232px
+      height: 1px
+      background: var(--lightgrey)
+      margin-left: 44px
 
-      .text
-        font-weight: 500
-        opacity: .5
+  .price
+    display: none
 
-    .progressBar
-      width: 100%
-      border-radius: 7px
-      height: 8px
-      background: var(--barGreyColor)
+.box
+  display: flex
+  flex-direction: column
+  gap: 16px
+  color: var(--primeColor)
+  font-weight: 500
+  font-size: 0.875em
+  line-height: 14px
+  letter-spacing: -5%
 
-      .progress
-        border-radius: 7px
-        height: 100%
-
-        &.ram
-          background: var(--green)
-
-        &.cpu
-          background: var(--yellow)
-
-        &.net
-          background: var(--activeColor)
+  &.mainTitle
+    display: none
 
 @media screen and (min-width: $tablet)
   .container
-    padding-bottom: 30px
-    flex-direction: row
-    gap: 10px
+    padding-left: 0
 
-    .stat
-      width: 48%
+    .statBox
+      gap: 0
+      display: grid
+      grid-template-columns: 100px 1fr 1fr 1fr
+      grid-template-rows: 1fr
+
+      .stat
+        .content
+          &.net
+            margin: 0
+
+      .line
+        display: none
+
+  .box
+    &.title
+      display: none
+
+    &.mainTitle
+      display: flex
 
 @media screen and (min-width: $midWidth)
   .container
-    padding-bottom: 24px
-    gap: 30px
+    padding: 30px 0
 
-    .stat
-      .content
-        .titleBox
-          .title
-            font-size: 1.5em
+    .statBox
+      grid-template-columns: 168px 1fr 1fr 1fr
+
+      .stat
+        gap: 116px
+
+  .box
+    font-size: 1.125em
+    line-height: 18px
 
 @media screen and (min-width: $bigWidth)
   .container
-    padding-bottom: 30px
-    justify-content: space-between
-    gap: 0
+    padding: 24px 0 0
 
-    .stat
-      width: 32%
+    .statBox
+      grid-template-columns: repeat(4, 1fr)
+
+      .stat
+        gap: 240px
+
+        .content
+          &.net
+            margin-right: 44px
+
+    .price
+      display: grid
+      grid-template-columns: repeat(4, 1fr)
+      grid-template-rows: 1fr
+      border-top: 1px solid var(--lightgrey)
+      padding: 32px 0 34px 0
+      margin-top: 20px
+      font-size: 1.125em
+      font-weight: 500
+      line-height: 18px
+      letter-spacing: -5%
+      color: var(--primeColor)
