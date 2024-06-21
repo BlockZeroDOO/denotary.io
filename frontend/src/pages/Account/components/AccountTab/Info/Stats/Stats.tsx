@@ -13,8 +13,6 @@ import styles from "./Stats.module.sass";
 export const Stats = () => {
   const account = useSelector((state: RootState) => state.account.account)
 
-  const hasResources = !!account?.account?.billed_resources
-
   return (
     <div className={styles.container}>
       <div className={styles.statBox}>
@@ -36,7 +34,7 @@ export const Stats = () => {
               <RAMIcon className={styles.icon}/>
             </div>
 
-            {hasResources ?
+            {account?.account?.billed_resources?.ram !== -1 ?
               <div className={styles.box}>
                 <p>{account?.account?.billed_resources?.ram}</p>
                 <p>{account?.account?.use_ram}</p>
@@ -63,7 +61,7 @@ export const Stats = () => {
               <CPUIcon className={styles.icon}/>
             </div>
 
-            {hasResources ?
+            {account?.account?.billed_resources?.cpu !== -1 ?
               <div className={styles.box}>
                 <p>{account?.account?.billed_resources?.cpu}</p>
                 <p>{account?.account?.use_cpu}</p>
@@ -84,7 +82,7 @@ export const Stats = () => {
               <NETIcon className={styles.icon}/>
             </div>
 
-            {hasResources ?
+            {account?.account?.billed_resources?.net !== -1 ?
               <div className={styles.box}>
                 <p>{account?.account?.billed_resources?.net}</p>
                 <p>{account?.account?.use_net}</p>

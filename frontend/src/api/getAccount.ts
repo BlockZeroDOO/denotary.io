@@ -2,9 +2,9 @@ export interface IAccountDetailed {
   account_name: string
   billed_resources: null | {
     account: string
-    cpu: string
-    net: string
-    ram: string
+    cpu: string | number
+    net: string | number
+    ram: string | number
   }
   head_block_num: number
   head_block_time: string
