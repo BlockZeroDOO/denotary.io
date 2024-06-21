@@ -224,6 +224,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
 
           case 'WalletConnected':
             setConnectionStatus('active')
+            clearTimeout(timeoutId)
             dispatch(setConnected(true))
             localStorage.setItem('walletId', walletId)
             localStorage.setItem('account', lastMessage.args.Acc)
