@@ -3,13 +3,12 @@ import { getHold, getNetworkStats, sleep } from "../helpers/index.js";
 import { getBlockList, startBlocksDaemon } from "./blocks.daemon.js";
 import { getMarket, startMarketUpdate } from "./market.daemon.js";
 import { startProducersDaemon, getProducerList, getLastProducerSize, getNetworkConfig } from "./producers.daemon.js";
-import { getTransactionList, startTransactionsDaemon } from "./transactions.daemon.js";
+import { getTransactionList, getTransactionMax, startTransactionsDaemon } from "./transactions.daemon.js";
 import { startPriceDaemon } from "./prices.daemon.js";
 import { startTypesDaemon } from "./types.daemon.js";
 import { startResourcesDaemon } from "./resources.daemon.js";
 
 let infoData = {};
-let MaxTrx = 0;
 const prepareData = async () => {
 	var info = {};
 	try {
@@ -38,7 +37,6 @@ const prepareData = async () => {
 			if (typeof item.transactions == 'object') {
 				length = item.transactions.length;
 			}
-			if (MaxTrx <= length) { MaxTrx = length; }
 			return {
 				id: item.id,
 				block_num: item.block_num,
@@ -47,7 +45,7 @@ const prepareData = async () => {
 				transactions: length
 			};
 		});
-		info.network_stats.max_trx = MaxTrx;
+		info.network_stats.max_trx = getTransactionMax();
 		info.last_producer_size = getLastProducerSize();
 		infoData = info;
 	} catch (e) {

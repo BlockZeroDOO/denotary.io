@@ -1,15 +1,17 @@
 import colors from "colors";
-import { getNewBlockList } from './blocks.daemon.js'
+import { getNewBlockList } from './blocks.daemon.js';
+import { getPriceContract } from './prices.daemon.js';
+import { getTypeByType } from './types.daemon.js';
 
 let INITIAL_BLOCK = 0;
 let TRANSACTION_LIST = [];
+let TRANSACTION_MAX = 0;
 
 const checkTransaction = (transaction) => {
 	if (typeof transaction.trx == "object"){
-		if(transaction.trx.transaction.actions[0].name == 'setcode' || transaction.trx.packed_trx.toString().length > 30720){
-			return false;
+		if(transaction.trx.transaction.actions[0].name != 'setcode' && transaction.trx.transaction.actions[0].name != 'setabi'){
+			return true;
 		}
-		return true;
 	}
 	return false;
 }
@@ -23,6 +25,26 @@ export const startTransactionsDaemon = async () => {
 		try {
 			TRANSACTION_LIST = item.transactions.filter(checkTransaction).concat(TRANSACTION_LIST);
 			TRANSACTION_LIST = TRANSACTION_LIST.slice(0, 30);
+			TRANSACTION_LIST.forEach((trx) => {
+				try{
+					if(trx.trx.transaction.actions.length > TRANSACTION_MAX){
+						TRANSACTION_MAX = trx.trx.transaction.actions.length;
+					}
+					trx.trx.transaction.actions.forEach((action) => {
+						if(action.name == 'swapped' && getPriceContract(action.account).contract ){
+							var main = getTypeByType('GF');
+							var swap = getTypeByType(action.data.network);
+							if(main.TYPE && swap.TYPE == action.data.network){
+								action.data.to = swap.ADDRESS + action.data.to;
+								action.data.swapout = main.EXPLORER + action.data.swapout;
+								action.data.trxid = swap.EXPLORER + action.data.trxid;
+							}
+						}
+						return action;
+					});
+				}catch(e){}
+				return trx;
+			});
 		} catch (e) {
 			console.log('[daemons startTransactionsDaemon] CATCH:'.red, e.message, item);
 		}
@@ -31,4 +53,8 @@ export const startTransactionsDaemon = async () => {
 
 export const getTransactionList = () => {
 	return TRANSACTION_LIST;
+}
+
+export const getTransactionMax = () => {
+	return TRANSACTION_MAX;
 }
