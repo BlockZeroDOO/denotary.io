@@ -26,7 +26,7 @@ export const Exchange = () => {
           </div>
           <div className={styles.row}>
             <span className={styles.num}>03</span>
-            <h3 className={styles.rowTitle}>No trading fees</h3>
+            <h3 className={styles.rowTitle}>Low trading fees</h3>
           </div>
           <div className={styles.row}>
             <span className={styles.num}>04</span>

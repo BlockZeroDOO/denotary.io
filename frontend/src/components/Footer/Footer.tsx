@@ -4,12 +4,9 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Button } from "components";
 import { clsx, FDate } from "library";
 import { ReactComponent as MailIcon } from "icons/mailIcon.svg";
-import { ReactComponent as CallIcon } from "icons/callIcon.svg";
 import { ReactComponent as TelegramIcon } from "icons/telegramIcon.svg";
-import { ReactComponent as MediumIcon } from "icons/mediumIcon.svg";
-import { ReactComponent as TwitterIcon } from "icons/twitterIcon.svg";
-import { ReactComponent as InstagramIcon } from "icons/instagramIcon.svg";
-import { ReactComponent as DiscordIcon } from "icons/discordIcon.svg";
+import { ReactComponent as XIcon } from "icons/xIcon.svg";
+import { ReactComponent as LinkedinIcon } from "icons/linkedinIcon.svg";
 import { ReactComponent as LogoIcon } from "icons/logoFooterIcon.svg";
 
 import styles from "./Footer.module.sass";
@@ -50,16 +47,6 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
 
               <div className={styles.links}>
                 <div className={styles.call}>
-                  {/*<div className={clsx(styles.phone, [styles.darkPhone, isDark])}>*/}
-                  {/*  <CallIcon/>*/}
-                  {/*  <a*/}
-                  {/*    className={clsx(styles.link, [styles.darkLink, isDark])}*/}
-                  {/*    href="tel:+91233455555"*/}
-                  {/*  >*/}
-                  {/*    + 9 123 345 55 55*/}
-                  {/*  </a>*/}
-                  {/*</div>*/}
-
                   <div className={clsx(styles.phone, [styles.darkPhone, isDark])}>
                     <MailIcon style={{ flex: '1 0 auto' }}/>
                     <a
@@ -71,12 +58,31 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
                   </div>
                 </div>
 
-                <div className={clsx(styles.iconBox, [styles.darkIconBox, isDark])}>
-                  <a><TelegramIcon/></a>
-                  <a><TwitterIcon/></a>
-                  <a><MediumIcon/></a>
-                  <a><InstagramIcon/></a>
-                  <a><DiscordIcon/></a>
+                <div className={styles.iconBox}>
+                  <a
+                    href='https://t.me/globalforceio'
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
+                  ><TelegramIcon/></a>
+                  <a
+                    href='https://t.me/+yrwtEHp_l2FkOTcy'
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
+                  ><TelegramIcon/></a>
+                  <a
+                    href='https://x.com/global_force_o'
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
+                  ><XIcon/></a>
+                  <a
+                    href='https://www.linkedin.com/company/globalforce-io/about/?viewAsMember=true'
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
+                  ><LinkedinIcon/></a>
                 </div>
               </div>
 
@@ -103,14 +109,18 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
                     Producers
                   </a>
                   <a>FAQ</a>
-                  {/*<a>Account</a>*/}
                 </div>
 
                 <div className={clsx(styles.navBlock, [styles.darkNav, isDark])}>
-                  <a>Wallet</a>
+                  <a
+                    href={'/wallet'}
+                    onClick={(event) => {
+                      event.preventDefault()
+                      navigate('/wallet')
+                      window.scrollTo(0, 0)
+                    }}
+                  >Wallet</a>
                   <a>NFT</a>
-                  {/*<a>App Store</a>*/}
-                  {/*<a>Bridges</a>*/}
                 </div>
               </div>
 

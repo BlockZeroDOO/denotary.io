@@ -1,0 +1,237 @@
+@import 'src/media'
+
+.container
+  flex: 1 0 auto
+  display: flex
+  flex-direction: column
+  gap: 60px
+  padding: 0 10px 50px
+  max-width: 1400px
+  margin: 0 auto
+
+  .coverBlock
+    display: grid
+    grid-template-columns: 1fr
+    grid-template-rows: auto
+    row-gap: 10px
+
+    .textBlock
+      padding: 20px 18px 30px
+      display: flex
+      flex-direction: column
+      gap: 40px
+      background: var(--white)
+      border: 1px solid var(--borderGreyColor)
+      border-radius: 14px
+
+
+      .section
+        font-weight: 500
+        font-size: 0.875em
+        letter-spacing: -0.05em
+        color: var(--primeColor)
+        opacity: .5
+
+      .coverTitle
+        font-weight: 800
+        font-size: 32px
+        color: var(--primeColor)
+        text-transform: uppercase
+        line-height: 32px
+
+    .coverImg
+      height: 298px
+      border-radius: 14px
+      width: 100%
+      object-fit: cover
+
+  .descBlock
+    display: flex
+    flex-direction: column
+    gap: 30px
+
+    .info
+      display: grid
+      grid-template-columns: 1fr
+      grid-template-rows: auto
+      row-gap: 30px
+
+      .infoTitle
+        color: var(--primeColor)
+        font-weight: 600
+        font-size: 1.5em
+        letter-spacing: -0.03em
+        text-transform: uppercase
+
+      .infoText
+        font-weight: 500
+        color: var(--primeColor)
+        opacity: .7
+        font-size: 1.5em
+        line-height: 100%
+
+    .line
+      height: 1px
+      background: var(--totalblack)
+      opacity: .2
+
+    .content
+      display: grid
+      grid-template-columns: 1fr
+      grid-template-rows: auto
+      row-gap: 60px
+      margin-top: 30px
+
+      .contentImg
+        width: 288px
+        margin: 0 auto
+
+      .cards
+        display: flex
+        flex-direction: column
+        gap: 10px
+
+        .card
+          background: var(--white)
+          border-radius: 14px
+          padding: 12px 10px 16px
+          display: flex
+          flex-direction: column
+          gap: 20px
+
+          .cardTitle
+            color: var(--primeColor)
+            font-weight: 600
+            font-size: 1.375em
+            line-height: 100%
+            letter-spacing: -0.03em
+            text-transform: uppercase
+            width: 80%
+
+          .cardText
+            color: var(--primeColor)
+            font-weight: 500
+            font-size: 0.9375em
+            line-height: 16px
+            opacity: .7
+
+  .installBlock
+    background: var(--activeColor)
+    border-radius: 14px
+    padding: 42px 0 62px
+    display: flex
+    flex-direction: column
+    gap: 46px
+    align-items: center
+
+    .titleBlock
+      display: flex
+      flex-direction: column
+
+      .installTitle
+        color: var(--secondColor)
+        font-weight: 700
+        font-size: 2em
+        line-height: 100%
+        letter-spacing: -0.03em
+        text-align: center
+        text-transform: uppercase
+
+    .iconsBlock
+      display: flex
+      gap: 50px
+      width: 176px
+      flex-wrap: wrap
+
+      .icon
+        width: 62px
+
+        &:hover
+          opacity: .8
+
+@media screen and (min-width: $tablet)
+  .container
+    .descBlock
+      .content
+        .contentImg
+          width: 60%
+
+@media screen and (min-width: $midWidth)
+  .container
+    gap: 130px
+
+    .coverBlock
+      margin-bottom: 20px
+      grid-template-columns: repeat(2, 1fr)
+      row-gap: 0
+      column-gap: 10px
+
+      .textBlock
+        padding: 30px 38px 50px
+        justify-content: space-between
+
+        .section
+          font-size: 1em
+
+        .coverTitle
+          font-size: 56px
+          line-height: 100%
+
+      .coverImg
+        height: 482px
+
+    .descBlock
+      gap: 40px
+
+      .info
+        grid-template-columns: repeat(2, 1fr)
+        row-gap: 0
+        column-gap: 10px
+
+        .infoTitle
+          font-size: 2.5em
+
+        .infoText
+          font-size: 2em
+
+      .content
+        grid-template-columns: repeat(2, 1fr)
+        row-gap: 0
+        column-gap: 10px
+        margin: 0
+
+        .contentImg
+          width: 566px
+
+        .cards
+          .card
+            padding: 24px 24px 20px
+            gap: 30px
+
+            .cardTitle
+              font-size: 2em
+
+            .cardText
+              font-size: 1.125em
+              line-height: 20px
+              width: 90%
+
+@media screen and (min-width: $bigWidth)
+  .container
+    padding: 20px 0 140px
+
+    .installBlock
+      padding: 52px 170px 52px 76px
+      flex-direction: row
+      justify-content: space-between
+      gap: 0
+
+      .titleBlock
+        flex-direction: row
+
+        .installTitle
+          font-size: 3.125em
+
+      .iconsBlock
+        flex-wrap: nowrap
+        width: unset

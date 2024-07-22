@@ -122,10 +122,12 @@
         display: flex
         gap: 20px
         opacity: 50%
-        fill: var(--primeColor)
 
-        &.darkIconBox
-          fill: var(--secondColor)
+        .icon
+          fill: var(--primeColor)
+
+          &.darkThemeIcon
+            fill: var(--secondColor)
 
 @media screen and (min-width: $tablet)
   .container

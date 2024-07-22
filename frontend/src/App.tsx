@@ -13,7 +13,7 @@ import {
   MainPage, NFTPage, NotFoundPage,
   ProducersPage, TokenPage,
   TransactionPage,
-  TransactionsPage
+  TransactionsPage, WalletPage
 } from "./pages";
 
 export const App = () => {
@@ -75,6 +75,10 @@ export const App = () => {
           <Route
             path={'transactions'}
             element={<TransactionsPage/>}
+          />
+          <Route
+            path={'wallet'}
+            element={<WalletPage/>}
           />
           <Route
             path={'account/:id'}

@@ -1,11 +1,11 @@
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
+import { clsx } from "library";
 import { ReactComponent as DashboardIcon } from "icons/dashboardIcon.svg";
 import { ReactComponent as WalletIcon } from "icons/walletIcon.svg";
 import { ReactComponent as TickIcon } from "icons/tickIcon.svg";
 import { ReactComponent as BridgesIcon } from "icons/bridgesIcon.svg";
-import { clsx } from "library";
 
 import styles from "./Navigation.module.sass";
 
@@ -16,6 +16,7 @@ export const Navigation = () => {
   const isDark = location.pathname === '/' || location.pathname === '/404'
   const isDashboard = location.pathname === '/dashboard'
   const isProducers = location.pathname === '/producers'
+  const isWallet = location.pathname === '/wallet'
 
   return (
     <nav className={clsx(styles.container, [styles.dark, isDark])}>
@@ -31,7 +32,15 @@ export const Navigation = () => {
         <DashboardIcon className={styles.icon}/> Dashboard
       </a>
 
-      <a className={styles.navItem}><WalletIcon className={styles.icon}/> Wallet</a>
+      <a
+        className={clsx(styles.navItem, [styles.active, isWallet])}
+        href={'/wallet'}
+        onClick={(event) => {
+          event.preventDefault()
+          navigate('/wallet')
+          window.scrollTo(0, 0)
+        }}
+      ><WalletIcon className={styles.icon}/> Wallet</a>
 
       <a
         className={clsx(styles.navItem, [styles.active, isProducers])}

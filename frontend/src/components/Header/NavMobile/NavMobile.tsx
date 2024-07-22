@@ -6,13 +6,10 @@ import { ReactComponent as DashboardIcon } from "icons/dashboardIcon.svg";
 import { ReactComponent as WalletIcon } from "icons/walletIcon.svg";
 import { ReactComponent as TickIcon } from "icons/tickIcon.svg";
 import { ReactComponent as BridgesIcon } from "icons/bridgesIcon.svg";
-import { ReactComponent as CallIcon } from "icons/callIcon.svg";
 import { ReactComponent as MailIcon } from "icons/mailIcon.svg";
 import { ReactComponent as TelegramIcon } from "icons/telegramIcon.svg";
-import { ReactComponent as TwitterIcon } from "icons/twitterIcon.svg";
-import { ReactComponent as MediumIcon } from "icons/mediumIcon.svg";
-import { ReactComponent as InstagramIcon } from "icons/instagramIcon.svg";
-import { ReactComponent as DiscordIcon } from "icons/discordIcon.svg";
+import { ReactComponent as XIcon } from "icons/xIcon.svg";
+import { ReactComponent as LinkedinIcon } from "icons/linkedinIcon.svg";
 
 import styles from "./NavMobile.module.sass";
 
@@ -53,7 +50,16 @@ export const NavMobile = () => {
             <DashboardIcon className={styles.icon}/> Dashboard
           </a>
 
-          <a className={clsx(styles.navItem, [styles.dark, isDark])}><WalletIcon className={styles.icon}/> Wallet</a>
+          <a
+            className={clsx(styles.navItem, [styles.dark, isDark])}
+            href={'/wallet'}
+            onClick={(event) => {
+              event.preventDefault()
+              navigate('/wallet')
+              window.scrollTo(0, 0)
+              setOpen(false)
+            }}
+          ><WalletIcon className={styles.icon}/> Wallet</a>
 
           <a
             className={clsx(styles.navItem, [styles.dark, isDark])}
@@ -73,15 +79,6 @@ export const NavMobile = () => {
 
         <div className={styles.links}>
           <div className={styles.call}>
-            {/*<div className={clsx(styles.phone, [styles.darkPhone, isDark])}>*/}
-            {/*  <CallIcon/>*/}
-            {/*  <a*/}
-            {/*    className={clsx(styles.link, [styles.darkLink, isDark])}*/}
-            {/*    href="tel:+91233455555"*/}
-            {/*  >*/}
-            {/*    + 9 123 345 55 55*/}
-            {/*  </a>*/}
-            {/*</div>*/}
             <div className={clsx(styles.phone, [styles.darkPhone, isDark])}>
               <MailIcon/>
               <a
@@ -93,12 +90,31 @@ export const NavMobile = () => {
             </div>
           </div>
 
-          <div className={clsx(styles.iconBox, [styles.darkIconBox, isDark])}>
-            <a><TelegramIcon/></a>
-            <a><TwitterIcon/></a>
-            <a><MediumIcon/></a>
-            <a><InstagramIcon/></a>
-            <a><DiscordIcon/></a>
+          <div className={styles.iconBox}>
+            <a
+              href='https://t.me/globalforceio'
+              target="_blank"
+              rel="noreferrer noopener"
+              className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
+            ><TelegramIcon/></a>
+            <a
+              href='https://t.me/+yrwtEHp_l2FkOTcy'
+              target="_blank"
+              rel="noreferrer noopener"
+              className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
+            ><TelegramIcon/></a>
+            <a
+              href='https://x.com/global_force_o'
+              target="_blank"
+              rel="noreferrer noopener"
+              className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
+            ><XIcon/></a>
+            <a
+              href='https://www.linkedin.com/company/globalforce-io/about/?viewAsMember=true'
+              target="_blank"
+              rel="noreferrer noopener"
+              className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
+            ><LinkedinIcon/></a>
           </div>
         </div>
 
