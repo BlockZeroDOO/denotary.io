@@ -41,7 +41,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
     const [modalOpen, setModalOpen] = useState(false)
     const [walletId, setWalletId] = useState('')
     const [timer, setTimer] = useState(0)
-    const [timeoutId, setTimeoutId] = useState<number>()
+    const [timeoutId, setTimeoutId] = useState<any>()
 
     const location = useLocation()
     const navigate = useNavigate()
