@@ -1,7 +1,8 @@
-import { forwardRef } from "react";
+import React, { forwardRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { Modal } from "@mui/material";
 
-import { Button } from "components";
+import { Button, Input, ModalWindow, Textarea } from "components";
 import { clsx, FDate } from "library";
 import { ReactComponent as MailIcon } from "icons/mailIcon.svg";
 import { ReactComponent as TelegramIcon } from "icons/telegramIcon.svg";
@@ -21,6 +22,13 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
     },
     ref
   ) => {
+    const [open, setOpen] = useState(false)
+    const [company, setCompany] = useState('')
+    const [name, setName] = useState('')
+    const [email, setEmail] = useState('')
+    const [phone, setPhone] = useState('')
+    const [comment, setComment] = useState('')
+
     const location = useLocation()
     const navigate = useNavigate()
 
@@ -32,6 +40,30 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
         className={clsx(styles.container, [styles.dark, isDark])}
         {...props}
       >
+        <Modal open={open} disableEnforceFocus>
+          <ModalWindow onClose={() => setOpen(false)} title='Get a consultation'>
+            <form className={styles.modal} onSubmit={(e) => e.preventDefault()}>
+              <div className={styles.input}>
+                <Input value={company} onChange={(e) => setCompany(e.target.value)} placeholder='Company name'/>
+              </div>
+              <div className={styles.input}>
+                <Input value={name} onChange={(e) => setName(e.target.value)} placeholder='Your name'/>
+              </div>
+              <div className={styles.input}>
+                <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder='E-mail'/>
+              </div>
+              <div className={styles.input}>
+                <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder='Phone'/>
+              </div>
+              <div className={styles.input}>
+                <Textarea value={comment} onChange={(e) => setComment(e.target.value)} placeholder='Comment'/>
+              </div>
+
+              <Button type={"submit"}>Send Message</Button>
+            </form>
+          </ModalWindow>
+        </Modal>
+
         <div className={styles.content}>
           <div className={styles.chapter}>/contacts</div>
           <div className={styles.line}/>
@@ -40,7 +72,8 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
 
             <div className={styles.getConsultation}>
               <h3 className={styles.title}>If you need more information, then write to us and we will help you</h3>
-              <Button isLight={isDark} className={styles.button}>get a consultation</Button>
+              <Button isLight={isDark} className={styles.button} onClick={() => setOpen(true)}>get a
+                consultation</Button>
             </div>
 
             <div className={styles.menu}>
