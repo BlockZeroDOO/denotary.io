@@ -130,9 +130,9 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
             <div className={styles.getConsultation}>
               <h3 className={styles.title}>If you need more information, then write to us and we will help you</h3>
               <Button isLight={isDark} className={styles.button} onClick={() => {
-                if (info?.network === 'testnet') {
-                  setOpen(true)
-                }
+                // if (info?.network === 'testnet') {
+                setOpen(true)
+                // }
               }}
               >get a consultation</Button>
             </div>
