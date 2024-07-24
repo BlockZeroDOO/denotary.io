@@ -34,4 +34,4 @@ services:
       REACT_APP_API_HOST: http://back:14701/
       REACT_APP_DATE_FORMAT: YYYY-MM-DD hh:mm
     volumes:
-      - /var/www/stat/globalforce.io:/app/dist
+      - /var/www/stat/dev.globalforce.io:/app/dist
