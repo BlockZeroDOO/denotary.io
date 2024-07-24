@@ -65,7 +65,10 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
 
         await fetch('https://globalforce.io/mailapi/SendMail', {
           method: "POST",
-          body: JSON.stringify(data)
+          body: JSON.stringify(data),
+          headers: {
+            "Content-type": "application/json",
+          },
         })
           .then((r) => {
             setCompany('')
