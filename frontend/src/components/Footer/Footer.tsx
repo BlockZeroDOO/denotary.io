@@ -1,9 +1,12 @@
-import React, { forwardRef, useState } from "react";
+import React, { forwardRef, useCallback, useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Modal } from "@mui/material";
+import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 
 import { Button, Input, ModalWindow, Textarea } from "components";
 import { clsx, FDate } from "library";
+import { RootState } from "store";
 import { ReactComponent as MailIcon } from "icons/mailIcon.svg";
 import { ReactComponent as TelegramIcon } from "icons/telegramIcon.svg";
 import { ReactComponent as XIcon } from "icons/xIcon.svg";
@@ -28,9 +31,54 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
     const [email, setEmail] = useState('')
     const [phone, setPhone] = useState('')
     const [comment, setComment] = useState('')
+    const [token, setToken] = useState<string>('')
 
     const location = useLocation()
     const navigate = useNavigate()
+    const { executeRecaptcha } = useGoogleReCaptcha();
+    const info = useSelector((state: RootState) => state.info.info)
+
+    const handleReCaptchaVerify = useCallback(async () => {
+      if (!executeRecaptcha) {
+        return;
+      }
+
+      const token = await executeRecaptcha('signup');
+      setToken(token)
+    }, [executeRecaptcha]);
+
+    useEffect(() => {
+      handleReCaptchaVerify();
+    }, [handleReCaptchaVerify]);
+
+    const sendData = async () => {
+      if (token.length > 0) {
+        const data = {
+          reCaptchaToken: token,
+          name,
+          companyName: company,
+          email,
+          phone,
+          msg: comment
+
+        }
+
+        await fetch('https://globalforce.io/mailapi/SendMail', {
+          method: "POST",
+          body: JSON.stringify(data)
+        })
+          .then((r) => {
+            setCompany('')
+            setName('')
+            setPhone('')
+            setEmail('')
+            setComment('')
+          })
+          .catch((err) => handleReCaptchaVerify())
+      } else {
+        return
+      }
+    }
 
     const isDark = location.pathname === '/' || location.pathname === '/404'
 
@@ -42,7 +90,13 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
       >
         <Modal open={open} disableEnforceFocus>
           <ModalWindow onClose={() => setOpen(false)} title='Get a consultation'>
-            <form className={styles.modal} onSubmit={(e) => e.preventDefault()}>
+            <form
+              className={styles.modal}
+              onSubmit={(e) => {
+                e.preventDefault()
+                sendData()
+              }}
+            >
               <div className={styles.input}>
                 <Input value={company} onChange={(e) => setCompany(e.target.value)} placeholder='Company name'/>
               </div>
@@ -72,8 +126,12 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
 
             <div className={styles.getConsultation}>
               <h3 className={styles.title}>If you need more information, then write to us and we will help you</h3>
-              <Button isLight={isDark} className={styles.button} onClick={() => setOpen(true)}>get a
-                consultation</Button>
+              <Button isLight={isDark} className={styles.button} onClick={() => {
+                if (info?.network === 'testnet') {
+                  setOpen(true)
+                }
+              }}
+              >get a consultation</Button>
             </div>
 
             <div className={styles.menu}>

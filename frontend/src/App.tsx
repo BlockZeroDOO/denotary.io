@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { Navigate, Route, Routes } from "react-router-dom";
+import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
 
 import { getInfo } from "api";
 import { setInfo } from "store";
@@ -102,7 +103,9 @@ export const App = () => {
           />
         </Routes>
 
-        <Footer/>
+        <GoogleReCaptchaProvider reCaptchaKey={"6LdlZBQqAAAAADFmU5H-mChf5T-G-iDT5wIb2o2x"}>
+          <Footer/>
+        </GoogleReCaptchaProvider>
       </Layout>
     </div>
   )
