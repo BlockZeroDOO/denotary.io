@@ -272,7 +272,7 @@ export const getToken = async (name, symbol) => {
 		let stat = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_symbol}&table=stat&index_position=1&json=true&limit=1`, `{}`, `v1`);
 		if(stat.rows && stat.rows.length == 0){ return {error:true, code:1002, message:'token not find'}; }
         tokenInfo.stat = stat.rows ? ( stat.rows.length > 0 ? stat.rows[0] : {} ) : {};
-		let holders = await api(`GET`, `topholders`, `gf/${name}/${symbol}/100`, `{}`, `api`);
+		let holders = await api(`GET`, `topholders`, `${name}/${symbol}/100`, `{}`, `api`);
         tokenInfo.holders = holders ? holders : [];
 		let tokens = await api(`GET`, `state`, `get_tokens?account=${name}`, `{}`, `v2`);
         tokenInfo.tokens = tokens.tokens ? tokens.tokens : [];

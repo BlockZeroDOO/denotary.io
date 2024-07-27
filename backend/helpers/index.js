@@ -141,13 +141,13 @@ export const getNetworkStats = async () => {
     }
     var options = {
         method: 'GET',
-        url: process.env.REACT_APP_NODE_API_URI+'/api/usercount/gf',
+        url: process.env.REACT_APP_NODE_API_URI+'/api/usercount',
         timeout: 3000
     };
     try {
         var res = await asyncRequest(options);
-		if(res.error){ return NetworkStat; }
-        NetworkStat.user_count = res;
+		if(res.error || !res.usercount){ return NetworkStat; }
+        NetworkStat.user_count = res.usercount;
     } catch (e) {
         console.log('[helpers getNetworkStats user_count] CATCH:'.red, e.message, options);
     }
