@@ -32,6 +32,8 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
     const [phone, setPhone] = useState('')
     const [comment, setComment] = useState('')
     const [token, setToken] = useState<string>('')
+    const [success, setSuccess] = useState(false)
+    const [error, setError] = useState(false)
 
     const location = useLocation()
     const navigate = useNavigate()
@@ -76,8 +78,12 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
             setPhone('')
             setEmail('')
             setComment('')
+            setSuccess(true)
           })
-          .catch((err) => handleReCaptchaVerify())
+          .catch((err) => {
+            handleReCaptchaVerify()
+            setError(true)
+          })
       } else {
         return
       }
@@ -92,32 +98,54 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
         {...props}
       >
         <Modal open={open} disableEnforceFocus>
-          <ModalWindow onClose={() => setOpen(false)} title='Get a consultation'>
-            <form
-              className={styles.modal}
-              onSubmit={(e) => {
-                e.preventDefault()
-                sendData()
-              }}
-            >
-              <div className={styles.input}>
-                <Input value={company} onChange={(e) => setCompany(e.target.value)} placeholder='Company name'/>
-              </div>
-              <div className={styles.input}>
-                <Input value={name} onChange={(e) => setName(e.target.value)} placeholder='Your name'/>
-              </div>
-              <div className={styles.input}>
-                <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder='E-mail'/>
-              </div>
-              <div className={styles.input}>
-                <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder='Phone'/>
-              </div>
-              <div className={styles.input}>
-                <Textarea value={comment} onChange={(e) => setComment(e.target.value)} placeholder='Comment'/>
-              </div>
+          <ModalWindow
+            onClose={() => {
+              setOpen(false)
+              setSuccess(false)
+              setError(false)
+            }}
+            title={success ? '' : 'Get a consultation'}
+          >
+            <div className={styles.modal}>
+              {success
+                ?
+                <div className={styles.success}>
+                  <div className={styles.iconWrap}>
+                    <div className={styles.iconCheckMark}/>
+                  </div>
+                  <p className={styles.successText}>The message has been sent successfully</p>
+                </div>
+                :
+                <form
+                  className={styles.form}
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    setError(false)
+                    sendData()
+                  }}
+                >
+                  <div className={styles.input}>
+                    <Input value={company} onChange={(e) => setCompany(e.target.value)} placeholder='Company name'/>
+                  </div>
+                  <div className={styles.input}>
+                    <Input value={name} onChange={(e) => setName(e.target.value)} placeholder='Your name'/>
+                  </div>
+                  <div className={styles.input}>
+                    <Input value={email} onChange={(e) => setEmail(e.target.value)} placeholder='E-mail'/>
+                  </div>
+                  <div className={styles.input}>
+                    <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder='Phone'/>
+                  </div>
+                  <div className={styles.input}>
+                    <Textarea value={comment} onChange={(e) => setComment(e.target.value)} placeholder='Comment'/>
+                  </div>
 
-              <Button type={"submit"}>Send Message</Button>
-            </form>
+                  <Button type={"submit"}>Send Message</Button>
+
+                  {error && <p className={styles.error}>Error: no email has been entered</p>}
+                </form>
+              }
+            </div>
           </ModalWindow>
         </Modal>
 
