@@ -14,6 +14,10 @@ import { setSocket } from "utils";
 import { RootState, setConnected, setTransactionResponse } from "store";
 import { ReactComponent as SearchIcon } from "icons/searchIcon.svg";
 import { ReactComponent as FingerscanIcon } from "icons/fingerscanIcon.svg";
+import { ReactComponent as VerifiedLight } from "icons/verifiedLight.svg";
+import { ReactComponent as VerifiedDark } from "icons/verifiedDark.svg";
+import { ReactComponent as UnverifiedLight } from "icons/unverifiedLight.svg";
+import { ReactComponent as UnverifiedDark } from "icons/unverifiedDark.svg";
 import { ReactComponent as LogoIconLight } from 'icons/logoIconLight.svg'
 import { ReactComponent as LogoIconDark } from 'icons/logoIconDark.svg'
 import { ReactComponent as RefreshIcon } from 'icons/refreshIcon.svg'
@@ -50,6 +54,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
     const info = useSelector((state: RootState) => state.info.info)
 
     let existWalletId = localStorage.getItem('walletId')
+    const verified = localStorage.getItem('verified')
 
     const connectWS = () => {
       if (socket && socket.readyState === WebSocket.OPEN) {
@@ -86,22 +91,26 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             setModalOpen(false)
             localStorage.removeItem('walletId')
             localStorage.removeItem('account')
+            localStorage.removeItem('verified')
             break
 
           case "WalletDisconnected":
             setModalOpen(false)
             localStorage.removeItem('walletId')
             localStorage.removeItem('account')
+            localStorage.removeItem('verified')
             break
 
           case "WalletConnectTimeOut":
             localStorage.removeItem('walletId')
             localStorage.removeItem('account')
+            localStorage.removeItem('verified')
             break
 
           case "Dispose":
             localStorage.removeItem('walletId')
             localStorage.removeItem('account')
+            localStorage.removeItem('verified')
             existWalletId = null
             clearTimeout(timeoutId)
             connectWS()
@@ -213,6 +222,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
           case 'WalletIdCreated':
             setConnectionStatus('ready')
             dispatch(setConnected(false))
+            localStorage.removeItem('verified')
             setWalletId(lastMessage.args.WalletId)
 
             const url = `globalforcewallet://globalforce.io/app/relay?relayID=${lastMessage.args.RelayId}&walletID=${lastMessage.args.WalletId}&network=${info?.network}`
@@ -228,6 +238,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             dispatch(setConnected(true))
             localStorage.setItem('walletId', walletId)
             localStorage.setItem('account', lastMessage.args.Acc)
+            localStorage.setItem('verified', lastMessage.args.verify)
             break
 
           case 'WalletDisconnectedCanReconnect':
@@ -281,7 +292,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
 
     const isDark = location.pathname === '/' || location.pathname === '/404'
     const tablet = 768
-    const midWidth = 992
+    const midWidth = 9921
 
     return (
       <div
@@ -337,6 +348,14 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
               )}
               onClick={connectWS}
             />
+            {connectionStatus === 'active' &&
+                <div>
+                  {verified === 'true'
+                    ? <div className={styles.verified}>{isDark ? <VerifiedLight/> : <VerifiedDark/>}</div>
+                    : <div className={styles.verified}>{isDark ? <UnverifiedLight/> : <UnverifiedDark/>}</div>
+                  }
+                </div>
+            }
           </div>
 
           {visibleSearch && screen.width < tablet &&
