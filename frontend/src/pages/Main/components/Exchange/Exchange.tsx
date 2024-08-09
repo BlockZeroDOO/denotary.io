@@ -1,17 +1,11 @@
 import React from "react";
-import { useSelector } from "react-redux";
-
-import { RootState } from "store";
-import { clsx } from "library";
 
 import styles from "./Exchange.module.sass";
 
 export const Exchange = () => {
-  const testnet = useSelector((state: RootState) => state.info.testnet)
-
   return (
     <div className={styles.container}>
-      <div className={clsx(styles.chapter, [styles.chapterTN, testnet])}>/exchange</div>
+      <div className={styles.chapter}>/exchange</div>
       <div className={styles.line}/>
 
       <div className={styles.content}>
