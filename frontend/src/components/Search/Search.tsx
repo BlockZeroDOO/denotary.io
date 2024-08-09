@@ -1,10 +1,13 @@
 import React, { forwardRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
-import { ReactComponent as SearchIcon } from "icons/searchIcon.svg";
-import { ReactComponent as VectorIcon } from "icons/vectorIcon.svg";
 import { Input } from "../Input";
 import { getAccountList, IAccountList } from "api";
+import { RootState } from "store";
+import { clsx } from "library";
+import { ReactComponent as SearchIcon } from "icons/searchIcon.svg";
+import { ReactComponent as VectorIcon } from "icons/vectorIcon.svg";
 
 import styles from "./Search.module.sass";
 
@@ -15,6 +18,8 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
 
   const location = useLocation()
   const navigate = useNavigate()
+
+  const testnet = useSelector((state: RootState) => state.info.testnet)
 
   const onlyNumbers = /^\d+$/
 
@@ -50,7 +55,7 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
 
   return (
     <div
-      className={styles.container}
+      className={clsx(styles.container, [styles.containerTN, testnet])}
       ref={ref}
     >
       <form

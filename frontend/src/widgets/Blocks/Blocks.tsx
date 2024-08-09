@@ -38,7 +38,6 @@ export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
             &&
               <a
                   className={styles.linkView}
-
                   href={'/blocks'}
                   onClick={(event) => {
                     event.preventDefault()
@@ -82,7 +81,7 @@ export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
                           navigate(`/account/${block.producer}/`)
                           window.scrollTo(0, 0)
                         }}
-                        className={styles.producerName}
+                        style={{ color: 'var(--activeColor)' }}
                       >
                         {block.producer}
                       </a>

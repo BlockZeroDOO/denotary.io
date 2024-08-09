@@ -3,11 +3,13 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { IInfo } from "api";
 
 interface InfoState {
-  info: IInfo | null
+  info: IInfo | null,
+  testnet: boolean
 }
 
 const initialState: InfoState = {
-  info: null
+  info: null,
+  testnet: false
 }
 
 export const InfoSlice = createSlice({
@@ -16,6 +18,7 @@ export const InfoSlice = createSlice({
   reducers: {
     setInfo: (state, action: PayloadAction<IInfo>) => {
       state.info = action.payload
+      state.testnet = action.payload.network === 'testnet'
     },
   }
 })

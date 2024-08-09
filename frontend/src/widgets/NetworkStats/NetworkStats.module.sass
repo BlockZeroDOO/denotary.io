@@ -37,8 +37,8 @@
         .networkIcon
           height: 8px
           width: 8px
-          border-top: 1px solid var(--activeColor)
-          border-right: 1px solid var(--activeColor)
+          border-top: 1px solid var(--ruby)
+          border-right: 1px solid var(--ruby)
           transform: rotate(45deg)
 
     &.card
@@ -46,6 +46,19 @@
       gap: 20px
       padding: 14px
       position: relative
+
+      .iconWrap
+        width: 30px
+        height: 30px
+        background: var(--activeColor)
+        border-radius: 50%
+        display: flex
+        align-items: center
+        justify-content: center
+
+        .icon
+          width: 20px
+          fill: var(--white)
 
       .cardText
         display: flex

@@ -1,11 +1,14 @@
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 import { clsx } from "library";
+import { RootState } from "store";
 import { ReactComponent as DashboardIcon } from "icons/dashboardIcon.svg";
 import { ReactComponent as WalletIcon } from "icons/walletIcon.svg";
 import { ReactComponent as TickIcon } from "icons/tickIcon.svg";
 import { ReactComponent as BridgesIcon } from "icons/bridgesIcon.svg";
+import { ReactComponent as DevIcon } from "icons/devIcon.svg";
 
 import styles from "./Navigation.module.sass";
 
@@ -13,15 +16,27 @@ export const Navigation = () => {
   const location = useLocation()
   const navigate = useNavigate()
 
+  const testnet = useSelector((state: RootState) => state.info.testnet)
+
   const isDark = location.pathname === '/' || location.pathname === '/404'
   const isDashboard = location.pathname === '/dashboard'
   const isProducers = location.pathname === '/producers'
   const isWallet = location.pathname === '/wallet'
 
   return (
-    <nav className={clsx(styles.container, [styles.dark, isDark])}>
+    <nav
+      className={clsx(
+        styles.container,
+        [styles.dark, isDark],
+        [styles.containerTN, testnet]
+      )}
+    >
       <a
-        className={clsx(styles.navItem, [styles.active, isDashboard])}
+        className={clsx(
+          styles.navItem,
+          testnet ? [styles.activeTN, isDashboard] : [styles.active, isDashboard],
+          [styles.navItemTN, testnet]
+        )}
         href={'/dashboard'}
         onClick={(event) => {
           event.preventDefault()
@@ -33,7 +48,11 @@ export const Navigation = () => {
       </a>
 
       <a
-        className={clsx(styles.navItem, [styles.active, isWallet])}
+        className={clsx(
+          styles.navItem,
+          testnet ? [styles.activeTN, isWallet] : [styles.active, isDashboard],
+          [styles.navItemTN, testnet]
+        )}
         href={'/wallet'}
         onClick={(event) => {
           event.preventDefault()
@@ -43,7 +62,11 @@ export const Navigation = () => {
       ><WalletIcon className={styles.icon}/> Wallet</a>
 
       <a
-        className={clsx(styles.navItem, [styles.active, isProducers])}
+        className={clsx(
+          styles.navItem,
+          testnet ? [styles.activeTN, isProducers] : [styles.active, isDashboard],
+          [styles.navItemTN, testnet]
+        )}
         href={'/producers'}
         onClick={(event) => {
           event.preventDefault()
@@ -54,7 +77,20 @@ export const Navigation = () => {
         <TickIcon className={styles.icon}/> Producers
       </a>
 
-      <a className={styles.navItem}><BridgesIcon className={styles.icon}/> Bridges</a>
+      <a className={clsx(styles.navItem, [styles.navItemTN, testnet])}><BridgesIcon
+        className={styles.icon}/> Bridges</a>
+
+      {testnet &&
+          <a
+              className={clsx(
+                styles.navItem,
+                // testnet ? [styles.activeTN, isProducers] : [styles.active, isDashboard],
+                [styles.navItemTN, testnet]
+              )}
+          >
+              <DevIcon className={styles.icon}/> Develop
+          </a>
+      }
     </nav>
   )
 }

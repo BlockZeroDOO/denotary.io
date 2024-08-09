@@ -3,10 +3,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { useLocation, useNavigate } from "react-router-dom";
 import { ClickAwayListener } from "@mui/base";
 import { Modal } from "@mui/material";
-import { QRCodeSVG } from "qrcode.react";
-
-import { Navigation } from "./Navigation";
-import { NavMobile } from "./NavMobile";
 
 import { Container, Search } from "components";
 import { clsx } from "library";
@@ -20,13 +16,15 @@ import { ReactComponent as UnverifiedLight } from "icons/unverifiedLight.svg";
 import { ReactComponent as UnverifiedDark } from "icons/unverifiedDark.svg";
 import { ReactComponent as LogoIconLight } from 'icons/logoIconLight.svg'
 import { ReactComponent as LogoIconDark } from 'icons/logoIconDark.svg'
-import { ReactComponent as RefreshIcon } from 'icons/refreshIcon.svg'
-import { ReactComponent as WalletConnectedImg } from 'img/walletConnectedImg.svg'
-import { ReactComponent as WalletDisconnectedImg } from 'img/walletDisconnectedImg.svg'
+
+import { Navigation } from "./Navigation";
+import { NavMobile } from "./NavMobile";
+import { Active, CanReconnect, Connect } from "./ModalContent";
+import { makeTimer } from "./utils";
 
 import styles from "./Header.module.sass";
 
-let socket: WebSocket | null = null
+export let socket: WebSocket | null = null
 
 export type THeaderProps = TForwardProps<{}, 'div'>;
 
@@ -52,6 +50,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
 
     const dispatch = useDispatch()
     const info = useSelector((state: RootState) => state.info.info)
+    const testnet = useSelector((state: RootState) => state.info.testnet)
 
     let existWalletId = localStorage.getItem('walletId')
     const verified = localStorage.getItem('verified')
@@ -62,7 +61,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
         return;
       }
 
-      const baseurl = info?.network === 'mainnet' ? 'globalforce.io/wss' : 'dev.globalforce.io/wss'
+      const baseurl = testnet ? 'dev.globalforce.io/wss' : 'globalforce.io/wss'
 
       if (existWalletId) {
         socket = new WebSocket(`wss://${baseurl}?walletID=${existWalletId}`)
@@ -126,93 +125,13 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
       }
     }
 
-    const makeTimer = (timer: number) => {
-      let timestamp = timer
-
-      const minutes = Math.floor(timestamp / 60) % 60
-      timestamp -= minutes * 60
-      const seconds = timestamp % 60
-
-      let final = ''
-      final += `${("0" + minutes).slice(-2)}:${("0" + seconds).slice(-2)}`
-      return final
-    }
-
     const makeModal = () => {
       if (connectionStatus === 'active') {
-        return (
-          <div className={styles.modalContent}>
-            <div className={styles.mainContent}>
-              <WalletConnectedImg className={styles.img}/>
-
-              <p className={styles.modalText}>Wallet is already connected to the site, but if you want to create a new
-                connection, you can click below</p>
-            </div>
-
-            <div className={styles.buttonBox} style={{ marginTop: '20px' }}>
-              <button
-                className={styles.modalButton}
-                onClick={() => {
-                  clearTimeout(timeoutId)
-                  socket?.close()
-                }}
-              >
-                New Connection
-              </button>
-            </div>
-          </div>
-        )
-
+        return <Active timeoutId={timeoutId}/>
       } else if (connectionStatus === 'canReconnect') {
-        return (
-          <div className={styles.modalContent}>
-            <div className={styles.mainContent}>
-              <WalletDisconnectedImg className={styles.img}/>
-
-              {timer > 0 && <p className={styles.timer}>{makeTimer(timer)}</p>}
-
-              <p className={styles.modalText}>GlobalForce wallet lost connection. Please open your app before the timer
-                expires, otherwise the connection will be permanently terminated.</p>
-            </div>
-
-            <div className={styles.buttonBox}>
-              <a className={styles.modalButton} href='globalforcewallet://globalforce.io/app/'>Open App</a>
-
-              <button
-                className={styles.modalButton}
-                onClick={() => {
-                  clearTimeout(timeoutId)
-                  socket?.close()
-                }}
-              >
-                New Connection
-              </button>
-            </div>
-          </div>
-        )
-
+        return <CanReconnect timer={timer} makeTimer={makeTimer} timeoutId={timeoutId}/>
       } else {
-        return (
-          <div className={styles.modalContent}>
-            <div className={styles.mainContent}>
-              {appURL.length > 0 && <QRCodeSVG value={appURL} className={styles.qrCode}/>}
-
-              {timer > 0
-                ? <p className={styles.timer}>{makeTimer(timer)}</p>
-                : <div className={styles.refresh} onClick={connectWS}>
-                  refresh QR-code
-                  <RefreshIcon className={styles.icon}/>
-                </div>
-              }
-
-              <p className={styles.modalText}>We have developed a decentralized exchange smart</p>
-            </div>
-
-            <div className={styles.buttonBox} style={{ marginTop: '20px' }}>
-              <a className={styles.modalButton} href={appURL}>Open App</a>
-            </div>
-          </div>
-        )
+        return <Connect appURL={appURL} timer={timer} makeTimer={makeTimer} connectWS={connectWS}/>
       }
     }
 
@@ -313,6 +232,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
               :
               <LogoIconDark/>
             }
+            {testnet && <span className={styles.logoText}>testnet</span>}
           </a>
 
           {visibleSearch && screen.width >= midWidth

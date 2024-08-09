@@ -37,8 +37,10 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
 
     const location = useLocation()
     const navigate = useNavigate()
+
     const { executeRecaptcha } = useGoogleReCaptcha();
-    const info = useSelector((state: RootState) => state.info.info)
+
+    const testnet = useSelector((state: RootState) => state.info.testnet)
 
     const handleReCaptchaVerify = useCallback(async () => {
       if (!executeRecaptcha) {
@@ -158,7 +160,7 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
             <div className={styles.getConsultation}>
               <h3 className={styles.title}>If you need more information, then write to us and we will help you</h3>
               <Button isLight={isDark} className={styles.button} onClick={() => {
-                if (info?.network === 'mainnet') {
+                if (!testnet) {
                   setOpen(true)
                 }
               }}

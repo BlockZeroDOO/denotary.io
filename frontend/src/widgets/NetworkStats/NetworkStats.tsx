@@ -5,11 +5,10 @@ import { clsx } from "library";
 import { Block, Card, NumberValue } from "components";
 import { RootState } from "store";
 import { ReactComponent as AccountIcon } from "icons/accountIcon.svg";
-
-import { ReactComponent as IconBox } from "./img/iconBox.svg";
-import { ReactComponent as IconTick } from "./img/iconTick.svg";
-import { ReactComponent as IconUser } from "./img/iconUser.svg";
-import { ReactComponent as IconWallet } from "./img/iconWallet.svg";
+import { ReactComponent as BlockIcon } from "icons/blockIcon.svg";
+import { ReactComponent as WalletIcon } from "icons/walletIcon.svg";
+import { ReactComponent as UserIcon } from "icons/userIcon.svg";
+import { ReactComponent as TickIcon } from "icons/tickIcon.svg";
 
 import styles from "./NetworkStats.module.sass";
 
@@ -23,6 +22,7 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
     ref
   ) => {
     const info = useSelector((state: RootState) => state.info.info)
+    const testnet = useSelector((state: RootState) => state.info.testnet)
 
     return (
       <Block ref={ref} {...props}>
@@ -30,7 +30,7 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
 
           <div className={clsx(styles.item, styles.heading)}>
             <p className={styles.title}>network stats</p>
-            {info?.network === 'testnet' &&
+            {testnet &&
                 <div className={styles.networkWrap}>
                     <p className={styles.network}>TestNet</p>
                     <div className={styles.networkIcon}/>
@@ -57,16 +57,20 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
           </div>
 
           <Card isDark className={clsx(styles.item, styles.card)}>
-            <IconBox/>
+            <div className={styles.iconWrap}>
+              <BlockIcon className={styles.icon}/>
+            </div>
 
-            <NumberValue
-              title={`Total Blocks [Max trx:${info?.network_stats?.max_trx ?? 0}]`}
-              value={+(info?.last_block_number ?? 0)}
-            />
+            <div className={styles.cardText}>
+              <p className={styles.cardTitle}>Total Blocks [Max trx: {info?.network_stats?.max_trx ?? 0}]</p>
+              <p className={styles.cardValue}>{info?.last_block_number ?? 0}</p>
+            </div>
           </Card>
 
           <Card isDark className={clsx(styles.item, styles.card)}>
-            <IconWallet/>
+            <div className={styles.iconWrap}>
+              <WalletIcon className={styles.icon}/>
+            </div>
 
             <div className={styles.cardText}>
               <p className={styles.cardTitle}>globalforce hold</p>
@@ -80,17 +84,25 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
           </Card>
 
           <Card isDark className={clsx(styles.item, styles.card)}>
-            <IconUser/>
-            <NumberValue
-              title="Total Producers"
-              value={+(info?.last_producer_size ?? 0)}/>
+            <div className={styles.iconWrap}>
+              <UserIcon className={styles.icon}/>
+            </div>
+
+            <div className={styles.cardText}>
+              <p className={styles.cardTitle}>Total Producers</p>
+              <p className={styles.cardValue}>{info?.last_producer_size ?? 0}</p>
+            </div>
           </Card>
 
           <Card isDark className={clsx(styles.item, styles.card)}>
-            <IconTick/>
-            <NumberValue
-              title="Total Addresses"
-              value={+(info?.network_stats?.user_count ?? 0)}/>
+            <div className={styles.iconWrap}>
+              <TickIcon className={styles.icon}/>
+            </div>
+
+            <div className={styles.cardText}>
+              <p className={styles.cardTitle}>Total Addresses</p>
+              <p className={styles.cardValue}>{info?.network_stats?.user_count ?? 0}</p>
+            </div>
           </Card>
         </div>
       </Block>
