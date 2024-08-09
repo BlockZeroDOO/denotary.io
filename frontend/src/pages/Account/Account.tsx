@@ -14,15 +14,15 @@ import styles from "./Account.module.sass";
 
 export const AccountPage = () => {
   const [tab, setTab] = useState<'account' | 'contract' | 'NFTItem'>('account')
-  const info = useSelector((state: RootState) => state.info.info)
 
   const { id } = useParams()
   const navigate = useNavigate()
 
   const dispatch = useDispatch()
   const account = useSelector((state: RootState) => state.account.account)
+  const testnet = useSelector((state: RootState) => state.info.testnet)
 
-  const URL = info?.network === 'testnet' ? 'https://history.dev.globalforce.io' : 'https://history.globalforce.io'
+  const URL = testnet ? 'https://history.dev.globalforce.io' : 'https://history.globalforce.io'
 
   const getAccountData = () => {
     if (id) {

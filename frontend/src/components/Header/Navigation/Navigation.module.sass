@@ -11,10 +11,15 @@
   top: 50%
   left: 50%
   transform: translate(-50%, -50%)
+  margin-top: 2px
 
 
   &.dark
     background: var(--secondColor)
+    border: none
+
+  &.containerTN
+    background: var(--ruby)
     border: none
 
   .navItem
@@ -27,6 +32,10 @@
     color: var(--primeColor)
     letter-spacing: -5%
 
+    &.navItemTN
+      color: var(--white)
+      fill: var(--white)
+
     .icon
       width: 16px
 
@@ -35,9 +44,11 @@
 
     &.active
       color: var(--activeColor)
+      fill: var(--activeColor)
 
-      svg
-        fill: var(--activeColor)
+    &.activeTN
+      color: var(--primeColor)
+      fill: var(--primeColor)
 
 @media screen and (min-width: $midWidth)
   .container

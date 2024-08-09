@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
 
 import { getInfo } from "api";
-import { setInfo } from "store";
+import { RootState, setInfo } from "store";
 import { Cookie, Footer, Header, Layout } from "components";
+import { mainnetTheme, testnetTheme } from "utils";
 import {
   AccountPage,
   BlockPage,
@@ -21,6 +22,7 @@ export const App = () => {
   const [openCookie, setOpenCookie] = useState(!localStorage.getItem('acceptedCookie'))
 
   const dispatch = useDispatch()
+  const testnet = useSelector((state: RootState) => state.info.testnet)
 
   const onCloseCookie = () => {
     setOpenCookie(false)
@@ -38,8 +40,10 @@ export const App = () => {
     getInfoData()
   }, [])
 
+  const theme = testnet ? testnetTheme : mainnetTheme
+
   return (
-    <div>
+    <div style={theme}>
       <Layout>
         <Cookie
           isOpen={openCookie}

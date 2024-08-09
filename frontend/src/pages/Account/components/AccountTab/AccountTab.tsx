@@ -13,11 +13,12 @@ import styles from "./AccountTab.module.sass";
 
 export const AccountTab = () => {
   const account = useSelector((state: RootState) => state.account.account)
+  const testnet = useSelector((state: RootState) => state.info.testnet)
 
   return (
     <div className={styles.container}>
       <Info/>
-      {account?.address && <Address/>}
+      {!testnet && account?.address && <Address/>}
       <Permissions/>
       {account?.producer && <ProducerInfo/>}
       <Actions/>

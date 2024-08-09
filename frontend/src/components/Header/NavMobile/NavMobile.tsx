@@ -1,11 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 import { clsx } from "library";
+import { RootState } from "store";
 import { ReactComponent as DashboardIcon } from "icons/dashboardIcon.svg";
 import { ReactComponent as WalletIcon } from "icons/walletIcon.svg";
 import { ReactComponent as TickIcon } from "icons/tickIcon.svg";
 import { ReactComponent as BridgesIcon } from "icons/bridgesIcon.svg";
+import { ReactComponent as DevIcon } from "icons/devIcon.svg";
 import { ReactComponent as MailIcon } from "icons/mailIcon.svg";
 import { ReactComponent as TelegramIcon } from "icons/telegramIcon.svg";
 import { ReactComponent as XIcon } from "icons/xIcon.svg";
@@ -19,6 +22,8 @@ export const NavMobile = () => {
   const location = useLocation()
   const navigate = useNavigate()
 
+  const testnet = useSelector((state: RootState) => state.info.testnet)
+
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : 'auto'
   }, [open])
@@ -26,16 +31,15 @@ export const NavMobile = () => {
   const isDark = location.pathname === '/' || location.pathname === '/404'
 
   return (
-    <div className={clsx(styles.container, [styles.dark, isDark])}>
+    <div className={clsx(styles.container, [styles.dark, isDark], [styles.containerTN, testnet])}>
 
       <div className={styles.navBox} onClick={() => setOpen(!open)}>
-        <div className={clsx(styles.bar, [styles.barUp, open])}/>
-        <div className={clsx(styles.bar, [styles.barMid, open])}/>
-        <div className={clsx(styles.bar, [styles.barDown, open])}/>
+        <div className={clsx(styles.bar, [styles.barUp, open], [styles.barTN, testnet])}/>
+        <div className={clsx(styles.bar, [styles.barMid, open], [styles.barTN, testnet])}/>
+        <div className={clsx(styles.bar, [styles.barDown, open], [styles.barTN, testnet])}/>
       </div>
 
       <div className={clsx(styles.menu, [styles.openMenu, open], [styles.darkMenu, isDark])}>
-
         <nav className={styles.nav}>
           <a
             className={clsx(styles.navItem, [styles.dark, isDark])}
@@ -75,6 +79,9 @@ export const NavMobile = () => {
           </a>
 
           <a className={clsx(styles.navItem, [styles.dark, isDark])}><BridgesIcon className={styles.icon}/> Bridges</a>
+
+          {testnet &&
+              <a className={clsx(styles.navItem, [styles.dark, isDark])}><DevIcon className={styles.icon}/> Develop</a>}
         </nav>
 
         <div className={styles.links}>

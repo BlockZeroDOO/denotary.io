@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 
 import { Block, makeTable, Number, Tag, TagColor } from "components";
 import { RootState } from "store";
-import { ReactComponent as IconLink } from "./img/iconLink.svg";
+import { ReactComponent as LinkIcon } from "icons/linkIcon.svg";
 
 import styles from "./Producers.module.sass";
 
@@ -54,7 +54,7 @@ const ProducersTable = makeTable<IProducerItem>([
   },
   {
     head: 'Link',
-    value: e => <a href={e.link}><IconLink/></a>
+    value: e => <a className={styles.link} href={e.link}><LinkIcon/></a>
   },
   {
     head: 'Status',
@@ -121,7 +121,7 @@ export const Producers = forwardRef<HTMLDivElement, TProducersProps>(
           {!isProducersPage
             &&
               <a
-                  className={styles.link}
+                  className={styles.linkView}
                   href={'/producers'}
                   onClick={(event) => {
                     event.preventDefault()
