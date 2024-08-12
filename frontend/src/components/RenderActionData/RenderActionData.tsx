@@ -13,10 +13,16 @@ interface IRenderActionData {
 }
 
 export const RenderActionData = ({ action }: IRenderActionData) => {
+  const [collapsed, setCollapsed] = useState(true)
+
   const navigate = useNavigate()
 
   const actionType = action.act.name
   const actionData = action.act.data
+
+  const handleClick = () => {
+    setCollapsed(!collapsed)
+  }
 
   if (actionType === 'transfer') {
     return (
@@ -211,14 +217,13 @@ export const RenderActionData = ({ action }: IRenderActionData) => {
   } else {
     return (
       <div className={styles.box}>
-        {renderItem(actionData)}
+        {renderItem(actionData, collapsed, handleClick)}
       </div>
     )
   }
 }
 
-const renderItem = (actionData: any) => {
-  const [collapsed, setCollapsed] = useState(true)
+const renderItem = (actionData: any, collapsed: boolean, handleClick: () => void) => {
 
   let draw = []
 
@@ -238,7 +243,8 @@ const renderItem = (actionData: any) => {
                 alt='nft'
                 style={{ width: '64px', height: '64px', objectFit: 'cover' }}
               />
-              : actionData[obj]
+              :
+              actionData[obj]
             }
           </p>
           {
@@ -246,7 +252,7 @@ const renderItem = (actionData: any) => {
             &&
               <button
                   className={styles.ellipsis}
-                  onClick={() => setCollapsed(!collapsed)}
+                  onClick={handleClick}
               >
                   ...
               </button>
@@ -272,7 +278,6 @@ const renderItem = (actionData: any) => {
 }
 
 const renderSubItem = (data: any, nested?: boolean): any => {
-
   if (Array.isArray(data)) {
 
     return data.map((el, dataIndex) => {

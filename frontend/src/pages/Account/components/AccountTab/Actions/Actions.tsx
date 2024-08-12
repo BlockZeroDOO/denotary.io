@@ -12,20 +12,32 @@ import styles from "./Actions.module.sass";
 
 export const Actions = () => {
   const [actions, setActions] = useState<IActionDetailed[]>([])
-  const [skip, setSkip] = useState(0)
+  const [skip, setSkip] = useState(10)
   const [currentPage, setCurrentPage] = useState(1);
 
   const { id } = useParams()
   const navigate = useNavigate()
 
   useEffect(() => {
+    setSkip(10)
+
     if (id) {
-      getActions(id, 10, skip, '')
+      getActions(id, 10, 0, '')
         .then((response) => {
-          setActions([...actions, ...response.actions])
+          setActions(response.actions)
         })
     }
-  }, [skip])
+  }, [id]);
+
+  const sendData = async () => {
+    if (id) {
+      await getActions(id, 10, skip, '')
+        .then((response) => {
+          setActions([...actions, ...response.actions])
+          setSkip(skip + 10)
+        })
+    }
+  }
 
   const makeColumns = () => {
     const columns: any[] = []
@@ -111,7 +123,7 @@ export const Actions = () => {
         />}
       </Card>
       <div className={styles.buttonWrap}>
-        <Button onClick={() => setSkip(skip + 10)}>load more data</Button>
+        <Button onClick={sendData}>load more data</Button>
       </div>
     </Block>
   )
