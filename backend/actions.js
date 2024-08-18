@@ -84,9 +84,14 @@ export const getActions = async (account, limit, skip, filter, sort = 'desc') =>
 					var main = getTypeByType('GF');
 					var swap = getTypeByType(action.act.data.network);
 					if(main.TYPE && swap.TYPE == action.act.data.network){
-						action.act.data.to = swap.ADDRESS + action.act.data.to;
-						action.act.data.swapout = main.EXPLORER + action.act.data.swapout;
-						action.act.data.trxid = swap.EXPLORER + action.act.data.trxid;
+						if(action.act.data.swapout != ''){
+							action.act.data.to = swap.ADDRESS + action.act.data.to;
+							action.act.data.swapout = main.EXPLORER + action.act.data.swapout;
+							action.act.data.trxid = swap.EXPLORER + action.act.data.trxid;
+						}else{
+							action.act.data.from = swap.ADDRESS + action.act.data.from;
+							action.act.data.trxid = swap.EXPLORER + action.act.data.trxid;
+						}
 					}
 				}
 				if(action.act.name == 'setcode'){
