@@ -111,20 +111,30 @@ export const Actions = () => {
 
   return (
     <Block title='actions'>
-      <Card className={styles.table}>
-        {actions && <Table
-            dataSource={makeRows()}
-            columns={makeColumns()}
-            pagination={{
-              current: currentPage,
-              onChange: changePage,
-              showSizeChanger: true,
+      <Card className={styles.container}>
+        <div className={styles.table}>
+          {actions && <Table
+              dataSource={makeRows()}
+              columns={makeColumns()}
+              pagination={{
+                current: currentPage,
+                onChange: changePage,
+                showSizeChanger: true,
+              }}
+          />}
+        </div>
+
+        <div className={styles.buttonWrap}>
+          <Button
+            onClick={() => {
+              sendData()
+              setCurrentPage(currentPage + 1)
             }}
-        />}
+          >
+            load more data
+          </Button>
+        </div>
       </Card>
-      <div className={styles.buttonWrap}>
-        <Button onClick={sendData}>load more data</Button>
-      </div>
     </Block>
   )
 }

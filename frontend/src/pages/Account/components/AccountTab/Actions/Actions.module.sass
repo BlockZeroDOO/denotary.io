@@ -1,29 +1,32 @@
 @import "../../../../../media"
 
-.table
-  margin: 20px 0 30px
+.container
   padding: 20px
-  overflow-x: auto
-  font-weight: 500
 
-  .link
-    color: var(--activeColor)
-    font-size: 16px
+  .table
+    margin-top: 20px
+    overflow-x: auto
     font-weight: 500
 
-  .date
-    min-width: 160px
-    white-space: nowrap
-    font-size: 16px
+    .link
+      color: var(--activeColor)
+      font-size: 16px
+      font-weight: 500
 
-  .data
-    font-size: 16px
+    .date
+      min-width: 160px
+      white-space: nowrap
+      font-size: 16px
 
-.buttonWrap
-  width: 100%
-  margin: 0 auto
+    .data
+      font-size: 16px
+
+  .buttonWrap
+    width: 100%
+    margin: 0 auto
 
 @media screen and (min-width: $tablet)
-  .buttonWrap
-    margin: 0
-    width: 342px
+  .container
+    .buttonWrap
+      margin: 0
+      width: 342px
