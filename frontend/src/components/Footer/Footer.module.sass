@@ -4,7 +4,7 @@
   color: var(--primeColor)
   background: var(--lightThemeColor)
   width: 100%
-  padding: 10px 10px 32px
+  padding: 10px 10px 20px
   flex: 0 0 auto
 
   &.dark
@@ -12,130 +12,131 @@
     background: var(--black)
 
   .content
-    width: 1400px
     margin: 0 auto
 
     .chapter
-      font-size: 1.25em
+      font-size: 1em
       color: var(--activeColor)
       margin-bottom: 4px
       font-weight: 500
-      line-height: 1.5em
+      line-height: 20px
 
     .line
       background: linear-gradient(#0EA4F5 100%, #00EFEE 0%)
       width: 100%
       height: 1px
-      margin-bottom: 40px
+      margin-bottom: 30px
 
     .contacts
-      display: flex
-      margin-bottom: 50px
-      justify-content: space-between
+      display: grid
+      grid-template-columns: 1fr
+      grid-template-rows: auto 1fr
+      row-gap: 40px
+      margin-bottom: 20px
 
-      .getConsultation
-        width: 45%
+      .consultation
+        display: flex
+        flex-direction: column
+        gap: 20px
 
         .title
           font-weight: 500
-          font-size: 2.25em
-          line-height: 1em
-          letter-spacing: -3%
-          margin-bottom: 23px
+          font-size: 1.875em
+          line-height: 30px
+          letter-spacing: -0.03em
 
         .button
-          width: 360px
+          width: 100%
 
-      .menu
+      .nav
         display: flex
-        gap: 150px
+        gap: 56px
+        line-height: 20px
+        opacity: 70%
 
-        .links
-          width: 200px
+        .navBlock
           display: flex
           flex-direction: column
-          gap: 42px
-          margin-top: 10px
-          margin-left: 5%
+          gap: 12px
 
-          .call
-            display: flex
-            flex-direction: column
-            gap: 8px
+          a
+            color: var(--primeColor)
 
-            .phone
-              display: flex
-              gap: 8px
-              fill: var(--primeColor)
+          &.darkNav a
+            color: var(--secondColor)
 
-              &.darkPhone
-                fill: var(--secondColor)
+      .links
+        display: flex
+        flex-direction: column
+        gap: 20px
+        align-items: center
 
-              .link
-                line-height: 1.125em
-                opacity: 70%
-                color: var(--primeColor)
-                text-decoration: none
-
-                &.darkLink
-                  color: var(--secondColor)
-
-          .iconBox
-            display: flex
-            gap: 22px
-            opacity: 50%
-
-            .icon
-              fill: var(--primeColor)
-
-              &.darkThemeIcon
-                fill: var(--secondColor)
-
-        .nav
+        .mail
           display: flex
-          gap: 80px
-          line-height: 1.125em
-          opacity: 70%
-          margin-right: 68px
-          width: 350px
+          gap: 8px
+          align-items: center
+          fill: var(--primeColor)
 
-          .navBlock
-            display: flex
-            flex-direction: column
-            gap: 6px
+          &.darkMail
+            fill: var(--secondColor)
 
-            a
-              color: var(--primeColor)
+          .link
+            line-height: 20px
+            opacity: 70%
+            color: var(--primeColor)
+            text-decoration: none
 
-            &.darkNav a
+            &.darkLink
               color: var(--secondColor)
+
+        .iconBox
+          display: flex
+          gap: 20px
+          opacity: 50%
+
+          .icon
+            fill: var(--primeColor)
+
+            &.darkThemeIcon
+              fill: var(--secondColor)
 
     .footer
       background-color: var(--white)
-      height: 44px
       display: flex
       justify-content: space-between
       align-items: center
-      padding: 0 20px
+      padding: 12px 20px
       border-radius: 25px
       border: 1px solid var(--secondColor)
       color: var(--primeColor)
       font-size: 0.875em
-      line-height: 17px
+      line-height: 16px
 
       &.darkFooter
         background: var(--secondColor)
         border: none
 
       .policy
-        display: flex
+        display: none
         gap: 20px
+
+        a
+          color: var(--primeColor)
 
       .date
         opacity: 70%
 
     .underFooter
-      display: none
+      display: flex
+      margin-top: 10px
+      gap: 20px
+      font-size: 0.875em
+      line-height: 120%
+      color: var(--darkgrey)
+      justify-content: center
+
+      a
+        color: var(--darkgrey)
 
 .modal
   min-height: 450px
@@ -190,131 +191,90 @@
       line-height: 100%
       width: 276px
 
-@media screen and (max-width: $bigWidth)
-  .container
-    .content
-      width: 100%
-
-      .contacts
-        .menu
-          gap: 100px
-
-          .nav
-            width: unset
-
-@media screen and (max-width: $midWidth)
-  .container
-    padding-bottom: 18px
-
-    .content
-      .chapter
-        font-size: 1em
-
-      .contacts
-        .getConsultation
-          width: 35%
-
-          .title
-            font-size: 1.875em
-            margin-bottom: 40px
-
-          .button
-            width: 100%
-
-        .menu
-          gap: 70px
-
-          .nav
-            margin-right: 40px
-
-@media screen and (max-width: $tablet)
+@media screen and (min-width: $tablet)
   .container
     padding-bottom: 24px
 
     .content
-      .line
-        margin-bottom: 30px
-
       .contacts
-        flex-wrap: wrap
         margin-bottom: 40px
+        grid-template-columns: repeat(2, 1fr)
+        row-gap: 60px
 
-        .getConsultation
-          width: 85%
-          margin-bottom: 62px
+        .consultation
+          grid-column: 1 / 2 span
+          gap: 40px
+
+          .title
+            width: 550px
 
           .button
-            width: 61%
-
-        .links
-          margin-top: 0
+            width: 356px
 
         .nav
-          margin-right: 82px
+          grid-column: 2
+          gap: 80px
 
-@media screen and (max-width: 564px)
-  .container
-    .content
-      .contacts
-        .menu
-          flex-direction: column-reverse
-
-          .links
-            margin-top: 0
-            width: 100%
-            gap: 22px
-            align-items: center
-
-            .call
-              flex-direction: row
-              gap: 26px
-
-          .nav
-            margin-right: 0
-            gap: 56px
-
-            .navBlock
-              gap: 12px
-
-  .modal
-    min-height: 412px
-
-    .form
-      margin: 44px 0 0
-
-    .success
-      gap: 54px
-      margin-top: 86px
-
-@media screen and (max-width: $mobile)
-  .container
-    padding-bottom: 20px
-
-    .content
-      .contacts
-        flex-direction: column
-        margin-bottom: 40px
-
-        .getConsultation
-          width: 100%
-          margin-bottom: 40px
-
-          .button
-            width: 100%
-
-        .menu
-          .links
-            margin-left: 0
+        .links
+          grid-row: 2
+          align-items: flex-start
+          gap: 74px
 
       .footer
         .policy
-          display: none
+          display: flex
 
       .underFooter
-        display: flex
-        margin-top: 10px
-        gap: 20px
-        font-size: 0.875em
-        line-height: 120%
-        color: var(--darkgrey)
-        justify-content: center
+        display: none
+
+@media screen and (min-width: $midWidth)
+  .container
+    padding-bottom: 18px
+
+    .content
+      .contacts
+        grid-template-columns: repeat(3, 1fr)
+        row-gap: 0
+        column-gap: 70px
+        margin-bottom: 50px
+
+        .consultation
+          grid-column: 1
+
+          .title
+            width: 100%
+
+        .nav
+          grid-column: 3
+
+        .links
+          grid-column: 2
+          grid-row: 1
+
+@media screen and (min-width: $bigWidth)
+  .container
+    padding-bottom: 30px
+
+    .content
+      width: 1400px
+
+      .chapter
+        font-size: 1.25em
+        line-height: 24px
+
+      .contacts
+        column-gap: 120px
+        grid-template-columns: 586px 1fr 1fr
+
+        .consultation
+          gap: 22px
+
+          .title
+            font-size: 2.25em
+            line-height: 36px
+
+          .button
+            width: 342px
+
+        .nav
+          gap: 98px

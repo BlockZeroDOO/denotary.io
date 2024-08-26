@@ -157,7 +157,7 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
 
           <div className={styles.contacts}>
 
-            <div className={styles.getConsultation}>
+            <div className={styles.consultation}>
               <h3 className={styles.title}>If you need more information, then write to us and we will help you</h3>
               <Button isLight={isDark} className={styles.button} onClick={() => {
                 if (!testnet) {
@@ -167,87 +167,81 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
               >get a consultation</Button>
             </div>
 
-            <div className={styles.menu}>
-
-              <div className={styles.links}>
-                <div className={styles.call}>
-                  <div className={clsx(styles.phone, [styles.darkPhone, isDark])}>
-                    <MailIcon style={{ flex: '1 0 auto' }}/>
-                    <a
-                      className={clsx(styles.link, [styles.darkLink, isDark])}
-                      href="mailto:info@swisstechcapital.com"
-                    >
-                      info@swisstechcapital.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className={styles.iconBox}>
-                  <a
-                    href='https://t.me/globalforceio'
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
-                  ><TelegramIcon/></a>
-                  <a
-                    href='https://t.me/+yrwtEHp_l2FkOTcy'
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
-                  ><TelegramIcon/></a>
-                  <a
-                    href='https://x.com/global_force_io'
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
-                  ><XIcon/></a>
-                  <a
-                    href='https://www.linkedin.com/company/globalforce-io/about/?viewAsMember=true'
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
-                  ><LinkedinIcon/></a>
-                </div>
+            <div className={clsx(styles.nav, [styles.darkNav, isDark])}>
+              <div className={clsx(styles.navBlock, [styles.darkNav, isDark])}>
+                <a
+                  href={'/dashboard'}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    navigate('dashboard')
+                    window.scrollTo(0, 0)
+                  }}
+                >
+                  Dashboard
+                </a>
+                <a
+                  href={'/producers'}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    navigate('producers')
+                    window.scrollTo(0, 0)
+                  }}
+                >
+                  Producers
+                </a>
+                <a>FAQ</a>
               </div>
 
-              <div className={clsx(styles.nav, [styles.darkNav, isDark])}>
-                <div className={clsx(styles.navBlock, [styles.darkNav, isDark])}>
-                  <a
-                    href={'/dashboard'}
-                    onClick={(event) => {
-                      event.preventDefault()
-                      navigate('dashboard')
-                      window.scrollTo(0, 0)
-                    }}
-                  >
-                    Dashboard
-                  </a>
-                  <a
-                    href={'/producers'}
-                    onClick={(event) => {
-                      event.preventDefault()
-                      navigate('producers')
-                      window.scrollTo(0, 0)
-                    }}
-                  >
-                    Producers
-                  </a>
-                  <a>FAQ</a>
-                </div>
+              <div className={clsx(styles.navBlock, [styles.darkNav, isDark])}>
+                <a
+                  href={'/wallet'}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    navigate('/wallet')
+                    window.scrollTo(0, 0)
+                  }}
+                >Wallet</a>
+                <a>NFT</a>
+              </div>
+            </div>
 
-                <div className={clsx(styles.navBlock, [styles.darkNav, isDark])}>
-                  <a
-                    href={'/wallet'}
-                    onClick={(event) => {
-                      event.preventDefault()
-                      navigate('/wallet')
-                      window.scrollTo(0, 0)
-                    }}
-                  >Wallet</a>
-                  <a>NFT</a>
-                </div>
+            <div className={styles.links}>
+              <div className={clsx(styles.mail, [styles.darkMail, isDark])}>
+                <MailIcon style={{ flex: '1 0 auto' }}/>
+                <a
+                  className={clsx(styles.link, [styles.darkLink, isDark])}
+                  href="mailto:info@swisstechcapital.com"
+                >
+                  info@swisstechcapital.com
+                </a>
               </div>
 
+              <div className={styles.iconBox}>
+                <a
+                  href='https://t.me/globalforceio'
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
+                ><TelegramIcon/></a>
+                <a
+                  href='https://t.me/+yrwtEHp_l2FkOTcy'
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
+                ><TelegramIcon/></a>
+                <a
+                  href='https://x.com/global_force_io'
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
+                ><XIcon/></a>
+                <a
+                  href='https://www.linkedin.com/company/globalforce-io/about/?viewAsMember=true'
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
+                ><LinkedinIcon/></a>
+              </div>
             </div>
 
           </div>
@@ -255,15 +249,59 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
           <div className={clsx(styles.footer, [styles.darkFooter, isDark])}>
             <LogoIcon/>
             <div className={styles.policy}>
-              <a>Private Policy</a>
-              <a>Terms of use</a>
+              <a
+                href={'/policy'}
+                onClick={(event) => {
+                  event.preventDefault()
+                  navigate('/policy')
+                  window.scrollTo(0, 0)
+                }}
+              >Private Policy</a>
+              <a
+                href={'/terms'}
+                onClick={(event) => {
+                  event.preventDefault()
+                  navigate('/terms')
+                  window.scrollTo(0, 0)
+                }}
+              >Terms of use</a>
+              <a
+                href={'/disclaimer'}
+                onClick={(event) => {
+                  event.preventDefault()
+                  navigate('/disclaimer')
+                  window.scrollTo(0, 0)
+                }}
+              >Disclaimer</a>
             </div>
             <div className={styles.date}>{new FDate().format('YYYY')}</div>
           </div>
 
           <div className={styles.underFooter}>
-            <a>Private Policy</a>
-            <a>Term of use</a>
+            <a
+              href={'/policy'}
+              onClick={(event) => {
+                event.preventDefault()
+                navigate('/policy')
+                window.scrollTo(0, 0)
+              }}
+            >Private Policy</a>
+            <a
+              href={'/terms'}
+              onClick={(event) => {
+                event.preventDefault()
+                navigate('/terms')
+                window.scrollTo(0, 0)
+              }}
+            >Term of use</a>
+            <a
+              href={'/disclaimer'}
+              onClick={(event) => {
+                event.preventDefault()
+                navigate('/disclaimer')
+                window.scrollTo(0, 0)
+              }}
+            >Disclaimer</a>
           </div>
 
         </div>

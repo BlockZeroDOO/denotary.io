@@ -12,10 +12,17 @@ import {
   BlockPage,
   BlocksPage,
   DashboardPage,
-  MainPage, NFTPage, NotFoundPage,
-  ProducersPage, TokenPage,
+  DisclaimerPage,
+  MainPage,
+  NFTPage,
+  NotFoundPage,
+  PolicyPage,
+  ProducersPage,
+  TermsPage,
+  TokenPage,
   TransactionPage,
-  TransactionsPage, WalletPage
+  TransactionsPage,
+  WalletPage
 } from "./pages";
 
 export const App = () => {
@@ -96,6 +103,18 @@ export const App = () => {
           <Route
             path={'token/:id'}
             element={<TokenPage/>}
+          />
+          <Route
+            path={'terms'}
+            element={<TermsPage/>}
+          />
+          <Route
+            path={'disclaimer'}
+            element={<DisclaimerPage/>}
+          />
+          <Route
+            path={'policy'}
+            element={<PolicyPage/>}
           />
           <Route
             path={'404'}
