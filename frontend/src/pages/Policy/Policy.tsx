@@ -489,15 +489,6 @@ export const PolicyPage = () => {
         <a href='mailto:privacy@swisstechcapital.com'>privacy@swisstechcapital.com</a>.
         Publication date: July 25th, 2024
       </p>
-
-      <p>Web address: <a
-        href='https://swisstechcapital.com/docs/legal/privacy'>https://swisstechcapital.com/docs/legal/privacy</a></p>
-      <p>Previous version of the document: <a
-        href='https://STC.ai/docs/legal/archive/privacy-20240311'>https://STC.ai/docs/legal/archive/privacy-20240311</a>
-      </p>
-      <p>Previous version of the document: <a
-        href='https://STC.ai/docs/legal/archive/privacy-20231030'>https://STC.ai/docs/legal/archive/privacy-20231030</a>
-      </p>
     </div>
   )
 }

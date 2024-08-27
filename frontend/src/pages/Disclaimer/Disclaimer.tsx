@@ -18,9 +18,9 @@ export const DisclaimerPage = () => {
         GlobalForce to provide services and loss of assets due to any of the following reasons:</p>
       <p className={styles.indent}>(1) The system is down for maintenance or upgrades;</p>
       <p className={styles.indent}>(2) Force majeure events such as typhoons, earthquakes, floods, lightning or
-        terrorist attacks;</p>
+        terrorist attacks etc.;</p>
       <p className={styles.indent}>(3) Hardware and software of your mobile device, communication lines, or power lines
-        fail;</p>
+        fail etc.;</p>
       <p className={styles.indent}>(4) You take improper action or use the Company's services without a license or
         authorization;</p>
       <p className={styles.indent}>(5) Viruses, Trojans, malicious program attacks, network congestion, system
@@ -88,7 +88,7 @@ export const DisclaimerPage = () => {
         seek advice from professionals in law, tax, and investment. The Company is not responsible for any investment or
         data losses you may suffer in the course of using the services of the Company.</p>
 
-      <p><b>1.6</b> You understand that the Company may change the user access standards from time to time to limit the
+      <p><b>1.9</b> You understand that the Company may change the user access standards from time to time to limit the
         scope and manner of provision of the services provided for particular groups of users as required by applicable
         laws, regulations, and policies.</p>
     </div>

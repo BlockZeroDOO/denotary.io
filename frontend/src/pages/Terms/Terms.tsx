@@ -615,8 +615,8 @@ export const TermsPage = () => {
 
       <h3>XII. Contact us</h3>
       <p><b>12.1</b> In order to resolve a complaint regarding the Site or to receive further information regarding use
-        of the Service, please contact us at: <a href='mailto:cmo@swisstechcapital.com'>cmo@swisstechcapital.com</a> c
-        or a sending a letter to Swiss Tech Capital AG, Bann 7, 6312 Steinhausen, Switzerland.
+        of the Service, please contact us at: <a href='mailto:cmo@swisstechcapital.com'>cmo@swisstechcapital.com</a> or
+        a sending a letter to Swiss Tech Capital AG, Bann 7, 6312 Steinhausen, Switzerland.
       </p>
     </div>
   )
