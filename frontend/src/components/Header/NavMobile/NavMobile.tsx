@@ -111,7 +111,7 @@ export const NavMobile = () => {
               className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
             ><TelegramIcon/></a>
             <a
-              href='https://x.com/global_force_io'
+              href='https://x.com/globalforce_io'
               target="_blank"
               rel="noreferrer noopener"
               className={clsx(styles.icon, [styles.darkThemeIcon, isDark])}
