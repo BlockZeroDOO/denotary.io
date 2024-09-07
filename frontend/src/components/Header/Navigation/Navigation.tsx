@@ -50,7 +50,7 @@ export const Navigation = () => {
       <a
         className={clsx(
           styles.navItem,
-          testnet ? [styles.activeTN, isWallet] : [styles.active, isDashboard],
+          testnet ? [styles.activeTN, isWallet] : [styles.active, isWallet],
           [styles.navItemTN, testnet]
         )}
         href={'/wallet'}
@@ -64,7 +64,7 @@ export const Navigation = () => {
       <a
         className={clsx(
           styles.navItem,
-          testnet ? [styles.activeTN, isProducers] : [styles.active, isDashboard],
+          testnet ? [styles.activeTN, isProducers] : [styles.active, isProducers],
           [styles.navItemTN, testnet]
         )}
         href={'/producers'}
