@@ -193,15 +193,19 @@ export const RenderActionData = ({ action }: IRenderActionData) => {
     return (
       <div className={styles.box}>
         {keys.map((key) => {
+          const hasSwap = key === 'swapout' && actionData[key] !== ''
+          const isLink = key === 'to' || hasSwap || key === 'trxid' || key === 'from'
+          const isInternal = actionData[key].slice(0, 4) !== 'http'
+
           return (
             <div className={styles.item} key={key}>
               <b>{key}:</b>
 
-              {key === 'to' || key === 'swapout' || key === 'trxid'
+              {isLink
                 ?
                 <a
                   className={styles.link}
-                  href={actionData[key]}
+                  href={isInternal ? `/account/${actionData[key]}` : actionData[key]}
                   target="_blank"
                   rel="noreferrer noopener"
                 >

@@ -28,7 +28,7 @@ export const NavMobile = () => {
     document.body.style.overflow = open ? 'hidden' : 'auto'
   }, [open])
 
-  const isDark = location.pathname === '/' || location.pathname === '/404'
+  const isDark = location.pathname === '/' && !testnet || location.pathname === '/404'
 
   return (
     <div className={clsx(styles.container, [styles.dark, isDark], [styles.containerTN, testnet])}>

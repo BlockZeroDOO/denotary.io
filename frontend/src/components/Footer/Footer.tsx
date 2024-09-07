@@ -91,7 +91,7 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
       }
     }
 
-    const isDark = location.pathname === '/' || location.pathname === '/404'
+    const isDark = location.pathname === '/' && !testnet || location.pathname === '/404'
 
     return (
       <div

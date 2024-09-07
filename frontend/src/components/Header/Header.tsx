@@ -209,7 +209,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
       }
     }, [])
 
-    const isDark = location.pathname === '/' || location.pathname === '/404'
+    const isDark = location.pathname === '/' && !testnet || location.pathname === '/404'
     const tablet = 768
     const midWidth = 9921
 
