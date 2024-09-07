@@ -1,9 +1,7 @@
 import React from "react";
 
-import { Block, Card } from "components";
+import { Block, Card, DetailedInfo, Stats } from "components";
 
-import { DetailedInfo } from "./DetailedInfo";
-import { Stats } from "./Stats";
 import { Tokens } from "./Tokens";
 
 import styles from "./Info.module.sass";

@@ -45,11 +45,13 @@ const NetworksTable = makeTable<INetworkItem>([
   },
   {
     head: 'Transfer fee',
-    value: network => <div className={styles.cell}>{network.transferFee}</div>
+    value: network => <div
+      className={styles.cell}>{network.transferFee} {network.globalNetwork === 'testnet' ? 'GFT' : 'GFL'}</div>
   },
   {
     head: 'Swapout fee',
-    value: network => <div className={styles.cell}>{network.swapoutFee}</div>
+    value: network => <div
+      className={styles.cell}>{network.swapoutFee} {network.globalNetwork === 'testnet' ? 'GFT' : 'GFL'}</div>
   },
 ]);
 
