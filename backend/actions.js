@@ -308,9 +308,8 @@ export const getToken = async (name, symbol) => {
 				tokenInfo.swap_config.networks.forEach((network) => {
 					var precision = Number(tokenInfo.swap_config.token.split(',')[0]);
 					var symbol = tokenInfo.swap_config.token.split(',')[1];
-					//TODO fix returned fee SWAPIN SWAPOUT
-					network.transfer = decimal(network.transfer, precision)+' '+symbol;
-					network.swapout = decimal(network.swapout, precision)+' '+symbol;
+					network.transfer = decimal(network.transfer, precision)+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
+					network.swapout = decimal(network.swapout, precision)+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
 					const liquid = swap_liquidity.find(x => x.network === network.network)
 					if(liquid){
 						network.available = liquid.available;
