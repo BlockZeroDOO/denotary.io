@@ -12,6 +12,7 @@ interface IInput {
   style?: {},
   className?: string
   type?: string
+  disabled?: boolean
 }
 
 export const Input = (
@@ -22,7 +23,8 @@ export const Input = (
     onChange,
     style = {},
     className,
-    type
+    type,
+    disabled
   }: IInput) => {
 
   return (
@@ -34,6 +36,7 @@ export const Input = (
       onChange={onChange}
       className={clsx(styles.container, className)}
       style={{ ...style }}
+      disabled={disabled}
     />
   )
 }

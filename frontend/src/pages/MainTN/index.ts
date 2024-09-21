@@ -1,1 +1,0 @@
-export { MainTNPage } from './MainTN'
