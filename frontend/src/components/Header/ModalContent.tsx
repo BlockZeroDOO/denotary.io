@@ -8,8 +8,12 @@ import { ReactComponent as RefreshIcon } from "icons/refreshIcon.svg";
 import { socket } from "./Header";
 
 import styles from "./Header.module.sass";
+import { useSelector } from "react-redux";
+import { RootState } from "store/store";
 
 export const Active = (timeoutId: any) => {
+  const testnet = useSelector((state: RootState) => state.info.testnet)
+
   return (
     <div className={styles.modalContent}>
       <div className={styles.mainContent}>
@@ -26,6 +30,7 @@ export const Active = (timeoutId: any) => {
             clearTimeout(timeoutId)
             socket?.close()
           }}
+          style={{ background: testnet ? 'var(--ruby)' : 'var(--blue)' }}
         >
           New Connection
         </button>
@@ -42,6 +47,8 @@ interface ICanReconnect {
 }
 
 export const CanReconnect = ({ timer, makeTimer, timeoutId }: ICanReconnect) => {
+  const testnet = useSelector((state: RootState) => state.info.testnet)
+
   return (
     <div className={styles.modalContent}>
       <div className={styles.mainContent}>
@@ -54,7 +61,11 @@ export const CanReconnect = ({ timer, makeTimer, timeoutId }: ICanReconnect) => 
       </div>
 
       <div className={styles.buttonBox}>
-        <a className={styles.modalButton} href='globalforcewallet://globalforce.io/app/'>Open App</a>
+        <a
+          className={styles.modalButton}
+          href='globalforcewallet://globalforce.io/app/'
+          style={{ background: testnet ? 'var(--ruby)' : 'var(--blue)' }}
+        >Open App</a>
 
         <button
           className={styles.modalButton}
@@ -62,6 +73,7 @@ export const CanReconnect = ({ timer, makeTimer, timeoutId }: ICanReconnect) => 
             clearTimeout(timeoutId)
             socket?.close()
           }}
+          style={{ background: testnet ? 'var(--ruby)' : 'var(--blue)' }}
         >
           New Connection
         </button>
@@ -78,6 +90,8 @@ interface IConnect {
 }
 
 export const Connect = ({ appURL, makeTimer, timer, connectWS }: IConnect) => {
+  const testnet = useSelector((state: RootState) => state.info.testnet)
+
   return (
     <div className={styles.modalContent}>
       <div className={styles.mainContent}>
@@ -95,7 +109,11 @@ export const Connect = ({ appURL, makeTimer, timer, connectWS }: IConnect) => {
       </div>
 
       <div className={styles.buttonBox} style={{ marginTop: '20px' }}>
-        <a className={styles.modalButton} href={appURL}>Open App</a>
+        <a
+          className={styles.modalButton}
+          href={appURL}
+          style={{ background: testnet ? 'var(--ruby)' : 'var(--blue)' }}
+        >Open App</a>
       </div>
     </div>
   )
