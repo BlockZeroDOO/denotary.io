@@ -12,8 +12,9 @@ import {
   BlockPage,
   BlocksPage,
   DashboardPage,
+  DeployPage,
   DisclaimerPage,
-  MainPage, MainTNPage,
+  MainPage,
   NFTPage,
   NotFoundPage,
   PolicyPage,
@@ -62,7 +63,7 @@ export const App = () => {
         <Routes>
           <Route
             path={'/'}
-            element={testnet ? <MainTNPage/> : <MainPage/>}
+            element={testnet ? <DeployPage/> : <MainPage/>}
           />
           <Route
             path={'dashboard'}

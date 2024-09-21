@@ -24,9 +24,9 @@ export const AccountPage = () => {
 
   const URL = testnet ? 'https://history.dev.globalforce.io' : 'https://history.globalforce.io'
 
-  const getAccountData = () => {
+  const getAccountData = async () => {
     if (id) {
-      getAccount(id)
+      await getAccount(id)
         .then((response) => {
           if (response.error) {
             navigate('404')
