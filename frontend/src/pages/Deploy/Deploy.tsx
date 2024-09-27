@@ -1,10 +1,11 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { Button, Card, DetailedInfo, Input, Stats, Tag, TagColor } from "components";
 import { RootState } from "store";
 import { getAccount } from "api";
 import { setAccount } from "../Account/Account.slice";
+import { getSocket } from "utils";
 import { ReactComponent as NETIcon } from 'icons/NETIcon.svg'
 import { ReactComponent as DownloadIcon } from 'icons/downloadIcon.svg'
 
@@ -17,11 +18,16 @@ export const DeployPage = () => {
   const [status, setStatus] = React.useState<'initial' | 'build' | 'deploy'>('initial');
   const [error, setError] = React.useState<string>('');
   const [id, setId] = React.useState('');
+  const [abi, setAbi] = useState()
+  const [wasm, setWasm] = useState()
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const connected = useSelector((state: RootState) => state.realtime.connected)
+  const transactionResponse = useSelector((state: RootState) => state.realtime.transactionResponse)
   const dispatch = useDispatch()
+
+  const account = localStorage.getItem('account')
 
   const getAccountData = async (account: string) => {
     await getAccount(account)
@@ -66,6 +72,8 @@ export const DeployPage = () => {
       const data = await resp.json();
       if (resp.ok && data.result) {
         setStatus('deploy')
+        setAbi(data.result.abi)
+        setWasm(data.result.wasm)
       } else {
         setError(data.error ?? 'Error sending data')
       }
@@ -86,6 +94,48 @@ export const DeployPage = () => {
 
     sendSource(formData)
   }
+
+  const deployContract = () => {
+    setError('')
+
+    if (connected) {
+      const socket = getSocket()
+
+      const data = JSON.stringify({
+        action: 'transaction',
+        status: 'request',
+        args: [
+          {
+            account: 'eosio',
+            name: 'setcode',
+            data: {
+              account,
+              vmtype: 0,
+              vmversion: 0,
+              code: wasm
+            }
+          },
+          {
+            account: 'eosio',
+            name: 'setabi',
+            data: {
+              account,
+              abi
+            }
+          }
+        ],
+        result: {}
+      })
+
+      socket?.send(data)
+    }
+  }
+
+  useEffect(() => {
+    if (transactionResponse && transactionResponse.result.error) {
+      setError(transactionResponse.result.error)
+    }
+  }, [transactionResponse])
 
   return (
     <div className={styles.container}>
@@ -175,6 +225,7 @@ export const DeployPage = () => {
             <div className={styles.buttonWrap}>
               <Button
                 className={styles.button}
+                onClick={deployContract}
               >
                 Deploy Contract
               </Button>
