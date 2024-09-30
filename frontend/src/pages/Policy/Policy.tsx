@@ -489,6 +489,172 @@ export const PolicyPage = () => {
         <a href='mailto:privacy@swisstechcapital.com'>privacy@swisstechcapital.com</a>.
         Publication date: July 25th, 2024
       </p>
+
+      <h2>Anti-Money Laundering Policy</h2>
+      <h3>1. Introduction</h3>
+      <p>Swiss Tech Capital AG is committed to combating money laundering and the financing of terrorism. This
+        Anti-Money Laundering (AML) Policy outlines the company's framework to identify, mitigate, and manage the risks
+        associated with money laundering and terrorist financing. Swiss Tech Capital AG recognizes the importance of
+        adhering to legal and regulatory obligations to prevent the misuse of its services.</p>
+
+      <h3>2. Purpose</h3>
+      <p>The purpose of this Policy is to establish a comprehensive approach to detect, deter, and report money
+        laundering and terrorist financing activities. This Policy aims to protect Swiss Tech Capital AG's reputation,
+        ensure regulatory compliance, and safeguard the integrity of the financial system.</p>
+
+      <h3>3. Scope</h3>
+      <p>This Policy applies to all employees, directors, officers, consultants, agents, and any other individuals or
+        entities associated with Swiss Tech Capital AG. This includes all business units, branches, and subsidiaries of
+        Swiss Tech Capital AG, both domestic and international.</p>
+
+      <h3>4. Definition of Money Laundering</h3>
+      <p>Money laundering is the process by which individuals or entities attempt to conceal the origins of illegally
+        obtained funds. The process typically involves three stages:</p>
+
+      <p className={styles.indent}><b>1. Placement:</b> Introducing illicit funds into the financial system.</p>
+      <p className={styles.indent}><b>2. Layering:</b> Engaging in a series of complex transactions to obscure the
+        origin.</p>
+      <p className={styles.indent}><b>3. Integration:</b> Reintroducing the laundered funds into the economy as
+        legitimate money.</p>
+
+      <h3>5. AML Compliance Program</h3>
+      <p>Swiss Tech Capital AG will maintain an AML Compliance Program that includes:</p>
+
+      <p className={styles.indent}><b>1. A designated AML Compliance Officer:</b> Swiss Tech Capital AG will appoint a
+        qualified AML Compliance Officer responsible for overseeing the implementation and updating of this Policy.</p>
+      <p className={styles.indent}><b>2. Internal controls:</b> Swiss Tech Capital AG will establish robust internal
+        controls to ensure the effective de-tection and prevention of money laundering.</p>
+      <p className={styles.indent}><b>3. Policies and procedures:</b> Swiss Tech Capital AG will develop and implement
+        detailed procedures consistent with this Policy.</p>
+      <p className={styles.indent}><b>4. Regular training:</b> Swiss Tech Capital AG will provide ongoing training to
+        employees to ensure awareness and understanding of AML regulations and company policies.</p>
+
+      <h3>6. Risk-Based Approach</h3>
+      <p>Swiss Tech Capital AG will employ a risk-based approach to AML compliance by:</p>
+
+      <p className={styles.indent}><b>1. Conducting a risk assessment:</b> Swiss Tech Capital AG will regularly conduct
+        comprehensive risk assessments to iden-tify the level of exposure to money laundering threats.</p>
+      <p className={styles.indent}><b>2. Applying due diligence measures:</b> Swiss Tech Capital AG will tailor due
+        diligence measures according to the risk profile of each customer.</p>
+      <p className={styles.indent}><b>3. Implementing enhanced measures:</b> Where higher-risk customers or transactions
+        are identified, Swiss Tech Capital AG will employ enhanced monitoring and additional verification procedures.
+      </p>
+
+      <h3>7. Customer Due Diligence (CDD)</h3>
+      <p>Swiss Tech Capital AG will ensure thorough Customer Due Diligence (CDD) by:</p>
+
+      <p className={styles.indent}><b>1. Identifying and verifying customers:</b> Swiss Tech Capital AG will obtain
+        sufficient information to establish the identity of cus-tomers depending on their risk profil, including
+        individuals and entities. </p>
+      <p className={styles.indent}><b>2. Understanding the nature of the business relationship:</b> Swiss Tech Capital
+        AG will gather information about the purpose and intended nature of the business relationship.</p>
+      <p className={styles.indent}><b>3. Ongoing review:</b> Swiss Tech Capital AG will conduct regular reviews of
+        existing customers’ information to ensure it remains current and accurate.</p>
+      <p className={styles.indent}><b>4. Enhanced Due Diligence (EDD):</b> For high-risk customers, Swiss Tech Capital
+        AG will perform Enhanced Due Diligence (EDD), including verifying the source of funds and obtaining senior
+        management ap-proval.</p>
+
+      <h3>8. Ongoing Monitoring</h3>
+      <p>Swiss Tech Capital AG will implement processes for ongoing monitoring of transactions and accounts by:</p>
+
+      <p className={styles.indent}><b>1. Systematic review:</b> Swiss Tech Capital AG will utilize automated systems and
+        manual processes to monitor customer transactions continuously.</p>
+      <p className={styles.indent}><b>2. Red-flag indicators:</b> Swiss Tech Capital AG will establish and update
+        red-flag indicators to identify unusual or suspicious activities.</p>
+      <p className={styles.indent}><b>3. Review and escalation:</b> Swiss Tech Capital AG will ensure that any unusual
+        transactions are reviewed in ac-cordance with internal policies and, where necessary, escalated to the AML
+        Compli-ance Officer.</p>
+
+      <h3>9. Suspicious Activity Reporting</h3>
+      <p>Swiss Tech Capital AG will ensure proper reporting of suspicious activities by:</p>
+
+      <p className={styles.indent}><b>1. Internal reporting:</b> Swiss Tech Capital AG requires employees to report any
+        suspicious activities to the AML Compliance Officer immediately.</p>
+      <p className={styles.indent}><b>2. External reporting:</b> The AML Compliance Officer will evaluate reports and,
+        if deemed necessary, file Suspi-cious Activity Reports (SARs) with the relevant regulatory authorities.</p>
+      <p className={styles.indent}><b>3. Confidentiality:</b> Swiss Tech Capital AG will maintain the confidentiality of
+        Suspicious Activity Reports (SARs) and ensure information is shared only with those who need to know.</p>
+
+      <h3>10. Record-Keeping</h3>
+      <p>Swiss Tech Capital AG will maintain comprehensive records by:</p>
+
+      <p className={styles.indent}><b>1. Retention period:</b> Swiss Tech Capital AG will store all transaction records
+        permanently in the Blockchain Global Force. customer identification, and due diligence documents for a minimum
+        peri-od required by law. </p>
+      <p className={styles.indent}><b>2. Accessibility:</b> Records will be organized and accessible for prompt
+        retrieval upon request by regula-tory authorities.</p>
+      <p className={styles.indent}><b>3. Secure storage:</b> Swiss Tech Capital AG will ensure all records are securely
+        stored to prevent unauthor-ized access and tampering.</p>
+
+      <h3>11. Training and Awareness</h3>
+      <p>Swiss Tech Capital AG will provide continuous Anti-Money Laundering (AML) education by:</p>
+
+      <p className={styles.indent}><b>1. Regular training programs:</b> Swiss Tech Capital AG will conduct mandatory
+        training sessions for all employees to familiarize them with Anti-Money Laundering (AML) laws, typologies, and
+        company poli-cies.</p>
+      <p className={styles.indent}><b>2. Specialized training:</b> Relevant departments will receive specialized
+        training appropriate to their function and level of exposure to Anti-Money Laundering (AML) risks.</p>
+      <p className={styles.indent}><b>3. Training records:</b> Swiss Tech Capital AG will maintain records of all
+        Anti-Money Laundering (AML) train-ing sessions, including attendance and the content covered.</p>
+
+      <h3>12. Independent Audit and Review</h3>
+      <p>Swiss Tech Capital AG will ensure evaluations through:</p>
+
+      <p className={styles.indent}><b>1. Internal audits:</b> Swiss Tech Capital AG will regularly perform internal
+        audits to assess the effectiveness of its Anti-Money Laundering (AMLy9 program and identify any areas needing
+        im-provement.</p>
+      <p className={styles.indent}><b>2. Independent reviews:</b> Swiss Tech Capital AG will engage external auditors or
+        consultants to conduct inde-pendent reviews of the Anti-Money Laundering (AML) program on a periodic basis.</p>
+      <p className={styles.indent}><b>3. Audit findings:</b> Swiss Tech Capital AG will promptly address any
+        deficiencies identified in audits and implement corrective actions.</p>
+
+      <h3>13. Responsibilities</h3>
+      <p>Swiss Tech Capital AG will define clear responsibilities by:</p>
+
+      <p className={styles.indent}><b>1. Management:</b> Senior management at Swiss Tech Capital AG is responsible for
+        supporting and ensur-ing compliance with this Policy.</p>
+      <p className={styles.indent}><b>2. AML Compliance Officer:</b> The AML Compliance Officer will oversee the
+        Anti-Money Laundering (AML) program, provide guidance to employees, and act as the primary liaison with
+        regulatory bodies.</p>
+      <p className={styles.indent}><b>3. Employees:</b> All employees of Swiss Tech Capital AG must adhere to this
+        Policy and report any sus-picious activity to the Anti-Money Laundering (AML) Compliance Officer.</p>
+
+      <h3>14. Disciplinary Actions</h3>
+      <p>Swiss Tech Capital AG will enforce compliance through:</p>
+
+      <p className={styles.indent}><b>1. Accountability:</b> Swiss Tech Capital AG will hold employees accountable for
+        non-compliance with Anti-Money Laundering (AML) policies and procedures.</p>
+      <p className={styles.indent}><b>2. Consequences:</b> Any failure to comply with this Policy, whether due to
+        negligence or deliberate action, may result in disciplinary actions, including termination.</p>
+      <p className={styles.indent}><b>3. Whistleblower protection:</b> Swiss Tech Capital AG will support employees who
+        report suspicious activities in good faith.</p>
+
+      <h3>15. Regulatory Reporting and Cooperation</h3>
+      <p>Swiss Tech Capital AG will comply with legal requirements by:</p>
+
+      <p className={styles.indent}><b>1. Regulatory reporting:</b> Swiss Tech Capital AG will submit all required
+        Anti-Money Laundering (AML) related re-ports to regulatory authorities in a timely and accurate manner according
+        to Swiss Law.</p>
+      <p className={styles.indent}><b>2. Cooperation:</b> Swiss Tech Capital AG will cooperate fully with law
+        enforcement agencies and regulato-ry bodies in Anti-Money Laundering (AML) investigations and inquiries
+        according to Swiss Law. If necessary Swiss Tech Capital AG will block accounts by the decision of Swiss Court or
+        the order of Swiss law enforcement agencies.</p>
+      <p className={styles.indent}><b>3. Information sharing:</b> Swiss Tech Capital AG may share information with other
+        financial institutions where ap-propriate and permitted by Swiss law to enhance its Anti-Money Laundering (AML)
+        ef-forts.</p>
+      <p className={styles.indent}><b>4. Blocking of the account </b> by the decision of the Court or the order of law
+        enforcement agencies.</p>
+
+      <h3>16. Policy Review and Updates</h3>
+      <p>Swiss Tech Capital AG will ensure this Policy remains current by:</p>
+
+      <p className={styles.indent}><b>1. Regular review:</b> The Anti-Money Laundering (AML) Compliance Officer will
+        review this Policy annually or whenever there are significant changes in legal requirements or the company’s
+        opera-tional environment.</p>
+      <p className={styles.indent}><b>2. Updates:</b> Swiss Tech Capital AG will update the Policy to reflect any
+        changes in Anti-Money Laundering (AML) laws, regulations, and best practices.</p>
+      <p className={styles.indent}><b>3. Communication:</b> Any amendments to this Policy will be communicated to all
+        relevant stakeholders within Swiss Tech Capital AG.</p>
     </div>
   )
 }
