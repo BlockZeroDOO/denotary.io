@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
 
 import { getInfo } from "api";
@@ -52,6 +52,7 @@ export const App = () => {
 
   return (
     <div style={theme}>
+      <ScrollToElement/>
       <Layout>
         <Cookie
           isOpen={openCookie}
@@ -133,4 +134,19 @@ export const App = () => {
       </Layout>
     </div>
   )
+}
+
+const ScrollToElement = () => {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const element = document.getElementById(hash.replace('#', ''));
+      if (element) {
+        element.scrollIntoView();
+      }
+    }
+  }, [hash]);
+
+  return null;
 }
