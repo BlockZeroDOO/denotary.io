@@ -71,7 +71,7 @@ export const CanReconnect = ({ timer, makeTimer, timeoutId }: ICanReconnect) => 
           className={styles.modalButton}
           onClick={() => {
             clearTimeout(timeoutId)
-            socket?.close()
+            socket?.close(200, "UserManualDisconnected")
           }}
           style={{ background: testnet ? 'var(--ruby)' : 'var(--blue)' }}
         >
