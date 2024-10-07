@@ -8,6 +8,8 @@ export const PolicyPage = () => {
       <h1>Privacy Policy</h1>
       <h2>General</h2>
 
+      <p>Last Updated: Oct 6, 2024</p>
+
       <p>Thank you for visiting our webpages, which are at least <a
         href='https://swisstechcapital.com'>https://swisstechcapital.com</a>,&nbsp;
         <a href='https://globalforce.io'>https://globalforce.io</a>,&nbsp;<a
