@@ -1,14 +1,15 @@
 import { useEffect } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 import { Blocks, NetworkStats, Producers, Transactions } from "widgets";
 import { getInfo } from "api";
-import { setInfo } from "store";
+import { RootState, setInfo } from "store";
 
 import styles from "./Dashboard.module.sass";
 
 export const DashboardPage = () => {
   const dispatch = useDispatch()
+  const testnet = useSelector((state: RootState) => state.info.testnet)
 
   const getInfoData = async () => {
     await getInfo()
@@ -25,6 +26,7 @@ export const DashboardPage = () => {
 
   return (
     <div className={styles.container}>
+      {testnet && <h1 className={styles.title}>GlobalForce Testnet</h1>}
       <NetworkStats/>
       <Blocks limit={8}/>
       <Producers limit={10}/>
