@@ -45,11 +45,13 @@ export const App = () => {
   }
 
   useEffect(() => {
-    getInfoData()
-
     if (testnet) {
       document.title = 'Developer Portal'
     }
+  }, [testnet]);
+
+  useEffect(() => {
+    getInfoData()
   }, [])
 
   const theme = testnet ? testnetTheme : mainnetTheme
