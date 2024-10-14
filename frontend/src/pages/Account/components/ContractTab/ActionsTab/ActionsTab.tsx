@@ -153,6 +153,14 @@ export const ActionsTab = ({ contract, account }: IActionsTab) => {
                             <p className={clsx(styles.textResponse, styles.error)}>Error: {transactionResponse.result.error}</p>
                         </div>
                     }
+
+                    {!connected &&
+                        <div className={styles.actionResponse}>
+                            <ErrorIcon className={styles.iconResponse}/>
+
+                            <p className={clsx(styles.textResponse, styles.error)}>No connection to the wallet</p>
+                        </div>
+                    }
                   </div>
               </form>
           </div>
