@@ -329,6 +329,7 @@ export const getNetworkConfig = () => {
 		config.payproduce.period = BP_CONFIG.period;
 		config.payproduce.approved = BP_CONFIG.approved;
 		config.payproduce.onblock = BP_CONFIG.onblock;
+		config.payproduce.totalbp = BP_ALL.length;
 
 		config.percenthold.percent = BP_HOLD.percent;
 
