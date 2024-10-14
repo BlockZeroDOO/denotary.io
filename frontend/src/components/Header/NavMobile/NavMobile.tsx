@@ -78,7 +78,8 @@ export const NavMobile = () => {
             <TickIcon className={styles.icon}/> Producers
           </a>
 
-          <a className={clsx(styles.navItem, [styles.dark, isDark])}><BridgesIcon className={styles.icon}/> Bridges</a>
+          {!testnet &&
+              <a className={clsx(styles.navItem, [styles.dark, isDark])}><BridgesIcon className={styles.icon}/> Bridges</a>}
 
           {testnet &&
               <a className={clsx(styles.navItem, [styles.dark, isDark])}><DevIcon className={styles.icon}/> Develop</a>}

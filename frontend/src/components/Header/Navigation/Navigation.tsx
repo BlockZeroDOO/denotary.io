@@ -77,8 +77,9 @@ export const Navigation = () => {
         <TickIcon className={styles.icon}/> Producers
       </a>
 
-      <a className={clsx(styles.navItem, [styles.navItemTN, testnet])}><BridgesIcon
-        className={styles.icon}/> Bridges</a>
+      {!testnet &&
+          <a className={clsx(styles.navItem, [styles.navItemTN, testnet])}><BridgesIcon
+              className={styles.icon}/> Bridges</a>}
 
       {testnet &&
           <a
