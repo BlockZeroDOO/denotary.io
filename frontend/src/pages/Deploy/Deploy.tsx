@@ -139,140 +139,148 @@ export const DeployPage = () => {
 
   return (
     <div className={styles.container}>
-      <h1 className={styles.title}>Build & Deploy</h1>
+      <div className={styles.heading}>
+        <h1 className={styles.title}>GlobalForce Developer Portal</h1>
+        <p className={styles.subtitle}>GlobalForce is an open-source blockchain ecosystem that provides developers with
+          a business platform to build high-performance blockchain applications.</p>
+      </div>
 
-      <Card className={styles.content}>
-        <div className={styles.info}>
-          <DetailedInfo/>
-          <Stats/>
+      <div className={styles.block}>
+        <h2 className={styles.cardTitle}>Build & Deploy</h2>
 
-          {files.length > 0 &&
-              <div className={styles.contract}>
-                  <p className={styles.contractTitle}>Contract files</p>
+        <Card className={styles.card}>
+          <div className={styles.info}>
+            <DetailedInfo/>
+            <Stats/>
 
-                  <div className={styles.files}>
-                    {files.map((file: any, index: number) =>
-                      <div key={index}>
-                        <Tag key={index} color={TagColor.Green} value={file}/>
-                      </div>
-                    )}
-                  </div>
-              </div>
-          }
+            {files.length > 0 &&
+                <div className={styles.contract}>
+                    <p className={styles.contractTitle}>Contract files</p>
 
-          {error.length > 0 &&
-              <div className={styles.error}>
-                {error}
-              </div>
-          }
-        </div>
-
-        {status !== 'deploy' ?
-          <form
-            className={styles.form}
-            onSubmit={(e) => e.preventDefault()}
-          >
-            <div className={styles.input}>
-              <Input
-                value={contract}
-                onChange={(e) => setContract(e.target.value)}
-                placeholder='contract'
-                disabled={status !== 'initial'}
-              />
-            </div>
-            <div className={styles.input}>
-              <Input
-                value={executeFile}
-                onChange={(e) => setExecuteFile(e.target.value)}
-                placeholder='execute file'
-                disabled={status !== 'initial'}
-              />
-            </div>
-
-            <div className={styles.buttonWrap}>
-              {status === 'initial' &&
-                  <Button
-                      className={styles.button}
-                      onClick={() => {
-                        if (fileInputRef.current) {
-                          fileInputRef.current.click();
-                        }
-                      }}
-                  >
-                      Add Files to Build
-                  </Button>
-              }
-
-              {status === 'build' &&
-                  <Button
-                      className={styles.button}
-                      onClick={sendBuild}
-                  >
-                      Build Contract
-                  </Button>
-              }
-            </div>
-            <input
-              type="file"
-              ref={fileInputRef}
-              style={{ display: 'none' }}
-              onChange={handleFile}
-              multiple
-            />
-          </form>
-          :
-          <div className={styles.deploy}>
-            <div className={styles.buttonWrap}>
-              <Button
-                className={styles.button}
-                onClick={deployContract}
-              >
-                Deploy Contract
-              </Button>
-            </div>
-
-            <div className={styles.linksContainer}>
-              <div className={styles.linkBox}>
-                <div className={styles.iconWrap}>
-                  <NETIcon className={styles.icon}/>
+                    <div className={styles.files}>
+                      {files.map((file: any, index: number) =>
+                        <div key={index}>
+                          <Tag key={index} color={TagColor.Green} value={file}/>
+                        </div>
+                      )}
+                    </div>
                 </div>
+            }
 
-                <div className={styles.linkInfo}>
-                  <Tag color={TagColor.Green} value={`${contract}.wasm`}/>
-
-                  <a
-                    className={styles.link}
-                    href={`https://build.dev.globalforce.io/api/source/result/${id}/wasm`}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >
-                    Download <span className={styles.downloadIconWrap}><DownloadIcon/></span>
-                  </a>
+            {error.length > 0 &&
+                <div className={styles.error}>
+                  {error}
                 </div>
-              </div>
-
-              <div className={styles.linkBox}>
-                <div className={styles.iconWrap}>
-                  <NETIcon className={styles.icon}/>
-                </div>
-
-                <div className={styles.linkInfo}>
-                  <Tag color={TagColor.Green} value={`${contract}.abi`}/>
-
-                  <a
-                    className={styles.link}
-                    href={`https://build.dev.globalforce.io/api/source/result/${id}/abi`}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                  >
-                    Download <span className={styles.downloadIconWrap}><DownloadIcon/></span>
-                  </a>
-                </div>
-              </div>
-            </div>
+            }
           </div>
-        }
-      </Card>
+
+          {status !== 'deploy' ?
+            <form
+              className={styles.form}
+              onSubmit={(e) => e.preventDefault()}
+            >
+              <div className={styles.input}>
+                <Input
+                  value={contract}
+                  onChange={(e) => setContract(e.target.value)}
+                  placeholder='contract'
+                  disabled={status !== 'initial'}
+                />
+              </div>
+              <div className={styles.input}>
+                <Input
+                  value={executeFile}
+                  onChange={(e) => setExecuteFile(e.target.value)}
+                  placeholder='execute file'
+                  disabled={status !== 'initial'}
+                />
+              </div>
+
+              <div className={styles.buttonWrap}>
+                {status === 'initial' &&
+                    <Button
+                        className={styles.button}
+                        onClick={() => {
+                          if (fileInputRef.current) {
+                            fileInputRef.current.click();
+                          }
+                        }}
+                    >
+                        Add Files to Build
+                    </Button>
+                }
+
+                {status === 'build' &&
+                    <Button
+                        className={styles.button}
+                        onClick={sendBuild}
+                    >
+                        Build Contract
+                    </Button>
+                }
+              </div>
+              <input
+                type="file"
+                ref={fileInputRef}
+                style={{ display: 'none' }}
+                onChange={handleFile}
+                multiple
+              />
+            </form>
+            :
+            <div className={styles.deploy}>
+              <div className={styles.buttonWrap}>
+                <Button
+                  className={styles.button}
+                  onClick={deployContract}
+                >
+                  Deploy Contract
+                </Button>
+              </div>
+
+              <div className={styles.linksContainer}>
+                <div className={styles.linkBox}>
+                  <div className={styles.iconWrap}>
+                    <NETIcon className={styles.icon}/>
+                  </div>
+
+                  <div className={styles.linkInfo}>
+                    <Tag color={TagColor.Green} value={`${contract}.wasm`}/>
+
+                    <a
+                      className={styles.link}
+                      href={`https://build.dev.globalforce.io/api/source/result/${id}/wasm`}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                    >
+                      Download <span className={styles.downloadIconWrap}><DownloadIcon/></span>
+                    </a>
+                  </div>
+                </div>
+
+                <div className={styles.linkBox}>
+                  <div className={styles.iconWrap}>
+                    <NETIcon className={styles.icon}/>
+                  </div>
+
+                  <div className={styles.linkInfo}>
+                    <Tag color={TagColor.Green} value={`${contract}.abi`}/>
+
+                    <a
+                      className={styles.link}
+                      href={`https://build.dev.globalforce.io/api/source/result/${id}/abi`}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                    >
+                      Download <span className={styles.downloadIconWrap}><DownloadIcon/></span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+        </Card>
+      </div>
     </div>
   )
 }

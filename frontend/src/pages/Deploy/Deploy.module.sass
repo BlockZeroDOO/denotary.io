@@ -4,107 +4,133 @@
   flex: 1 0 auto
   display: flex
   flex-direction: column
-  padding: 60px 10px
-  gap: 20px
+  padding: 54px 10px 60px
+  gap: 60px
 
-  .title
-    color: var(--primeColor)
-    font-size: 1.5em
-    line-height: 24px
-    letter-spacing: -0.03em
-    font-weight: 600
-    text-transform: uppercase
-
-  .content
-    padding: 22px 10px 30px
+  .heading
     display: flex
     flex-direction: column
-    gap: 30px
+    gap: 20px
+    align-items: center
 
-    .info
-      display: flex
-      flex-direction: column
-
-    .contract
-      display: flex
-      flex-direction: column
-      gap: 20px
-      padding: 20px 0
-      border-bottom: 1px solid var(--lightgrey)
-
-      .contractTitle
-        color: var(--primeColor)
-        font-weight: 500
-        letter-spacing: -0.05em
-
-      .files
-        display: flex
-        flex-wrap: wrap
-        gap: 12px
-
-    .error
-      padding: 20px 0
+    .title
       color: var(--primeColor)
-      font-weight: 500
+      font-weight: 800
+      font-size: 2.25em
       letter-spacing: -0.05em
-      border-bottom: 1px solid var(--lightgrey)
+      text-transform: uppercase
+      text-align: center
+      line-height: 36px
 
-    .form
-      display: grid
-      grid-template-columns: 1fr
-      grid-template-rows: 1fr auto
-      gap: 20px
+    .subtitle
+      color: var(--primeColor)
+      text-align: center
+      opacity: .7
+      line-height: 18px
 
-      .input
-        padding: 10px 0 6px
-        border-bottom: 1px solid rgba(27, 29, 31, .5)
+  .block
+    display: flex
+    flex-direction: column
+    gap: 20px
 
-    .deploy
+    .cardTitle
+      color: var(--primeColor)
+      font-size: 1.5em
+      line-height: 24px
+      letter-spacing: -0.03em
+      font-weight: 600
+      text-transform: uppercase
+
+    .card
+      padding: 22px 10px 30px
       display: flex
       flex-direction: column
-      gap: 42px
-      align-items: center
+      gap: 30px
 
-      .linksContainer
+      .info
+        display: flex
+        flex-direction: column
+
+      .contract
         display: flex
         flex-direction: column
         gap: 20px
+        padding: 20px 0
+        border-bottom: 1px solid var(--lightgrey)
 
-        .linkBox
+        .contractTitle
+          color: var(--primeColor)
+          font-weight: 500
+          letter-spacing: -0.05em
+
+        .files
           display: flex
-          gap: 18px
-          align-items: center
+          flex-wrap: wrap
+          gap: 12px
 
-          .iconWrap
-            width: 56px
-            height: 56px
-            border-radius: 50%
-            background: var(--activeColor)
+      .error
+        padding: 20px 0
+        color: var(--primeColor)
+        font-weight: 500
+        letter-spacing: -0.05em
+        border-bottom: 1px solid var(--lightgrey)
+
+      .form
+        display: grid
+        grid-template-columns: 1fr
+        grid-template-rows: 1fr auto
+        gap: 20px
+
+        .input
+          padding: 10px 0 6px
+          border-bottom: 1px solid rgba(27, 29, 31, .5)
+
+      .deploy
+        display: flex
+        flex-direction: column
+        gap: 42px
+        align-items: center
+
+        .linksContainer
+          display: flex
+          flex-direction: column
+          gap: 20px
+
+          .linkBox
             display: flex
+            gap: 18px
             align-items: center
-            justify-content: center
 
-            .icon
-              width: 36px
+            .iconWrap
+              width: 56px
+              height: 56px
+              border-radius: 50%
+              background: var(--activeColor)
+              display: flex
+              align-items: center
+              justify-content: center
 
-          .linkInfo
-            display: flex
-            gap: 8px
-            flex-direction: column
+              .icon
+                width: 36px
 
-            .link
+            .linkInfo
               display: flex
               gap: 8px
-              color: var(--green)
-              align-items: center
+              flex-direction: column
 
-              &:hover
-                cursor: pointer
-                opacity: .7
-                transition: .3s
+              .link
+                display: flex
+                gap: 8px
+                color: var(--green)
+                align-items: center
 
-              .downloadIconWrap
-                width: 24px
+                &:hover
+                  cursor: pointer
+                  opacity: .7
+                  transition: .3s
+
+                .downloadIconWrap
+                  width: 24px
 
 .buttonWrap
   width: 100%
@@ -125,24 +151,39 @@
 
 @media screen and (min-width: $tablet)
   .container
-    padding: 80px 10px
+    padding-bottom: 80px
+    gap: 80px
 
-    .content
-      padding: 24px 20px 30px
+    .heading
+      gap: 30px
 
-      .contract
-        gap: 34px
+      .title
+        font-size: 3.125em
+        line-height: 50px
+        width: 550px
 
-        .contractTitle
-          font-size: 1.125em
+      .subtitle
+        font-size: 1.125em
+        line-height: 20px
+        width: 470px
 
-      .form
-        grid-template-columns: repeat(2, 1fr)
+    .block
+      .card
+        padding: 24px 20px 30px
 
-      .deploy
-        .linksContainer
-          flex-direction: row
-          gap: 112px
+        .contract
+          gap: 34px
+
+          .contractTitle
+            font-size: 1.125em
+
+        .form
+          grid-template-columns: repeat(2, 1fr)
+
+        .deploy
+          .linksContainer
+            flex-direction: row
+            gap: 112px
 
   .buttonWrap
     width: 322px
@@ -152,22 +193,29 @@
 @media screen and (min-width: $midWidth)
   .container
     padding-bottom: 100px
+    gap: 100px
 
-    .title
-      font-size: 1.875em
-      line-height: 30px
+    .heading
+      .title
+        font-size: 3.75em
+        line-height: 60px
 
-    .content
-      padding: 16px 30px 30px
+    .block
+      .cardTitle
+        font-size: 1.875em
+        line-height: 30px
 
-      .form
-        grid-template-columns: repeat(3, 1fr)
-        row-gap: 0
+      .card
+        padding: 16px 30px 30px
 
-      .deploy
-        flex-direction: row
-        gap: 0
-        justify-content: space-between
+        .form
+          grid-template-columns: repeat(3, 1fr)
+          row-gap: 0
+
+        .deploy
+          flex-direction: row
+          gap: 0
+          justify-content: space-between
 
   .buttonWrap
     grid-column: 3
@@ -177,19 +225,34 @@
   .container
     width: 1400px
     margin: 0 auto
-    padding: 80px 0 130px
+    padding: 54px 0 130px
+    gap: 130px
 
-    .title
-      font-size: 2.5em
-      line-height: 40px
-
-    .content
-      padding-bottom: 40px
+    .heading
       gap: 40px
 
-      .error
-        font-size: 1.125em
+      .title
+        font-size: 4.75em
+        line-height: 76px
+        width: 700px
 
-      .deploy
-        .linksContainer
-          gap: 280px
+      .subtitle
+        font-size: 1.25em
+        line-height: 22px
+        width: 580px
+
+    .block
+      .cardTitle
+        font-size: 2.5em
+        line-height: 40px
+
+      .card
+        padding-bottom: 40px
+        gap: 40px
+
+        .error
+          font-size: 1.125em
+
+        .deploy
+          .linksContainer
+            gap: 280px
