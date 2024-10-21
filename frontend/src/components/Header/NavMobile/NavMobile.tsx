@@ -82,7 +82,12 @@ export const NavMobile = () => {
               <a className={clsx(styles.navItem, [styles.dark, isDark])}><BridgesIcon className={styles.icon}/> Bridges</a>}
 
           {testnet &&
-              <a className={clsx(styles.navItem, [styles.dark, isDark])}><DevIcon className={styles.icon}/> Develop</a>}
+              <a className={clsx(styles.navItem, [styles.dark, isDark])} href="/develop" onClick={(event) => {
+                event.preventDefault()
+                navigate('/develop')
+                window.scrollTo(0, 0)
+                setOpen(false)
+              }}><DevIcon className={styles.icon}/> Develop</a>}
         </nav>
 
         <div className={styles.links}>
