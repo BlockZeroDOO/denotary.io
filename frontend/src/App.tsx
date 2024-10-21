@@ -125,12 +125,10 @@ export const App = () => {
             path={'policy'}
             element={<PolicyPage/>}
           />
-          {testnet && (
           <Route 
             path="develop" 
-            element={<Develop/>}
+            element={testnet ? <Develop/> : <NotFoundPage/>}
           />
-          )}
           <Route
             path={'404'}
             element={<NotFoundPage/>}
