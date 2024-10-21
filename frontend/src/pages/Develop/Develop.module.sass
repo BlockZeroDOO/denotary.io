@@ -1,0 +1,78 @@
+@import 'src/media'
+
+.container
+  width: 100%
+  padding: 81px 10px 130px
+  display: flex
+  flex-direction: column
+  gap: 10px
+
+  .sectionName
+    font-size: 1.8em
+    font-weight: 800
+    text-transform: uppercase
+
+  .cards
+    display: grid
+    grid-template-columns: auto
+    gap: 10px
+
+    .card
+      padding: 30px 26px
+      height: 342px
+      display: flex
+      flex-direction: column
+      justify-content: space-between
+
+      .topBlock
+        .cardTitle
+          font-size: 1.5em
+          font-weight: 600
+
+        .cardDescription
+          margin-top: 34px
+          font-size: 1em
+          font-weight: 400
+          max-width: 277px
+
+      .cardLink
+        font-size: 1.125em
+        font-weight: 600
+        text-decoration: underline
+        display: block
+        color: var(--activeColor)
+        justify-self: center
+
+@media screen and (min-width: $mobile)
+  .container
+    gap: 15px
+    .sectionName
+      font-size: 2em
+    .cards
+      grid-template-columns: auto
+
+@media screen and (min-width: $tablet)
+  .container
+    gap: 20px
+    .sectionName
+      font-size: 2.75em
+    .cards
+      grid-template-columns: repeat(2, 1fr)
+
+@media screen and (min-width: $midWidth)
+  .container
+    max-width: 1400px
+    margin: 0 auto
+    gap: 40px
+    .sectionName
+      font-size: 3.75em
+    .cards
+      grid-template-columns: repeat(3, 1fr)
+
+@media screen and (min-width: $bigWidth)
+  .container
+    gap: 60px
+    .sectionName
+      font-size: 4.75em
+    .cards
+      grid-template-columns: repeat(4, 1fr)
