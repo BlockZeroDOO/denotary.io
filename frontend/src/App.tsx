@@ -13,6 +13,7 @@ import {
   BlocksPage,
   DashboardPage,
   DeployPage,
+  Develop,
   DisclaimerPage,
   MainPage,
   NFTPage,
@@ -123,6 +124,10 @@ export const App = () => {
           <Route
             path={'policy'}
             element={<PolicyPage/>}
+          />
+          <Route 
+            path="develop" 
+            element={testnet ? <Develop/> : <NotFoundPage/>}
           />
           <Route
             path={'404'}

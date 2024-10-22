@@ -22,6 +22,7 @@ export const Navigation = () => {
   const isDashboard = location.pathname === '/dashboard'
   const isProducers = location.pathname === '/producers'
   const isWallet = location.pathname === '/wallet'
+  const isDevelop = location.pathname === '/develop'
 
   return (
     <nav
@@ -85,9 +86,15 @@ export const Navigation = () => {
           <a
               className={clsx(
                 styles.navItem,
-                // testnet ? [styles.activeTN, isProducers] : [styles.active, isDashboard],
+                testnet ? [styles.activeTN, isDevelop] : [styles.active, isDashboard],
                 [styles.navItemTN, testnet]
               )}
+              href="/develop"
+              onClick={(event) => {
+                event.preventDefault()
+                navigate('/develop')
+                window.scrollTo(0, 0)
+              }}
           >
               <DevIcon className={styles.icon}/> Develop
           </a>
