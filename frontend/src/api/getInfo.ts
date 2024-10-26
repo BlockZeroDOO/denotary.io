@@ -106,6 +106,7 @@ export interface INetworkConfig {
     period: number
     approved: string
     onblock: string
+    totalbp: number
   },
   percenthold: {
     percent: number

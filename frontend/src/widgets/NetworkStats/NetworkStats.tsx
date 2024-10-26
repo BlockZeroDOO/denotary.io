@@ -90,7 +90,7 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
 
             <div className={styles.cardText}>
               <p className={styles.cardTitle}>Total Producers</p>
-              <p className={styles.cardValue}>{info?.last_producer_size ?? 0}</p>
+              <p className={styles.cardValue}>{info?.network_config?.payproduce?.totalbp ?? 0}</p>
             </div>
           </Card>
 

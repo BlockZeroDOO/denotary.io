@@ -49,7 +49,7 @@ export const ProducersPage = () => {
                 <div className={styles.iconWrap}><RAMIcon className={styles.icon}/></div>
 
                 <div className={styles.statInfo}>
-                  <p className={styles.statText}>ram_fee:</p>
+                  <p className={styles.statText}>Ram fee:</p>
                   <p className={styles.statText}>{info?.network_config?.networkfee?.ram ?? 0}</p>
                 </div>
               </div>
@@ -58,7 +58,7 @@ export const ProducersPage = () => {
                 <div className={styles.iconWrap}><RAMIcon className={styles.icon}/></div>
 
                 <div className={styles.statInfo}>
-                  <p className={styles.statText}>cpu_fee:</p>
+                  <p className={styles.statText}>CPU fee:</p>
                   <p className={styles.statText}>{info?.network_config?.networkfee?.cpu ?? 0}</p>
                 </div>
               </div>
@@ -73,7 +73,7 @@ export const ProducersPage = () => {
                 <div className={styles.iconWrap}><SecurityIcon className={styles.icon}/></div>
 
                 <div className={styles.statInfo}>
-                  <p className={styles.statText}>onblock:</p>
+                  <p className={styles.statText}>by block:</p>
                   <p className={styles.statText}>{info?.network_config?.payproduce?.onblock ?? 0}</p>
                 </div>
               </div>
@@ -90,7 +90,7 @@ export const ProducersPage = () => {
                 <div className={styles.iconWrap}><TickIcon className={styles.icon}/></div>
 
                 <div className={styles.statInfo}>
-                  <p className={styles.statText}>approved:</p>
+                  <p className={styles.statText}>Approved:</p>
                   <p className={styles.statText}>{info?.network_config?.payproduce?.approved ?? 0}</p>
                 </div>
               </div>
@@ -105,7 +105,7 @@ export const ProducersPage = () => {
                 <div className={styles.iconWrap}><RefreshPrevIcon className={styles.icon}/></div>
 
                 <div className={styles.statInfo}>
-                  <p className={styles.statText}>prev up:</p>
+                  <p className={styles.statText}>Prev UP:</p>
                   <p className={styles.statText}>{info?.network_config?.payproduce?.last_update ?? 0} blk</p>
                 </div>
               </div>
@@ -114,7 +114,7 @@ export const ProducersPage = () => {
                 <div className={styles.iconWrap}><RefreshNextIcon className={styles.icon}/></div>
 
                 <div className={styles.statInfo}>
-                  <p className={styles.statText}>next up:</p>
+                  <p className={styles.statText}>Next UP:</p>
                   <p className={styles.statText}>{info?.network_config?.payproduce?.next_update ?? 0} blk</p>
                 </div>
               </div>
@@ -123,7 +123,7 @@ export const ProducersPage = () => {
                 <div className={styles.iconWrap}><ClockIcon className={styles.icon}/></div>
 
                 <div className={styles.statInfo}>
-                  <p className={styles.statText}>period:</p>
+                  <p className={styles.statText}>Period:</p>
                   <p className={styles.statText}>{info?.network_config?.payproduce?.period ?? 0} blocks</p>
                 </div>
               </div>
