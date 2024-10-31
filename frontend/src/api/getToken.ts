@@ -3,7 +3,7 @@ export interface IToken {
   token_contract: string
   token_symbol: string
   swap_token: boolean
-  holders: string[][]
+  holders: IHolders[]
   tokens: ITokenDetailed[]
   stat: IStat
   stake: IStake
@@ -11,6 +11,12 @@ export interface IToken {
   swap_config: ISwapConfig
   rates: IRate[]
   error?: boolean
+}
+
+interface IHolders {
+  account: string,
+  amount: number,
+  balance: string
 }
 
 interface IAccount {

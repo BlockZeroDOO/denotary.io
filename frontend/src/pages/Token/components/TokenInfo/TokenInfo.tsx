@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { fromUnixTime } from "date-fns";
 import { LineChart, CartesianGrid, XAxis, YAxis, Line, ResponsiveContainer } from "recharts";
@@ -9,6 +9,7 @@ import { Card, Tag, TagColor } from "components";
 import tokenIcon from "icons/tokenIcon.png";
 
 import styles from "./TokenInfo.module.sass";
+import { PieChart } from "@mui/x-charts";
 
 interface IChartData {
   price: number,
@@ -20,6 +21,14 @@ export const TokenInfo = () => {
   const info = useSelector((state: RootState) => state.info.info)
 
   const token = useSelector((state: RootState) => state.token.token)
+
+  const pieData = useMemo(() => {
+    return token?.holders.map((item, index) => ({
+      id: item.account,
+      value: item.amount,
+      label: `${item.account}: ${item.balance}`
+    }))
+  }, [token])
 
   useEffect(() => {
     if (token && token.rates.length > 0) {
@@ -125,6 +134,15 @@ export const TokenInfo = () => {
             {formatDate(priceDate, 'MM/dd/yyyy HH:mm')}
           </div>
         </div>
+
+        {pieData &&
+            <PieChart
+                series={[{ data: pieData, valueFormatter: () => '' }]}
+                slotProps={{ legend: { hidden: true } }}
+                height={200}
+                margin={{ right: -10 }}
+            />
+        }
 
         <div className={styles.chart}>
           <ResponsiveContainer>
