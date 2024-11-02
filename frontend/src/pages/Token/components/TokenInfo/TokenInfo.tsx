@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import { useSelector } from "react-redux";
 import { fromUnixTime } from "date-fns";
 import { LineChart, CartesianGrid, XAxis, YAxis, Line, ResponsiveContainer } from "recharts";
@@ -11,37 +11,23 @@ import tokenIcon from "icons/tokenIcon.png";
 import styles from "./TokenInfo.module.sass";
 import { PieChart } from "@mui/x-charts";
 
-interface IChartData {
-  price: number,
-  last_update: string
-}
-
 export const TokenInfo = () => {
-  const [chartData, setChartData] = useState<IChartData[]>([])
   const info = useSelector((state: RootState) => state.info.info)
-
   const token = useSelector((state: RootState) => state.token.token)
 
   const pieData = useMemo(() => {
-    return token?.holders.map((item, index) => ({
+    return token?.holders.map((item) => ({
       id: item.account,
       value: item.amount,
       label: `${item.account}: ${item.balance}`
     }))
   }, [token])
 
-  useEffect(() => {
-    if (token && token.rates.length > 0) {
-      const newChartData: IChartData[] = []
-
-      for (let i = 0; i < token.rates.length; i++) {
-        newChartData.push({
-          price: Number(token.rates[i].price.split(' ')[0]),
-          last_update: `${formatDate(fromUnixTime(token.rates[i].last_update).toString(), 'd MMM')}`
-        })
-      }
-      setChartData(newChartData)
-    }
+  const chartData = useMemo(() => {
+    return token?.rates.map((item) => ({
+      price: Number(item.price.split(' ')[0]),
+      last_update: `${formatDate(fromUnixTime(item.last_update).toString(), 'd MMM')}`
+    }))
   }, [token])
 
   const priceDate = token ? fromUnixTime(token.price.last_update).toString() : ''
@@ -137,42 +123,44 @@ export const TokenInfo = () => {
 
         {pieData &&
             <PieChart
-                series={[{ data: pieData, valueFormatter: () => '' }]}
+                series={[{ data: pieData, valueFormatter: () => '', innerRadius: 40, }]}
                 slotProps={{ legend: { hidden: true } }}
                 height={200}
                 margin={{ right: -10 }}
             />
         }
 
-        <div className={styles.chart}>
-          <ResponsiveContainer>
-            <LineChart data={chartData}>
-              <CartesianGrid vertical={false} strokeDasharray='100% 1' strokeOpacity={0.3}/>
-              <XAxis
-                axisLine={false}
-                tickLine={false}
-                tick={{
-                  opacity: '.5',
-                  fontSize: '12px',
-                  fontWeight: '500'
-                }}
-                dataKey="last_update"
-                padding={{ left: 30 }}
-              />
-              <YAxis
-                domain={["dataMin", 'dataMax']}
-                axisLine={false}
-                tickLine={false}
-                tick={{
-                  opacity: '.5',
-                  fontSize: '12px',
-                  fontWeight: '500'
-                }}
-              />
-              <Line type="monotone" dataKey='price' stroke="#0EA4F5" dot={false}/>
-            </LineChart>
-          </ResponsiveContainer>
-        </div>
+        {chartData &&
+            <div className={styles.chart}>
+                <ResponsiveContainer>
+                    <LineChart data={chartData}>
+                        <CartesianGrid vertical={false} strokeDasharray='100% 1' strokeOpacity={0.3}/>
+                        <XAxis
+                            axisLine={false}
+                            tickLine={false}
+                            tick={{
+                              opacity: '.5',
+                              fontSize: '12px',
+                              fontWeight: '500'
+                            }}
+                            dataKey="last_update"
+                            padding={{ left: 30 }}
+                        />
+                        <YAxis
+                            domain={["dataMin", 'dataMax']}
+                            axisLine={false}
+                            tickLine={false}
+                            tick={{
+                              opacity: '.5',
+                              fontSize: '12px',
+                              fontWeight: '500'
+                            }}
+                        />
+                        <Line type="monotone" dataKey='price' stroke="#0EA4F5" dot={false}/>
+                    </LineChart>
+                </ResponsiveContainer>
+            </div>
+        }
       </div>
     </Card>
   )
