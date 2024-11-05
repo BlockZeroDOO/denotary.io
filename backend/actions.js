@@ -261,6 +261,7 @@ export const getToken = async (name, symbol) => {
         let tokenInfo = {};
         tokenInfo.token_contract = name;
         tokenInfo.token_symbol = symbol;
+		tokenInfo.chart_issued = 0;
 		tokenInfo.swap_token = false;
         let account = await api(`POST`, `chain`, `get_account`, `{"account_name":"${name}"}`);
 		if(account.error){ return account; }
@@ -297,6 +298,7 @@ export const getToken = async (name, symbol) => {
 		let stake = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=stake&index_position=1&json=true&limit=1`, `{}`, `v1`);
         tokenInfo.stake = stake.rows ? ( stake.rows.length > 0 ? stake.rows[0] : {} ) : {};
 		tokenInfo.price = getPriceInfo(tokenInfo.token_contract, tokenInfo.token_symbol);
+		var chart_issued = 0;
 		if(tokenInfo.price.contract){
 			tokenInfo.swap_token = true;
 			let config = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=config&index_position=1&json=true&limit=1`, `{}`, `v1`);
@@ -310,6 +312,7 @@ export const getToken = async (name, symbol) => {
 					var symbol = tokenInfo.swap_config.token.split(',')[1];
 					network.transfer = decimal(network.transfer, precision)+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
 					network.swapout = decimal(network.swapout, precision)+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
+					chart_issued = new BigNumber(liquid.available.split('.')[0]).plus(chart_issued);
 					const liquid = swap_liquidity.find(x => x.network === network.network)
 					if(liquid){
 						network.available = liquid.available;
@@ -321,6 +324,13 @@ export const getToken = async (name, symbol) => {
 					return network
 				});
 			}
+		}else{
+			if(tokenInfo.stat.supply){
+				chart_issued = tokenInfo.stat.supply.split('.')[0];
+			}
+		}
+		if(name == process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT && symbol == process.env.REACT_APP_SYSTEM_TOKEN_NAME && tokenInfo.stat.supply){
+			chart_issued = new BigNumber(tokenInfo.stat.supply.split('.')[0]);
 		}
         let rates = await api(`GET`, `chain`, `get_table_rows?code=gf.price&scope=gf.price&table=rates&index_position=1&json=true&limit=1&lower_bound=${tokenInfo.token_contract}&upper_bound=${tokenInfo.token_contract}`, `{}`, `v1`);
         tokenInfo.rates = rates.rows ? ( rates.rows.length > 0 ? rates.rows[0].rate : [] ) : [];
