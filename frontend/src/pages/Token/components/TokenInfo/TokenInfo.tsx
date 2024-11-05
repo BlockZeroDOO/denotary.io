@@ -2,6 +2,7 @@ import React, { useMemo } from "react";
 import { useSelector } from "react-redux";
 import { fromUnixTime } from "date-fns";
 import { LineChart, CartesianGrid, XAxis, YAxis, Line, ResponsiveContainer } from "recharts";
+import { PieChart } from "@mui/x-charts";
 
 import { formatDate } from "library";
 import { RootState } from "store";
@@ -9,7 +10,6 @@ import { Card, Tag, TagColor } from "components";
 import tokenIcon from "icons/tokenIcon.png";
 
 import styles from "./TokenInfo.module.sass";
-import { PieChart } from "@mui/x-charts";
 
 export const TokenInfo = () => {
   const info = useSelector((state: RootState) => state.info.info)

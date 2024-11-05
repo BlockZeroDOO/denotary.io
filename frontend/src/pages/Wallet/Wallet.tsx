@@ -1,4 +1,5 @@
 import React from "react";
+import { toast } from "react-toastify";
 
 import walletCover from 'img/walletCover.png'
 import appImg from 'img/appImg.png'
@@ -10,6 +11,8 @@ import { ReactComponent as Windows } from 'icons/windows.svg'
 import styles from "./Wallet.module.sass";
 
 export const WalletPage = () => {
+  const notify = () => toast.info("Coming soon", { position: 'top-right' });
+
   return (
     <div className={styles.container}>
       <div className={styles.coverBlock}>
@@ -71,10 +74,17 @@ export const WalletPage = () => {
         </div>
 
         <div className={styles.iconsBlock}>
-          <a className={styles.icon}><PlayMarket/></a>
-          <a className={styles.icon}><AppStore/></a>
-          <a className={styles.icon}><Apple/></a>
-          <a className={styles.icon}><Windows/></a>
+          <a onClick={notify} className={styles.icon}><PlayMarket/></a>
+          <a onClick={notify} className={styles.icon}><AppStore/></a>
+          <a onClick={notify} className={styles.icon}><Apple/></a>
+          <a
+            href='https://apps.microsoft.com/detail/9mvv1pcs6js7?ocid=pdpshare&hl=en-us&gl=US'
+            target="_blank"
+            rel="noreferrer noopener"
+            className={styles.icon}
+          >
+            <Windows/>
+          </a>
         </div>
       </div>
     </div>

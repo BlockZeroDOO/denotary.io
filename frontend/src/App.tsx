@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { GoogleReCaptchaProvider } from "react-google-recaptcha-v3";
+import { ToastContainer } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
 
 import { getInfo } from "api";
 import { RootState, setInfo } from "store";
@@ -125,8 +127,8 @@ export const App = () => {
             path={'policy'}
             element={<PolicyPage/>}
           />
-          <Route 
-            path="develop" 
+          <Route
+            path="develop"
             element={testnet ? <Develop/> : <NotFoundPage/>}
           />
           <Route
@@ -138,6 +140,8 @@ export const App = () => {
             element={<Navigate to={'404'}/>}
           />
         </Routes>
+
+        <ToastContainer/>
 
         <GoogleReCaptchaProvider reCaptchaKey={"6LdlZBQqAAAAADFmU5H-mChf5T-G-iDT5wIb2o2x"}>
           <Footer/>
