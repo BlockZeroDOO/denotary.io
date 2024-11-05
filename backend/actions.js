@@ -295,8 +295,8 @@ export const getToken = async (name, symbol) => {
             }
 			return token
         });
-		let stake = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=stake&index_position=1&json=true&limit=1`, `{}`, `v1`);
-        tokenInfo.stake = stake.rows ? ( stake.rows.length > 0 ? stake.rows[0] : {} ) : {};
+		let stake = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_contract}&table=stake&index_position=1&json=true&limit=100`, `{}`, `v1`);
+        tokenInfo.stake = stake.rows ? ( stake.rows.length > 0 ? stake.rows : [] ) : [];
 		tokenInfo.price = getPriceInfo(tokenInfo.token_contract, tokenInfo.token_symbol);
 		var chart_issued = 0;
 		if(tokenInfo.price.contract){
