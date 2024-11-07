@@ -312,9 +312,9 @@ export const getToken = async (name, symbol) => {
 					var symbol = tokenInfo.swap_config.token.split(',')[1];
 					network.transfer = decimal(network.transfer, precision)+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
 					network.swapout = decimal(network.swapout, precision)+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
-					chart_issued = new BigNumber(liquid.available.split('.')[0]).plus(chart_issued);
 					const liquid = swap_liquidity.find(x => x.network === network.network)
 					if(liquid){
+						chart_issued = new BigNumber(liquid.available.split('.')[0]).plus(chart_issued);
 						network.available = liquid.available;
 						network.min_swapin = liquid.min_swapin;
 					}else{
