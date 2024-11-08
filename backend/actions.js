@@ -312,11 +312,11 @@ export const getToken = async (name, symbol) => {
 					var symbol = tokenInfo.swap_config.token.split(',')[1];
 					network.transfer = decimal(network.transfer, precision)+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
 					network.swapout = decimal(network.swapout, precision)+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
-					const liquid = swap_liquidity.find(x => x.network === network.network)
+					const liquid = swap_liquidity.find(x => x.network === network.network);
 					if(liquid){
-						chart_issued = new BigNumber(liquid.available.split('.')[0]).plus(chart_issued);
 						network.available = liquid.available;
 						network.min_swapin = liquid.min_swapin;
+						chart_issued = new BigNumber(liquid.available.split(' ')[0]).plus(chart_issued);
 					}else{
 						network.available = decimal(0, precision)+' '+symbol;
 						network.min_swapin = decimal(0, precision)+' '+symbol;
@@ -326,12 +326,13 @@ export const getToken = async (name, symbol) => {
 			}
 		}else{
 			if(tokenInfo.stat.supply){
-				chart_issued = tokenInfo.stat.supply.split('.')[0];
+				chart_issued = tokenInfo.stat.supply.split(' ')[0];
 			}
 		}
 		if(name == process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT && symbol == process.env.REACT_APP_SYSTEM_TOKEN_NAME && tokenInfo.stat.supply){
-			chart_issued = new BigNumber(tokenInfo.stat.supply.split('.')[0]);
+			chart_issued = new BigNumber(tokenInfo.stat.supply.split(' ')[0]);
 		}
+		tokenInfo.chart_issued = chart_issued;
         let rates = await api(`GET`, `chain`, `get_table_rows?code=gf.price&scope=gf.price&table=rates&index_position=1&json=true&limit=1&lower_bound=${tokenInfo.token_contract}&upper_bound=${tokenInfo.token_contract}`, `{}`, `v1`);
         tokenInfo.rates = rates.rows ? ( rates.rows.length > 0 ? rates.rows[0].rate : [] ) : [];
         return tokenInfo;
