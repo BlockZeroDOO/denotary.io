@@ -16,11 +16,22 @@ export const TokenInfo = () => {
   const token = useSelector((state: RootState) => state.token.token)
 
   const pieData = useMemo(() => {
-    return token?.holders.map((item) => ({
-      id: item.account,
-      value: item.amount,
-      label: `${item.account}: ${item.balance}`
-    }))
+    const chart_issued = Number(token?.chart_issued)
+
+    return token?.holders.map((item) => {
+      let percent = 0
+      const balance = Number(item.balance.split(' ')[0])
+
+      if (chart_issued > 0) {
+        percent = (balance * 100) / chart_issued
+      }
+
+      return ({
+        id: item.account,
+        value: item.amount,
+        label: `${item.account}: ${item.balance} ${percent.toFixed(0)}%`
+      })
+    })
   }, [token])
 
   const chartData = useMemo(() => {

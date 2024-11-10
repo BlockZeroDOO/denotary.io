@@ -1,12 +1,13 @@
 export interface IToken {
   account: IAccount
+  chart_issued: string
   token_contract: string
   token_symbol: string
   swap_token: boolean
   holders: IHolders[]
   tokens: ITokenDetailed[]
   stat: IStat
-  stake: IStake
+  stake: IStake[]
   price: IPrice
   swap_config: ISwapConfig
   rates: IRate[]
