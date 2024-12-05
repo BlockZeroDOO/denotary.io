@@ -19,8 +19,7 @@ sast:
 include:
   - template: Auto-DevOps.gitlab-ci.yml
 
-deploy_project:
-  stage: deploy
+deploy:
   script:
     - docker compose stop
     - docker compose rm -f -v
