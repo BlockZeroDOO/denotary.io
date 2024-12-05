@@ -1,6 +1,7 @@
 sudo apt-get install docker docker.io docker-compose -y
 sudo service docker restart
 
+!
 git clone git@github.com:coffeio/globalforce.io.git --branch main /var/server/globalforce.io
 cd /var/server/globalforce.io
 git pull origin main
