@@ -20,6 +20,7 @@ include:
   - template: Auto-DevOps.gitlab-ci.yml
 
 deploy:
+  stage: deploy
   script:
     - docker compose stop
     - docker compose rm -f -v
