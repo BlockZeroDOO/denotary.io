@@ -7,6 +7,7 @@ import { getTransactionList, getTransactionMax, startTransactionsDaemon } from "
 import { startPriceDaemon } from "./prices.daemon.js";
 import { startTypesDaemon } from "./types.daemon.js";
 import { startResourcesDaemon } from "./resources.daemon.js";
+import { startBridgesDaemon } from "./bridges.daemon.js";
 
 let infoData = {};
 const prepareData = async () => {
@@ -67,10 +68,12 @@ export const startInfoDaemon = async () => {
 };
 
 export const startSlowDaemon = async () => {
+	await startTypesDaemon();
 	await startMarketUpdate();
 	await startPriceDaemon();
 	await startTypesDaemon();
 	await startResourcesDaemon();
+	await startBridgesDaemon();
 	await sleep(1000 * 1 * 20); //20sec
 	startSlowDaemon();
 };
