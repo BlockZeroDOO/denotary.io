@@ -49,3 +49,7 @@ export const getPriceContract = (contract) => {
 	if (price.length) { return price[0]; }
 	return {};
 };
+
+export const getPrices = () => {
+	return PRICES_INFO;
+};
