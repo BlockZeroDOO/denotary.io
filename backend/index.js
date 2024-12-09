@@ -8,7 +8,7 @@ import http from "http";
 import path from "path";
 import request from "request";
 
-import { getAccount, getActions, getTable, getContract, getAccountByPubkey, getBlock, getToken, getTokens, getTransaction, getNft, getPrice } from "./actions.js";
+import { getAccount, getActions, getTable, getContract, getAccountByPubkey, getBlock, getToken, getTokens, getTransaction, getNft, getPrice, getBridges } from "./actions.js";
 import { getInfo, startInfoDaemon, startSlowDaemon } from "./daemons/index.js";
 
 var host = process.env.API_HOST ?? '127.0.0.1';
@@ -79,6 +79,12 @@ app.get('/api/getNft/:by/:query/:sort/:position/:limit', async (req, res) => {
 app.get('/api/getPrice/:contract/:symbol', async (req, res) => {
 	res.json(await getPrice(req.params.contract, req.params.symbol));
 });
+
+app.get('/api/getBridges', async (req, res) => {
+	res.json(await getBridges());
+});
+
+
 
 startInfoDaemon();
 startSlowDaemon();

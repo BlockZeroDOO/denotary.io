@@ -5,6 +5,7 @@ import { getResourcesCost } from "./daemons/resources.daemon.js";
 import { getPriceInfo, getPriceContract } from "./daemons/prices.daemon.js";
 import { getProducerAccount } from "./daemons/producers.daemon.js";
 import { getTypeByType } from "./daemons/types.daemon.js";
+import { getBridgesInfo } from "./daemons/bridges.daemon.js";
 import { api, getNfts, getProducerJson } from "./helpers/index.js";
 
 export const getTokens = async (account) => {
@@ -273,6 +274,14 @@ export const getToken = async (name, symbol) => {
 			usdt: '0.0000 USDT'
 			
 		};
+		tokenInfo.account = {
+			name: name,
+			created_time: '',
+			permissions: [],
+			balance: '0.0000 '+symbol,
+			usdt: '0.0000 USDT'
+			
+		};
         tokenInfo.account.created_time = account.created;
         tokenInfo.account.permissions = account.permissions;
 		let stat = await api(`GET`, `chain`, `get_table_rows?code=${tokenInfo.token_contract}&scope=${tokenInfo.token_symbol}&table=stat&index_position=1&json=true&limit=1`, `{}`, `v1`);
@@ -310,8 +319,8 @@ export const getToken = async (name, symbol) => {
 				tokenInfo.swap_config.networks.forEach((network) => {
 					var precision = Number(tokenInfo.swap_config.token.split(',')[0]);
 					var symbol = tokenInfo.swap_config.token.split(',')[1];
-					network.transfer = decimal(network.transfer, precision)+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
-					network.swapout = decimal(network.swapout, precision)+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
+					network.transfer = decimal(network.transfer, 4)+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
+					network.swapout = decimal(network.swapout, 4)+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
 					const liquid = swap_liquidity.find(x => x.network === network.network);
 					if(liquid){
 						network.available = liquid.available;
@@ -362,6 +371,16 @@ export const getPrice = async (contract, symbol) => {
     }
 };
 
+//http://127.0.0.1:14701/api/getBridges
+export const getBridges = async () => {
+    try {		
+        return getBridgesInfo();
+    } catch (e) {
+        console.log('[actions.js getBridges] CATCH:'.red, e.message);
+		return {error:true, code:1001, message:'request failed'};
+    }
+};
+
 const decimal = (value, decimals) => {
 	var precision = '1';
 	for(var i = 0; i < decimals; i++){
@@ -375,7 +394,6 @@ const round = (value, decimals) => {
 };
 
 const calcBalance = (account, balance) => {
-console.log(account, balance)
     let accInfo = {
         staked: 0,
         unstaked: 0,
