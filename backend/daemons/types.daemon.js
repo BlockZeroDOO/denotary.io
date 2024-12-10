@@ -41,3 +41,7 @@ export const getTypeByType = (TYPE) => {
 	if (type.length) { return type[0]; }
 	return {};
 };
+
+export const getTypes = () => {
+	return TYPES_LIST;
+};
