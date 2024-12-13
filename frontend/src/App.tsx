@@ -12,7 +12,7 @@ import { mainnetTheme, testnetTheme } from "utils";
 import {
   AccountPage,
   BlockPage,
-  BlocksPage,
+  BlocksPage, Bridges,
   DashboardPage,
   DeployPage,
   Develop,
@@ -130,6 +130,10 @@ export const App = () => {
           <Route
             path="develop"
             element={testnet ? <Develop/> : <NotFoundPage/>}
+          />
+          <Route
+            path="bridges"
+            element={testnet ? <NotFoundPage/> : <Bridges/>}
           />
           <Route
             path={'404'}

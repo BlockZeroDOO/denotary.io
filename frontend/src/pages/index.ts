@@ -15,3 +15,4 @@ export { DisclaimerPage } from "./Disclaimer";
 export { PolicyPage } from "./Policy";
 export { DeployPage } from "./Deploy";
 export { Develop } from "./Develop";
+export { Bridges } from './Bridges'
