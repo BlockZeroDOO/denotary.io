@@ -93,7 +93,7 @@ export const Navigation = () => {
 
       {testnet &&
           <a
-              className={clsx(styles.navItemTN, [styles.activeTN, isDevelop])}
+              className={clsx(styles.navItem, styles.navItemTN, [styles.activeTN, isDevelop])}
               href="/develop"
               onClick={(event) => {
                 event.preventDefault()

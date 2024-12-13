@@ -67,16 +67,18 @@ export const Bridges = () => {
 
                 <div className={styles.headingItem}>
                   <p className={styles.formTitle}>Cold wallet</p>
-                  <a
-                    className={styles.text}
-                    href={bridge.hd_wallets[0].explorer}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    style={{ color: 'var(--activeColor)' }}
-                  >
-                    {bridge.hd_wallets[0].wallet.slice(0, 11)}
-                  </a>
-                  
+                  {bridge.hd_wallets.length > 0 &&
+                      <a
+                          className={styles.text}
+                          href={bridge.hd_wallets[0].explorer}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          style={{ color: 'var(--activeColor)' }}
+                      >
+                        {bridge.hd_wallets[0].wallet.slice(0, 11)}
+                      </a>
+                  }
+
                   {bridge.hd_wallets.length > 1 &&
                       <div
                           onClick={() => handleToggleList(bridge.network)}
@@ -108,7 +110,7 @@ export const Bridges = () => {
               </div>
 
               <div className={styles.tokensMobile}>
-                {bridge.tokens.map((token) =>
+                {bridge.tokens.length > 0 && bridge.tokens.map((token) =>
                   <div className={styles.tokenMobileItem} key={token.symbol}>
                     <div className={styles.block}>
                       <p className={styles.formTitle}>Token</p>

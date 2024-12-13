@@ -34,6 +34,7 @@ export const App = () => {
 
   const dispatch = useDispatch()
   const testnet = useSelector((state: RootState) => state.info.testnet)
+  const info = useSelector((state: RootState) => state.info.info)
 
   const onCloseCookie = () => {
     setOpenCookie(false)
@@ -129,11 +130,11 @@ export const App = () => {
           />
           <Route
             path="develop"
-            element={testnet ? <Develop/> : <NotFoundPage/>}
+            element={info?.network === 'testnet' ? <Develop/> : <Navigate to={'404'}/>}
           />
           <Route
             path="bridges"
-            element={testnet ? <NotFoundPage/> : <Bridges/>}
+            element={info?.network === 'mainnet' ? <Bridges/> : <Navigate to={'404'}/>}
           />
           <Route
             path={'404'}
