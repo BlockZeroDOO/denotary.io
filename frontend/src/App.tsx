@@ -130,11 +130,11 @@ export const App = () => {
           />
           <Route
             path="develop"
-            element={info?.network === 'testnet' ? <Develop/> : <Navigate to={'404'}/>}
+            element={info?.network !== 'mainnet' ? <Develop/> : <Navigate to={'404'}/>}
           />
           <Route
             path="bridges"
-            element={info?.network === 'mainnet' ? <Bridges/> : <Navigate to={'404'}/>}
+            element={info?.network !== 'testnet' ? <Bridges/> : <Navigate to={'404'}/>}
           />
           <Route
             path={'404'}

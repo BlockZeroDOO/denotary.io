@@ -75,7 +75,7 @@ export const Bridges = () => {
                           rel="noreferrer noopener"
                           style={{ color: 'var(--activeColor)' }}
                       >
-                        {bridge.hd_wallets[0].wallet.slice(0, 11)}
+                        {bridge.hd_wallets[0].wallet.slice(0, 11)}...
                       </a>
                   }
 
@@ -101,7 +101,7 @@ export const Bridges = () => {
                             rel="noreferrer noopener"
                             style={{ color: 'var(--activeColor)' }}
                           >
-                            {wallet.wallet.slice(0, 11)}
+                            {wallet.wallet.slice(0, 11)}...
                           </a>
                         </div>
                       )}
@@ -155,7 +155,7 @@ export const Bridges = () => {
                           style={{ color: 'var(--activeColor)' }}
                           className={styles.link}
                         >
-                          {token.main_contract.slice(0, 13)}
+                          {token.main_contract.slice(0, 13)}...
                         </a>
                       }
                     </div>

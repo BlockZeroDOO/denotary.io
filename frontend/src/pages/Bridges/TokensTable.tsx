@@ -71,7 +71,7 @@ export const TokensTable = makeTable<ITokenItem>([
             style={{ color: 'var(--activeColor)' }}
             className={styles.link}
           >
-            {token.mainContract.slice(0, 13)}
+            {token.mainContract.slice(0, 13)}...
           </a>
         )
       }
