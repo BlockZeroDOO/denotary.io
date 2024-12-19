@@ -23,13 +23,11 @@ export const startTransactionsDaemon = async () => {
 	}
 	blocks.forEach(function(item) {
 		try {
+			var newTrxCount = 0;
 			TRANSACTION_LIST = item.transactions.filter(checkTransaction).concat(TRANSACTION_LIST);
-			TRANSACTION_LIST = TRANSACTION_LIST.slice(0, 30);
 			TRANSACTION_LIST.forEach((trx) => {
 				try{
-					if(trx.trx.transaction.actions.length > TRANSACTION_MAX){
-						TRANSACTION_MAX = trx.trx.transaction.actions.length;
-					}
+					newTrxCount += trx.trx.transaction.actions.length;
 					trx.trx.transaction.actions.forEach((action) => {
 						if(action.name == 'swapped' && getPriceContract(action.account).contract ){
 							var main = getTypeByType('GF');
@@ -45,6 +43,10 @@ export const startTransactionsDaemon = async () => {
 				}catch(e){}
 				return trx;
 			});
+			TRANSACTION_LIST = TRANSACTION_LIST.slice(0, 30);
+			if(newTrxCount > TRANSACTION_MAX){
+				TRANSACTION_MAX = newTrxCount;
+			}
 		} catch (e) {
 			console.log('[daemons startTransactionsDaemon] CATCH:'.red, e.message, item);
 		}
