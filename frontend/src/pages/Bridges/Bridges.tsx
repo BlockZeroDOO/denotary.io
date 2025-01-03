@@ -162,8 +162,7 @@ export const Bridges = () => {
 
                     <div className={styles.formElement}>
                       <p className={styles.formTitle}>Price</p>
-                      {/*<p className={styles.text}>{token.price}</p>*/}
-                      <p className={styles.text}>-</p>
+                      <p className={styles.text}>{token.price}</p>
                     </div>
 
                     <div className={styles.formElement}>

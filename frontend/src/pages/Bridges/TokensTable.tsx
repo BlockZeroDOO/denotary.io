@@ -79,8 +79,7 @@ export const TokensTable = makeTable<ITokenItem>([
   },
   {
     head: 'Price',
-    value: token => <p className={styles.text}>-</p>
-    // <p className={styles.text}>{token.price}</p>
+    value: token => <p className={styles.text}>{token.price}</p>
   },
   {
     head: 'Balance',
