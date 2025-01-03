@@ -81,7 +81,6 @@ export const startBridgesDaemon = async () => {
 		for (var i = 0; i < TOKENS_INFO.length; i++) {
 			const { contract, symbol, precision, NETNAME, TYPE, external_contract, is_native, hd_wallets, fetch_api } = TOKENS_INFO[i];
 			PendingBalances[NETNAME] = { [TYPE]: { [contract]: 0 }};
-			console.log(PendingBalances)
 			for (var hw = 0; hw < hd_wallets.length; hw++) {
 				if(TYPE == 'BTC'){
 					promises.push(onGetMainBalanceBTC(NETNAME, TYPE, contract, hd_wallets[hw]));
@@ -195,6 +194,7 @@ async function initBridges(){
 			}
 		}else{
 			//copy item to tmp
+			bridge[0].price = price;
 			_TOKENS_INFO.push(bridge[0]);
 		}
 		
