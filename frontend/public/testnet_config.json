@@ -1,0 +1,90 @@
+{
+  "tokens": [
+    {
+      "contract": "eosio.token",
+      "decimal": 4,
+      "symbol": "GFT",
+      "networks": [
+        "GF"
+      ]
+    },
+    {
+      "contract": "bridgenattrx",
+      "decimal": 4,
+      "symbol": "TRX",
+      "networks": [
+        "GF","TRX"
+      ]
+    },
+    {
+      "contract": "bridgetkntst",
+      "decimal": 4,
+      "symbol": "TST",
+      "networks": [
+        "GF","TRX"
+      ]
+    },
+    {
+      "contract": "bridgenatbnb",
+      "decimal": 4,
+      "symbol": "BNB",
+      "networks": [
+        "GF","BEP20"
+      ]
+    },
+    {
+      "contract": "bridgenatpol",
+      "decimal": 4,
+      "symbol": "MATIC",
+      "networks": [
+        "GF","MATIC"
+      ]
+    },
+    {
+      "contract": "testdextknaa",
+      "decimal": 4,
+      "symbol": "FAA",
+      "networks": [
+        "GF"
+      ]
+    },
+    {
+      "contract": "testdextknbb",
+      "decimal": 4,
+      "symbol": "FBB",
+      "networks": [
+        "GF"
+      ]
+    }
+  ],
+  "contracts": [
+    {
+      "name": "GLOBALFORCE HOLDER",
+      "contract": [
+        "gf.hold"
+      ],
+      "actions": [
+        {
+          "stake": {
+            "from": "user",
+            "quantity": "asset",
+            "memo": "string"
+          }
+        },
+        {
+          "unstake": {
+            "from": "user",
+            "quantity": "asset"
+          }
+        },
+        {
+          "claim": {
+            "account": "user"
+          }
+        }
+      ],
+      "link": "https://dev.globalforce.io"
+    }
+  ],
+  "version": "1.0.04"
+}
