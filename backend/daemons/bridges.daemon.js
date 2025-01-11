@@ -26,6 +26,7 @@ const rpcs = [
 	{ network:'AVALANCHE', call: 'onGetMainBalanceERC', rpc:'https://avalanche-mainnet.infura.io/v3/'+api_key },
 	{ network:'CELO', call: 'onGetMainBalanceERC', rpc:'https://celo-mainnet.infura.io/v3/'+api_key },
 	{ network:'SCROLL', call: 'onGetMainBalanceERC', rpc:'https://scroll-mainnet.infura.io/v3/'+api_key },
+	{ network:'XRP', call: 'onGetMainBalanceXRP', rpc:'https://api.xrpscan.com/api/v1/account/' },
 ];
 
 const headers = {
@@ -84,6 +85,8 @@ export const startBridgesDaemon = async () => {
 			for (var hw = 0; hw < hd_wallets.length; hw++) {
 				if(TYPE == 'BTC'){
 					promises.push(onGetMainBalanceBTC(NETNAME, TYPE, contract, hd_wallets[hw]));
+				}else if(TYPE == 'XRP'){
+					promises.push(onGetMainBalanceXRP(NETNAME, TYPE, contract, hd_wallets[hw]));
 				}else if(TYPE == 'TRX'){
 					promises.push(onGetMainBalanceTRX(NETNAME, TYPE, contract, hd_wallets[hw]));
 				}else if(TYPE == 'TRC10'){
@@ -259,6 +262,31 @@ async function onGetMainBalanceBTC(NETNAME, network, contract, hd_wallet){
 		};
 	}catch(e){
 		console.log('[daemons startBridgesDaemon] onGetMainBalanceBTC  ['+network+']***********', e);
+	}
+	return { NETNAME, network, contract };
+}
+
+async function onGetMainBalanceXRP(NETNAME, network, contract, hd_wallet){
+	let rpc = rpcs.filter(item => {
+		return item.network === network;
+	});
+	if (rpc.length > 0) { rpc = rpc[0]; }
+	else{ return { NETNAME, network, contract }; }
+	try {
+		const res = await axios.get(rpc.rpc + hd_wallet.wallet, {
+			headers,
+		}).catch((error) => {
+			console.log('[daemons startBridgesDaemon] onGetMainBalanceXRP ['+network+']', error.code, error?.response?.data);
+			return {error: error.code };
+		});
+		if(res.data){
+			const { Account, xrpBalance, Balance } = res.data;
+			if(hd_wallet.wallet == Account){
+				PendingBalances[NETNAME][network][contract] = new BigNumber(int_to_balance(Balance, hd_wallet.decimal)).plus(PendingBalances[NETNAME][network][contract]);
+			}
+		};
+	}catch(e){
+		console.log('[daemons startBridgesDaemon] onGetMainBalanceXRP  ['+network+']***********', e);
 	}
 	return { NETNAME, network, contract };
 }
