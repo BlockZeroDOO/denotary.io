@@ -176,9 +176,7 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
                     navigate('dashboard')
                     window.scrollTo(0, 0)
                   }}
-                >
-                  Dashboard
-                </a>
+                >Dashboard</a>
                 <a
                   href={'/producers'}
                   onClick={(event) => {
@@ -186,10 +184,12 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
                     navigate('producers')
                     window.scrollTo(0, 0)
                   }}
-                >
-                  Producers
-                </a>
-                <a>FAQ</a>
+                >Producers</a>
+                <a
+                  href='https://wiki.globalforce.io/en/'
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >Wiki</a>
               </div>
 
               <div className={clsx(styles.navBlock, [styles.darkNav, isDark])}>
@@ -202,6 +202,14 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
                   }}
                 >Wallet</a>
                 <a>NFT</a>
+                <a
+                  href={'/changelog'}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    navigate('/changelog')
+                    window.scrollTo(0, 0)
+                  }}
+                >Changelog</a>
               </div>
             </div>
 
