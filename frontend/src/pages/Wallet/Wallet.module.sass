@@ -118,17 +118,20 @@
   .installBlock
     background: var(--activeColor)
     border-radius: 14px
-    padding: 42px 0 62px
+    padding: 42px 30px 46px
     display: flex
     flex-direction: column
-    gap: 46px
+    gap: 56px
     align-items: center
 
-    .titleBlock
+    .apps
       display: flex
       flex-direction: column
+      gap: 46px
+      align-items: center
+      width: 100%
 
-      .installTitle
+      .title
         color: var(--secondColor)
         font-weight: 700
         font-size: 2em
@@ -137,17 +140,53 @@
         text-align: center
         text-transform: uppercase
 
-    .iconsBlock
-      display: flex
-      gap: 50px
-      width: 176px
-      flex-wrap: wrap
+      .iconsBlock
+        display: flex
+        gap: 50px
+        width: 176px
+        flex-wrap: wrap
 
-      .icon
-        width: 62px
+        .icon
+          width: 62px
+
+          &:hover
+            opacity: .8
+
+    .links
+      border-top: 1px solid rgba(255, 255, 255, .5)
+      padding-top: 34px
+      display: flex
+      flex-direction: column
+      align-items: center
+      gap: 30px
+      width: 100%
+
+      .changelogLink
+        color: var(--secondColor)
+        font-size: 1.25em
+        font-weight: 600
+        letter-spacing: -0.03em
+        text-align: center
+        text-transform: uppercase
+
+      .wikiLink
+        width: 100%
+        max-width: 342px
+        padding: 10px 0
+        background: var(--white)
+        border: 1px solid var(--secondColor)
+        border-radius: 42px
+        color: var(--activeColor)
+        display: flex
+        justify-content: center
+        align-items: center
+        font-weight: 600
+        letter-spacing: -0.02em
 
         &:hover
-          opacity: .8
+          cursor: pointer
+          transition: .3s
+          opacity: .7
 
 @media screen and (min-width: $tablet)
   .container
@@ -221,17 +260,25 @@
     padding: 20px 0 140px
 
     .installBlock
-      padding: 52px 170px 52px 76px
-      flex-direction: row
-      justify-content: space-between
-      gap: 0
+      padding: 52px 66px 46px
+      gap: 36px
 
-      .titleBlock
+      .apps
         flex-direction: row
+        justify-content: space-between
 
-        .installTitle
+        .title
           font-size: 3.125em
 
-      .iconsBlock
-        flex-wrap: nowrap
-        width: unset
+        .iconsBlock
+          flex-wrap: nowrap
+          width: unset
+
+      .links
+        flex-direction: row
+        justify-content: space-between
+        padding-top: 50px
+
+        .changelogLink
+          font-size: 1.5em
+

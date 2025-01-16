@@ -8,7 +8,7 @@ export const ChangelogPage = () => {
 
   return (
     <div className={styles.container}>
-      <h1 className={styles.title}>CHANGELOG</h1>
+      <h1 className={styles.title}>CHANGELOG WALLET</h1>
       <h2 className={styles.subtitle}>Version history</h2>
 
       <div className={styles.items}>

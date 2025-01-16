@@ -1,5 +1,6 @@
 import React from "react";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router-dom";
 
 import walletCover from 'img/walletCover.png'
 import appImg from 'img/appImg.png'
@@ -11,6 +12,8 @@ import { ReactComponent as Windows } from 'icons/windows.svg'
 import styles from "./Wallet.module.sass";
 
 export const WalletPage = () => {
+  const navigate = useNavigate()
+
   const notify = () => toast.info("Coming soon", { position: 'top-right' });
 
   return (
@@ -68,23 +71,40 @@ export const WalletPage = () => {
       </div>
 
       <div className={styles.installBlock}>
-        <div className={styles.titleBlock}>
-          <p className={styles.installTitle}>install&nbsp;</p>
-          <p className={styles.installTitle}>the application</p>
+        <div className={styles.apps}>
+          <p className={styles.title}>install the application</p>
+
+          <div className={styles.iconsBlock}>
+            <a onClick={notify} className={styles.icon}><PlayMarket/></a>
+            <a onClick={notify} className={styles.icon}><AppStore/></a>
+            <a onClick={notify} className={styles.icon}><Apple/></a>
+            <a
+              href='https://apps.microsoft.com/detail/9mvv1pcs6js7?ocid=pdpshare&hl=en-us&gl=US'
+              target="_blank"
+              rel="noreferrer noopener"
+              className={styles.icon}
+            >
+              <Windows/>
+            </a>
+          </div>
         </div>
 
-        <div className={styles.iconsBlock}>
-          <a onClick={notify} className={styles.icon}><PlayMarket/></a>
-          <a onClick={notify} className={styles.icon}><AppStore/></a>
-          <a onClick={notify} className={styles.icon}><Apple/></a>
+        <div className={styles.links}>
           <a
-            href='https://apps.microsoft.com/detail/9mvv1pcs6js7?ocid=pdpshare&hl=en-us&gl=US'
+            className={styles.changelogLink}
+            href={'/changelog'}
+            onClick={(event) => {
+              event.preventDefault()
+              navigate('/changelog')
+              window.scrollTo(0, 0)
+            }}
+          >GlobalForce Changelog Wallet Documentation</a>
+          <a
+            className={styles.wikiLink}
+            href='https://wiki.globalforce.io/en/'
             target="_blank"
             rel="noreferrer noopener"
-            className={styles.icon}
-          >
-            <Windows/>
-          </a>
+          >WIKI</a>
         </div>
       </div>
     </div>
