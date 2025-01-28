@@ -133,10 +133,10 @@ export const Bridges = () => {
                       <p className={styles.formTitle}>GF contract</p>
                       <a
                         className={styles.link}
-                        href={`/account/${token.contract}`}
+                        href={`/token/${token.contract}?symbol=${token.symbol}`}
                         onClick={(event) => {
                           event.preventDefault()
-                          navigate(`/account/${token.contract}`)
+                          navigate(`/token/${token.contract}?symbol=${token.symbol}`)
                           window.scrollTo(0, 0)
                         }}
                         style={{ color: 'var(--activeColor)' }}

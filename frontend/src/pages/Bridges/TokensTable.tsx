@@ -43,10 +43,10 @@ export const TokensTable = makeTable<ITokenItem>([
       return (
         <a
           className={styles.link}
-          href={`/account/${token.gfContract}`}
+          href={`/token/${token.gfContract}?symbol=${token.symbol}`}
           onClick={(event) => {
             event.preventDefault()
-            navigate(`/account/${token.gfContract}`)
+            navigate(`/token/${token.gfContract}?symbol=${token.symbol}`)
             window.scrollTo(0, 0)
           }}
           style={{ color: 'var(--activeColor)' }}
