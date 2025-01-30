@@ -71,6 +71,22 @@
       "networks": [
         "GF","XRP"
       ]
+    },
+    {
+      "contract": "gf.usdt",
+      "decimal": 6,
+      "symbol": "USDT",
+      "networks": [
+        "GF","ERC20"
+      ]
+    },
+    {
+      "contract": "gf.usdc",
+      "decimal": 6,
+      "symbol": "USDC",
+      "networks": [
+        "GF","ERC20"
+      ]
     }
   ],
   "contracts": [
@@ -102,5 +118,5 @@
       "link": "https://globalforce.io"
     }
   ],
-  "version": "1.1.02"
+  "version": "1.1.03"
 }
