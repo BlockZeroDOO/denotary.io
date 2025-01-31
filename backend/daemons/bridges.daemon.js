@@ -186,7 +186,7 @@ async function initBridges(){
 							newBridge.TYPE = TYPE;
 							newBridge.balance = new BigNumber(0).toFixed(newBridge.precision)+' '+newBridge.symbol;
 							newBridge.external_contract = networks[ii].contract;
-							newBridge.external_contract_link = networks[ii].native && networks[ii].contract == '' ? '' : ADDRESS+''+tokens[i].contract;
+							newBridge.external_contract_link = networks[ii].native && networks[ii].contract == '' ? '' : ADDRESS+''+networks[ii].contract;
 							newBridge.is_native = networks[ii].native;
 							newBridge.hd_wallets = networks[ii].hd_wallets;
 							newBridge.fetch_api = api;
