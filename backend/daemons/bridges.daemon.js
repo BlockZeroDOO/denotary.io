@@ -81,7 +81,13 @@ export const startBridgesDaemon = async () => {
 		let promises = [];
 		for (var i = 0; i < TOKENS_INFO.length; i++) {
 			const { contract, symbol, precision, NETNAME, TYPE, external_contract, is_native, hd_wallets, fetch_api } = TOKENS_INFO[i];
-			PendingBalances[NETNAME] = { [TYPE]: { [contract]: 0 }};
+			if(typeof PendingBalances[NETNAME]?.[TYPE] == 'object'){
+				PendingBalances[NETNAME][TYPE][contract] = 0;
+			}else if(typeof PendingBalances[NETNAME] == 'object'){
+				PendingBalances[NETNAME][TYPE] = { [contract]: 0 };
+			}else{
+				PendingBalances[NETNAME] = { [TYPE]: { [contract]: 0 }};
+			}
 			for (var hw = 0; hw < hd_wallets.length; hw++) {
 				if(TYPE == 'BTC'){
 					promises.push(onGetMainBalanceBTC(NETNAME, TYPE, contract, hd_wallets[hw]));
@@ -103,6 +109,7 @@ export const startBridgesDaemon = async () => {
 		let onReady = Promise.all( promises )
 		onReady.then(async (result) => {
 			console.log('[daemons startBridgesDaemon] UPDATED Bridges:'.green, result);
+			console.log('[daemons startBridgesDaemon] Balance Bridges:'.green, PendingBalances)
 			for (var i = 0; i < result.length; i++) {
 				onUpdateBalances(result[i].NETNAME, result[i].network, result[i].contract);
 			}
