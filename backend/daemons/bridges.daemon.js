@@ -23,7 +23,7 @@ const rpcs = [
 	{ network:'OPTIMISM', call: 'onGetMainBalanceERC', rpc:'https://optimism-mainnet.infura.io/v3/'+api_key },
 	{ network:'ARBITRUM', call: 'onGetMainBalanceERC', rpc:'https://arbitrum-mainnet.infura.io/v3/'+api_key },
 	{ network:'PALM', call: 'onGetMainBalanceERC', rpc:'https://palm-mainnet.infura.io/v3/'+api_key },
-	{ network:'AVALANCHE', call: 'onGetMainBalanceERC', rpc:'https://avalanche-mainnet.infura.io/v3/'+api_key },
+	{ network:'AVAX', call: 'onGetMainBalanceERC', rpc:'https://avalanche-mainnet.infura.io/v3/'+api_key },
 	{ network:'CELO', call: 'onGetMainBalanceERC', rpc:'https://celo-mainnet.infura.io/v3/'+api_key },
 	{ network:'SCROLL', call: 'onGetMainBalanceERC', rpc:'https://scroll-mainnet.infura.io/v3/'+api_key },
 	{ network:'XRP', call: 'onGetMainBalanceXRP', rpc:'https://api.xrpscan.com/api/v1/account/' },
