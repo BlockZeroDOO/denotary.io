@@ -6,27 +6,28 @@ import { getPrices } from "./prices.daemon.js";
 import { getTypeByType, getTypes } from "./types.daemon.js";
 import { api } from "../helpers/index.js";
 
-const api_key = '71cddd9faec34d17a80873d6939f2d38';
 const rpcs = [
 	{ network:'BTC', call: 'onGetMainBalanceBTC', rpc:'https://blockchain.info/rawaddr/' },
 	{ network:'TRX', call: 'onGetMainBalanceTRX', rpc:'https://api.trongrid.io/wallet/getaccount' },
 	{ network:'TRC10', call: 'onGetMainBalanceTRX', rpc:'https://api.trongrid.io/v1/accounts/' },
 	{ network:'TRC20', call: 'onGetTokenBalanceTRX', rpc:'https://apilist.tronscan.org/api/account' },
-	{ network:'ETH', call: 'onGetMainBalanceERC', rpc:'https://mainnet.infura.io/v3/'+api_key },
-	{ network:'ERC20', call: 'onGetTokenBalanceERC', rpc:'https://mainnet.infura.io/v3/'+api_key },
-	{ network:'BEP20', call: 'onGetMainBalanceERC', rpc:'https://bsc-mainnet.infura.io/v3/'+api_key },
-	{ network:'POL', call: 'onGetMainBalanceERC', rpc:'https://polygon-mainnet.infura.io/v3/'+api_key },
-	{ network:'POL20', call: 'onGetTokenBalanceERC', rpc:'https://polygon-mainnet.infura.io/v3/'+api_key },
-	{ network:'LINEA', call: 'onGetMainBalanceERC', rpc:'https://linea-mainnet.infura.io/v3/'+api_key },
-	{ network:'BASE', call: 'onGetMainBalanceERC', rpc:'https://base-mainnet.infura.io/v3/'+api_key },
-	{ network:'BLAST', call: 'onGetMainBalanceERC', rpc:'https://blast-mainnet.infura.io/v3/'+api_key },
-	{ network:'OPTIMISM', call: 'onGetMainBalanceERC', rpc:'https://optimism-mainnet.infura.io/v3/'+api_key },
-	{ network:'ARBITRUM', call: 'onGetMainBalanceERC', rpc:'https://arbitrum-mainnet.infura.io/v3/'+api_key },
-	{ network:'PALM', call: 'onGetMainBalanceERC', rpc:'https://palm-mainnet.infura.io/v3/'+api_key },
-	{ network:'AVAX', call: 'onGetMainBalanceERC', rpc:'https://avalanche-mainnet.infura.io/v3/'+api_key },
-	{ network:'CELO', call: 'onGetMainBalanceERC', rpc:'https://celo-mainnet.infura.io/v3/'+api_key },
-	{ network:'SCROLL', call: 'onGetMainBalanceERC', rpc:'https://scroll-mainnet.infura.io/v3/'+api_key },
+	{ network:'ETH', call: 'onGetMainBalanceERC', rpc:'https://evocative-soft-wildflower.quiknode.pro/9bff63055556b6d82fb7d097b0081a2404492aec' },
+	{ network:'ERC20', call: 'onGetTokenBalanceERC', rpc:'https://evocative-soft-wildflower.quiknode.pro/9bff63055556b6d82fb7d097b0081a2404492aec' },
+	{ network:'BEP20', call: 'onGetMainBalanceERC', rpc:'https://frosty-special-daylight.bsc.quiknode.pro/49952511e6dacb5f5da9dc803e6181a3c35020e0' },
+	{ network:'POL', call: 'onGetMainBalanceERC', rpc:'https://cosmological-misty-choice.matic.quiknode.pro/67ab3db9a63890dc6778e69adad087055e8551d5' },
+	{ network:'POL20', call: 'onGetTokenBalanceERC', rpc:'https://cosmological-misty-choice.matic.quiknode.pro/67ab3db9a63890dc6778e69adad087055e8551d5' },
+	{ network:'LINEA', call: 'onGetMainBalanceERC', rpc:'https://snowy-boldest-model.linea-mainnet.quiknode.pro/9ab8e5b2c075deb67989cc9469b4e336cd097b27' },
+	//{ network:'BASE', call: 'onGetMainBalanceERC', rpc:'https://base-mainnet.infura.io/v3/'+api_key },
+	//{ network:'BLAST', call: 'onGetMainBalanceERC', rpc:'https://blast-mainnet.infura.io/v3/'+api_key },
+	//{ network:'OPTIMISM', call: 'onGetMainBalanceERC', rpc:'https://optimism-mainnet.infura.io/v3/'+api_key },
+	//{ network:'ARBITRUM', call: 'onGetMainBalanceERC', rpc:'https://arbitrum-mainnet.infura.io/v3/'+api_key },
+	//{ network:'PALM', call: 'onGetMainBalanceERC', rpc:'https://palm-mainnet.infura.io/v3/'+api_key },
+	{ network:'AVAX', call: 'onGetMainBalanceERC', rpc:'https://stylish-quiet-grass.avalanche-mainnet.quiknode.pro/b37897f3b316dfa66caec54e1509815184db3025/ext/bc/C/rpc/' },
+	{ network:'CELO', call: 'onGetMainBalanceERC', rpc:'https://snowy-ultra-rain.celo-mainnet.quiknode.pro/df61d3ca0a076441b0b2b681a9c30a85152e092d' },
+	//{ network:'SCROLL', call: 'onGetMainBalanceERC', rpc:'https://scroll-mainnet.infura.io/v3/'+api_key },
 	{ network:'XRP', call: 'onGetMainBalanceXRP', rpc:'https://api.xrpscan.com/api/v1/account/' },
+	{ network:'SOLANA', call: 'onGetMainBalanceSOL', rpc:'https://few-cold-sky.solana-mainnet.quiknode.pro/e9c6cec23fe0fde969cec7f9dc331dcf5054393f' },
+	{ network:'SOL', call: 'onGetMainBalanceSOL', rpc:'https://few-cold-sky.solana-mainnet.quiknode.pro/e9c6cec23fe0fde969cec7f9dc331dcf5054393f' },
 ];
 
 const headers = {
@@ -99,6 +100,8 @@ export const startBridgesDaemon = async () => {
 					promises.push(onGetMainBalanceTRX(NETNAME, TYPE, contract, hd_wallets[hw], external_contract));
 				}else if(TYPE == 'TRC20'){
 					promises.push(onGetTokenBalanceTRX(NETNAME, TYPE, contract, hd_wallets[hw], external_contract));
+				}else if(TYPE == 'SOL'){
+					promises.push(onGetMainBalanceSOL(NETNAME, TYPE, contract, hd_wallets[hw], external_contract));
 				}else if(is_native){
 					promises.push(onGetMainBalanceERC(NETNAME, TYPE, contract, hd_wallets[hw]));
 				}else if(!is_native && external_contract != ''){
@@ -364,6 +367,30 @@ async function onGetTokenBalanceTRX(NETNAME, network, contract, hd_wallet, token
 	return { NETNAME, network, contract };
 }
 
+async function onGetMainBalanceSOL(NETNAME, network, contract, hd_wallet, token){
+	let rpc = rpcs.filter(item => {
+		return item.network === network;
+	});
+	if (rpc.length > 0) { rpc = rpc[0]; }
+	else{ return { NETNAME, network, contract }; }
+	try {
+		const req = { jsonrpc: '2.0', id:1, method: 'getBalance', params : [ hd_wallet.wallet ] }
+		const res = await axios.post(rpc, req, {
+			headers,
+		}).catch((error) => {
+			console.log('[daemons startBridgesDaemon] onGetMainBalanceSOL ['+network+']', error.code, error?.response?.data);
+			return {error: error.code };
+		});
+		if(res.data?.result){
+			const { result: { value } } = res.data;
+			PendingBalances[NETNAME][network][contract] = new BigNumber(int_to_balance(value, hd_wallet.decimal)).plus(PendingBalances[NETNAME][network][contract]);
+		};
+	}catch(e){
+		console.log('[daemons startBridgesDaemon] onGetMainBalanceSOL  ['+network+']***********', e);
+	}
+	return { NETNAME, network, contract };
+}
+
 async function onGetMainBalanceERC(NETNAME, network, contract, hd_wallet){
 	let rpc = rpcs.filter(item => {
 		return item.network === network;
@@ -371,7 +398,7 @@ async function onGetMainBalanceERC(NETNAME, network, contract, hd_wallet){
 	if (rpc.length > 0) { rpc = rpc[0]; }
 	else{ return { NETNAME, network, contract }; }
 	try {
-		const req = { jsonrpc:"2.0", method:"eth_getBalance", params:[ hd_wallet.wallet, 'latest' ], id:1 };
+		const req = { jsonrpc:'2.0', method:'eth_getBalance', params:[ hd_wallet.wallet, 'latest' ], id:1 };
 		const res = await axios.post(rpc.rpc, req, {
 			headers,
 		}).catch((error) => {
@@ -395,7 +422,7 @@ async function onGetTokenBalanceERC(NETNAME, network, contract, hd_wallet, token
 	if (rpc.length > 0) { rpc = rpc[0]; }
 	else{ return { NETNAME, network, contract }; }
 	try {
-		const req = { jsonrpc:"2.0", method:"eth_call", params:[ { to:token, data:'0x70a08231000000000000000000000000'+hd_wallet.wallet.replace('0x','') }, 'latest' ], id:1 };
+		const req = { jsonrpc:'2.0', method:'eth_call', params:[ { to:token, data:'0x70a08231000000000000000000000000'+hd_wallet.wallet.replace('0x','') }, 'latest' ], id:1 };
 		const res = await axios.post(rpc.rpc, req, {
 			headers,
 		}).catch((error) => {
