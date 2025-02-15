@@ -87,7 +87,16 @@
       "networks": [
         "GF","ERC20"
       ]
+    },
+    {
+      "contract": "gf.sol",
+      "decimal": 8,
+      "symbol": "SOL",
+      "networks": [
+        "GF","SOL"
+      ]
     }
+
   ],
   "contracts": [
     {
