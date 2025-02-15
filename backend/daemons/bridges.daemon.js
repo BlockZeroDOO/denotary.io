@@ -13,7 +13,7 @@ const rpcs = [
 	{ network:'TRC20', call: 'onGetTokenBalanceTRX', rpc:'https://apilist.tronscan.org/api/account' },
 	{ network:'ETH', call: 'onGetMainBalanceERC', rpc:'https://evocative-soft-wildflower.quiknode.pro/9bff63055556b6d82fb7d097b0081a2404492aec' },
 	{ network:'ERC20', call: 'onGetTokenBalanceERC', rpc:'https://evocative-soft-wildflower.quiknode.pro/9bff63055556b6d82fb7d097b0081a2404492aec' },
-	{ network:'BEP20', call: 'onGetMainBalanceERC', rpc:'https://frosty-special-daylight.bsc.quiknode.pro/49952511e6dacb5f5da9dc803e6181a3c35020e0' },
+	{ network:'BEP20', call: 'onGetMainBalanceERC', rpc:'https://bsc-dataseed1.binance.org' },
 	{ network:'POL', call: 'onGetMainBalanceERC', rpc:'https://cosmological-misty-choice.matic.quiknode.pro/67ab3db9a63890dc6778e69adad087055e8551d5' },
 	{ network:'POL20', call: 'onGetTokenBalanceERC', rpc:'https://cosmological-misty-choice.matic.quiknode.pro/67ab3db9a63890dc6778e69adad087055e8551d5' },
 	{ network:'LINEA', call: 'onGetMainBalanceERC', rpc:'https://snowy-boldest-model.linea-mainnet.quiknode.pro/9ab8e5b2c075deb67989cc9469b4e336cd097b27' },
@@ -375,7 +375,7 @@ async function onGetMainBalanceSOL(NETNAME, network, contract, hd_wallet, token)
 	else{ return { NETNAME, network, contract }; }
 	try {
 		const req = { jsonrpc: '2.0', id:1, method: 'getBalance', params : [ hd_wallet.wallet ] }
-		const res = await axios.post(rpc, req, {
+		const res = await axios.post(rpc.rpc, req, {
 			headers,
 		}).catch((error) => {
 			console.log('[daemons startBridgesDaemon] onGetMainBalanceSOL ['+network+']', error.code, error?.response?.data);
