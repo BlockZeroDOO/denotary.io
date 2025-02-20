@@ -138,6 +138,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             dispatch(setConnected(false))
             localStorage.removeItem('verified')
             setWalletId(lastMessage.args.WalletId)
+            localStorage.setItem('walletId', lastMessage.args.WalletId)
 
             const url = `globalforcewallet://globalforce.io/app/relay?relayID=${lastMessage.args.RelayId}&walletID=${lastMessage.args.WalletId}&network=${info?.network}`
             setAppURL(url)
@@ -150,6 +151,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             setConnectionStatus('active')
             clearTimeout(timeoutId)
             dispatch(setConnected(true))
+
             localStorage.setItem('walletId', walletId)
             localStorage.setItem('account', lastMessage.args.Acc)
             localStorage.setItem('verified', lastMessage.args.verify)
@@ -165,7 +167,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             break
 
           case 'DappReconnected':
-            setConnectionStatus('active')
+            setConnectionStatus('canReconnect')
             dispatch(setConnected(true))
             break
 
@@ -195,6 +197,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
       } else {
         clearTimeout(timeoutId)
       }
+      return () => clearTimeout(timeoutId);
     }, [timer])
 
     useEffect(() => {
