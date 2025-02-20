@@ -52,7 +52,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
     const info = useSelector((state: RootState) => state.info.info)
     const testnet = useSelector((state: RootState) => state.info.testnet)
 
-    let existWalletId = localStorage.getItem('walletId')
+    
     const verified = localStorage.getItem('verified')
 
     const connectWS = () => {
@@ -60,12 +60,14 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
         setModalOpen(true)
         return;
       }
-
+      let existWalletId = localStorage.getItem('walletId')
       const baseurl = testnet ? 'dev.globalforce.io/wss' : 'globalforce.io/wss'
 
       if (existWalletId) {
+        //console.log("WalletId exist")
         socket = new WebSocket(`wss://${baseurl}?walletID=${existWalletId}`)
       } else {
+        //console.log("WalletId not exist. Create new!")
         socket = new WebSocket(`wss://${baseurl}`)
         setModalOpen(true)
       }
@@ -86,7 +88,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
       socket.onclose = (event) => {
         setConnectionStatus('off')
         dispatch(setConnected(false))
-
+        //console.log(event.reason)
         switch (event.reason) {
           case "WalletID not Exist":
             setModalOpen(false)
@@ -205,6 +207,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
 
     useEffect(() => {
       setModalOpen(false)
+      let existWalletId = localStorage.getItem('walletId')
       if (existWalletId) {
         connectWS()
       }
