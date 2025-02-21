@@ -1,6 +1,8 @@
 import React from "react";
+import { useSelector } from "react-redux";
 import { QRCodeSVG } from "qrcode.react";
 
+import { RootState } from "store";
 import { ReactComponent as WalletConnectedImg } from "img/walletConnectedImg.svg";
 import { ReactComponent as WalletDisconnectedImg } from "img/walletDisconnectedImg.svg";
 import { ReactComponent as RefreshIcon } from "icons/refreshIcon.svg";
@@ -8,8 +10,6 @@ import { ReactComponent as RefreshIcon } from "icons/refreshIcon.svg";
 import { socket } from "./Header";
 
 import styles from "./Header.module.sass";
-import { useSelector } from "react-redux";
-import { RootState } from "store/store";
 
 export const Active = (timeoutId: any) => {
   const testnet = useSelector((state: RootState) => state.info.testnet)
@@ -71,7 +71,7 @@ export const CanReconnect = ({ timer, makeTimer, timeoutId }: ICanReconnect) => 
           className={styles.modalButton}
           onClick={() => {
             clearTimeout(timeoutId)
-            socket?.close(200, "UserManualDisconnected")
+            socket?.close(1000, "UserManualDisconnected")
           }}
           style={{ background: testnet ? 'var(--ruby)' : 'var(--blue)' }}
         >

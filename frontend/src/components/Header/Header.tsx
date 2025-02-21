@@ -21,6 +21,7 @@ import { Navigation } from "./Navigation";
 import { NavMobile } from "./NavMobile";
 import { Active, CanReconnect, Connect } from "./ModalContent";
 import { makeTimer } from "./utils";
+import { MAINNET_URL, TESTNET_URL } from "./config";
 
 import styles from "./Header.module.sass";
 
@@ -41,7 +42,6 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
     const [lastMessage, setLastMessage] = useState<any>(null)
     const [appURL, setAppURL] = useState('')
     const [modalOpen, setModalOpen] = useState(false)
-    const [walletId, setWalletId] = useState('')
     const [timer, setTimer] = useState(0)
     const [timeoutId, setTimeoutId] = useState<any>()
 
@@ -52,7 +52,6 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
     const info = useSelector((state: RootState) => state.info.info)
     const testnet = useSelector((state: RootState) => state.info.testnet)
 
-    
     const verified = localStorage.getItem('verified')
 
     const connectWS = () => {
@@ -60,14 +59,15 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
         setModalOpen(true)
         return;
       }
-      let existWalletId = localStorage.getItem('walletId')
-      const baseurl = testnet ? 'dev.globalforce.io/wss' : 'globalforce.io/wss'
+      const baseurl = testnet ? TESTNET_URL : MAINNET_URL
 
-      if (existWalletId) {
-        //console.log("WalletId exist")
-        socket = new WebSocket(`wss://${baseurl}?walletID=${existWalletId}`)
+      let existWalletId = localStorage.getItem('walletId')
+      let network = localStorage.getItem('network')
+
+      if (existWalletId && network) {
+        const reconnectUrl = network === 'testnet' ? TESTNET_URL : MAINNET_URL
+        socket = new WebSocket(`wss://${reconnectUrl}?walletID=${existWalletId}`)
       } else {
-        //console.log("WalletId not exist. Create new!")
         socket = new WebSocket(`wss://${baseurl}`)
         setModalOpen(true)
       }
@@ -83,18 +83,16 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
         setLastMessage(message)
       }
 
-      socket.onerror = () => connectWS()
-
       socket.onclose = (event) => {
         setConnectionStatus('off')
         dispatch(setConnected(false))
-        //console.log(event.reason)
         switch (event.reason) {
           case "WalletID not Exist":
             setModalOpen(false)
             localStorage.removeItem('walletId')
             localStorage.removeItem('account')
             localStorage.removeItem('verified')
+            localStorage.removeItem('network')
             break
 
           case "WalletDisconnected":
@@ -102,18 +100,21 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             localStorage.removeItem('walletId')
             localStorage.removeItem('account')
             localStorage.removeItem('verified')
+            localStorage.removeItem('network')
             break
 
           case "WalletConnectTimeOut":
             localStorage.removeItem('walletId')
             localStorage.removeItem('account')
             localStorage.removeItem('verified')
+            localStorage.removeItem('network')
             break
 
           case "Dispose":
             localStorage.removeItem('walletId')
             localStorage.removeItem('account')
             localStorage.removeItem('verified')
+            localStorage.removeItem('network')
             existWalletId = null
             clearTimeout(timeoutId)
             connectWS()
@@ -141,8 +142,8 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             setConnectionStatus('ready')
             dispatch(setConnected(false))
             localStorage.removeItem('verified')
-            setWalletId(lastMessage.args.WalletId)
             localStorage.setItem('walletId', lastMessage.args.WalletId)
+            localStorage.setItem('network', info?.network ?? 'mainnet')
 
             const url = `globalforcewallet://globalforce.io/app/relay?relayID=${lastMessage.args.RelayId}&walletID=${lastMessage.args.WalletId}&network=${info?.network}`
             setAppURL(url)
@@ -156,7 +157,6 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             clearTimeout(timeoutId)
             dispatch(setConnected(true))
 
-            localStorage.setItem('walletId', walletId)
             localStorage.setItem('account', lastMessage.args.Acc)
             localStorage.setItem('verified', lastMessage.args.verify)
             break
@@ -188,7 +188,6 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             break
 
           default:
-            connectWS()
         }
       }
     }, [lastMessage])
