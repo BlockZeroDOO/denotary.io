@@ -183,6 +183,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             break
 
           default:
+            connectWS()
         }
       }
     }, [lastMessage])
