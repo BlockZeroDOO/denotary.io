@@ -54,6 +54,13 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
 
     const verified = localStorage.getItem('verified')
 
+    const clearSocketData = () => {
+      localStorage.removeItem('walletId')
+      localStorage.removeItem('account')
+      localStorage.removeItem('verified')
+      localStorage.removeItem('network')
+    }
+
     const connectWS = () => {
       if (socket && socket.readyState === WebSocket.OPEN) {
         setModalOpen(true)
@@ -89,32 +96,20 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
         switch (event.reason) {
           case "WalletID not Exist":
             setModalOpen(false)
-            localStorage.removeItem('walletId')
-            localStorage.removeItem('account')
-            localStorage.removeItem('verified')
-            localStorage.removeItem('network')
+            clearSocketData()
             break
 
           case "WalletDisconnected":
             setModalOpen(false)
-            localStorage.removeItem('walletId')
-            localStorage.removeItem('account')
-            localStorage.removeItem('verified')
-            localStorage.removeItem('network')
+            clearSocketData()
             break
 
           case "WalletConnectTimeOut":
-            localStorage.removeItem('walletId')
-            localStorage.removeItem('account')
-            localStorage.removeItem('verified')
-            localStorage.removeItem('network')
+            clearSocketData()
             break
 
           case "Dispose":
-            localStorage.removeItem('walletId')
-            localStorage.removeItem('account')
-            localStorage.removeItem('verified')
-            localStorage.removeItem('network')
+            clearSocketData()
             existWalletId = null
             clearTimeout(timeoutId)
             connectWS()
