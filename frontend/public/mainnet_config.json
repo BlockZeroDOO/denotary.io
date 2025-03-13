@@ -95,8 +95,15 @@
       "networks": [
         "GF","SOL"
       ]
+    },
+    {
+      "contract": "gf.xlm",
+      "decimal": 6,
+      "symbol": "XLM",
+      "networks": [
+        "GF","XLM"
+      ]
     }
-
   ],
   "contracts": [
     {
@@ -127,5 +134,5 @@
       "link": "https://globalforce.io"
     }
   ],
-  "version": "1.1.03"
+  "version": "1.1.04"
 }

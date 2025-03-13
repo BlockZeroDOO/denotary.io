@@ -28,6 +28,7 @@ const rpcs = [
 	{ network:'XRP', call: 'onGetMainBalanceXRP', rpc:'https://api.xrpscan.com/api/v1/account/' },
 	{ network:'SOLANA', call: 'onGetMainBalanceSOL', rpc:'https://few-cold-sky.solana-mainnet.quiknode.pro/e9c6cec23fe0fde969cec7f9dc331dcf5054393f' },
 	{ network:'SOL', call: 'onGetMainBalanceSOL', rpc:'https://few-cold-sky.solana-mainnet.quiknode.pro/e9c6cec23fe0fde969cec7f9dc331dcf5054393f' },
+	{ network:'XLM', call: 'onGetMainBalanceXLM', rpc:'https://proportionate-frequent-moon.stellar-mainnet.quiknode.pro/b8facc2853f0bd5e077ed96c972f6411663b82b1' },
 ];
 
 const headers = {
@@ -90,7 +91,9 @@ export const startBridgesDaemon = async () => {
 				PendingBalances[NETNAME] = { [TYPE]: { [contract]: 0 }};
 			}
 			for (var hw = 0; hw < hd_wallets.length; hw++) {
-				if(TYPE == 'BTC'){
+				if(TYPE == 'XLM'){
+					promises.push(onGetMainBalanceXLM(NETNAME, TYPE, contract, hd_wallets[hw], external_contract));
+				}else if(TYPE == 'BTC'){
 					promises.push(onGetMainBalanceBTC(NETNAME, TYPE, contract, hd_wallets[hw]));
 				}else if(TYPE == 'XRP'){
 					promises.push(onGetMainBalanceXRP(NETNAME, TYPE, contract, hd_wallets[hw]));
@@ -249,6 +252,36 @@ async function updateBridgesData(){
 		return bridge
 	});
 	BRIDGES_DATA = _BRIDGES_DATA;
+}
+
+async function onGetMainBalanceXLM(NETNAME, network, contract, hd_wallet, token){
+	let rpc = rpcs.filter(item => {
+		return item.network === network;
+	});
+	if (rpc.length > 0) { rpc = rpc[0]; }
+	else{ return { NETNAME, network, contract }; }
+	try {
+		const res = await axios.get(rpc.rpc + '/accounts/' + hd_wallet.wallet, {
+			headers,
+		}).catch((error) => {
+			console.log('[daemons startBridgesDaemon] onGetMainBalanceXLM ['+network+']', error.code, error?.response?.data);
+			return {error: error.code };
+		});
+		if(res.data?.balances){
+			const { balances } = res.data;
+			let balance = 0;
+			for (var i = 0; i < balances.length; i++){
+				if(balances[i].asset_type == 'native'){
+					balance = balances[i].balance;
+					break;
+				}
+			}
+			PendingBalances[NETNAME][network][contract] = new BigNumber(balance).plus(PendingBalances[NETNAME][network][contract]);
+		};
+	}catch(e){
+		console.log('[daemons startBridgesDaemon] onGetMainBalanceXLM  ['+network+']***********', e);
+	}
+	return { NETNAME, network, contract };
 }
 
 async function onGetMainBalanceBTC(NETNAME, network, contract, hd_wallet){
