@@ -84,6 +84,38 @@ app.get('/api/getBridges', async (req, res) => {
 	res.json(await getBridges());
 });
 
+app.get('/api/getWalletConfig', async (req, res) => {
+	res.json({
+	  tokens: [
+		{ contract: 'eosio.token', decimal: 4, symbol: 'GFL', networks: [ 'GF' ] },
+		{ contract: 'gf.btc', decimal: 8, symbol: 'BTC', networks: [ 'GF','BTC' ] },
+		{ contract: 'gf.trx', decimal: 6, symbol: 'TRX', networks: [ 'GF','TRX' ] },
+		{ contract: 'gf.eth', decimal: 8, symbol: 'ETH', networks: [ 'GF','ETH' ] },
+		{ contract: 'gf.bnb', decimal: 8, symbol: 'BNB', networks: [ 'GF','BEP20' ] },
+		{ contract: 'gf.pol', decimal: 8, symbol: 'POL', networks: [ 'GF','POL' ] },
+		{ contract: 'gf.avax', decimal: 8, symbol: 'AVAX', networks: [ 'GF','AVAX' ] },
+		{ contract: 'gf.celo', decimal: 8, symbol: 'CELO', networks: [ 'GF','CELO' ] },
+		{ contract: 'gf.xrp', decimal: 6, symbol: 'XRP', networks: [ 'GF','XRP' ] },
+		{ contract: 'gf.usdt', decimal: 6, symbol: 'USDT', networks: [ 'GF','ERC20' ] },
+		{ contract: 'gf.usdc', decimal: 6, symbol: 'USDC', networks: [ 'GF','ERC20' ] },
+		{ contract: 'gf.xlm', decimal: 6, symbol: 'XLM', networks: [ 'GF','XLM' ] }
+	  ],
+	  contracts: [
+		{
+		  name: 'GLOBALFORCE HOLDER',
+		  contract: [ 'gf.hold' ],
+		  actions: [
+			{ stake: { from: 'user', quantity: 'asset', memo: 'string' } },
+			{ unstake: { from: 'user', quantity: 'asset' } },
+			{ claim: { account: 'user' } }
+		  ],
+		  link: 'https://globalforce.io'
+		}
+	  ],
+	  version: '1.2.01'
+	});
+});
+
 
 
 startInfoDaemon();
