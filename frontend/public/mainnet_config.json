@@ -103,6 +103,14 @@
       "networks": [
         "GF","XLM"
       ]
+    },
+    {
+      "contract": "gf.ltc",
+      "decimal": 8,
+      "symbol": "LTC",
+      "networks": [
+        "GF","LTC"
+      ]
     }
   ],
   "contracts": [
