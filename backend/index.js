@@ -98,7 +98,8 @@ app.get('/api/getWalletConfig', async (req, res) => {
 		{ contract: 'gf.xrp', decimal: 6, symbol: 'XRP', networks: [ 'GF','XRP' ] },
 		{ contract: 'gf.usdt', decimal: 6, symbol: 'USDT', networks: [ 'GF','ERC20' ] },
 		{ contract: 'gf.usdc', decimal: 6, symbol: 'USDC', networks: [ 'GF','ERC20' ] },
-		{ contract: 'gf.xlm', decimal: 6, symbol: 'XLM', networks: [ 'GF','XLM' ] }
+		{ contract: 'gf.xlm', decimal: 6, symbol: 'XLM', networks: [ 'GF','XLM' ] },
+		{ contract: 'gf.ltc', decimal: 8, symbol: 'LTC', networks: [ 'GF','LTC' ] }
 	  ],
 	  contracts: [
 		{
@@ -112,7 +113,7 @@ app.get('/api/getWalletConfig', async (req, res) => {
 		  link: 'https://globalforce.io'
 		}
 	  ],
-	  version: '1.2.01'
+	  version: '1.3.01'
 	});
 });
 
