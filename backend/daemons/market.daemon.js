@@ -49,7 +49,7 @@ export const startMarketUpdate = async () => {
 			}
 		}
 		if(median > 0){
-			price = price / median;
+			price = parseFloat(1 / (price / median )).toFixed(4);
 		}else{
 			price = parseFloat(info.rows[0].price.split(' ')[0]).toFixed(4);
 		}
