@@ -1,0 +1,1 @@
+export { extractLastPartOfUrl } from  './extractLastPartOfUrl'
