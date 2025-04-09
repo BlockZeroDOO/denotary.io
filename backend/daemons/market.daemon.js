@@ -36,7 +36,7 @@ export const startMarketUpdate = async () => {
 	try {
 		const info = await LoadMarketPriceMain();
 		/*LoadMarketPricePancake
-		{"updated_at":1652873431272,"data":{"name":"GFL globalforce.io","symbol":"CFF","price":"0.0002119691529016175142788085537344","price_BNB":"0.000000689092136469116432156946932492"}}
+		{"updated_at":1652873431272,"data":{"name":"GFL globalforce.io","symbol":"GFL","price":"0.0002119691529016175142788085537344","price_BNB":"0.000000689092136469116432156946932492"}}
 		*/
 		/*LoadMarketPriceMain
 		{"rows":[{"contract":"eosio.token","trade":"GFL","decimal":4,"price":"0.0001 USDT","last_update":1655132061}],"more":false}
@@ -44,7 +44,7 @@ export const startMarketUpdate = async () => {
 		let price = 0; let median = 0;
 		for (var i = 0; i < info.rows.length; i++) {
 			if(info.rows[i].contract == 'gf.usdt' || info.rows[i].contract == 'gf.usdc'){
-				price += parseFloat(info.rows[i].price.split(' ')[0]).toFixed(4);
+				price = parseFloat(price) + parseFloat(info.rows[i].price.split(' ')[0]);
 				median++;
 			}
 		}
