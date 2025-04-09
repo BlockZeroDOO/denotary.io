@@ -86,6 +86,7 @@ export const getActions = async (account, limit, skip, filter, sort = 'desc') =>
 					var swap = getTypeByType(action.act.data.network);
 					if(main.TYPE && swap.TYPE == action.act.data.network){
 						if(action.act.data.swapout != ''){
+							action.act.data.from = main.ADDRESS + action.act.data.from;
 							action.act.data.to = swap.ADDRESS + action.act.data.to;
 							action.act.data.swapout = main.EXPLORER + action.act.data.swapout;
 							action.act.data.trxid = swap.EXPLORER + action.act.data.trxid;
@@ -93,6 +94,23 @@ export const getActions = async (account, limit, skip, filter, sort = 'desc') =>
 							action.act.data.from = swap.ADDRESS + action.act.data.from;
 							action.act.data.trxid = swap.EXPLORER + action.act.data.trxid;
 						}
+					}
+				}
+				if(action.act.name == 'swapout' && getPriceContract(action.act.account).contract){
+					var main = getTypeByType('GF');
+					var swap = getTypeByType(action.act.data.network);
+					if(main.TYPE && swap.TYPE == action.act.data.network){
+						action.act.data.from = main.ADDRESS + action.act.data.from;
+						action.act.data.to = swap.ADDRESS + action.act.data.to;
+					}
+				}
+				if(action.act.name == 'swapin' && getPriceContract(action.act.account).contract){
+					var main = getTypeByType('GF');
+					var swap = getTypeByType(action.act.data.network);
+					if(main.TYPE && swap.TYPE == action.act.data.network){
+						action.act.data.from = swap.ADDRESS + action.act.data.from;
+						action.act.data.to = main.ADDRESS + action.act.data.to;
+						action.act.data.trxid = swap.EXPLORER + action.act.data.trxid;
 					}
 				}
 				if(action.act.name == 'setcode'){
