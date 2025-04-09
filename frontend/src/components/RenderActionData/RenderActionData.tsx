@@ -7,6 +7,7 @@ import { clsx } from "library";
 import { Tag, TagColor } from "../Tag";
 
 import styles from "./RenderActionData.module.sass";
+import { extractLastPartOfUrl } from "../../helpers";
 
 interface IRenderActionData {
   action: IActionDetailed
@@ -209,7 +210,7 @@ export const RenderActionData = ({ action }: IRenderActionData) => {
                   target="_blank"
                   rel="noreferrer noopener"
                 >
-                  {actionData[key].slice(0, 30)}...
+                  {extractLastPartOfUrl(actionData[key])}
                 </a>
                 : actionData[key]
               }
@@ -218,6 +219,66 @@ export const RenderActionData = ({ action }: IRenderActionData) => {
         })}
       </div>
     )
+  } else if (actionType === 'swapin') {
+    const keys = Object.keys(actionData)
+
+    return (
+      <div className={styles.box}>
+        {keys.map((key) => {
+          const isLink = key === 'to' || key === 'trxid' || key === 'from'
+          const isInternal = actionData[key].slice(0, 4) !== 'http'
+
+            return (
+              <div className={styles.item} key={key}>
+                <b>{key}:</b>
+
+                  {isLink
+                    ?
+                      <a
+                        className={styles.link}
+                        href={isInternal ? `/account/${actionData[key]}` : actionData[key]}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                      >
+                        {extractLastPartOfUrl(actionData[key])}
+                      </a>
+                    : actionData[key]
+                  }
+              </div>
+            )
+            })}
+          </div>
+      )
+  } else if (actionType === 'swapout') {
+    const keys = Object.keys(actionData)
+
+    return (
+      <div className={styles.box}>
+        {keys.map((key) => {
+          const isLink = key === 'to' || key === 'from'
+          const isInternal = actionData[key].slice(0, 4) !== 'http'
+
+          return (
+            <div className={styles.item} key={key}>
+              <b>{key}:</b>
+
+              {isLink
+                ?
+                  <a
+                    className={styles.link}
+                    href={isInternal ? `/account/${actionData[key]}` : actionData[key]}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    {extractLastPartOfUrl(actionData[key])}
+                  </a>
+                : actionData[key]
+              }
+          </div>
+          )
+      })}
+      </div>
+      )
   } else {
     return (
       <div className={styles.box}>
