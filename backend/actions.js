@@ -64,15 +64,23 @@ http://127.0.0.1:14701/api/getActions/gf.dex/10/5/*:transfer
 выдать все транзакции акаунта с участием eosio.token и экшеном transfer
 http://127.0.0.1:14701/api/getActions/gf.dex/10/5/eosio.token:transfer
 */
-export const getActions = async (account, limit, skip, filter, sort = 'desc') => {
+
+//выдать все транзакции blockchain from <=> to by Date and account gf.usdt
+//https://history.globalforce.io/v2/history/get_actions?limit=5&skip=0&account=gf.usdt&sort=desc&after=2025-04-02T07:14:55&before=2025-04-02T21:43:00
+
+export const getActions = async (account, limit, skip, filter, sort = 'desc', before = '*', after = '*') => {
 	try {
 		var data = {
-			account: account,
 			sort: sort,//asc->old->new desc->new->old
 			limit: 20,
 			skip: 0,
-			noBinary: false
+			noBinary: false,
+			before: before,
+			after: after
 		}
+		if(account !== '*'){ data.account = account; }
+		if(before === '*'){ delete data['before']; }
+		if(after === '*'){ delete data['after']; }
 		if(typeof limit === 'string' || typeof limit === 'number'){ data.limit = Number(limit); }
 		if(data.limit < 0){ data.limit = 20; }
 		if(typeof skip === 'string' || typeof skip === 'number'){ data.skip = Number(skip); }
