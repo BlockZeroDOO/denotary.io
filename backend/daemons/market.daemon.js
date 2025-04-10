@@ -1,5 +1,7 @@
 import colors from "colors";
 import moment from "moment";
+import BigNumber from "bignumber.js";
+BigNumber.config({ EXPONENTIAL_AT: [-15, 40] });
 
 import { LoadMarketPriceMain, LoadMarketPricePancake } from "../helpers/index.js";
 
@@ -41,17 +43,19 @@ export const startMarketUpdate = async () => {
 		/*LoadMarketPriceMain
 		{"rows":[{"contract":"eosio.token","trade":"GFL","decimal":4,"price":"0.0001 USDT","last_update":1655132061}],"more":false}
 		*/
-		let price = 0; let median = 0;
+		let price = 0; let token = 0;  let market = 0;
 		for (var i = 0; i < info.rows.length; i++) {
 			if(info.rows[i].contract == 'gf.usdt' || info.rows[i].contract == 'gf.usdc'){
-				price = parseFloat(price) + parseFloat(info.rows[i].price.split(' ')[0]);
-				median++;
+				var t = new BigNumber(info.rows[i].token.split(' ')[0]);
+				var m = new BigNumber(info.rows[i].market.split(' ')[0]);
+				token = new BigNumber(token).plus(t);
+				market = new BigNumber(market).plus(m);
 			}
 		}
-		if(median > 0){
-			price = parseFloat(1 / (price / median )).toFixed(4);
+		if(token > 0){
+			price = new BigNumber(token).div(market).toFixed(4);
 		}else{
-			price = parseFloat(info.rows[0].price.split(' ')[0]).toFixed(4);
+			price = new BigNumber(info.rows[0].price.split(' ')[0]).toFixed(4);
 		}
 		MARKET.price = price;
 		MARKET.volume = 0;
