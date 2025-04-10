@@ -50,7 +50,7 @@ app.get('/api/getAccount/:id', async (req, res) => {
 });
 
 app.get('/api/getActions/:account/:limit?/:skip?/:filter?/:after?/:before?', async (req, res) => {
-	res.json(await getActions(req.params.account, req.params.limit, req.params.skip, req.params.filter, req.params.after, req.params.before));
+	res.json(await getActions(req.params));
 });
 
 app.get('/api/getAccountByPubkey/:id/:from/:offset', async (req, res) => {

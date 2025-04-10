@@ -66,25 +66,28 @@ http://127.0.0.1:14701/api/getActions/gf.dex/10/5/eosio.token:transfer
 */
 
 //выдать все транзакции blockchain from <=> to by Date and account gf.usdt
+//http://127.0.0.1:14701/api/getActions/gf.usdt/10/5/*/2025-04-02T07:14:55/2025-04-02T21:43:00
+
+//выдать все транзакции blockchain from <=> to by Date and account gf.usdt
 //https://history.globalforce.io/v2/history/get_actions?limit=5&skip=0&account=gf.usdt&sort=desc&after=2025-04-02T07:14:55&before=2025-04-02T21:43:00
 
-export const getActions = async (account, limit, skip, filter, sort = 'desc', before = '*', after = '*') => {
+export const getActions = async (req) => {
 	try {
 		var data = {
-			sort: sort,//asc->old->new desc->new->old
+			sort: 'desc',//asc->old->new desc->new->old
 			limit: 20,
 			skip: 0,
-			noBinary: false,
-			before: before,
-			after: after
+			noBinary: false
 		}
-		if(account !== '*'){ data.account = account; }
-		if(before === '*'){ delete data['before']; }
-		if(after === '*'){ delete data['after']; }
-		if(typeof limit === 'string' || typeof limit === 'number'){ data.limit = Number(limit); }
+		console.log(req)
+		if(req.account !== '*'){ data.account = req.account; }
+		if(typeof req.limit === 'string' || typeof req.limit === 'number'){ data.limit = Number(req.limit); }
+		if(typeof req.skip === 'string' || typeof req.skip === 'number'){ data.skip = Number(req.skip); }
+		if(typeof req.filter === 'string' && req.filter !== '*'){ data.filter = req.filter; }
+		//if(req.sort === 'asc' || req.sort === 'desc'){ data.sort = req.sort; }
+		if(typeof req.after === 'string'){ data.after = req.after; }
+		if(typeof req.before === 'string'){ data.before = req.before; }
 		if(data.limit < 0){ data.limit = 20; }
-		if(typeof skip === 'string' || typeof skip === 'number'){ data.skip = Number(skip); }
-		if(typeof filter === 'string'){ data.filter = filter; }
 		var query = new URLSearchParams(data).toString();
 		var trxs = await api('GET', 'history', 'get_actions?'+query, {}, 'v2');
 		trxs.actions.forEach((action) => {
