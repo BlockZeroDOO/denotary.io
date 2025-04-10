@@ -49,17 +49,14 @@ app.get('/api/getAccount/:id', async (req, res) => {
 	res.json(await getAccount(req.params.id));
 });
 
-app.get('/api/getActions/:account/:limit?/:skip?/:filter?', async (req, res) => {
-	res.json(await getActions(req.params.account, req.params.limit, req.params.skip, req.params.filter));
+app.get('/api/getActions/:account/:limit?/:skip?/:filter?/:after?/:before?', async (req, res) => {
+	res.json(await getActions(req.params));
 });
 
 app.get('/api/getAccountByPubkey/:id/:from/:offset', async (req, res) => {
 	res.json(await getAccountByPubkey(req.params.id, req.params.from, req.params.offset));
 });
 
-/*
-curl -X 'POST' 'http://127.0.0.1:14701/api/getTable/testswapsfla/config/testswapsfla/5' -d '{"index_position": "3","key_type": "i64","upper_bound": "0","lower_bound": "0"}' | jq
-*/
 app.post('/api/getTable/:code/:table/:scope/:limit', async (req, res) => {
 	res.json(await getTable(req.params.code, req.params.table, req.params.scope, req.body.index_position, req.body.key_type, req.body.upper_bound, req.body.lower_bound, req.params.limit));
 });
