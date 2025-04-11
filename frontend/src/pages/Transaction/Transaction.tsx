@@ -1,12 +1,12 @@
 import { createElement, Fragment, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-
 import { getTransaction, ITransaction } from "api";
 import { useAsync } from "hooks";
 import { Block, Card, makeTable, ObjectViewer, Tag, TagColor } from "components";
 import { clsx, formatDate } from "library";
-
+import { RootState } from "store";
 import styles from "./Transaction.module.sass";
+import { useSelector } from "react-redux";
 
 const ActionsTable = makeTable<ITransaction['actions'][0]>([
   {
@@ -72,11 +72,17 @@ export const TransactionPage = () => {
     id ? getTransaction(id) : null
   ), [id]);
 
+  const accountName = useSelector((state: RootState) => state.account?.account?.account.account_name)
+
   useEffect(() => {
     if (transaction?.error || transaction?.executed === false) {
-      navigate('404')
+
+      navigate('/404', {
+        replace: false,
+        state: { backPath: `/account/${accountName}` }
+      });
     }
-  }, [transaction])
+  }, [transaction]);
 
   if (isLoading) {
     return (
@@ -97,7 +103,7 @@ export const TransactionPage = () => {
   if (error)
     return (
       <Block title="Error">
-        Unknow server error
+        Unknown server error
       </Block>
     );
 
