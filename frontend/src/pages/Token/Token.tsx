@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
-import { getActions, getToken, IActionDetailed } from "api";
+import { getActions, getToken, IActionDetailed, Total } from "api";
 import { useQuery } from "hooks";
 import { RootState } from "store";
 import { clsx, formatDate } from "library";
@@ -13,9 +13,12 @@ import { NetworkStatus, TokenInfo } from "./components";
 
 import styles from "./Token.module.sass";
 
+type TotalValue = Total["value"];
+
 export const TokenPage = () => {
   const [actions, setActions] = useState<IActionDetailed[]>([])
   const [skip, setSkip] = useState(0)
+  const [total, setTotal] = useState<TotalValue>(0)
 
   const { id } = useParams()
   const navigate = useNavigate()
@@ -26,6 +29,8 @@ export const TokenPage = () => {
   const query = useQuery()
 
   const symbol = query.get('symbol')
+
+  const isLoadMoreButtonShowed = actions.length < total
 
   const getTokenData = async () => {
     if (id && symbol) {
@@ -48,9 +53,10 @@ export const TokenPage = () => {
 
   useEffect(() => {
     if (id) {
-      getActions(id, 9, skip, `${id}:transfer`)
+      getActions(id, 10, skip, `${id}:transfer`)
         .then((response) => {
           setActions([...actions, ...response.actions])
+          setTotal(response.total.value)
         })
     }
   }, [skip])
@@ -101,9 +107,10 @@ export const TokenPage = () => {
           {actions && <TransactionsTable items={actions}/>}
         </div>
 
-        {actions.length > 0 &&
+        {
+          isLoadMoreButtonShowed &&
             <div className={styles.buttonWrap}>
-                <Button onClick={() => setSkip(skip + 9)}>load more data</Button>
+                <Button onClick={() => setSkip(skip + 10)}>load more data</Button>
             </div>
         }
       </div>

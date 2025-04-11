@@ -3,20 +3,25 @@ import { useNavigate, useParams } from "react-router-dom";
 import { PaginationProps, Table } from "antd";
 
 import { Block, Button, Card, RenderActionData, Tag } from "components";
-import { getActions, IActionDetailed } from "api";
+import { getActions, IActionDetailed, Total } from "api";
 import { formatDate } from "library";
 
 import { actionColor } from "./utils/actionColor";
 
 import styles from "./Actions.module.sass";
 
+type TotalValue = Total["value"];
+
 export const Actions = () => {
   const [actions, setActions] = useState<IActionDetailed[]>([])
   const [skip, setSkip] = useState(10)
   const [currentPage, setCurrentPage] = useState(1);
+  const [total, setTotal] = useState<TotalValue>(0)
 
   const { id } = useParams()
   const navigate = useNavigate()
+
+  const isLoadMoreButtonShowed = actions.length < total
 
   useEffect(() => {
     setSkip(10)
@@ -25,6 +30,7 @@ export const Actions = () => {
       getActions(id, 10, 0, '')
         .then((response) => {
           setActions(response.actions)
+          setTotal(response.total.value)
         })
     }
   }, [id]);
@@ -35,6 +41,7 @@ export const Actions = () => {
         .then((response) => {
           setActions([...actions, ...response.actions])
           setSkip(skip + 10)
+          setTotal(response.total.value)
         })
     }
   }
@@ -124,16 +131,19 @@ export const Actions = () => {
           />}
         </div>
 
-        <div className={styles.buttonWrap}>
-          <Button
-            onClick={() => {
-              sendData()
-              setCurrentPage(currentPage + 1)
-            }}
-          >
-            load more data
-          </Button>
-        </div>
+        {
+          isLoadMoreButtonShowed &&
+          <div className={styles.buttonWrap}>
+            <Button
+              onClick={() => {
+                sendData()
+                setCurrentPage(currentPage + 1)
+              }}
+            >
+              load more data
+            </Button>
+          </div>
+        }
       </Card>
     </Block>
   )
