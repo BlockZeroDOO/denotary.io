@@ -30,6 +30,7 @@ const rpcs = [
 	{ network:'SOL', call: 'onGetMainBalanceSOL', rpc:'https://few-cold-sky.solana-mainnet.quiknode.pro/e9c6cec23fe0fde969cec7f9dc331dcf5054393f' },
 	{ network:'XLM', call: 'onGetMainBalanceXLM', rpc:'https://proportionate-frequent-moon.stellar-mainnet.quiknode.pro/b8facc2853f0bd5e077ed96c972f6411663b82b1' },
 	{ network:'LTC', call: 'onGetMainBalanceLTC', rpc:'https://litecoinspace.org/api/address/' },
+	{ network:'XTZ', call: 'onGetMainBalanceXTZ', rpc:'https://api.tzkt.io/v1/accounts/' },
 ];
 
 const headers = {
@@ -108,6 +109,8 @@ export const startBridgesDaemon = async () => {
 					promises.push(onGetMainBalanceSOL(NETNAME, TYPE, contract, hd_wallets[hw], external_contract));
 				}else if(TYPE == 'LTC'){
 					promises.push(onGetMainBalanceLTC(NETNAME, TYPE, contract, hd_wallets[hw]));
+				}else if(TYPE == 'XTZ'){
+					promises.push(onGetMainBalanceXTZ(NETNAME, TYPE, contract, hd_wallets[hw]));
 				}else if(is_native){
 					promises.push(onGetMainBalanceERC(NETNAME, TYPE, contract, hd_wallets[hw]));
 				}else if(!is_native && external_contract != ''){
@@ -255,6 +258,29 @@ async function updateBridgesData(){
 		return bridge
 	});
 	BRIDGES_DATA = _BRIDGES_DATA;
+}
+
+async function onGetMainBalanceXTZ(NETNAME, network, contract, hd_wallet){
+	let rpc = rpcs.filter(item => {
+		return item.network === network;
+	});
+	if (rpc.length > 0) { rpc = rpc[0]; }
+	else{ return { NETNAME, network, contract }; }
+	try {
+		const res = await axios.get(rpc.rpc + hd_wallet.wallet +'/balance', {
+			headers,
+		}).catch((error) => {
+			console.log('[daemons startBridgesDaemon] onGetMainBalanceXTZ ['+network+']', error.code, error?.response?.data);
+			return {error: error.code };
+		});
+		if(res.data){
+			let balance = new BigNumber(int_to_balance(res.data, hd_wallet.decimal)).toFixed(hd_wallet.decimal);
+			PendingBalances[NETNAME][network][contract] = new BigNumber(balance).plus(PendingBalances[NETNAME][network][contract]);
+		}
+	}catch(e){
+		console.log('[daemons startBridgesDaemon] onGetMainBalanceXTZ  ['+network+']***********', e);
+	}
+	return { NETNAME, network, contract };
 }
 
 async function onGetMainBalanceLTC(NETNAME, network, contract, hd_wallet){
