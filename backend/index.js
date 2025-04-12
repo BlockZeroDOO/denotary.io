@@ -1,5 +1,3 @@
-import "babel-polyfill";
-
 import colors from "colors";
 import cors from "cors";
 import express from "express";
@@ -7,9 +5,10 @@ import fs from "fs";
 import http from "http";
 import path from "path";
 import request from "request";
+import "babel-polyfill";
 
 import { getAccount, getActions, getTable, getContract, getAccountByPubkey, getBlock, getToken, getTokens, getTransaction, getNft, getPrice, getBridges } from "./actions.js";
-import { getInfo, startInfoDaemon, startSlowDaemon } from "./daemons/index.js";
+import { getInfo, getWalletConfig, startInfoDaemon, startSlowDaemon } from "./daemons/index.js";
 
 var host = process.env.API_HOST ?? '127.0.0.1';
 const corsOptions = {
@@ -82,39 +81,8 @@ app.get('/api/getBridges', async (req, res) => {
 });
 
 app.get('/api/getWalletConfig', async (req, res) => {
-	res.json({
-	  tokens: [
-		{ contract: 'eosio.token', decimal: 4, symbol: 'GFL', networks: [ 'GF' ] },
-		{ contract: 'gf.btc', decimal: 8, symbol: 'BTC', networks: [ 'GF','BTC' ] },
-		{ contract: 'gf.trx', decimal: 6, symbol: 'TRX', networks: [ 'GF','TRX' ] },
-		{ contract: 'gf.eth', decimal: 8, symbol: 'ETH', networks: [ 'GF','ETH' ] },
-		{ contract: 'gf.bnb', decimal: 8, symbol: 'BNB', networks: [ 'GF','BEP20' ] },
-		{ contract: 'gf.pol', decimal: 8, symbol: 'POL', networks: [ 'GF','POL' ] },
-		{ contract: 'gf.avax', decimal: 8, symbol: 'AVAX', networks: [ 'GF','AVAX' ] },
-		{ contract: 'gf.celo', decimal: 8, symbol: 'CELO', networks: [ 'GF','CELO' ] },
-		{ contract: 'gf.xrp', decimal: 6, symbol: 'XRP', networks: [ 'GF','XRP' ] },
-		{ contract: 'gf.usdt', decimal: 6, symbol: 'USDT', networks: [ 'GF','ERC20' ] },
-		{ contract: 'gf.usdc', decimal: 6, symbol: 'USDC', networks: [ 'GF','ERC20' ] },
-		{ contract: 'gf.xlm', decimal: 6, symbol: 'XLM', networks: [ 'GF','XLM' ] },
-		{ contract: 'gf.ltc', decimal: 8, symbol: 'LTC', networks: [ 'GF','LTC' ] }
-	  ],
-	  contracts: [
-		{
-		  name: 'GLOBALFORCE HOLDER',
-		  contract: [ 'gf.hold' ],
-		  actions: [
-			{ stake: { from: 'user', quantity: 'asset', memo: 'string' } },
-			{ unstake: { from: 'user', quantity: 'asset' } },
-			{ claim: { account: 'user' } }
-		  ],
-		  link: 'https://globalforce.io'
-		}
-	  ],
-	  version: '1.3.01'
-	});
+	res.json(getWalletConfig());
 });
-
-
 
 startInfoDaemon();
 startSlowDaemon();
