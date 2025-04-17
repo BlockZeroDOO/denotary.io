@@ -31,22 +31,30 @@ export const EditCollection = ({ sendAction }: IModalProps) => {
         onChange={(e) => setCollection(e.target.value)}
         className={styles.input}
       />
-      <Button
-        onClick={() => {
-          sendAction(
-            'gf.nft',
-            'cnedit',
-            {
-              id: NFT?.cid,
-              cname: collection,
-              desc: NFT?.cdesc
-            }
-          )
-          dispatch(hideModal())
-        }}
-      >
-        Save
-      </Button>
+
+      <div className={styles.buttonBox}>
+        <Button onClick={() => dispatch(hideModal())}>
+          Cancel
+        </Button>
+
+        <Button
+          className={styles.actionButton}
+          onClick={() => {
+            sendAction(
+              'gf.nft',
+              'cnedit',
+              {
+                id: NFT?.cid,
+                cname: collection,
+                desc: NFT?.cdesc
+              }
+            )
+            dispatch(hideModal())
+          }}
+        >
+          Save
+        </Button>
+      </div>
     </div>
   )
 }
@@ -197,22 +205,29 @@ export const StakeNft = ({ sendAction }: IModalProps) => {
         />
       </LocalizationProvider>
 
-      <Button
-        onClick={() => {
-          sendAction(
-            'gf.nft',
-            'stakenft',
-            {
-              id: NFT?.tid,
-              stake: 1,
-              freezetime: date?.unix()
-            }
-          )
-          dispatch(hideModal())
-        }}
-      >
-        Save
-      </Button>
+      <div className={styles.buttonBox}>
+        <Button onClick={() =>  dispatch(hideModal())}>
+          Cancel
+        </Button>
+
+        <Button
+          className={styles.actionButton}
+          onClick={() => {
+            sendAction(
+              'gf.nft',
+              'stakenft',
+              {
+                id: NFT?.tid,
+                stake: 1,
+                freezetime: date?.unix()
+              }
+            )
+            dispatch(hideModal())
+          }}
+        >
+          Stake
+        </Button>
+      </div>
     </div>
   )
 }
@@ -231,21 +246,30 @@ export const TransferNft = ({ sendAction }: IModalProps) => {
         onChange={(e) => setOwner(e.target.value)}
         className={styles.input}
       />
-      <Button
-        onClick={() => {
-          sendAction(
-            'gf.nft',
-            'setnftowner',
-            {
-              id: NFT?.tid,
-              owner
-            }
-          )
-          dispatch(hideModal())
-        }}
-      >
-        Save
-      </Button>
+      <div className={styles.buttonBox}>
+        <Button
+          onClick={() => dispatch(hideModal())}
+        >
+          Cancel
+        </Button>
+
+        <Button
+          className={styles.actionButton}
+          onClick={() => {
+            sendAction(
+              'gf.nft',
+              'setnftowner',
+              {
+                id: NFT?.tid,
+                owner
+              }
+            )
+            dispatch(hideModal())
+          }}
+        >
+          Transfer
+        </Button>
+      </div>
     </div>
   )
 }
