@@ -91,7 +91,7 @@ export const NFTActions = ({ nft, isOwner, sendAction }: INFTActions) => {
         className={styles.info}
         style={{
           borderBottom: noBorder ? 'none' : '1px solid var(--lightgrey)',
-          height: (hasTimers || nft.tstake === 1) ? '38px' : '0',
+          height: (hasTimers || nft.tstake === 1) ? 'auto' : '0',
           padding: (hasTimers || nft.tstake === 1) ? '10px' : '0'
         }}
       >
