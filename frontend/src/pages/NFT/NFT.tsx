@@ -16,6 +16,7 @@ import { EditCollection, Idata, Mdata, SellNft, StakeNft, TransferNft } from "./
 import { hideModal, setModalType, setNft, showModal } from "./NFT.slice";
 
 import styles from "./NFT.module.sass";
+import { useScreenSize } from "hooks/useScreenSize";
 
 export const NFTPage = () => {
   const [isOwner, setIsOwner] = useState(false)
@@ -23,6 +24,8 @@ export const NFTPage = () => {
 
   const { id } = useParams()
   const navigate = useNavigate()
+
+  const isMoreThanTablet = useScreenSize(767)
 
   const dispatch = useDispatch()
   const NFT = useSelector((state: RootState) => state.NFT.nft)
@@ -146,6 +149,21 @@ export const NFTPage = () => {
             <div className={styles.nameBox}>
               <p className={styles.name}>{NFT.tname}</p>
               <span className={styles.id}>[ #{NFT.tid} ]</span>
+              {
+                isOwner && !Blocked && isMoreThanTablet &&
+                  <Button
+                      className={clsx(styles.button, styles.burn)}
+                      onClick={() =>
+                        sendAction(
+                          'gf.nft',
+                          'burnnft',
+                          { id: NFT?.tid },
+                        )
+                      }
+                  >
+                    burn NFT
+                  </Button>
+              }
             </div>
 
             <div className={styles.ownerBox}>
@@ -190,7 +208,7 @@ export const NFTPage = () => {
                       </Button>
                   </div>
 
-                {!Blocked &&
+                {!Blocked && !isMoreThanTablet &&
                     <Button
                         className={clsx(styles.button, styles.burn)}
                         onClick={() =>
