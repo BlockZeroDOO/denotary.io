@@ -72,17 +72,20 @@ const asyncRequest = (options) => {
     });
 }
 
-//https://history.dev.globalforce.io/api/nft/search?by=cid&query=2&limit=2&position=0&sort=desc
 export const getNfts = async (getPriceInfo, req) => {
+	const { by, query, sort, position, limit, sort_key, sort_value } = req;
+	let url = process.env.REACT_APP_NODE_API_URI+'/api/nft/search?by='+by+'&query='+query+'&sort='+sort+'&position='+position+'&limit='+limit;
+	if(sort_key){ url += '&sort_key='+sort_key; }
+	if(sort_value){ url += '&sort_value='+sort_value; }
 	let data = {
 		total : 0,
 		result : [],
-		LIMIT : req.limit,
-		POSITION : req.position
+		LIMIT : limit,
+		POSITION : position
 	};
     var options = {
         method: 'GET',
-        url: process.env.REACT_APP_NODE_API_URI+'/api/nft/search?by='+req.by+'&query='+req.query+'&limit='+req.limit+'&position='+req.position+'&sort='+req.sort,
+        url: url,
         timeout: 3000
     };
     try {

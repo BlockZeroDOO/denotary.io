@@ -189,9 +189,6 @@ export const getAccountByPubkey = async (public_key, limit, skip) => {
     }
 };
 
-/*
-http://127.0.0.1:14701/api/getAccount/eosio
-*/
 function formatBytes(bytes, decimals = 2) {
     if (!+bytes) return '0 Bytes'
     const k = 1024
@@ -200,6 +197,7 @@ function formatBytes(bytes, decimals = 2) {
     const i = Math.floor(Math.log(bytes) / Math.log(k))
     return `${parseFloat((bytes / Math.pow(k, i)).toFixed(dm))} ${sizes[i]}`
 }
+
 function formatTime(us) {
 	var microseconds = us;								//us
 	var milliseconds = (us / 1000).toFixed(2);				//ms
@@ -215,6 +213,9 @@ function formatTime(us) {
 	);
 }
 
+/*
+http://127.0.0.1:14701/api/getAccount/eosio
+*/
 export const getAccount = async (id) => {
     try {
         const chainInfo = getInfo();
@@ -381,10 +382,9 @@ export const getToken = async (name, symbol) => {
     }
 };
 
-//https://history.dev.globalforce.io/api/nft/search?by=cid&query=2&limit=2&position=0&sort=desc
-export const getNft = async (by, query, sort, position = 0, limit = 10) => {
+export const getNft = async (req) => {
 	try {
-		return await getNfts( getPriceInfo, { by, query, sort, position, limit });
+		return await getNfts( getPriceInfo, req);
 	} catch (e) {
 		console.log('[action.js getNft] CATCH:'.red, e.message);
 		return {error:true, code:1001, message:'request failed'};

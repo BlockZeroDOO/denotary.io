@@ -68,8 +68,78 @@ app.get('/api/getToken/:name/:symbol', async (req, res) => {
 	res.json(await getToken(req.params.name, req.params.symbol));
 });
 
-app.get('/api/getNft/:by/:query/:sort/:position/:limit', async (req, res) => {
-	res.json(await getNft(req.params.by, req.params.query, req.params.sort, req.params.position, req.params.limit));
+/*
+load collections
+
+
+POST
+https://globalforce.io/api/getTable/gf.nft/collections/gf.nft/500
+{"upper_bound":"","lower_bound":""}
+
+curl 'https://globalforce.io/api/getTable/gf.nft/collections/gf.nft/500' --data-raw '{"upper_bound":"","lower_bound":""}'
+
+
+{"rows":[
+{"cid":1,"anybody":0,"cname":"First NFT collection","cowner":"gf","cdesc":"Description.","last_update":1692606793},
+{"cid":2,"anybody":0,"cname":"NF I","cowner":"onenewaccnt1","cdesc":"Collections type I","last_update":1694878886},
+{"cid":3,"anybody":1,"cname":"NFT III","cowner":"onenewaccnt1","cdesc":"DESCR WWF","last_update":1696883755},
+{"cid":4,"anybody":1,"cname":"NFT III","cowner":"onenewaccnt1","cdesc":"DESCR WWF v2.0","last_update":1696883899}
+
+
+load nft from collection 2
+
+Api    /api/getNft/:by/:query/:sort/:position/:limit
+curl http://127.0.0.1:14701/api/getNft/cid/2/desc/0/10
+
+
+load nft from owner onenewaccnt1
+
+Api    /api/getNft/:by/:query/:sort/:position/:limit
+curl http://127.0.0.1:14701/api/getNft/towner/onenewaccnt1/desc/0/10
+
+
+load nft on market
+
+Api    /api/getNft/:by/:query/:sort/:position/:limit
+curl http://127.0.0.1:14701/api/getNft/sell/1/desc/0/10
+
+{"total":5,"result":[{"tid":"188","cid":10,"tname":"Apple Store","cname":"Commemorative NFTs GlobalForce","cdesc":"Commemorative NFTs to celebrate significant events in the GlobalForce ecosystem","cowner":"gf","towner":"vadim1111111","tcreator":"gf","tcreatorfee":0,"turl":"https://globalforce.io","asset_id":196,"sell":1,"price":"20.0000 GFL","token":"eosio.token","order_id":"24","tstake":0,"tfreezetime":0,"tlifetime":0,"idata":"{}","mdata":"{}","last_update":1728314442,"usdt":"2.0100 USDT"}
+
+
+load nft on market and seller vadim1111111
+
+Api    /api/getNft/:by/:query/:sort/:position/:limit/sort_key?/sort_value?
+curl http://127.0.0.1:14701/api/getNft/sell/1/desc/0/10/towner/vadim1111111
+
+accepted values for sorting queryes
+
+			by
+				tid
+				cid
+				towner
+				tcreator
+				asset_id
+				sell
+				tstake
+				tfreezetime
+				tlifetime
+			sort
+				asc
+				desc
+			sort_key
+				cid
+				towner
+				tcreator
+				asset_id
+				sell
+				tstake
+				tfreezetime
+				tlifetime
+				last_update
+				
+*/
+app.get('/api/getNft/:by/:query/:sort/:position/:limit/:sort_key?/:sort_value?', async (req, res) => {
+	res.json(await getNft(req.params));
 });
 
 app.get('/api/getPrice/:contract/:symbol', async (req, res) => {
