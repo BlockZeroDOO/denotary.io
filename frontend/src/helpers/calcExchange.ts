@@ -59,6 +59,7 @@ export class Pool {
   market: string;
   v_market: string;
   lp: string;
+  isTestnet: boolean;
 
   constructor(data: {
     contract: string;
@@ -72,7 +73,7 @@ export class Pool {
     market: string;
     v_market: string;
     lp: string;
-  }) {
+  }, isTestnet: boolean) {
     this.contract = data.contract;
     this.owner = data.owner;
     this.ticker = data.ticker;
@@ -84,6 +85,7 @@ export class Pool {
     this.market = data.market;
     this.v_market = data.v_market;
     this.lp = data.lp;
+    this.isTestnet = isTestnet;
   }
 
   Market(): Asset {
@@ -117,34 +119,46 @@ export class Pool {
   deposit(get_market: number): AssetClass[] {
     const u_token = (get_market * 1e8 / Number(this.V_price())) * 1e8;
     const _token = new AssetClass(this.token.split(' ')[1], u_token / 1e8);
+    const symbol = this.isTestnet ? 'GFT' : 'GFL';
     return [
       _token,
-      // TODO condition state.testNet GFT || GFL
-      new AssetClass("GFL", get_market)
+      new AssetClass(symbol, get_market)
     ];
   }
 
-  static calcExchange(contract: Pool, memo: Pool | null, eosio: Pool, quantity: string, config: DexConfig): Array<{result: Asset, feeIn: Asset, feeOut: Asset}> {
+  static calcExchange(
+    contract: Pool,
+    memo: Pool | null,
+    eosio: Pool,
+    quantity: string,
+    config: DexConfig
+  ): Array<{result: Asset, feeIn: Asset, feeOut: Asset}> {
     let target: Pool = contract;
     const res: Array<{result: Asset, feeIn: Asset, feeOut: Asset}> = [];
 
     if (contract.contract === "eosio.token") {
       target = memo!;
-      res.push(Pool.trade(contract, target, new Asset(quantity), config));
+      res.push(Pool.trade(contract, target, new Asset(quantity), config, contract.isTestnet));
     } else {
       if (memo !== null) {
         target = memo;
-        res.push(Pool.trade(target, contract, new Asset(quantity), config));
-        res.push(Pool.trade(eosio, target, res[0].result, config));
+        res.push(Pool.trade(target, contract, new Asset(quantity), config, target.isTestnet));
+        res.push(Pool.trade(eosio, target, res[0].result, config, eosio.isTestnet));
       } else {
-        res.push(Pool.trade(contract, target, new Asset(quantity), config));
+        res.push(Pool.trade(contract, target, new Asset(quantity), config, contract.isTestnet));
       }
     }
 
     return res;
   }
 
-  static trade(contract: Pool, target: Pool, quantity: Asset, config: DexConfig): {result: Asset, feeIn: Asset, feeOut: Asset} {
+  static trade(
+    contract: Pool,
+    target: Pool,
+    quantity: Asset,
+    config: DexConfig,
+    isTestnet: boolean
+  ): {result: Asset, feeIn: Asset, feeOut: Asset} {
     if (!config) {
       throw new Error("Config is null");
     }
@@ -154,8 +168,8 @@ export class Pool {
       throw new Error(`Pool is not created`);
     }
 
-    // TODO condition state.testNet GFT || GFL
-    let exchange = new Asset(0n, new AssetSymbol("GFL", 4));
+    const symbol = isTestnet ? 'GFT' : 'GFL';
+    let exchange = new Asset(0n, new AssetSymbol(symbol, 4));
     let vMarket = pool.V_market();
     let vToken = pool.V_token();
 
@@ -169,16 +183,14 @@ export class Pool {
         throw new Error(`Swap [${target.Market().symbol.name}] maximum 1% of pool [${new Asset(pool.Market().amount / 100n, pool.Market().symbol)}]`);
       }
 
-      // TODO condition state.testNet GFT || GFL
-      const feeIn = new Asset(0n, new AssetSymbol("GFL", 4));
+      const feeIn = new Asset(0n, new AssetSymbol(symbol, 4));
       const feeOut = new Asset(0n, pool.Token().symbol);
 
       // Calculate IN fee
       feeIn.amount = BigInt(Math.floor(Number(quantity.amount) * config.getFee()));
       console.log(`feein: ${feeIn}`);
 
-      // TODO condition state.testNet GFT || GFL
-      if (feeIn.equals(new Asset(0n, new AssetSymbol("GFL", 4)))) {
+      if (feeIn.equals(new Asset(0n, new AssetSymbol(symbol, 4)))) {
         throw new Error("feeIn cant be less or equal then zero");
       }
       quantity.amount -= feeIn.amount;
@@ -226,8 +238,7 @@ export class Pool {
       }
 
       const feeIn = new Asset(0n, pool.Token().symbol);
-      // TODO condition state.testNet GFT || GFL
-      const feeOut = new Asset(0n, new AssetSymbol("GFL", 4));
+      const feeOut = new Asset(0n, new AssetSymbol(symbol, 4));
 
       // Calculate IN fee
       feeIn.amount = BigInt(Math.floor(Number(quantity.amount) * config.getFee()));
@@ -251,8 +262,7 @@ export class Pool {
 
       // Calculate OUT fee
       feeOut.amount = BigInt(Math.floor(Number(sell.amount) * config.getFee()));
-      // TODO condition state.testNet GFT || GFL
-      if (feeOut.equals(new Asset(0n, new AssetSymbol("GFL", 4)))) {
+      if (feeOut.equals(new Asset(0n, new AssetSymbol(symbol, 4)))) {
         throw new Error("feeOut cant be less or equal then zero");
       }
       sell.amount -= feeOut.amount;
