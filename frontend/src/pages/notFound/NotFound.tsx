@@ -11,11 +11,11 @@ export const NotFoundPage = () => {
   return (
     <div className={styles.container}>
       <h1 className={styles.title}>Ups... Page not found...</h1>
-      <p className={styles.text}>
+      <div className={styles.text}>
         <div className={styles.goToMainText}>
           Go to <a className={styles.link} href={'/'}>main page</a>
         </div>
-      </p>
+      </div>
 
       {backPath && (
         <p className={styles.text}>
