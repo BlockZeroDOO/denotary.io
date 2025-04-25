@@ -97,6 +97,17 @@ export const NavMobile = () => {
                 window.scrollTo(0, 0)
                 setOpen(false)
               }}><DevIcon className={styles.icon}/> Develop</a>}
+
+          <a
+            className={clsx(styles.navItem, [styles.dark, isDark])}
+            href="/swap"
+            onClick={(event) => {
+              event.preventDefault()
+              navigate('/swap')
+              window.scrollTo(0, 0)
+              setOpen(false)
+            }}
+          ><BridgesIcon className={styles.icon}/> Swap</a>
         </nav>
 
         <div className={styles.links}>
