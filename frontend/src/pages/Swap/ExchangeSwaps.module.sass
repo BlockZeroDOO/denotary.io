@@ -1,0 +1,150 @@
+@import 'src/media'
+.modal
+  display: flex
+  margin: 20px 0
+  .actionResponse
+    display: flex
+    gap: 6px
+    align-items: center
+    width: 100%
+    .iconResponse
+      max-width: 20px
+    .textResponse
+      font-weight: 500
+      font-size: 0.875em
+      color: var(--primeColor)
+      &.error
+        color: var(--red)
+.container
+  display: flex
+  flex-direction: column
+  gap: 40px
+  padding: 44px 10px 60px
+  flex: 1 0 auto
+
+  .title
+    font-size: 1.875em
+    font-weight: 600
+    text-transform: uppercase
+
+  .info
+    display: flex
+    flex-direction: column
+    gap: 12px
+    .chartImg
+      background-image: url("@img/chartComingSoon.svg")
+      background-repeat: no-repeat
+      background-position: bottom
+      background-size: cover
+      width: 100%
+      height: 265px
+      border-radius: 20px
+    .exchangeWrapper
+      display: flex
+      flex-direction: column
+      gap: 10px
+      width: 100%
+      .exchangeBox
+        background-color: var(--white)
+        padding: 20px 0
+        border-radius: 20px
+        .youPay
+          font-size: 1em
+          font-weight: 500
+          padding: 0 20px 20px 20px
+          border-bottom: 1px solid var(--lightgrey)
+        .priceAndList
+          display: flex
+          justify-content: space-between
+          align-items: center
+          padding: 20px 20px 0 20px
+          gap: 20px
+          .inputWrapper
+            display: flex
+            gap: 10px
+            .input
+              font-size: 1.5em
+              font-weight: 600
+              max-width: 200px
+            .price
+              font-size: 1.5em
+              font-weight: 600
+        p
+          padding-left: 20px
+        .error
+          font-size: 0.875em
+          color: var(--ruby)
+          margin-top: 8px
+        .balance
+          font-size: 1em
+          color: #1E1E1E
+          opacity: 0.3
+          margin-top: 16px
+      .button
+        background: var(--activeColor)
+        color: var(--secondColor)
+        border: none
+        height: 42px
+        width: 100%
+        font-size: 1.125em
+        -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
+        &:hover
+          opacity: .7
+          transition: .3s
+        &.disabled
+          opacity: .3
+          &:hover
+            background: var(--activeColor)
+            cursor: unset
+
+@media screen and (min-width: $tablet)
+  .container
+    padding: 64px 10px 74px
+    .info
+      flex-direction: row
+      .chartImg
+        height: 365px
+        max-width: 475px
+      .exchangeWrapper
+        .exchangeBox
+          .youPay
+            font-size: 1.125em
+            font-weight: 500
+          .priceAndList
+            .price
+              font-size: 1.75em
+
+@media screen and (min-width: $midWidth)
+  .container
+    padding: 70px 10px
+    .info
+      .chartImg
+        height: 532px
+        max-width: 693px
+      .exchangeWrapper
+        .exchangeBox
+          .priceAndList
+            .inputWrapper
+              .price
+                font-size: 2.25em
+              .input
+                font-size: 2.25em
+          .balance
+            font-size: 1.125em
+        .button
+          height: 66px
+          max-width: 310px
+
+@media screen and (min-width: $bigWidth)
+  .container
+    width: 1400px
+    margin: 0 auto
+    padding: 120px 0
+    .info
+      .chartImg
+        height: 532px
+        max-width: 693px
+
+    .title
+      font-size: 2.5em
+
