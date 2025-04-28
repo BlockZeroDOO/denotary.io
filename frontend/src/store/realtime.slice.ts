@@ -3,11 +3,13 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 interface RealtimeState {
   transactionResponse: any
   connected: boolean
+  connectionModalOpen: boolean
 }
 
 const initialState: RealtimeState = {
   transactionResponse: null,
-  connected: false
+  connected: false,
+  connectionModalOpen: false
 }
 
 export const RealtimeSlice = createSlice({
@@ -20,9 +22,16 @@ export const RealtimeSlice = createSlice({
     setConnected: (state, action: PayloadAction<boolean>) => {
       state.connected = action.payload
     },
+    setConnectionModalOpen: (state, action: PayloadAction<boolean>) => {
+      state.connectionModalOpen = action.payload;
+    },
   }
 })
 
-export const { setTransactionResponse, setConnected } = RealtimeSlice.actions
+export const {
+  setTransactionResponse,
+  setConnected,
+  setConnectionModalOpen
+} = RealtimeSlice.actions
 
 export default RealtimeSlice.reducer;
