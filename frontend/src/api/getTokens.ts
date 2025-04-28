@@ -4,10 +4,10 @@ interface ITokens {
   query_time_ms: number
 }
 
-interface ITokenInfo {
+export interface ITokenInfo {
   symbol: string
   precision: number
-  amount: number
+  amount: string
   contract: string
   swap_token: boolean
   usdt: string
