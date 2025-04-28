@@ -3,8 +3,8 @@ import { getTable } from "api/getTable";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "components/Button";
 import { Input } from "components/Input";
-import { Select } from 'antd';
-import { useSelector } from "react-redux";
+import { Progress, Select } from 'antd';
+import { useSelector, useDispatch } from "react-redux";
 import { RootState } from "store/store";
 import { DexConfig, Pool as ClassPool } from 'helpers/calcExchange';
 import { clsx } from "library/clsx";
@@ -16,82 +16,137 @@ import { ReactComponent as ErrorIcon } from 'icons/errorIcon.svg';
 import { Modal } from "@mui/material";
 import { ModalWindow } from "components/Modal";
 import { getStringAfterComma } from "../../helpers";
-import { useNavigate } from "react-router-dom";
-import { Config, ITableConfig, ITablePool, Pool } from "./ExchangeSwaps.types";
-import { useAsync } from "hooks/useAsync";
+import { Config, Pool } from "./ExchangeSwaps.types";
 import { createDecimalInputHandler } from "../../helpers/createDecimalInputHandler";
 import { Label } from "./components";
+import { getTokens, ITokenInfo } from "api/getTokens";
+import { setConnectionModalOpen } from "store/realtime.slice";
 
+const parseBalanceAmount = (balanceStr: string): number => {
+  if (!balanceStr) return 0;
+  const amount = parseFloat(balanceStr.split(' ')[0]);
+  return isNaN(amount) ? 0 : amount;
+};
 
 export const ExchangeSwaps = () => {
-  const navigate = useNavigate()
+  const timerSec = 15;
+  const refreshInterval = timerSec * 1000;
 
   const [pools, setPools] = useState<Pool[]>()
   const [config, setConfig] = useState<Config[]>()
+  const [balances, setBalances] = useState<ITokenInfo[]>()
+
+  const [timeLeft, setTimeLeft] = useState(timerSec)
+  const [updateProgress, setUpdateProgress] = useState(100)
 
   const [inputValue, setInputValue] = useState('')
   const [resultValue, setResultValue] = useState('')
 
-  const [selectedPoolA, setSelectedPoolA] = useState<string>("eosio.token");
-  const [selectedPoolB, setSelectedPoolB] = useState<string>("gf.bnb");
+  const [selectedPoolA, setSelectedPoolA] = useState<string>("eosio.token")
+  const [selectedPoolB, setSelectedPoolB] = useState<string>("gf.bnb")
 
   const [error, setError] = useState('')
   const [openModal, setOpenModal] = useState(false)
   const [actionStatus, setActionStatus] = useState<'' | 'sent' | 'success' | 'canceled' | 'error'>('')
 
+  const dispatch = useDispatch();
   const info = useSelector((state: RootState) => state.info.info)
   const isConnected = useSelector((state: RootState) => state.realtime.connected)
   const isTestnet = useSelector((state: RootState) => state.info.testnet)
   const transactionResponse = useSelector((state: RootState) => state.realtime.transactionResponse)
 
-  const poolA = pools?.find(pool => pool.contract === selectedPoolA);
-  const poolB = pools?.find(pool => pool.contract === selectedPoolB);
+  const account = localStorage.getItem('account')
 
-  const canSend = poolA && poolB && config && inputValue && inputValue.trim() !== ''
+  const poolA = pools?.find(pool => pool.contract === selectedPoolA)
+  const poolB = pools?.find(pool => pool.contract === selectedPoolB)
 
-  const hasError = Boolean(error)
-  const isExchangeButtonDisabled = !isConnected || hasError
+  const balanceA = balances?.find(balance => balance.contract === selectedPoolA)
+  const balanceB = balances?.find(balance => balance.contract === selectedPoolB)
 
-  const [poolsResponse, poolsLoading, poolsError] = useAsync(async (): Promise<ITablePool> => {
-    const response = await getTable("gf.dex", "pools", "gf.dex", "500");
-    if ('error' in response && response.error) {
-      console.error("Ошибка в getPools:", response)
-      navigate('404');
+  const isBalanceExceeded = useMemo(() => {
+    if (balanceA && inputValue) {
+      const balanceAmount = parseBalanceAmount(balanceA.amount);
+      const inputAmount = parseFloat(inputValue);
+      return inputAmount > balanceAmount;
     }
-    return response as ITablePool;
-  }, []);
+  }, [balanceA, inputValue]);
 
-  const [configResponse, configLoading, configError] = useAsync(async (): Promise<ITableConfig> => {
-    const response = await getTable("gf.dex", "config", "gf.dex", "500");
-    if ('error' in response && response.error) {
-      console.error("Ошибка в getConfig:", configError)
-      navigate('404');
+  const canSend = poolA && poolB && config && inputValue && inputValue.trim() !== '' && !isBalanceExceeded;
+
+  const hasError = Boolean(error) || isBalanceExceeded;
+  const isExchangeButtonDisabled = !isConnected || hasError;
+
+  const fetchData = useCallback(async (withInterval = false) => {
+    try {
+      const poolsResponse = await getTable("gf.dex", "pools", "gf.dex", "500");
+      if (!('error' in poolsResponse)) {
+        setPools(poolsResponse.rows);
+      } else {
+        console.error("error while fetching getTable pools");
+      }
+
+      const configResponse = await getTable("gf.dex", "config", "gf.dex", "500");
+      if (!('error' in configResponse)) {
+        setConfig(configResponse.rows);
+      } else {
+        console.error("error while fetching getTable config");
+      }
+
+      if (isConnected && account) {
+        const tokensResponse = await getTokens(`${account}`);
+        if (!('error' in tokensResponse)) {
+          setBalances(tokensResponse.tokens);
+        } else {
+          console.error("error while fetching getTokens");
+        }
+      }
+
+      if (withInterval) {
+        setTimeLeft(timerSec);
+        setUpdateProgress(100);
+      }
+    } catch (error) {
+      console.error("error while fetching data:", error);
     }
-    return response as ITableConfig;
-  }, []);
+  }, [isConnected, account]);
 
   useEffect(() => {
-    if (poolsResponse) setPools(poolsResponse.rows);
-  }, [poolsResponse]);
+    fetchData();
+
+    if (!isConnected) return;
+
+    const intervalId = setInterval(() => {
+      fetchData(true);
+    }, refreshInterval);
+
+    return () => clearInterval(intervalId);
+  }, [fetchData, refreshInterval, isConnected]);
 
   useEffect(() => {
-    if (configResponse) setConfig(configResponse.rows);
-  }, [configResponse]);
+    if (!isConnected) return;
 
-  useEffect(() => {
-    if (poolsError) console.error("Ошибка в getPools:", poolsError);
-    if (configError) console.error("Ошибка в getConfig:", configError);
-  }, [poolsError, configError]);
+    if (timeLeft <= 0) return;
 
+    const timerId = setInterval(() => {
+      setTimeLeft(prev => prev - 1);
+      setUpdateProgress(prev => {
+        const newProgress = prev - (100 / timerSec);
+        return newProgress > 0 ? newProgress : 0;
+      });
+    }, 1000);
+
+    return () => clearInterval(timerId);
+  }, [timeLeft, isConnected]);
 
   const selectOptions = pools?.map((pool) => ({
     value: pool.contract,
     pool: pool,
-    label:
+    label: (
       <Label
         imgSrc={`https://raw.githubusercontent.com/GlobalforceIO/ASSETS/${info?.network}/TOKEN_ICONS/${pool.contract}/${getStringAfterComma(pool.ticker)}.png`}
         text={getStringAfterComma(pool.ticker)}
       />
+    )
   }));
 
   const handlePoolChange = (type: 'A' | 'B') => (contract: string) => {
@@ -149,7 +204,6 @@ export const ExchangeSwaps = () => {
   );
 
   const socket = getSocket()
-  const account = localStorage.getItem('account')
   const contract = poolA?.contract
   const precisionCount = Number(poolA?.ticker.split(',')[0])
   const fixedInputValue = Number(inputValue).toFixed(precisionCount)
@@ -197,13 +251,13 @@ export const ExchangeSwaps = () => {
         case 'success':
           setActionStatus('success')
           setOpenModal(true)
+          fetchData()
           break
-
         default:
           setActionStatus('')
       }
     }
-  }, [transactionResponse])
+  }, [transactionResponse, fetchData])
 
   const modalContent = useMemo(() => {
     switch (actionStatus) {
@@ -242,35 +296,31 @@ export const ExchangeSwaps = () => {
     }
   }, [actionStatus, transactionResponse]);
 
-  if (poolsLoading || configLoading) {
+  if (!pools || !config) {
     return (
       <div className={styles.container}>
-        Data is loading....
+        There is no data, try again later
       </div>
     )
   }
 
   return (
     <div className={styles.container}>
-      <h1 className={styles.title}>
-        Exchange swaps
-      </h1>
+      <h1 className={styles.title}>Exchange swaps</h1>
 
       <div className={styles.info}>
         <div className={styles.chartImg} />
 
         <div className={styles.exchangeWrapper}>
           <div className={styles.exchangeBox}>
-            <div className={styles.youPay}>
-              Вы платите
-            </div>
+            <div className={styles.youPay}>You get</div>
             <div className={styles.priceAndList}>
               <div className={styles.inputWrapper}>
                 <Input
                   value={inputValue}
                   className={styles.input}
                   onChange={handleInputChange}
-                  placeholder='0.0000'
+                  placeholder="0.0000"
                   type="text"
                   inputMode="decimal"
                 />
@@ -291,15 +341,28 @@ export const ExchangeSwaps = () => {
             </div>
 
             {error && <p className={styles.error}>{error}</p>}
+            {isBalanceExceeded && <p className={styles.error}>Insufficient balance</p>}
             {!isConnected && <p className={styles.error}>No connection to the wallet</p>}
-            {/* TODO handle when backend ready*/}
-            {/*<p className={styles.balance}>Баланс: 0,004567</p>*/}
+
+            {isConnected && (
+              <div className={styles.balance}>
+                {`Balance: ${balanceA?.amount || '0'}`}
+                <Progress
+                  type="circle"
+                  percent={updateProgress}
+                  format={() => `${timeLeft}`}
+                  size={34}
+                  status="active"
+                  strokeColor="#bbbbbb"
+                  trailColor="#f0f0f0"
+                  strokeWidth={10}
+                />
+              </div>
+            )}
           </div>
 
           <div className={styles.exchangeBox}>
-            <div className={styles.youPay}>
-              Вы получаете
-            </div>
+            <div className={styles.youPay}>You pay</div>
             <div className={styles.priceAndList}>
               <div className={styles.inputWrapper}>
                 <Input
@@ -307,7 +370,7 @@ export const ExchangeSwaps = () => {
                   value={resultValue}
                   className={styles.input}
                   onChange={() => {}}
-                  placeholder='0.0000'
+                  placeholder="0.0000"
                 />
               </div>
 
@@ -324,24 +387,46 @@ export const ExchangeSwaps = () => {
               </div>
             </div>
 
-            {/* TODO handle when backend ready*/}
-            {/*<p className={styles.balance}>Баланс: 0,004567</p>*/}
+            {isConnected && (
+              <div className={styles.balance}>
+                {`Balance: ${balanceB?.amount || '0'}`}
+                <Progress
+                  type="circle"
+                  percent={updateProgress}
+                  format={() => `${timeLeft}`}
+                  size={34}
+                  status="active"
+                  strokeColor="#bbbbbb"
+                  trailColor="#f0f0f0"
+                  strokeWidth={10}
+                />
+              </div>
+            )}
           </div>
 
-          <Button
-            disabled={isExchangeButtonDisabled}
-            className={clsx(styles.button, [styles.disabled, isExchangeButtonDisabled])}
-            onClick={handleExchangeButton}
-          >
-            Exchange
-          </Button>
+          {isConnected ? (
+            <Button
+              disabled={isExchangeButtonDisabled}
+              className={clsx(styles.button, [styles.disabled, isExchangeButtonDisabled])}
+              onClick={handleExchangeButton}
+            >
+              Exchange
+            </Button>
+          ) : (
+            <Button
+              className={clsx(styles.button)}
+              onClick={() => dispatch(setConnectionModalOpen(true))}
+            >
+              Connect
+            </Button>
+          )}
         </div>
       </div>
 
       <Modal open={openModal}>
         <ModalWindow
           onClose={() => setOpenModal(false)}
-          title='Transaction status'
+          title="Transaction status"
         >
           <div className={styles.modal}>
             {modalContent}
