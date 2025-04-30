@@ -9,6 +9,7 @@ import { ReactComponent as WalletIcon } from "icons/walletIcon.svg";
 import { ReactComponent as TickIcon } from "icons/tickIcon.svg";
 import { ReactComponent as BridgesIcon } from "icons/bridgesIcon.svg";
 import { ReactComponent as DevIcon } from "icons/devIcon.svg";
+import { ReactComponent as SwapIcon } from "icons/exchangeSwap.svg";
 
 import styles from "./Navigation.module.sass";
 
@@ -119,7 +120,7 @@ export const Navigation = () => {
           window.scrollTo(0, 0)
         }}
       >
-        <BridgesIcon className={styles.icon}/> Swap
+        <SwapIcon className={styles.icon}/> Swap
       </a>
     </nav>
   )
