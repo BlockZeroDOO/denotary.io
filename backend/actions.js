@@ -296,6 +296,34 @@ export const getAccount = async (id) => {
 };
 
 /*
+http://127.0.0.1:14701/api/getStake/eosio
+*/
+export const getStake = async (id) => {
+    try {
+        var stake = { staked: 0 };
+        var stkdata = {
+			code: process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT,
+			scope: process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT,
+			table: 'stake',
+			index_position: 1,
+			upper_bound: id,
+			lower_bound: id,
+			limit: 1,
+			json: true
+		}
+		let stake = await api('POST', 'chain', 'get_table_rows', stkdata);
+        stake = stake.rows ? ( stake.rows.length > 0 ? stake.rows[0] : {} ) : {};
+        if( stake.staked ){
+            accInfo.staked = Number(stake.staked.split(` `)[0]);
+        }
+        return stake;
+    } catch (e) {
+        console.log('[actions.js getStake] CATCH:'.red, e);
+		return {error:true, code:1001, message:'request failed'};
+    }
+};
+
+/*
 http://127.0.0.1:14701/api/getToken/eosio.token/GFT
 */
 export const getToken = async (name, symbol) => {
