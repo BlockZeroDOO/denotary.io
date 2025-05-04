@@ -80,7 +80,6 @@ export const getActions = async (req) => {
 			skip: 0,
 			noBinary: false
 		}
-		console.log(req)
 		if(req.account !== '*'){ data.account = req.account; }
 		if(typeof req.limit === 'string' || typeof req.limit === 'number'){ data.limit = Number(req.limit); }
 		if(typeof req.skip === 'string' || typeof req.skip === 'number'){ data.skip = Number(req.skip); }
@@ -225,7 +224,19 @@ export const getAccount = async (id) => {
 		if(account.error){ return account; }
         accountInfo.account = account;
         const balanceInfo = await api(`POST`, `chain`, `get_currency_balance`, `{"code":"${process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT}", "symbol":"${process.env.REACT_APP_SYSTEM_TOKEN_NAME}", "account":"${id}"}`);
-        accountInfo.balance = calcBalance(accountInfo.account, balanceInfo);
+        var stkdata = {
+			code: process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT,
+			scope: process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT,
+			table: 'stake',
+			index_position: 1,
+			upper_bound: accountInfo.account.account_name,
+			lower_bound: accountInfo.account.account_name,
+			limit: 1,
+			json: true
+		}
+		let stake = await api('POST', 'chain', 'get_table_rows', stkdata);
+        stake = stake.rows ? ( stake.rows.length > 0 ? stake.rows[0] : {} ) : {};
+        accountInfo.balance = calcBalance(accountInfo.account, balanceInfo, stake);
         accountInfo.balance.total_usd_value = parseFloat(parseFloat(accountInfo.balance.total_balance) * parseFloat(market.price)).toFixed(4)+' USDT';
 		const bp = getProducerAccount(accountInfo.account.account_name);
 		if(bp.producer){
@@ -252,7 +263,6 @@ export const getAccount = async (id) => {
 			accountInfo.swap_token = true;
 		}
 		accountInfo.balance.total_balance = accountInfo.balance.total_balance+' '+process.env.REACT_APP_SYSTEM_TOKEN_NAME;
-		
 		const res_cost = getResourcesCost();
 		accountInfo.resource_cost = res_cost;
 		accountInfo.resource_free = { ram: -1, cpu: -1, net: -1 };
@@ -286,6 +296,34 @@ export const getAccount = async (id) => {
 };
 
 /*
+http://127.0.0.1:14701/api/getStake/eosio
+*/
+export const getStake = async (id) => {
+    try {
+        var stake = { staked: 0 };
+        var stkdata = {
+			code: process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT,
+			scope: process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT,
+			table: 'stake',
+			index_position: 1,
+			upper_bound: id,
+			lower_bound: id,
+			limit: 1,
+			json: true
+		}
+		let stake = await api('POST', 'chain', 'get_table_rows', stkdata);
+        stake = stake.rows ? ( stake.rows.length > 0 ? stake.rows[0] : {} ) : {};
+        if( stake.staked ){
+            accInfo.staked = Number(stake.staked.split(` `)[0]);
+        }
+        return stake;
+    } catch (e) {
+        console.log('[actions.js getStake] CATCH:'.red, e);
+		return {error:true, code:1001, message:'request failed'};
+    }
+};
+
+/*
 http://127.0.0.1:14701/api/getToken/eosio.token/GFT
 */
 export const getToken = async (name, symbol) => {
@@ -297,14 +335,6 @@ export const getToken = async (name, symbol) => {
 		tokenInfo.swap_token = false;
         let account = await api(`POST`, `chain`, `get_account`, `{"account_name":"${name}"}`);
 		if(account.error){ return account; }
-		tokenInfo.account = {
-			name: name,
-			created_time: '',
-			permissions: [],
-			balance: '0.0000 '+symbol,
-			usdt: '0.0000 USDT'
-			
-		};
 		tokenInfo.account = {
 			name: name,
 			created_time: '',
@@ -423,17 +453,16 @@ const round = (value, decimals) => {
     return Number(Math.round(value + `e` + decimals) + `e-` + decimals);
 };
 
-const calcBalance = (account, balance) => {
+const calcBalance = (account, balance, stake) => {
     let accInfo = {
         staked: 0,
         unstaked: 0,
         unstaking: 0,
-        total_balance: 0,
-        balance: []
+        total_balance: 0
     };
     try {
-        accInfo.balance = Array.isArray(balance) ? balance : [];
-        accInfo.balance.forEach((elem) => {
+        balance = Array.isArray(balance) ? balance : [];
+        balance.forEach((elem) => {
             if (elem.indexOf(process.env.REACT_APP_SYSTEM_TOKEN_NAME) !== -1) {
                 accInfo.unstaked = !isNaN(Number(elem.split(` `)[0])) ? Number(elem.split(` `)[0]) : 0;
             }
@@ -441,7 +470,10 @@ const calcBalance = (account, balance) => {
         if (account.refund_request) {
             accInfo.unstaking = Number(account.refund_request.resource_amount.split(` `)[0]);
         }
-        accInfo.total_balance = round(accInfo.unstaked + accInfo.staked + accInfo.unstaking, 4);
+        if( stake.staked ){
+            accInfo.staked = Number(stake.staked.split(` `)[0]);
+        }
+        accInfo.total_balance = round(accInfo.unstaked + accInfo.unstaking - accInfo.staked, 4);
         return accInfo;
     } catch (e) {
         console.log('[action.js calcBalance] CATCH:'.red, e.message);

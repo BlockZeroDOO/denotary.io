@@ -7,7 +7,7 @@ import path from "path";
 import request from "request";
 import "babel-polyfill";
 
-import { getAccount, getActions, getTable, getContract, getAccountByPubkey, getBlock, getToken, getTokens, getTransaction, getNft, getPrice, getBridges } from "./actions.js";
+import { getAccount, getStake, getActions, getTable, getContract, getAccountByPubkey, getBlock, getToken, getTokens, getTransaction, getNft, getPrice, getBridges } from "./actions.js";
 import { getInfo, getWalletConfig, startInfoDaemon, startSlowDaemon } from "./daemons/index.js";
 
 var host = process.env.API_HOST ?? '127.0.0.1';
@@ -46,6 +46,10 @@ app.get('/api/getTransaction/:id', async (req, res) => {
 
 app.get('/api/getAccount/:id', async (req, res) => {
 	res.json(await getAccount(req.params.id));
+});
+
+app.get('/api/getStake/:id', async (req, res) => {
+	res.json(await getStake(req.params.id));
 });
 
 app.get('/api/getActions/:account/:limit?/:skip?/:filter?/:after?/:before?', async (req, res) => {
