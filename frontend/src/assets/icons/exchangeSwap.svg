@@ -1,0 +1,9 @@
+<svg viewBox="0 0 16 16" fill="none">
+    <path d="M15.333 10.647a4.667 4.667 0 0 1-4.666 4.666l.7-1.167" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M.667 5.313a4.667 4.667 0 0 1 4.666-4.666l-.7 1.167" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M4.413 8.714h1.873c.413 0 .753.373.753.753 0 .413-.333.753-.753.753H4.413V8.714Z" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M4.413 10.22h2.147c.473 0 .86.333.86.753 0 .413-.387.753-.86.753H4.413v-1.506Z" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M5.613 11.72v.746m0-4.753v.746" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9.9 10.221a4.113 4.113 0 0 1-4.114 4.113 4.113 4.113 0 0 1-4.113-4.113 4.113 4.113 0 0 1 4.113-4.113c.107 0 .207.007.32.013a3.82 3.82 0 0 1 3.787 3.787c0 .1.006.2.006.313Z" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M14.333 5.78a4.113 4.113 0 0 1-4.113 4.113h-.327a3.82 3.82 0 0 1-3.787-3.787V5.78a4.113 4.113 0 0 1 4.114-4.113A4.113 4.113 0 0 1 14.333 5.78Z" stroke="currentColor" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

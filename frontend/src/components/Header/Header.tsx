@@ -7,7 +7,7 @@ import { Modal } from "@mui/material";
 import { Container, Search } from "components";
 import { clsx } from "library";
 import { setSocket } from "utils";
-import { RootState, setConnected, setTransactionResponse } from "store";
+import { RootState, setConnected, setTransactionResponse, setConnectionModalOpen } from "store";
 import { ReactComponent as SearchIcon } from "icons/searchIcon.svg";
 import { ReactComponent as FingerscanIcon } from "icons/fingerscanIcon.svg";
 import { ReactComponent as VerifiedLight } from "icons/verifiedLight.svg";
@@ -41,7 +41,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
     const [connectionStatus, setConnectionStatus] = useState<'off' | 'ready' | 'active' | 'canReconnect'>('off')
     const [lastMessage, setLastMessage] = useState<any>(null)
     const [appURL, setAppURL] = useState('')
-    const [modalOpen, setModalOpen] = useState(false)
+
     const [timer, setTimer] = useState(0)
     const [timeoutId, setTimeoutId] = useState<any>()
 
@@ -51,6 +51,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
     const dispatch = useDispatch()
     const info = useSelector((state: RootState) => state.info.info)
     const testnet = useSelector((state: RootState) => state.info.testnet)
+    const { connectionModalOpen } = useSelector((state: RootState) => state.realtime);
 
     const verified = localStorage.getItem('verified')
 
@@ -63,7 +64,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
 
     const connectWS = () => {
       if (socket && socket.readyState === WebSocket.OPEN) {
-        setModalOpen(true)
+        dispatch(setConnectionModalOpen(true))
         return;
       }
       const baseurl = testnet ? TESTNET_URL : MAINNET_URL
@@ -76,7 +77,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
         socket = new WebSocket(`wss://${reconnectUrl}?walletID=${existWalletId}`)
       } else {
         socket = new WebSocket(`wss://${baseurl}`)
-        setModalOpen(true)
+        dispatch(setConnectionModalOpen(true))
       }
 
       setSocket(socket)
@@ -97,12 +98,12 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
         dispatch(setConnected(false))
         switch (event.reason) {
           case "WalletID not Exist":
-            setModalOpen(false)
+            dispatch(setConnectionModalOpen(false))
             clearSocketData()
             break
 
           case "WalletDisconnected":
-            setModalOpen(false)
+            dispatch(setConnectionModalOpen(false))
             clearSocketData()
             break
 
@@ -203,7 +204,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
     }, [timer])
 
     useEffect(() => {
-      setModalOpen(false)
+      dispatch(setConnectionModalOpen(false))
       let existWalletId = localStorage.getItem('walletId')
       if (existWalletId) {
         connectWS()
@@ -288,11 +289,14 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
           }
         </Container>
 
-        <Modal open={modalOpen} disableEnforceFocus>
+        <Modal open={connectionModalOpen} disableEnforceFocus>
           <div className={styles.modal}>
             {makeModal()}
 
-            <button className={styles.closeButton} onClick={() => setModalOpen(false)}/>
+            <button
+              className={styles.closeButton}
+              onClick={() => dispatch(setConnectionModalOpen(false))}
+            />
           </div>
         </Modal>
 

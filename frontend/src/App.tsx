@@ -26,7 +26,8 @@ import {
   TokenPage,
   TransactionPage,
   TransactionsPage,
-  WalletPage
+  WalletPage,
+  ExchangeSwaps
 } from "./pages";
 
 export const App = () => {
@@ -135,6 +136,10 @@ export const App = () => {
           <Route
             path="bridges"
             element={info?.network !== 'testnet' ? <Bridges/> : <Navigate to={'404'}/>}
+          />
+          <Route
+            path="swap"
+            element={<ExchangeSwaps />}
           />
           <Route
             path={'changelog'}

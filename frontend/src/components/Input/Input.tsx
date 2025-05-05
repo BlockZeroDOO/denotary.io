@@ -13,6 +13,8 @@ interface IInput {
   className?: string
   type?: string
   disabled?: boolean
+  readOnly?: boolean
+  inputMode?: "search" | "text" | "none" | "email" | "tel" | "url" | "numeric" | "decimal"
 }
 
 export const Input = (
@@ -24,7 +26,9 @@ export const Input = (
     style = {},
     className,
     type,
-    disabled
+    disabled,
+    readOnly,
+    inputMode,
   }: IInput) => {
 
   return (
@@ -37,6 +41,8 @@ export const Input = (
       className={clsx(styles.container, className)}
       style={{ ...style }}
       disabled={disabled}
+      readOnly={readOnly}
+      inputMode={inputMode}
     />
   )
 }

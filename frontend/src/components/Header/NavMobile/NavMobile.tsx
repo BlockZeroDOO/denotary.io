@@ -13,6 +13,7 @@ import { ReactComponent as MailIcon } from "icons/mailIcon.svg";
 import { ReactComponent as TelegramIcon } from "icons/telegramIcon.svg";
 import { ReactComponent as XIcon } from "icons/xIcon.svg";
 import { ReactComponent as LinkedinIcon } from "icons/linkedinIcon.svg";
+import { ReactComponent as SwapIcon } from "icons/exchangeSwap.svg";
 
 import styles from "./NavMobile.module.sass";
 
@@ -97,6 +98,17 @@ export const NavMobile = () => {
                 window.scrollTo(0, 0)
                 setOpen(false)
               }}><DevIcon className={styles.icon}/> Develop</a>}
+
+          <a
+            className={clsx(styles.navItem, [styles.dark, isDark])}
+            href="/swap"
+            onClick={(event) => {
+              event.preventDefault()
+              navigate('/swap')
+              window.scrollTo(0, 0)
+              setOpen(false)
+            }}
+          ><SwapIcon className={styles.icon}/> Swap</a>
         </nav>
 
         <div className={styles.links}>
