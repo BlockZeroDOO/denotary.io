@@ -21,12 +21,25 @@ import { createDecimalInputHandler } from "../../helpers/createDecimalInputHandl
 import { Label } from "./components";
 import { getTokens, ITokenInfo } from "api/getTokens";
 import { setConnectionModalOpen } from "store/realtime.slice";
+import { getStake, IStake } from "api/getStake";
 
 const parseBalanceAmount = (balanceStr: string): number => {
   if (!balanceStr) return 0;
   const amount = parseFloat(balanceStr.split(' ')[0]);
   return isNaN(amount) ? 0 : amount;
 };
+
+const getAccurateAmount = (
+  balance: number,
+  stake: number
+) => {
+  // 4 is precision from tokens request for GFL
+  const factor = Math.pow(10, 4)
+  const balanceInt = Math.round(balance * factor);
+  const stakeInt = stake * factor;
+  const resultInt = balanceInt - stakeInt;
+  return resultInt / factor;
+}
 
 export const ExchangeSwaps = () => {
   const timerSec = 15;
@@ -35,6 +48,7 @@ export const ExchangeSwaps = () => {
   const [pools, setPools] = useState<Pool[]>()
   const [config, setConfig] = useState<Config[]>()
   const [balances, setBalances] = useState<ITokenInfo[]>()
+  const [stake, setStake] = useState<IStake>()
 
   const [timeLeft, setTimeLeft] = useState(timerSec)
   const [updateProgress, setUpdateProgress] = useState(100)
@@ -63,13 +77,26 @@ export const ExchangeSwaps = () => {
   const balanceA = balances?.find(balance => balance.contract === selectedPoolA)
   const balanceB = balances?.find(balance => balance.contract === selectedPoolB)
 
-  const isBalanceExceeded = useMemo(() => {
-    if (balanceA && inputValue) {
-      const balanceAmount = parseBalanceAmount(balanceA.amount);
-      const inputAmount = parseFloat(inputValue);
-      return inputAmount > balanceAmount;
-    }
-  }, [balanceA, inputValue]);
+  const stakeForGfl = stake?.staked ?? 0
+
+  const balanceAAmount = parseBalanceAmount(balanceA?.amount ?? "")
+  const balanceBAmount = parseBalanceAmount(balanceB?.amount ?? "")
+
+  const balanceACalculatedWithStake = useMemo(() => {
+    return selectedPoolA === "eosio.token"
+      ? getAccurateAmount(balanceAAmount, stakeForGfl)
+      : balanceAAmount;
+  }, [balanceAAmount, stakeForGfl, selectedPoolA]);
+
+  const balanceBCalculatedWithStake = useMemo(() => {
+    return selectedPoolB === "eosio.token"
+      ? getAccurateAmount(balanceBAmount, stakeForGfl)
+      : balanceBAmount;
+  }, [balanceBAmount, stakeForGfl, selectedPoolB]);
+
+  const isBalanceExceeded = inputValue && balanceA
+    ? parseFloat(inputValue) > balanceACalculatedWithStake
+    : false;
 
   const canSend = poolA && poolB && config && inputValue && inputValue.trim() !== '' && !isBalanceExceeded;
 
@@ -99,14 +126,21 @@ export const ExchangeSwaps = () => {
         } else {
           console.error("error while fetching getTokens");
         }
-      }
 
+        const stakeResponse = await getStake(`${account}`);
+        if (!('error' in stakeResponse)) {
+          setStake(stakeResponse)
+        } else {
+          console.error("error while fetching getStake");
+        }
+      }
+    } catch (error) {
+      console.error("error while fetching data:", error);
+    } finally {
       if (withInterval) {
         setTimeLeft(timerSec);
         setUpdateProgress(100);
       }
-    } catch (error) {
-      console.error("error while fetching data:", error);
     }
   }, [isConnected, account]);
 
@@ -138,18 +172,20 @@ export const ExchangeSwaps = () => {
     return () => clearInterval(timerId);
   }, [timeLeft, isConnected]);
 
-  const selectOptions = pools?.map((pool) => ({
-    value: pool.contract,
-    pool: pool,
-    label: (
-      <Label
-        imgSrc={`https://raw.githubusercontent.com/GlobalforceIO/ASSETS/${info?.network}/TOKEN_ICONS/${pool.contract}/${getStringAfterComma(pool.ticker)}.png`}
-        text={getStringAfterComma(pool.ticker)}
-      />
-    )
-  }));
+  const selectOptions = useMemo(() => {
+    return pools?.map((pool) => ({
+      value: pool.contract,
+      pool: pool,
+      label: (
+        <Label
+          imgSrc={`https://raw.githubusercontent.com/GlobalforceIO/ASSETS/${info?.network}/TOKEN_ICONS/${pool.contract}/${getStringAfterComma(pool.ticker)}.png`}
+          text={getStringAfterComma(pool.ticker)}
+        />
+      )
+    }));
+  }, [pools, info?.network]);
 
-  const handlePoolChange = (type: 'A' | 'B') => (contract: string) => {
+  const handlePoolChange = useCallback((type: 'A' | 'B') => (contract: string) => {
     if (type === 'A') {
       setSelectedPoolA(prevA => {
         if (contract === selectedPoolB) {
@@ -167,7 +203,7 @@ export const ExchangeSwaps = () => {
         return contract;
       });
     }
-  };
+  }, [selectedPoolA, selectedPoolB]);
 
   useEffect(() => {
     if (!canSend) {
@@ -346,7 +382,7 @@ export const ExchangeSwaps = () => {
 
             {isConnected && (
               <div className={styles.balance}>
-                {`Balance: ${balanceA?.amount || '0'}`}
+                {`Balance: ${balanceACalculatedWithStake}`}
                 <Progress
                   type="circle"
                   percent={updateProgress}
@@ -389,7 +425,7 @@ export const ExchangeSwaps = () => {
 
             {isConnected && (
               <div className={styles.balance}>
-                {`Balance: ${balanceB?.amount || '0'}`}
+                {`Balance: ${balanceBCalculatedWithStake}`}
                 <Progress
                   type="circle"
                   percent={updateProgress}
