@@ -27,7 +27,8 @@ import {
   TransactionPage,
   TransactionsPage,
   WalletPage,
-  ExchangeSwaps
+  ExchangeSwaps,
+  NftMarketPage
 } from "./pages";
 
 export const App = () => {
@@ -140,6 +141,10 @@ export const App = () => {
           <Route
             path="swap"
             element={<ExchangeSwaps />}
+          />
+          <Route
+            path="nft-market"
+            element={<NftMarketPage />}
           />
           <Route
             path={'changelog'}

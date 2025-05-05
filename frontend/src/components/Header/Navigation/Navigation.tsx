@@ -10,6 +10,7 @@ import { ReactComponent as TickIcon } from "icons/tickIcon.svg";
 import { ReactComponent as BridgesIcon } from "icons/bridgesIcon.svg";
 import { ReactComponent as DevIcon } from "icons/devIcon.svg";
 import { ReactComponent as SwapIcon } from "icons/exchangeSwap.svg";
+import { ReactComponent as NftMarketIcon } from "icons/nftMarket.svg";
 
 import styles from "./Navigation.module.sass";
 
@@ -26,6 +27,7 @@ export const Navigation = () => {
   const isDevelop = location.pathname === '/develop'
   const isBridges = location.pathname === '/bridges'
   const isSwap = location.pathname === '/swap'
+  const isNftMarket = location.pathname === '/nft-market'
 
   return (
     <nav
@@ -79,6 +81,22 @@ export const Navigation = () => {
         }}
       >
         <TickIcon className={styles.icon}/> Producers
+      </a>
+
+      <a
+        className={clsx(
+          styles.navItem,
+          testnet ? [styles.activeTN, isNftMarket] : [styles.active, isNftMarket],
+          [styles.navItemTN, testnet]
+        )}
+        href={'/nft-market'}
+        onClick={(event) => {
+          event.preventDefault()
+          navigate('/nft-market')
+          window.scrollTo(0, 0)
+        }}
+      >
+        <NftMarketIcon className={styles.icon}/>NFT&nbsp;market
       </a>
 
       {!testnet &&

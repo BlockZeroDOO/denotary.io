@@ -1,0 +1,32 @@
+@import 'src/media'
+
+.container
+  display: flex
+  flex-direction: column
+  padding: 44px 10px 60px
+  margin: 0 auto
+  .title
+    font-size: 1.875em
+    font-weight: 600
+    text-transform: uppercase
+
+  .content
+    display: flex
+    flex-direction: column
+    gap: 150px
+
+@media screen and (min-width: $tablet)
+  .container
+    padding: 64px 10px 74px
+
+@media screen and (min-width: $midWidth)
+  .container
+    padding: 70px 10px
+
+@media screen and (min-width: $bigWidth)
+  .container
+    width: 1400px
+    margin: 0 auto
+    padding: 120px 0
+    .title
+      font-size: 2.5em

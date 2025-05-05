@@ -1,0 +1,1 @@
+export { NftMarketPage } from './NftMarket'
