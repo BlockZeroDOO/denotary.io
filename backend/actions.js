@@ -301,7 +301,7 @@ http://127.0.0.1:14701/api/getStake/eosio
 export const getStake = async (id) => {
     try {
         var stake = { staked: 0 };
-        var stkdata = {
+        var req = {
 			code: process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT,
 			scope: process.env.REACT_APP_SYSTEM_TOKEN_ACCOUNT,
 			table: 'stake',
@@ -311,10 +311,10 @@ export const getStake = async (id) => {
 			limit: 1,
 			json: true
 		}
-		let stake = await api('POST', 'chain', 'get_table_rows', stkdata);
-        stake = stake.rows ? ( stake.rows.length > 0 ? stake.rows[0] : {} ) : {};
-        if( stake.staked ){
-            accInfo.staked = Number(stake.staked.split(` `)[0]);
+		let data = await api('POST', 'chain', 'get_table_rows', req);
+        data = data.rows ? ( data.rows.length > 0 ? data.rows[0] : {} ) : {};
+        if( data.staked ){
+            stake.staked = Number(data.staked.split(` `)[0]);
         }
         return stake;
     } catch (e) {
