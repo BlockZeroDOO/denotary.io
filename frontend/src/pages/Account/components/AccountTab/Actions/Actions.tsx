@@ -1,150 +1,105 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { PaginationProps, Table } from "antd";
+import { Virtuoso } from "react-virtuoso";
+import { throttle } from "lodash";
 
-import { Block, Button, Card, RenderActionData, Tag } from "components";
-import { getActions, IActionDetailed, Total } from "api";
+import { Block, Card, RenderActionData, Tag } from "components";
+import { getActions, IActionDetailed } from "api";
 import { formatDate } from "library";
 
 import { actionColor } from "./utils/actionColor";
-
 import styles from "./Actions.module.sass";
 
-type TotalValue = Total["value"];
-
 export const Actions = () => {
-  const [actions, setActions] = useState<IActionDetailed[]>([])
-  const [skip, setSkip] = useState(10)
-  const [currentPage, setCurrentPage] = useState(1);
-  const [total, setTotal] = useState<TotalValue>(0)
+  const [actions, setActions] = useState<IActionDetailed[]>([]);
+  const { id } = useParams();
+  const navigate = useNavigate();
 
-  const { id } = useParams()
-  const navigate = useNavigate()
+  const totalRef = useRef(0);
+  const skipRef = useRef(0);
+  const loadingRef = useRef(false);
 
-  const isLoadMoreButtonShowed = actions.length < total
+  const loadMore = useCallback(async () => {
+    if (!id || loadingRef.current) return;
+    if (skipRef.current >= totalRef.current && totalRef.current !== 0) return;
 
-  useEffect(() => {
-    setSkip(10)
+    loadingRef.current = true;
 
-    if (id) {
-      getActions(id, 10, 0, '')
-        .then((response) => {
-          setActions(response.actions)
-          setTotal(response.total.value)
-        })
+    try {
+      const response = await getActions(id, 10, skipRef.current, "");
+      setActions((prev) => [...prev, ...response.actions]);
+      skipRef.current += response.actions.length;
+      totalRef.current = response.total.value;
+    } catch (e) {
+      console.error("Error loading actions", e);
+    } finally {
+      loadingRef.current = false;
     }
   }, [id]);
 
-  const sendData = async () => {
+  const throttledLoadMore = useCallback(throttle(loadMore, 500), [loadMore]);
+
+  useEffect(() => {
     if (id) {
-      await getActions(id, 10, skip, '')
-        .then((response) => {
-          setActions([...actions, ...response.actions])
-          setSkip(skip + 10)
-          setTotal(response.total.value)
-        })
+      setActions([]);
+      skipRef.current = 0;
+      totalRef.current = 0;
+      loadMore();
     }
-  }
+  }, [id, loadMore]);
 
-  const makeColumns = () => {
-    const columns: any[] = []
+  const renderRow = (index: number, action: IActionDetailed) => {
+    const color = actionColor(action.act?.name);
 
-    if (actions.length === 0) {
-      return columns
-    }
-
-    columns.push(
-      {
-        title: '#',
-        dataIndex: 'index',
-        key: 'index'
-      },
-      {
-        title: 'TrxId',
-        dataIndex: 'trxId',
-        key: 'trxId'
-      },
-      {
-        title: 'Date',
-        dataIndex: 'date',
-        key: 'date'
-      },
-      {
-        title: 'Action',
-        dataIndex: 'action',
-        key: 'action'
-      },
-      {
-        title: 'Data',
-        dataIndex: 'data',
-        key: 'data'
-      }
-    )
-    return columns
-  }
-
-  const makeRows = () => {
-    if (actions.length > 0) {
-      return actions.map((action, index) => {
-        const color = actionColor(action.act?.name)
-
-        return ({
-          trxId:
-            <a href={`/transaction/${action.trx_id}`}
-               onClick={(event) => {
-                 event.preventDefault()
-                 navigate(`/transaction/${action.trx_id}`)
-                 window.scrollTo(0, 0)
-               }}
-               className={styles.link}
-            >
-              {action.trx_id.slice(0, 10)}
-            </a>,
-          date: <div className={styles.date}>{formatDate(action.timestamp, 'yyyy-MM-dd H:mm')}</div>,
-          action: <Tag color={color} value={action.act?.name}/>,
-          data: <div className={styles.data}><RenderActionData action={action}/></div>,
-          key: index,
-          index: index + 1
-        })
-      })
-    } else {
-      return []
-    }
-  }
-
-  const changePage: PaginationProps['onChange'] = (page) => {
-    setCurrentPage(page)
+    return (
+      <div className={styles.row} key={index}>
+        <div>{index + 1}</div>
+        <div>
+          <a
+            href={`/transaction/${action.trx_id}`}
+            onClick={(e) => {
+              e.preventDefault();
+              navigate(`/transaction/${action.trx_id}`);
+              window.scrollTo(0, 0);
+            }}
+            className={styles.link}
+          >
+            {action.trx_id.slice(0, 10)}
+          </a>
+        </div>
+        <div className={styles.date}>
+          {formatDate(action.timestamp, "yyyy-MM-dd H:mm")}
+        </div>
+        <div>
+          <Tag color={color} value={action.act?.name} />
+        </div>
+        <div className={styles.data}>
+          <RenderActionData action={action} />
+        </div>
+      </div>
+    );
   };
 
   return (
-    <Block title='actions'>
+    <Block title="actions">
       <Card className={styles.container}>
-        <div className={styles.table}>
-          {actions && <Table
-              dataSource={makeRows()}
-              columns={makeColumns()}
-              pagination={{
-                current: currentPage,
-                onChange: changePage,
-                showSizeChanger: true,
-              }}
-          />}
+        <div className={styles.headerRow}>
+          <div>#</div>
+          <div>TrxId</div>
+          <div>Date</div>
+          <div>Action</div>
+          <div>Data</div>
         </div>
 
-        {
-          isLoadMoreButtonShowed &&
-          <div className={styles.buttonWrap}>
-            <Button
-              onClick={() => {
-                sendData()
-                setCurrentPage(currentPage + 1)
-              }}
-            >
-              load more data
-            </Button>
-          </div>
-        }
+        <div className={styles.virtuosoWrapper}>
+          <Virtuoso
+            data={actions}
+            itemContent={renderRow}
+            endReached={throttledLoadMore}
+            overscan={200}
+          />
+        </div>
       </Card>
     </Block>
-  )
-}
+  );
+};

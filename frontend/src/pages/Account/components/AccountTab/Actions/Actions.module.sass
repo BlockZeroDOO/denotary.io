@@ -1,32 +1,44 @@
 @import "../../../../../media"
 
 .container
-  padding: 20px
+  padding: 0
 
-  .table
-    margin-top: 20px
-    overflow-x: auto
-    font-weight: 500
+.virtuosoWrapper
+  height: 600px
+  overflow-y: auto
 
-    .link
-      color: var(--activeColor)
-      font-size: 16px
-      font-weight: 500
+.headerRow
+  color: rgba(0, 0, 0, 0.88)
+  font-size: 14px
+  font-weight: 600
+  text-align: start
+  background: #fafafa
+  transition: background 0.2s ease
+  div
+    border-right: 1px solid #f0f0f0
 
-    .date
-      min-width: 160px
-      white-space: nowrap
-      font-size: 16px
+.row, .headerRow
+  display: grid
+  grid-template-columns: 80px 120px 140px 130px 1fr
+  padding: 16px
+  border-bottom: 1px solid #f0f0f0
+  gap: 20px
+  align-items: flex-start
+  min-width: 768px
 
-    .data
-      font-size: 16px
+.date
+  white-space: nowrap
+  font-size: 16px
+  font-weight: 500
 
-  .buttonWrap
-    width: 100%
-    margin: 0 auto
+.link
+  color: var(--activeColor)
+  font-size: 16px
+  font-weight: 500
+  text-decoration: none
+  &:visited
+    color: var(--activeColor)
 
-@media screen and (min-width: $tablet)
-  .container
-    .buttonWrap
-      margin: 0
-      width: 342px
+.data
+  font-size: 16px
+  font-weight: 500
