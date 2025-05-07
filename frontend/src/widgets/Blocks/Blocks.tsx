@@ -75,10 +75,10 @@ export const Blocks = forwardRef<HTMLDivElement, TBlockProps>(
                     <p className={styles.producer}>
                       Producer:
                       <a
-                        href={`/account/${block.producer}/`}
+                        href={`/account/${block.producer}`}
                         onClick={(event) => {
                           event.preventDefault()
-                          navigate(`/account/${block.producer}/`)
+                          navigate(`/account/${block.producer}`)
                           window.scrollTo(0, 0)
                         }}
                         style={{ color: 'var(--activeColor)' }}

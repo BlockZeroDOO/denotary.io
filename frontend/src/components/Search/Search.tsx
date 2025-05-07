@@ -32,7 +32,7 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
     } else if (inputValue.slice(0, 3) === 'EOS') {
       searchAccounts()
     } else if (inputValue.length <= 12) {
-      navigate(`/account/${inputValue.toLowerCase()}/`)
+      navigate(`/account/${inputValue.toLowerCase()}`)
       window.scrollTo(0, 0)
     } else {
       navigate(`/transaction/${inputValue}`)
@@ -95,10 +95,10 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
                 <span className={styles.title}>Account</span>
                 <a
                   className={styles.name}
-                  href={`/account/${account}/`}
+                  href={`/account/${account}`}
                   onClick={(event) => {
                     event.preventDefault()
-                    navigate(`/account/${account}/`)
+                    navigate(`/account/${account}`)
                   }}
                 >
                   {account}

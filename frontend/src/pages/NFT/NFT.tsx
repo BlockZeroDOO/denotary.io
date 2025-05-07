@@ -88,7 +88,7 @@ export const NFTPage = () => {
     if (transactionResponse) {
       if (transactionResponse.status === 'success') {
         if (transactionResponse.args.name === 'burnnft') {
-          navigate(`account/${NFT?.towner}/`)
+          navigate(`account/${NFT?.towner}`)
           window.scrollTo(0, 0)
         } else {
           setTimeout(() => location.reload(), 5000)
@@ -170,10 +170,10 @@ export const NFTPage = () => {
               <p className={styles.ownerTitle}>owner by</p>
               <a
                 className={styles.owner}
-                href={`/account/${NFT.towner}/`}
+                href={`/account/${NFT.towner}`}
                 onClick={(event) => {
                   event.preventDefault()
-                  navigate(`/account/${NFT.towner}/`)
+                  navigate(`/account/${NFT.towner}`)
                   window.scrollTo(0, 0)
                 }}
               >

@@ -20,10 +20,10 @@ const ActionsTable = makeTable<ITransaction['actions'][0]>([
 
       return (
         <a
-          href={`/account/${v.act.account}/`}
+          href={`/account/${v.act.account}`}
           onClick={(event) => {
             event.preventDefault()
-            navigate(`/account/${v.act.account}/`)
+            navigate(`/account/${v.act.account}`)
             window.scrollTo(0, 0)
           }}
           style={{ color: 'var(--activeColor)' }}
@@ -40,10 +40,10 @@ const ActionsTable = makeTable<ITransaction['actions'][0]>([
 
       return (
         <a
-          href={`/account/${v.act.authorization[0]?.actor}/`}
+          href={`/account/${v.act.authorization[0]?.actor}`}
           onClick={(event) => {
             event.preventDefault()
-            navigate(`/account/${v.act.authorization[0]?.actor}/`)
+            navigate(`/account/${v.act.authorization[0]?.actor}`)
             window.scrollTo(0, 0)
           }}
           style={{ color: 'var(--activeColor)' }}
@@ -132,10 +132,10 @@ export const TransactionPage = () => {
               <div className={styles.row}>
                 <p className={clsx(styles.text, styles.textTitle)}>Produced by</p>
                 <a
-                  href={`/account/${transaction?.actions[0].producer}/`}
+                  href={`/account/${transaction?.actions[0].producer}`}
                   onClick={(event) => {
                     event.preventDefault()
-                    navigate(`/account/${transaction?.actions[0].producer}/`)
+                    navigate(`/account/${transaction?.actions[0].producer}`)
                     window.scrollTo(0, 0)
                   }}
                   className={styles.text}

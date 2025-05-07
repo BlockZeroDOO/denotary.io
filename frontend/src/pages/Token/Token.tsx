@@ -82,10 +82,10 @@ export const TokenPage = () => {
               <p className={styles.statText}>Issuer</p>
               <a
                 className={clsx(styles.statText, styles.statLink)}
-                href={`/account/${token?.stat.issuer}/`}
+                href={`/account/${token?.stat.issuer}`}
                 onClick={(event) => {
                   event.preventDefault()
-                  navigate(`/account/${token?.stat.issuer}/`)
+                  navigate(`/account/${token?.stat.issuer}`)
                   window.scrollTo(0, 0)
                 }}
               >
@@ -152,10 +152,10 @@ const TransactionsTable = makeTable<IActionDetailed>([
 
       return (
         <a
-          href={`/account/${action.act.data.from}/`}
+          href={`/account/${action.act.data.from}`}
           onClick={(event) => {
             event.preventDefault()
-            navigate(`/account/${action.act.data.from}/`)
+            navigate(`/account/${action.act.data.from}`)
             window.scrollTo(0, 0)
           }}
           className={styles.name}
@@ -173,10 +173,10 @@ const TransactionsTable = makeTable<IActionDetailed>([
 
       return (
         <a
-          href={`/account/${action.act.data.to}/`}
+          href={`/account/${action.act.data.to}`}
           onClick={(event) => {
             event.preventDefault()
-            navigate(`/account/${action.act.data.to}/`)
+            navigate(`/account/${action.act.data.to}`)
             window.scrollTo(0, 0)
           }}
           className={styles.name}
