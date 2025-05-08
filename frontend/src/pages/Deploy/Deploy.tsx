@@ -48,7 +48,7 @@ export const DeployPage = () => {
 
   const sendSource = async (formData: any) => {
     try {
-      const resp = await fetch(`https://build.dev.globalforce.io/api/source/upload/${contract}/${executeFile}`, {
+      const resp = await fetch(`https://dev-build.globalforce.io/api/source/upload/${contract}/${executeFile}`, {
         method: "POST",
         body: formData
       })
