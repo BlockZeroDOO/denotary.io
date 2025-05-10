@@ -68,7 +68,7 @@ export const DeployPage = () => {
     setError('')
 
     try {
-      const resp = await fetch(`https://build.dev.globalforce.io/api/source/build/${id}`, { method: "GET", })
+      const resp = await fetch(`https://dev-build.globalforce.io/api/source/build/${id}`, { method: "GET", })
       const data = await resp.json();
       if (resp.ok && data.result) {
         setStatus('deploy')
@@ -249,7 +249,7 @@ export const DeployPage = () => {
 
                     <a
                       className={styles.link}
-                      href={`https://build.dev.globalforce.io/api/source/result/${id}/wasm`}
+                      href={`https://dev-build.globalforce.io/api/source/result/${id}/wasm`}
                       target="_blank"
                       rel="noreferrer noopener"
                     >
@@ -268,7 +268,7 @@ export const DeployPage = () => {
 
                     <a
                       className={styles.link}
-                      href={`https://build.dev.globalforce.io/api/source/result/${id}/abi`}
+                      href={`https://dev-build.globalforce.io/api/source/result/${id}/abi`}
                       target="_blank"
                       rel="noreferrer noopener"
                     >
