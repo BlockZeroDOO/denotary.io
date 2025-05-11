@@ -349,7 +349,7 @@ export const ExchangeSwaps = () => {
 
         <div className={styles.exchangeWrapper}>
           <div className={styles.exchangeBox}>
-            <div className={styles.youPay}>You get</div>
+            <div className={styles.youPay}>You pay</div>
             <div className={styles.priceAndList}>
               <div className={styles.inputWrapper}>
                 <Input
@@ -398,7 +398,7 @@ export const ExchangeSwaps = () => {
           </div>
 
           <div className={styles.exchangeBox}>
-            <div className={styles.youPay}>You pay</div>
+            <div className={styles.youPay}>You get</div>
             <div className={styles.priceAndList}>
               <div className={styles.inputWrapper}>
                 <Input
