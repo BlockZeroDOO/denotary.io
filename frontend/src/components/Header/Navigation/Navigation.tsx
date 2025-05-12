@@ -57,8 +57,7 @@ export const Navigation = () => {
             <a
               className={clsx(
                 styles.navItem,
-                testnet ? [styles.activeTN, isWallet] : [styles.active, isWallet],
-                [styles.navItemTN, testnet]
+                [styles.navItemTN]
               )}
               target="_blank"
               rel="noreferrer noopener"
@@ -68,8 +67,7 @@ export const Navigation = () => {
           <a
             className={clsx(
               styles.navItem,
-              testnet ? [styles.activeTN, isWallet] : [styles.active, isWallet],
-              [styles.navItemTN, testnet]
+              [styles.active, isWallet]
             )}
             href={'/wallet'}
             onClick={(event) => {
