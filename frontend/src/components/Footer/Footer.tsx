@@ -193,14 +193,24 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
               </div>
 
               <div className={clsx(styles.navBlock, [styles.darkNav, isDark])}>
-                <a
-                  href={'/wallet'}
-                  onClick={(event) => {
-                    event.preventDefault()
-                    navigate('/wallet')
-                    window.scrollTo(0, 0)
-                  }}
-                >Wallet</a>
+                {
+                  testnet
+                    ?
+                    <a
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      href="https://globalforce.io/wallet"
+                    >Wallet</a>
+                    :
+                    <a
+                      href={'/wallet'}
+                      onClick={(event) => {
+                        event.preventDefault()
+                        navigate('/wallet')
+                        window.scrollTo(0, 0)
+                      }}
+                    >Wallet</a>
+                }
                 <a
                   href={'/account/gf.nft'}
                   onClick={(event) => {

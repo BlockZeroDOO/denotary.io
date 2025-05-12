@@ -51,19 +51,32 @@ export const Navigation = () => {
         <DashboardIcon className={styles.icon}/> Dashboard
       </a>
 
-      <a
-        className={clsx(
-          styles.navItem,
-          testnet ? [styles.activeTN, isWallet] : [styles.active, isWallet],
-          [styles.navItemTN, testnet]
-        )}
-        href={'/wallet'}
-        onClick={(event) => {
-          event.preventDefault()
-          navigate('/wallet')
-          window.scrollTo(0, 0)
-        }}
-      ><WalletIcon className={styles.icon}/> Wallet</a>
+      {
+        testnet
+          ?
+            <a
+              className={clsx(
+                styles.navItem,
+                [styles.navItemTN]
+              )}
+              target="_blank"
+              rel="noreferrer noopener"
+              href="https://globalforce.io/wallet"
+            ><WalletIcon className={styles.icon}/> Wallet</a>
+          :
+          <a
+            className={clsx(
+              styles.navItem,
+              [styles.active, isWallet]
+            )}
+            href={'/wallet'}
+            onClick={(event) => {
+              event.preventDefault()
+              navigate('/wallet')
+              window.scrollTo(0, 0)
+            }}
+          ><WalletIcon className={styles.icon}/> Wallet</a>
+      }
 
       <a
         className={clsx(

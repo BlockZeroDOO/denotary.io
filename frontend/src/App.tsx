@@ -101,10 +101,14 @@ export const App = () => {
             path={'transactions'}
             element={<TransactionsPage/>}
           />
-          <Route
-            path={'wallet'}
-            element={<WalletPage/>}
-          />
+          {
+            !testnet && (
+              <Route
+                path={'wallet'}
+                element={<WalletPage/>}
+              />
+            )
+          }
           <Route
             path={'account/:id'}
             element={<AccountPage/>}
