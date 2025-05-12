@@ -8,6 +8,7 @@ import { ReactComponent as PlayMarket } from 'icons/playMarket.svg'
 import { ReactComponent as AppStore } from 'icons/appStore.svg'
 import { ReactComponent as Apple } from 'icons/apple.svg'
 import { ReactComponent as Windows } from 'icons/windows.svg'
+import { ReactComponent as GalaxyStore } from 'icons/galaxystore.svg'
 
 import styles from "./Wallet.module.sass";
 
@@ -85,6 +86,14 @@ export const WalletPage = () => {
               className={styles.icon}
             >
               <Windows/>
+            </a>
+            <a
+              href='https://apps.samsung.com/appquery/appDetail.as?appId=com.globalforcewallet.app'
+              target="_blank"
+              rel="noreferrer noopener"
+              className={styles.icon}
+            >
+              <GalaxyStore/>
             </a>
           </div>
         </div>
