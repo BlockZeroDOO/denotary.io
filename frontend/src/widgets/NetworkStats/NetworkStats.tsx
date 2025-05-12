@@ -39,21 +39,27 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
           </div>
 
           <div className={clsx(styles.item, styles.big)}>
-            <NumberValue
-              title="Price"
-              value={+(info?.market?.price ?? 0)}
-              precision={6}
-              sufix="$"
-              isLight
-            />
+            {
+              !testnet && (
+                <>
+                  <NumberValue
+                    title="Price"
+                    value={+(info?.market?.price ?? 0)}
+                    precision={6}
+                    sufix="$"
+                    isLight
+                  />
 
-            <NumberValue
-              title="Market cap"
-              value={+(info?.network_stats?.market_cap ?? 0)}
-              precision={4}
-              sufix="$"
-              isLight
-            />
+                  <NumberValue
+                    title="Market cap"
+                    value={+(info?.network_stats?.market_cap ?? 0)}
+                    precision={4}
+                    sufix="$"
+                    isLight
+                  />
+                </>
+              )
+            }
           </div>
 
           <Card isDark className={clsx(styles.item, styles.card)}>
