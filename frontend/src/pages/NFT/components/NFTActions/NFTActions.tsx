@@ -48,7 +48,7 @@ export const NFTActions = ({ nft, isOwner, sendAction }: INFTActions) => {
         setTimerBurn(timerBurn - 1)
       }, 1000)
     } else if (timerBurn === 0) {
-      navigate(`/account/${nft.towner}/`)
+      navigate(`/account/${nft.towner}`)
       window.scrollTo(0, 0)
     }
   }, [timerBurn])

@@ -39,10 +39,10 @@ const ProducersTable = makeTable<IProducerItem>([
 
       return (
         <a
-          href={`/account/${e.name}/`}
+          href={`/account/${e.name}`}
           onClick={(event) => {
             event.preventDefault()
-            navigate(`/account/${e.name}/`)
+            navigate(`/account/${e.name}`)
             window.scrollTo(0, 0)
           }}
           style={{ color: 'var(--activeColor)' }}
