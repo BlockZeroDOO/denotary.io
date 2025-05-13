@@ -91,7 +91,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
         setLastMessage(message)
       }
 
-      socket.onerror = () => connectWS()
+      socket.onerror = () => clearSocketData()
 
       socket.onclose = (event) => {
         setConnectionStatus('off')

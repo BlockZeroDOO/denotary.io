@@ -109,10 +109,10 @@ export const NFTItem = ({ nft }: INFTItem) => {
 
         <a
           className={styles.name}
-          href={`/nft/${nft.tid}/`}
+          href={`/nft/${nft.tid}`}
           onClick={(event) => {
             event.preventDefault()
-            navigate(`/nft/${nft.tid}/`)
+            navigate(`/nft/${nft.tid}`)
             window.scrollTo(0, 0)
           }}
         >

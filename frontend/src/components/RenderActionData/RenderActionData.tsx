@@ -36,10 +36,10 @@ export const RenderActionData = ({ action }: IRenderActionData) => {
       >
         <span>
           <a
-            href={`/account/${actionData.from}/`}
+            href={`/account/${actionData.from}`}
             onClick={(event) => {
               event.preventDefault()
-              navigate(`/account/${actionData.from}/`)
+              navigate(`/account/${actionData.from}`)
               window.scrollTo(0, 0)
             }}
 
@@ -50,10 +50,10 @@ export const RenderActionData = ({ action }: IRenderActionData) => {
           </a>
           →
           <a
-            href={`/account/${actionData.to}/`}
+            href={`/account/${actionData.to}`}
             onClick={(event) => {
               event.preventDefault()
-              navigate(`/account/${actionData.to}/`)
+              navigate(`/account/${actionData.to}`)
               window.scrollTo(0, 0)
             }}
 
@@ -74,10 +74,10 @@ export const RenderActionData = ({ action }: IRenderActionData) => {
         <div>
           contract:
           <a
-            href={`/account/${actionData.contract}/`}
+            href={`/account/${actionData.contract}`}
             onClick={(event) => {
               event.preventDefault()
-              navigate(`/account/${actionData.contract}/`)
+              navigate(`/account/${actionData.contract}`)
               window.scrollTo(0, 0)
             }}
 
@@ -104,10 +104,10 @@ export const RenderActionData = ({ action }: IRenderActionData) => {
         <div className={styles.row}>
           <span>
             <a
-              href={`/account/${actionData.from}/`}
+              href={`/account/${actionData.from}`}
               onClick={(event) => {
                 event.preventDefault()
-                navigate(`/account/${actionData.from}/`)
+                navigate(`/account/${actionData.from}`)
                 window.scrollTo(0, 0)
               }}
 
@@ -118,10 +118,10 @@ export const RenderActionData = ({ action }: IRenderActionData) => {
             </a>
             →
             <a
-              href={`/account/${actionData.receiver}/`}
+              href={`/account/${actionData.receiver}`}
               onClick={(event) => {
                 event.preventDefault()
-                navigate(`/account/${actionData.receiver}/`)
+                navigate(`/account/${actionData.receiver}`)
                 window.scrollTo(0, 0)
               }}
 
@@ -143,10 +143,10 @@ export const RenderActionData = ({ action }: IRenderActionData) => {
         <div>
           contract:
           <a
-            href={`/account/${actionData.contract}/`}
+            href={`/account/${actionData.contract}`}
             onClick={(event) => {
               event.preventDefault()
-              navigate(`/account/${actionData.contract}/`)
+              navigate(`/account/${actionData.contract}`)
               window.scrollTo(0, 0)
             }}
 
@@ -165,10 +165,10 @@ export const RenderActionData = ({ action }: IRenderActionData) => {
         <div>
           to:
           <a
-            href={`/account/${actionData.to}/`}
+            href={`/account/${actionData.to}`}
             onClick={(event) => {
               event.preventDefault()
-              navigate(`/account/${actionData.to}/`)
+              navigate(`/account/${actionData.to}`)
               window.scrollTo(0, 0)
             }}
 
@@ -204,14 +204,16 @@ export const RenderActionData = ({ action }: IRenderActionData) => {
 
               {isLink
                 ?
-                <a
-                  className={styles.link}
-                  href={isInternal ? `/account/${actionData[key]}` : actionData[key]}
-                  target="_blank"
-                  rel="noreferrer noopener"
-                >
-                  {extractLastPartOfUrl(actionData[key])}
-                </a>
+                <div className={styles.truncate}>
+                  <a
+                    className={styles.link}
+                    href={isInternal ? `/account/${actionData[key]}` : actionData[key]}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    {extractLastPartOfUrl(actionData[key])}
+                  </a>
+                </div>
                 : actionData[key]
               }
             </div>
@@ -234,6 +236,7 @@ export const RenderActionData = ({ action }: IRenderActionData) => {
 
                   {isLink
                     ?
+                    <div className={styles.truncate}>
                       <a
                         className={styles.link}
                         href={isInternal ? `/account/${actionData[key]}` : actionData[key]}
@@ -242,6 +245,7 @@ export const RenderActionData = ({ action }: IRenderActionData) => {
                       >
                         {extractLastPartOfUrl(actionData[key])}
                       </a>
+                    </div>
                     : actionData[key]
                   }
               </div>
@@ -264,6 +268,7 @@ export const RenderActionData = ({ action }: IRenderActionData) => {
 
               {isLink
                 ?
+                <div className={styles.truncate}>
                   <a
                     className={styles.link}
                     href={isInternal ? `/account/${actionData[key]}` : actionData[key]}
@@ -272,6 +277,7 @@ export const RenderActionData = ({ action }: IRenderActionData) => {
                   >
                     {extractLastPartOfUrl(actionData[key])}
                   </a>
+                </div>
                 : actionData[key]
               }
           </div>

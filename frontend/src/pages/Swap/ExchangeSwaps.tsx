@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "components/Button";
 import { Input } from "components/Input";
 import { Progress, Select } from 'antd';
-import { useSelector, useDispatch } from "react-redux";
+import { useSelector } from "react-redux";
 import { RootState } from "store/store";
 import { DexConfig, Pool as ClassPool } from 'helpers/calcExchange';
 import { clsx } from "library/clsx";
@@ -20,7 +20,6 @@ import { Config, Pool } from "./ExchangeSwaps.types";
 import { createDecimalInputHandler } from "../../helpers/createDecimalInputHandler";
 import { Label } from "./components";
 import { getTokens, ITokenInfo } from "api/getTokens";
-import { setConnectionModalOpen } from "store/realtime.slice";
 import { getStake, IStake } from "api/getStake";
 
 const parseBalanceAmount = (balanceStr: string): number => {
@@ -63,7 +62,6 @@ export const ExchangeSwaps = () => {
   const [openModal, setOpenModal] = useState(false)
   const [actionStatus, setActionStatus] = useState<'' | 'sent' | 'success' | 'canceled' | 'error'>('')
 
-  const dispatch = useDispatch();
   const info = useSelector((state: RootState) => state.info.info)
   const isConnected = useSelector((state: RootState) => state.realtime.connected)
   const isTestnet = useSelector((state: RootState) => state.info.testnet)
@@ -349,7 +347,7 @@ export const ExchangeSwaps = () => {
 
         <div className={styles.exchangeWrapper}>
           <div className={styles.exchangeBox}>
-            <div className={styles.youPay}>You get</div>
+            <div className={styles.youPay}>You pay</div>
             <div className={styles.priceAndList}>
               <div className={styles.inputWrapper}>
                 <Input
@@ -398,7 +396,7 @@ export const ExchangeSwaps = () => {
           </div>
 
           <div className={styles.exchangeBox}>
-            <div className={styles.youPay}>You pay</div>
+            <div className={styles.youPay}>You get</div>
             <div className={styles.priceAndList}>
               <div className={styles.inputWrapper}>
                 <Input
@@ -440,7 +438,6 @@ export const ExchangeSwaps = () => {
             )}
           </div>
 
-          {isConnected ? (
             <Button
               disabled={isExchangeButtonDisabled}
               className={clsx(styles.button, [styles.disabled, isExchangeButtonDisabled])}
@@ -448,14 +445,6 @@ export const ExchangeSwaps = () => {
             >
               Exchange
             </Button>
-          ) : (
-            <Button
-              className={clsx(styles.button)}
-              onClick={() => dispatch(setConnectionModalOpen(true))}
-            >
-              Connect
-            </Button>
-          )}
         </div>
       </div>
 
