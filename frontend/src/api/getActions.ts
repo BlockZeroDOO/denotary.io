@@ -1,4 +1,4 @@
-interface IActions {
+export interface IActions {
   query_time_ms: number
   cached: boolean
   lib: number
@@ -52,3 +52,52 @@ export const getActions = async (id: string, limit: number, skip: number, filter
       return r as IActions
     });
 };
+
+export const getTransactions = async (
+  id: string,
+  limit: number,
+  skip: number,
+  filter: string,
+  after?: string,
+  before?: string
+) => {
+  const params = new URLSearchParams({
+    limit: String(limit),
+    skip: String(skip),
+    filter: filter || "*",
+    after: after ?? "",
+    before: before ?? "",
+  });
+
+  const url = `/api/getActions/${id}?${params.toString()}`;
+
+  return fetch(url)
+    .then((r) => r.json())
+    .then((r) => {
+      if ("statusCode" in r) throw r;
+      return r as IActions;
+    });
+};
+
+
+// export const getTransactions = async (
+//   id: string,
+//   limit: number,
+//   skip: number,
+//   filter: string,
+//   dateAfter?: string,
+//   dateBefore?: string
+// ) => {
+//   const safeFilter = filter || "*";
+//   const safeDateAfter = dateAfter ?? "*";
+//   const safeDateBefore = dateBefore ?? "*";
+//
+//   const url = `/api/getActions/${id}/${limit}/${skip}/${safeFilter}/${safeDateAfter}/${safeDateBefore}`;
+//
+//   return fetch(url)
+//     .then((r) => r.json())
+//     .then((r) => {
+//       if ("statusCode" in r) throw r;
+//       return r as IActions;
+//     });
+// };
