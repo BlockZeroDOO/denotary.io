@@ -101,7 +101,7 @@ export const NavMobile = () => {
               setOpen(false)
             }}
           >
-            <NftMarketIcon className={styles.icon}/> NFT market
+            <NftMarketIcon className={styles.icon}/> NFT
           </a>
 
           {!testnet &&

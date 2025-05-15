@@ -109,7 +109,7 @@ export const Navigation = () => {
           window.scrollTo(0, 0)
         }}
       >
-        <NftMarketIcon className={styles.icon}/>NFT&nbsp;market
+        <NftMarketIcon className={styles.icon}/>NFT
       </a>
 
       {!testnet &&
