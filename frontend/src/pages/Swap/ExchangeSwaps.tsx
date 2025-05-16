@@ -143,6 +143,10 @@ export const ExchangeSwaps = () => {
   }, [isConnected, account]);
 
   useEffect(() => {
+    setSelectedPoolB(isTestnet ? "testdextknaa" : "gf.bnb");
+  }, [isTestnet]);
+
+  useEffect(() => {
     fetchData();
 
     if (!isConnected) return;
