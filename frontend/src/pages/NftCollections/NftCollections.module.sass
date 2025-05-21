@@ -1,0 +1,77 @@
+@import 'src/media'
+
+.container
+  display: flex
+  flex-direction: column
+  padding: 44px 10px 60px
+
+  .searchWrapper
+    display: flex
+    flex-direction: column
+    gap: 20px
+
+    .title
+      font-size: 1.875em
+      font-weight: 600
+      text-transform: uppercase
+
+    .searchContainer
+      background-color: var(--white)
+      display: flex
+      flex-direction: column
+      padding: 0 20px
+      border-radius: 25px
+      border: 1px solid var(--secondColor)
+      width: 100%
+      max-width: 680px
+
+      .search
+        display: flex
+        gap: 20px
+        align-items: center
+        width: 100%
+        padding: 10px 0
+        height: 40px
+        box-sizing: border-box
+
+        .searchIcon
+          opacity: 40%
+          flex: 1 0 auto
+
+  .list
+    display: grid
+    grid-template-columns: repeat(1, 1fr)
+    gap: 20px 10px
+    padding: 40px 0
+
+    .listItem
+      width: 100%
+
+@media screen and (min-width: $tablet)
+  .container
+    padding: 64px 10px 74px
+    .searchWrapper
+      gap: 10%
+      flex-direction: row
+
+  .list
+    grid-template-columns: repeat(3, 1fr) !important
+
+@media screen and (min-width: $midWidth)
+  .container
+    padding: 70px 10px
+
+  .list
+    grid-template-columns: repeat(3, 1fr) !important
+
+@media screen and (min-width: $bigWidth)
+  .container
+    width: 1400px
+    margin: 0 auto
+    padding: 40px 0 130px 0
+
+    .title
+      font-size: 2.5em
+
+    .list
+      grid-template-columns: repeat(4, 1fr) !important
