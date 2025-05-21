@@ -17,6 +17,7 @@ import { ReactComponent as SwapIcon } from "icons/exchangeSwap.svg";
 import { ReactComponent as NftMarketIcon } from "icons/nftMarket.svg";
 
 import styles from "./NavMobile.module.sass";
+import { NFT_MARKET } from "../../../constants";
 
 export const NavMobile = () => {
   const [open, setOpen] = useState(false)
@@ -93,10 +94,10 @@ export const NavMobile = () => {
 
           <a
             className={clsx(styles.navItem, [styles.dark, isDark])}
-            href={'/nft-market'}
+            href={NFT_MARKET}
             onClick={(event) => {
               event.preventDefault()
-              navigate('/nft-market')
+              navigate(NFT_MARKET)
               window.scrollTo(0, 0)
               setOpen(false)
             }}

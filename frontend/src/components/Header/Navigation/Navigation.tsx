@@ -13,6 +13,7 @@ import { ReactComponent as SwapIcon } from "icons/exchangeSwap.svg";
 import { ReactComponent as NftMarketIcon } from "icons/nftMarket.svg";
 
 import styles from "./Navigation.module.sass";
+import { NFT_MARKET } from "../../../constants";
 
 export const Navigation = () => {
   const location = useLocation()
@@ -27,7 +28,7 @@ export const Navigation = () => {
   const isDevelop = location.pathname === '/develop'
   const isBridges = location.pathname === '/bridges'
   const isSwap = location.pathname === '/swap'
-  const isNftMarket = location.pathname === '/nft-market'
+  const isNftMarket = location.pathname === NFT_MARKET
 
   return (
     <nav
@@ -102,10 +103,10 @@ export const Navigation = () => {
           testnet ? [styles.activeTN, isNftMarket] : [styles.active, isNftMarket],
           [styles.navItemTN, testnet]
         )}
-        href={'/nft-market'}
+        href={NFT_MARKET}
         onClick={(event) => {
           event.preventDefault()
-          navigate('/nft-market')
+          navigate(NFT_MARKET)
           window.scrollTo(0, 0)
         }}
       >
