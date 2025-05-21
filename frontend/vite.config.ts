@@ -3,7 +3,6 @@ import { defineConfig } from "vite";
 import svgr from "vite-plugin-svgr";
 import paths from "vite-tsconfig-paths";
 import pluginRewriteAll from 'vite-plugin-rewrite-all';
-import basicSsl from '@vitejs/plugin-basic-ssl'
 import * as path from "path";
 
 export default defineConfig({
@@ -12,7 +11,6 @@ export default defineConfig({
     paths(),
     svgr(),
     pluginRewriteAll(),
-    // basicSsl()
   ],
   envPrefix: [
     "REACT",
@@ -49,6 +47,7 @@ export default defineConfig({
       '@store': path.resolve(__dirname, 'src/store'),
       '@utils': path.resolve(__dirname, 'src/utils'),
       '@widgets': path.resolve(__dirname, 'src/widgets'),
+      '@constants': path.resolve(__dirname, 'src/constants'),
     }
   }
 });
