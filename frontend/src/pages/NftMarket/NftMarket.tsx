@@ -3,7 +3,7 @@ import styles from "./NftMarket.module.sass";
 import { Input } from "components/Input";
 import { ReactComponent as SearchIcon } from "icons/searchIcon.svg";
 import { useNavigate } from "react-router-dom";
-import { NFT_COLLECTION, NFT_COLLECTIONS } from "../../constants";
+import { NFT_COLLECTION, NFT_COLLECTIONS } from "constants";
 import { NFTItem } from "../Account/components/NFTTab/NFTItem";
 import ScrollContainer from "react-indiana-drag-scroll";
 import { CollectionCard } from "../NftCollections/components";

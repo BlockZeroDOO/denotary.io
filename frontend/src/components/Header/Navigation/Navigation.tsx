@@ -13,7 +13,7 @@ import { ReactComponent as SwapIcon } from "icons/exchangeSwap.svg";
 import { ReactComponent as NftMarketIcon } from "icons/nftMarket.svg";
 
 import styles from "./Navigation.module.sass";
-import { NFT_MARKET } from "../../../constants";
+import { NFT_MARKET } from "constants";
 
 export const Navigation = () => {
   const location = useLocation()
