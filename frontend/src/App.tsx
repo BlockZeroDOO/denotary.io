@@ -28,8 +28,11 @@ import {
   TransactionsPage,
   WalletPage,
   ExchangeSwaps,
-  NftMarketPage
+  NftCollectionsPage
 } from "./pages";
+import { NFT_COLLECTION, NFT_COLLECTIONS, NFT_MARKET } from "./constants";
+import { NftMarketPage } from "./pages/NftMarket";
+import { NftCollectionPage } from "./pages/NftCollection";
 
 export const App = () => {
   const [openCookie, setOpenCookie] = useState(!localStorage.getItem('acceptedCookie'))
@@ -147,8 +150,16 @@ export const App = () => {
             element={<ExchangeSwaps />}
           />
           <Route
-            path="nft-market"
+            path={NFT_MARKET}
             element={<NftMarketPage />}
+          />
+          <Route
+            path={NFT_COLLECTIONS}
+            element={<NftCollectionsPage />}
+          />
+          <Route
+            path={`${NFT_COLLECTION}/:id`}
+            element={<NftCollectionPage />}
           />
           <Route
             path={'changelog'}
