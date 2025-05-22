@@ -5,7 +5,7 @@ export type TCardProps = TForwardProps<{
   title: string,
   volume: number,
   imageUrl: string,
-  onTitleClick?: (e: any) => void
+  onClick?: (e: any) => void
 }, 'div'>;
 
 export const CollectionCard = forwardRef<HTMLDivElement, TCardProps>(
@@ -14,7 +14,7 @@ export const CollectionCard = forwardRef<HTMLDivElement, TCardProps>(
       title,
       volume,
       imageUrl,
-      onTitleClick
+      onClick
     },
     ref
   ) => {
@@ -23,7 +23,7 @@ export const CollectionCard = forwardRef<HTMLDivElement, TCardProps>(
 
   return (
       <div
-        onClick={onTitleClick}
+        onClick={onClick}
         ref={ref}
         className={styles.card}
         style={{

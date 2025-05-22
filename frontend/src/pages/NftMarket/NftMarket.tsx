@@ -111,7 +111,7 @@ export const NftMarketPage = () => {
                     title={item.cname}
                     volume={item.volume}
                     imageUrl={item.base64}
-                    onTitleClick={(e) => {
+                    onClick={(e) => {
                       e.preventDefault();
                       navigate(`/${NFT_COLLECTION}/${item.cid}`);
                       window.scrollTo(0, 0);
