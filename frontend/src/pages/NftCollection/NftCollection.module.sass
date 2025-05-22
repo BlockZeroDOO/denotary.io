@@ -1,0 +1,82 @@
+@import 'src/media'
+
+.container
+  display: flex
+  flex-direction: column
+  padding: 20px 10px 60px
+  gap: 24px
+
+  .heading
+    display: block
+    align-content: end
+    padding: 16px
+    border-radius: 20px
+    border: 2px solid var(--blue)
+    color: var(--white)
+    height: 360px
+    background-repeat: no-repeat!important
+    background-position: center!important
+    background-size: cover!important
+
+  .name
+    font-size: 1.5em
+    font-weight: 700
+    text-transform: uppercase
+    margin-bottom: 10px
+
+  .description
+    display: flex
+    gap: 30px
+    .volume
+      gap: 4px
+      .title
+        font-size: 1.125em
+        font-weight: 400
+      .value
+        font-size: 1.25em
+        font-weight: 700
+
+  .list
+    display: grid
+    grid-template-columns: repeat(1, 1fr)
+    gap: 20px 10px
+
+    .listItem
+      width: 100%
+
+@media screen and (min-width: $tablet)
+  .container
+    padding: 20px 10px 74px 10px
+    .heading
+      height: 260px
+
+  .name
+    font-size: 2.625em
+
+  .list
+    grid-template-columns: repeat(3, 1fr) !important
+
+@media screen and (min-width: $midWidth)
+  .container
+    padding: 20px 10px 70px 10px
+    .heading
+      height: 340px
+
+  .list
+    grid-template-columns: repeat(3, 1fr) !important
+
+@media screen and (min-width: $bigWidth)
+  .container
+    width: 1400px
+    margin: 0 auto
+    padding: 20px 0 130px 0
+
+    .heading
+      height: 460px
+
+    .name
+      font-weight: 700
+      font-size: 2.625em
+
+    .list
+      grid-template-columns: repeat(4, 1fr) !important

@@ -53,18 +53,19 @@
           flex: 1 0 auto
 
         .button
-          border-radius: 5px
+          border-radius: 30px
           display: flex
           align-items: center
           justify-content: center
-          font-weight: 500
+          font-weight: 600
           line-height: 100%
           letter-spacing: -0.8px
-          width: 100px
+          padding: 6px 20px
+          width: 112px
           border: none
           gap: 10px
-          height: 28px
-          font-size: 1em
+          height: 42px
+          font-size: 1.125em
           &:hover
             opacity: .7
             cursor: pointer
@@ -72,6 +73,10 @@
           &.burn
             background: var(--red)
             color: var(--secondColor)
+          .icon
+            fill: var(--white)
+            width: 18px
+            height: 18px
 
       .ownerBox
         display: flex

@@ -62,7 +62,9 @@ export const NFTTab = () => {
             <Button className={styles.button}>create NFT</Button>
           </div>
 
-          {NFTs.map((nft) => <NFTItem nft={nft} key={nft.tid}/>)}
+          <div className={styles.list}>
+            {NFTs.map((nft) => <NFTItem nft={nft} key={nft.tid}/>)}
+          </div>
         </div>
         :
         <Card className={styles.noNFT}>

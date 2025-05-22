@@ -9,6 +9,7 @@ import { clsx } from "library";
 import { RootState } from "store";
 import { getSocket } from "utils";
 import pencilIcon from "icons/pencilIcon.svg";
+import { ReactComponent as FireIcon } from "icons/fireIcon.svg";
 import eyeIcon from 'icons/eyeIcon.svg'
 
 import { NFTActions } from "./components";
@@ -161,7 +162,7 @@ export const NFTPage = () => {
                         )
                       }
                   >
-                    burn NFT
+                    <FireIcon className={styles.icon} /> Burn
                   </Button>
               }
             </div>
@@ -228,8 +229,7 @@ export const NFTPage = () => {
           <div className={styles.description}>
             <p className={styles.collection}>{NFT.cname}</p>
 
-            {isOwner && account === NFT.cowner
-              &&
+            {isOwner && account === NFT.cowner &&
                 <div
                     className={styles.edit}
                     onClick={() => {
