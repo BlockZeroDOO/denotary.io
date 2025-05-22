@@ -1,4 +1,5 @@
 import { IResult } from "api/getNFT";
+import { getHistoryApiBaseUrl } from "utils/getHistoryApiBaseUrl";
 
 export interface INftSearchResult {
   error: boolean;
@@ -21,7 +22,9 @@ export const searchTokens = async (
     sort
   });
 
-  const response = await fetch(`https://history.globalforce.io/api/nft/search/tokens?${params.toString()}`);
+  const baseUrl = getHistoryApiBaseUrl()
+
+  const response = await fetch(`${baseUrl}/nft/search/tokens?${params.toString()}`);
   const data = await response.json();
 
   if ("statusCode" in data) {
