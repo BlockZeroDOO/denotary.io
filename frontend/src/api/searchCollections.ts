@@ -1,3 +1,5 @@
+import { getHistoryApiBaseUrl } from "utils/getHistoryApiBaseUrl";
+
 export interface NftCollectionSearchItem {
   cid: number,
   cname: string,
@@ -31,7 +33,9 @@ export const searchCollections = async (
     asset: String(asset)
   });
 
-  const response = await fetch(`https://history.globalforce.io/api/nft/search/collections?${params.toString()}`);
+  const baseUrl = getHistoryApiBaseUrl()
+
+  const response = await fetch(`${baseUrl}/nft/search/collections?${params.toString()}`);
   const data = await response.json();
 
   if ("statusCode" in data) {

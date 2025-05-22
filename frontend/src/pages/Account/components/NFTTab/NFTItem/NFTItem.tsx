@@ -72,7 +72,14 @@ export const NFTItem = ({ nft }: INFTItem) => {
   const forSale = nft.sell === 1 && nft.tstake === 0
 
   return (
-    <div className={styles.container}>
+    <div
+      className={styles.container}
+      onClick={(event) => {
+        event.preventDefault()
+        navigate(`/nft/${nft.tid}`)
+        window.scrollTo(0, 0)
+      }}
+    >
 
       <div
         className={styles.nft}
@@ -107,17 +114,11 @@ export const NFTItem = ({ nft }: INFTItem) => {
             </div>
         }
 
-        <a
+        <div
           className={styles.name}
-          href={`/nft/${nft.tid}`}
-          onClick={(event) => {
-            event.preventDefault()
-            navigate(`/nft/${nft.tid}`)
-            window.scrollTo(0, 0)
-          }}
         >
           {nft.tname}
-        </a>
+        </div>
 
         <span className={styles.num}># {nft.tid}</span>
       </div>
