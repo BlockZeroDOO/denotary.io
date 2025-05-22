@@ -28,7 +28,7 @@ export const Navigation = () => {
   const isDevelop = location.pathname === '/develop'
   const isBridges = location.pathname === '/bridges'
   const isSwap = location.pathname === '/swap'
-  const isNftMarket = location.pathname === NFT_MARKET
+  const isNftMarket = location.pathname === `/${NFT_MARKET}`
 
   return (
     <nav

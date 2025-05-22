@@ -19,8 +19,11 @@ export const CollectionCard = forwardRef<HTMLDivElement, TCardProps>(
     ref
   ) => {
 
+  const hasVolume = Number.isFinite(volume)
+
   return (
       <div
+        onClick={onTitleClick}
         ref={ref}
         className={styles.card}
         style={{
@@ -30,16 +33,16 @@ export const CollectionCard = forwardRef<HTMLDivElement, TCardProps>(
           backgroundSize: 'cover'
       }}
       >
-        <div
-          className={styles.title}
-          onClick={onTitleClick}
-        >
+        <div className={styles.title}>
           {title}
         </div>
 
-        <div className={styles.volume}>
-          Volume: <span style={{ fontWeight: 700 }}>{volume}</span>
-        </div>
+        {
+          hasVolume &&
+          <div className={styles.volume}>
+            Volume: <span style={{ fontWeight: 700 }}>{volume}</span>
+          </div>
+        }
       </div>
   )
 })
