@@ -37,7 +37,7 @@ export const WalletPage = () => {
           <p className={styles.infoTitle}>WEB3 Wallet for you</p>
 
           <p className={styles.infoText}>Available as a desktop and a mobile app, GlobalForce Wallet equips you with a
-            key vault, secure login, FT and NFT wallet, decentralized exchange, and more—everything you need to manage
+            key vault, secure login, FT wallet and more—everything you need to manage
             your digital assets.</p>
         </div>
 
@@ -61,12 +61,12 @@ export const WalletPage = () => {
                 never transmitted over the network.</p>
             </div>
 
-            <div className={styles.card}>
-              <p className={styles.cardTitle}>Take control of your trading</p>
-              <p className={styles.cardText}>GlobalForce Wallet has a built-in decentralized exchange interface.
-                GlobalForce DEX is fast and reliable. The built-in interface of the NFTs store allows you to buy and
-                sell assets of this type.</p>
-            </div>
+            {/*<div className={styles.card}>*/}
+            {/*  <p className={styles.cardTitle}>Take control of your trading</p>*/}
+            {/*  <p className={styles.cardText}>GlobalForce Wallet has a built-in decentralized exchange interface.*/}
+            {/*    GlobalForce DEX is fast and reliable. The built-in interface of the NFTs store allows you to buy and*/}
+            {/*    sell assets of this type.</p>*/}
+            {/*</div>*/}
           </div>
         </div>
       </div>
