@@ -7,7 +7,7 @@ import { NFT_COLLECTION, NFT_COLLECTIONS } from "constants";
 import { NFTItem } from "../Account/components/NFTTab/NFTItem";
 import ScrollContainer from "react-indiana-drag-scroll";
 import { CollectionCard } from "../NftCollections/components";
-import { Pagination } from "antd";
+import { Pagination, Spin } from "antd";
 import { debounce } from "lodash";
 import { NftCollectionSearchItem, searchCollections } from "api/searchCollections";
 import { searchTokens } from "api/searchTokens";
@@ -21,7 +21,7 @@ export const NftMarketPage = () => {
   const navigate = useNavigate();
 
   const [collectionsLoading, setCollectionsLoading] = useState(false)
-  const [nftsLoading, setNftsLoading] = useState(false)
+  const [NFTsLoading, setNFTsLoading] = useState(false)
 
   const [inputValue, setInputValue] = useState('');
   const [searchQuery, setSearchQuery] = useState('');
@@ -48,7 +48,7 @@ export const NftMarketPage = () => {
   };
 
   const fetchNFTs = async (query: string, page: number) => {
-    setNftsLoading(true);
+    setNFTsLoading(true);
     const offset = (page - 1) * NFT_PAGE_SIZE;
     try {
       const response = await searchTokens('full', query, NFT_PAGE_SIZE, offset);
@@ -63,7 +63,7 @@ export const NftMarketPage = () => {
       }
     } catch {}
     finally {
-      setNftsLoading(false)
+      setNFTsLoading(false)
     }
   };
 
@@ -94,7 +94,7 @@ export const NftMarketPage = () => {
   }, [searchQuery, currentPage]);
 
   const hasCollections = Boolean(collections?.length);
-  const hasNfts = total > 0;
+  const hasNFTs = total > 0;
 
   return (
     <div className={styles.container}>
@@ -113,53 +113,54 @@ export const NftMarketPage = () => {
             View All
           </a>
         </div>
-
-        {
-          collectionsLoading ?
-            <Loader /> :
-              hasCollections &&
-                <div className={styles.sliderContainer}>
-                  <ScrollContainer className={styles.slider} hideScrollbars>
-                    {collections?.map((item) => (
-                      <div key={item.cid} className={styles.slide}>
-                        <CollectionCard
-                          title={item.cname}
-                          volume={item.volume}
-                          imageUrl={item.base64}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            navigate(`/${NFT_COLLECTION}/${item.cid}`);
-                            window.scrollTo(0, 0);
-                          }}
-                        />
-                      </div>
-                    ))}
-                  </ScrollContainer>
-                </div>
-        }
-
-        {!collectionsLoading && !hasCollections && <div>No data available</div>}
       </div>
 
-        <div className={styles.searchWrapper}>
-          <h1 className={styles.title}>NFT</h1>
-          <div className={styles.searchContainer}>
-            <div className={styles.search}>
-              <SearchIcon className={styles.searchIcon} />
-              <Input
-                readOnly={nftsLoading}
-                value={inputValue}
-                placeholder="Search NFTs..."
-                onChange={handleInputChange}
-              />
-            </div>
+      {
+        collectionsLoading ?
+          <Loader /> :
+            hasCollections &&
+              <div className={styles.sliderContainer}>
+                <ScrollContainer className={styles.slider} hideScrollbars>
+                  {collections?.map((item) => (
+                    <div key={item.cid} className={styles.slide}>
+                      <CollectionCard
+                        title={item.cname}
+                        volume={item.volume}
+                        imageUrl={item.base64}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          navigate(`/${NFT_COLLECTION}/${item.cid}`);
+                          window.scrollTo(0, 0);
+                        }}
+                      />
+                    </div>
+                  ))}
+                </ScrollContainer>
+              </div>
+      }
+
+      {!collectionsLoading && !hasCollections && <div>No data available</div>}
+
+
+      <div className={styles.searchWrapper}>
+        <h1 className={styles.title}>NFT</h1>
+        <div className={styles.searchContainer}>
+          <div className={styles.search}>
+            <SearchIcon className={styles.searchIcon} />
+            <Input
+              readOnly={NFTsLoading}
+              value={inputValue}
+              placeholder="Search NFTs..."
+              onChange={handleInputChange}
+            />
           </div>
         </div>
+      </div>
 
       {
-        nftsLoading ?
+        NFTsLoading ?
         <Loader /> : (
-          hasNfts &&
+          hasNFTs &&
           <>
             <div className={styles.list}>
               {NFTs?.map((nft) => (
@@ -177,7 +178,7 @@ export const NftMarketPage = () => {
         )
       }
 
-      {!nftsLoading && !hasNfts && <div>No NFTs</div>}
+      {!NFTsLoading && !hasNFTs && <div>No NFTs</div>}
     </div>
   );
 };

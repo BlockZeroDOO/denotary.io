@@ -10,6 +10,7 @@ type LoaderProps = {
   overlayColor?: string;
   className?: string;
   fullScreen?: boolean;
+  indicator?: boolean;
 };
 
 export const Loader: React.FC<LoaderProps> = ({
@@ -18,6 +19,7 @@ export const Loader: React.FC<LoaderProps> = ({
     overlayColor = "transparent",
     className,
     fullScreen = false,
+    indicator = false
   }) => {
   return (
     <div
@@ -27,13 +29,19 @@ export const Loader: React.FC<LoaderProps> = ({
       style={{ backgroundColor: overlayColor }}
     >
       <Spin
+        className={styles.spinDot}
+        size="large"
         indicator={
+          indicator
+            ?
           <span
             className={styles.spinner}
             style={{ width: size, height: size }}
           >
             {icon ? icon : <RevolverIcon width={size} height={size} />}
           </span>
+            :
+            undefined
         }
         spinning
       />

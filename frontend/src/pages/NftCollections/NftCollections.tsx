@@ -8,6 +8,7 @@ import { NFT_COLLECTION } from "constants";
 import { Pagination } from "antd";
 import { NftCollectionSearchItem, searchCollections } from "api/searchCollections";
 import { debounce } from "lodash";
+import { Loader } from "components/Loader";
 
 const LIMIT = 12;
 
@@ -15,6 +16,7 @@ export const NftCollectionsPage = () => {
   const navigate = useNavigate();
 
   const [collections, setCollections] = useState<NftCollectionSearchItem[]>([]);
+  const [collectionsLoading, setCollectionsLoading] = useState(false)
   const [inputValue, setInputValue] = useState('');
   const [query, setQuery] = useState('');
   const [total, setTotal] = useState(0);
@@ -22,9 +24,17 @@ export const NftCollectionsPage = () => {
 
   const fetchCollections = async (queryString: string, pageNum: number) => {
     const offset = (pageNum - 1) * LIMIT;
-    const response = await searchCollections("full", queryString, LIMIT, offset);
-    setCollections(response.result);
-    setTotal(response.total);
+    setCollectionsLoading(true)
+    try {
+      const response = await searchCollections("full", queryString, LIMIT, offset);
+      setCollections(response.result);
+      setTotal(response.total);
+    } catch {
+      console.error("Failed to fetch collections")
+    } finally {
+      setCollectionsLoading(false)
+    }
+
   };
 
   const debouncedSearch = useCallback(
@@ -49,6 +59,8 @@ export const NftCollectionsPage = () => {
     window.scrollTo(0, 0);
   };
 
+  const hasCollections = total > 0
+
   return (
     <div className={styles.container}>
       <div className={styles.searchWrapper}>
@@ -58,6 +70,7 @@ export const NftCollectionsPage = () => {
           <div className={styles.search}>
             <SearchIcon className={styles.searchIcon} />
             <Input
+              readOnly={collectionsLoading}
               value={inputValue}
               placeholder="Search Collections..."
               onChange={onInputChange}
@@ -66,30 +79,39 @@ export const NftCollectionsPage = () => {
         </div>
       </div>
 
-      <div className={styles.list}>
-        {collections?.map((item) => (
-          <div key={item.cid} className={styles.listItem}>
-            <CollectionCard
-              title={item.cname}
-              volume={item.volume}
-              imageUrl={item.base64}
-              onClick={(e) => {
-                e.preventDefault();
-                navigate(`/${NFT_COLLECTION}/${item.cid}`);
-                window.scrollTo(0, 0);
-              }}
-            />
-          </div>
-        ))}
-      </div>
+      {
+        collectionsLoading ?
+          <Loader /> : (
+            hasCollections &&
+            <>
+              <div className={styles.list}>
+                {collections?.map((item) => (
+                  <div key={item.cid} className={styles.listItem}>
+                    <CollectionCard
+                      title={item.cname}
+                      volume={item.volume}
+                      imageUrl={item.base64}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigate(`/${NFT_COLLECTION}/${item.cid}`);
+                        window.scrollTo(0, 0);
+                      }}
+                    />
+                  </div>
+                ))}
+              </div>
+              <Pagination
+                  current={page}
+                  total={total}
+                  pageSize={LIMIT}
+                  showSizeChanger={false}
+                  onChange={onPageChange}
+              />
+            </>
+          )
+      }
 
-      <Pagination
-        current={page}
-        total={total}
-        pageSize={LIMIT}
-        showSizeChanger={false}
-        onChange={onPageChange}
-      />
+      {!collectionsLoading && !hasCollections && <div>No collections</div>}
     </div>
   );
 };

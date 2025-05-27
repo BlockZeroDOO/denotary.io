@@ -7,6 +7,7 @@ import { debounce } from "lodash";
 import { searchTokens } from "api/searchTokens";
 import { IResult } from "api/getNFT";
 import { searchCollections } from "api/searchCollections";
+import { Loader } from "components/Loader";
 
 const PAGE_SIZE = 12;
 
@@ -14,6 +15,7 @@ export const NftCollectionPage = () => {
   const { id } = useParams();
   const [NFTs, setNFTs] = useState<IResult[]>([]);
   const [total, setTotal] = useState<number>(0);
+  const [NFTsLoading, setNFTsLoading] = useState(false)
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [collectionData, setCollectionData] = useState({
     name: '',
@@ -40,6 +42,7 @@ export const NftCollectionPage = () => {
   const fetchNfts = async (page: number) => {
     if (!id) return;
 
+    setNFTsLoading(true);
     const offset = (page - 1) * PAGE_SIZE;
     try {
       const response = await searchTokens("cid", id, PAGE_SIZE, offset);
@@ -50,6 +53,8 @@ export const NftCollectionPage = () => {
       }
     } catch (err) {
       console.error("Failed to fetchNfts");
+    } finally {
+      setNFTsLoading(false);
     }
   };
 
@@ -64,7 +69,10 @@ export const NftCollectionPage = () => {
 
   const handlePageChange = (page: number) => {
     debouncedFetchNfts(page);
+    window.scrollTo(0, 0)
   };
+
+  const hasNFTs = total > 0;
 
   return (
     <div className={styles.container}>
@@ -91,24 +99,28 @@ export const NftCollectionPage = () => {
         </div>
       </div>
 
-      {total > 0 ? (
-        <>
-          <div className={styles.list}>
-            {NFTs?.map((nft) => (
-              <NFTItem nft={nft} key={nft.tid} />
-            ))}
-          </div>
-          <Pagination
-            showSizeChanger={false}
-            current={currentPage}
-            pageSize={PAGE_SIZE}
-            total={total}
-            onChange={handlePageChange}
-          />
-        </>
-      ) : (
-        <div>No NFTs</div>
-      )}
+      {
+        NFTsLoading ?
+          <Loader /> : (
+            hasNFTs &&
+            <>
+              <div className={styles.list}>
+                {NFTs?.map((nft) => (
+                  <NFTItem nft={nft} key={nft.tid} />
+                ))}
+              </div>
+              <Pagination
+                  showSizeChanger={false}
+                  current={currentPage}
+                  pageSize={PAGE_SIZE}
+                  total={total}
+                  onChange={handlePageChange}
+              />
+            </>
+          )
+      }
+
+      {!NFTsLoading && !hasNFTs && <div>No NFTs</div>}
     </div>
   );
 };
