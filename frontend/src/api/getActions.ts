@@ -1,4 +1,4 @@
-interface IActions {
+export interface IActions {
   query_time_ms: number
   cached: boolean
   lib: number
@@ -50,5 +50,31 @@ export const getActions = async (id: string, limit: number, skip: number, filter
       if ('statusCode' in r)
         throw r;
       return r as IActions
+    });
+};
+
+export const getTransactions = async (
+  id: string,
+  limit: number,
+  skip: number,
+  filter: string,
+  after?: string,
+  before?: string
+) => {
+  const params = new URLSearchParams({
+    limit: String(limit),
+    skip: String(skip),
+    filter: filter || "*",
+    after: after ?? "",
+    before: before ?? "",
+  });
+
+  const url = `/api/getActions/${id}?${params.toString()}`;
+
+  return fetch(url)
+    .then((r) => r.json())
+    .then((r) => {
+      if ("statusCode" in r) throw r;
+      return r as IActions;
     });
 };
