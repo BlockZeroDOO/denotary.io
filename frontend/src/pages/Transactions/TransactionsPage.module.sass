@@ -9,8 +9,8 @@
     display: flex
     flex-direction: row
     gap: 14px
-    div
-      width: 250px
+    //.filterSearch, .filterDatePickerAfter, .filterDatePickerBefore
+    //  width: auto
 
   .paginationBox
     margin: 20px 0
@@ -134,6 +134,10 @@
 
     .child:nth-child(5), .child:nth-child(6), .child:nth-child(7), .child:nth-child(8)
       display: none
+
+  .filtersBox
+    .filterSearch, .filterDatePickerAfter, .filterDatePickerBefore
+      width: 250px
 
 @media screen and (max-width: $tablet - 1)
   .wrapper
