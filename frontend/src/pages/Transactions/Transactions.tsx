@@ -1,6 +1,6 @@
 import styles from "./TransactionsPage.module.sass";
 import Search from "antd/lib/input/Search";
-import { DatePicker, Pagination } from "antd";
+import { DatePicker, Pagination, Tooltip } from "antd";
 import { Block } from "components/Block";
 import { clsx } from "library/clsx";
 import { Tag, TagColor } from "components/Tag";
@@ -44,7 +44,7 @@ export const TransactionsPage = () => {
       const skip = (currentPage - 1) * pageSize;
 
       const response = await getTransactions(
-        "gf.usdt",
+        "*",
         pageSize,
         skip,
         debouncedSearch,
@@ -100,12 +100,17 @@ export const TransactionsPage = () => {
       </div>
 
       <div className={styles.filtersBox}>
-        <Search
-          className={styles.filterSearch}
-          placeholder="Search"
-          value={searchQuery}
-          onChange={handleSearch}
-        />
+        <Tooltip
+          title="Example:&nbsp;&nbsp;&nbsp;gf.bnb:transfer"
+          color="rgb(0, 0, 0, 0.8)"
+        >
+          <Search
+            className={styles.filterSearch}
+            placeholder="Search"
+            value={searchQuery}
+            onChange={handleSearch}
+          />
+        </Tooltip>
         <DatePicker
           className={styles.filterDatePickerAfter}
           placeholder="Select date after"
