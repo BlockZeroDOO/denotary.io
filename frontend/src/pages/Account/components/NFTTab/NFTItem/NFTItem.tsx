@@ -134,7 +134,7 @@ export const NFTItem = ({ nft }: INFTItem) => {
                   from: account,
                   to: 'gf.nft',
                   quantity: nft.price,
-                  memo: nft.order_id
+                  memo: String(nft.order_id)
                 }
               )}
           >
