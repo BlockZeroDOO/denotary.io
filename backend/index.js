@@ -53,7 +53,7 @@ app.get('/api/getStake/:id', async (req, res) => {
 });
 
 app.get('/api/getActions/:account', async (req, res) => {
-	res.json(await getActions(req.params));
+	res.json(await getActions(req));
 });
 
 app.get('/api/getAccountByPubkey/:id/:from/:offset', async (req, res) => {

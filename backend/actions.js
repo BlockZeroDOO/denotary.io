@@ -78,13 +78,15 @@ export const getActions = async (req) => {
 			skip: 0,
 			noBinary: false
 		}
-		if(req.account !== '*'){ data.account = req.account; }
-		if(typeof req.limit === 'string' || typeof req.limit === 'number'){ data.limit = Number(req.limit); }
-		if(typeof req.skip === 'string' || typeof req.skip === 'number'){ data.skip = Number(req.skip); }
-		if(typeof req.filter === 'string' && req.filter !== '*'){ data.filter = req.filter; }
+		const { account } = req.params;
+		const { limit, skip, filter, after, before } = req.query;
+		if(req.account !== '*'){ data.account = account; }
+		if(typeof limit === 'string' || typeof limit === 'number'){ data.limit = Number(limit); }
+		if(typeof skip === 'string' || typeof skip === 'number'){ data.skip = Number(skip); }
+		if(typeof filter === 'string' && filter !== '*'){ data.filter = filter; }
 		//if(req.sort === 'asc' || req.sort === 'desc'){ data.sort = req.sort; }
-		if(typeof req.after === 'string'){ data.after = req.after; }
-		if(typeof req.before === 'string'){ data.before = req.before; }
+		if(typeof after === 'string'){ data.after = after; }
+		if(typeof before === 'string'){ data.before = before; }
 		if(data.limit < 0){ data.limit = 20; }
 		var query = new URLSearchParams(data).toString();
 		var trxs = await api('GET', 'history', 'get_actions?'+query, {}, 'v2');
