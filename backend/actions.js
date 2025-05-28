@@ -80,7 +80,7 @@ export const getActions = async (req) => {
 		}
 		const { account } = req.params;
 		const { limit, skip, filter, after, before } = req.query;
-		if(req.account !== '*'){ data.account = account; }
+		if(account !== '*'){ data.account = account; }
 		if(typeof limit === 'string' || typeof limit === 'number'){ data.limit = Number(limit); }
 		if(typeof skip === 'string' || typeof skip === 'number'){ data.skip = Number(skip); }
 		if(typeof filter === 'string' && filter !== '*'){ data.filter = filter; }
