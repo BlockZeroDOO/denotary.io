@@ -52,7 +52,7 @@ app.get('/api/getStake/:id', async (req, res) => {
 	res.json(await getStake(req.params.id));
 });
 
-app.get('/api/getActions/:account/:limit?/:skip?/:filter?/:after?/:before?', async (req, res) => {
+app.get('/api/getActions/:account', async (req, res) => {
 	res.json(await getActions(req.params));
 });
 

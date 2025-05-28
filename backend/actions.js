@@ -53,25 +53,23 @@ export const getTransaction = async (id) => {
 http://127.0.0.1:14701/api/getActions/gf.dex
 
 выдать все транзакции с пагинацией
-http://127.0.0.1:14701/api/getActions/gf.dex/10/5
+http://127.0.0.1:14701/api/getActions/gf.dex?limit=10?skip=5
 
 выдать все транзакции акаунта с участием eosio.token
-http://127.0.0.1:14701/api/getActions/gf.dex/10/5/eosio.token:*
+http://127.0.0.1:14701/api/getActions/gf.dex?limit=10?skip=5&filter=eosio.token:*
 
 выдать все транзакции акаунта с экшеном transfer
-http://127.0.0.1:14701/api/getActions/gf.dex/10/5/*:transfer
+http://127.0.0.1:14701/api/getActions/gf.dex?limit=10?skip=5&filter=*:transfer
 
 выдать все транзакции акаунта с участием eosio.token и экшеном transfer
-http://127.0.0.1:14701/api/getActions/gf.dex/10/5/eosio.token:transfer
-*/
+http://127.0.0.1:14701/api/getActions/gf.dex?limit=10?skip=5&filter=eosio.token:transfer
 
 //выдать все транзакции blockchain from <=> to by Date and account gf.usdt
-//http://127.0.0.1:14701/api/getActions/gf.usdt/10/5/*/2025-04-02T07:14:55/2025-04-02T21:43:00
-
+//http://127.0.0.1:14701/api/getActions/gf.usdt?limit=10?skip=5&filter=*&after=2025-04-02T07:14:55&before=2025-04-02T21:43:00
 
 //выдать все транзакции blockchain from <=> to by Date and account gf.usdt
 //https://history.globalforce.io/v2/history/get_actions?limit=5&skip=0&account=gf.usdt&sort=desc&after=2025-04-02T07:14:55&before=2025-04-02T21:43:00
-
+*/
 export const getActions = async (req) => {
 	try {
 		var data = {
