@@ -90,46 +90,48 @@ export const getActions = async (req) => {
 		if(data.limit < 0){ data.limit = 20; }
 		var query = new URLSearchParams(data).toString();
 		var trxs = await api('GET', 'history', 'get_actions?'+query, {}, 'v2');
-		trxs.actions.forEach((action) => {
-			try{
-				if(action.act.name == 'swapped' && getPriceContract(action.act.account).contract){
-					var main = getTypeByType('GF');
-					var swap = getTypeByType(action.act.data.network);
-					if(main.TYPE && swap.TYPE == action.act.data.network){
-						if(action.act.data.swapout != ''){
+		if(trxs?.actions?.length){
+			trxs.actions.forEach((action) => {
+				try{
+					if(action.act.name == 'swapped' && getPriceContract(action.act.account).contract){
+						var main = getTypeByType('GF');
+						var swap = getTypeByType(action.act.data.network);
+						if(main.TYPE && swap.TYPE == action.act.data.network){
+							if(action.act.data.swapout != ''){
+									action.act.data.from = main.ADDRESS + action.act.data.from;
+								action.act.data.to = swap.ADDRESS + action.act.data.to;
+								action.act.data.swapout = main.EXPLORER + action.act.data.swapout;
+								action.act.data.trxid = swap.EXPLORER + action.act.data.trxid;
+							}else{
+								action.act.data.from = swap.ADDRESS + action.act.data.from;
+								action.act.data.trxid = swap.EXPLORER + action.act.data.trxid;
+							}
+						}
+					}
+					if(action.act.name == 'swapout' && getPriceContract(action.act.account).contract){
+						var main = getTypeByType('GF');
+						var swap = getTypeByType(action.act.data.network);
+						if(main.TYPE && swap.TYPE == action.act.data.network){
 							action.act.data.from = main.ADDRESS + action.act.data.from;
 							action.act.data.to = swap.ADDRESS + action.act.data.to;
-							action.act.data.swapout = main.EXPLORER + action.act.data.swapout;
-							action.act.data.trxid = swap.EXPLORER + action.act.data.trxid;
-						}else{
+						}
+					}
+					if(action.act.name == 'swapin' && getPriceContract(action.act.account).contract){
+						var main = getTypeByType('GF');
+						var swap = getTypeByType(action.act.data.network);
+						if(main.TYPE && swap.TYPE == action.act.data.network){
 							action.act.data.from = swap.ADDRESS + action.act.data.from;
+							action.act.data.to = main.ADDRESS + action.act.data.to;
 							action.act.data.trxid = swap.EXPLORER + action.act.data.trxid;
 						}
 					}
-				}
-				if(action.act.name == 'swapout' && getPriceContract(action.act.account).contract){
-					var main = getTypeByType('GF');
-					var swap = getTypeByType(action.act.data.network);
-					if(main.TYPE && swap.TYPE == action.act.data.network){
-						action.act.data.from = main.ADDRESS + action.act.data.from;
-						action.act.data.to = swap.ADDRESS + action.act.data.to;
+					if(action.act.name == 'setcode'){
+						action.act.data.code = action.act.data.code.slice(0, 32);
 					}
-				}
-				if(action.act.name == 'swapin' && getPriceContract(action.act.account).contract){
-					var main = getTypeByType('GF');
-					var swap = getTypeByType(action.act.data.network);
-					if(main.TYPE && swap.TYPE == action.act.data.network){
-						action.act.data.from = swap.ADDRESS + action.act.data.from;
-						action.act.data.to = main.ADDRESS + action.act.data.to;
-						action.act.data.trxid = swap.EXPLORER + action.act.data.trxid;
-					}
-				}
-				if(action.act.name == 'setcode'){
-					action.act.data.code = action.act.data.code.slice(0, 32);
-				}
-            }catch(e){}
-			return action;
-		});
+				}catch(e){}
+				return action;
+			});
+		}
 		return trxs;
 	} catch (e) {
 		console.log('[action.js getActions] CATCH:'.red, e.message);
