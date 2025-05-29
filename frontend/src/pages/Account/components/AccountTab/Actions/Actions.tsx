@@ -26,7 +26,7 @@ export const Actions = () => {
     loadingRef.current = true;
 
     try {
-      const response = await getActions(id, 10, skipRef.current, "");
+      const response = await getActions(id, 10, skipRef.current);
       setActions((prev) => [...prev, ...response.actions]);
       skipRef.current += response.actions.length;
       totalRef.current = response.total.value;
