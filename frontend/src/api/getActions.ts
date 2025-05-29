@@ -43,8 +43,23 @@ export interface IActionDetailed {
   creator_action_ordinal: number
 }
 
-export const getActions = async (id: string, limit: number, skip: number, filter: string) => {
-  return fetch(`/api/getActions/${id}/${limit}/${skip}/${filter}`)
+export const getActions = async (
+  id: string,
+  limit: number,
+  skip: number,
+  filter?: string
+) => {
+  const params = new URLSearchParams({
+    limit: String(limit),
+    skip: String(skip),
+  });
+
+  if (filter) {
+    params.append(filter, filter)
+  }
+
+  const url = `/api/getActions/${id}?${params.toString()}`;
+  return fetch(url)
     .then(r => r.json())
     .then(r => {
       if ('statusCode' in r)
