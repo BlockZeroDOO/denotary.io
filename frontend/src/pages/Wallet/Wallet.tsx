@@ -77,7 +77,14 @@ export const WalletPage = () => {
 
           <div className={styles.iconsBlock}>
             <a onClick={notify} className={styles.icon}><PlayMarket/></a>
-            <a onClick={notify} className={styles.icon}><AppStore/></a>
+            <a
+              href='https://apps.apple.com/app/globalforce-wallet/id6470780283'
+              target="_blank"
+              rel="noreferrer noopener"
+              className={styles.icon}
+            >
+              <AppStore/>
+            </a>
             <a onClick={notify} className={styles.icon}><Apple/></a>
             <a
               href='https://apps.microsoft.com/detail/9mvv1pcs6js7?ocid=pdpshare&hl=en-us&gl=US'
