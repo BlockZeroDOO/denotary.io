@@ -97,21 +97,21 @@ export const Navigation = () => {
         <TickIcon className={styles.icon}/> Producers
       </a>
 
-      <a
-        className={clsx(
-          styles.navItem,
-          testnet ? [styles.activeTN, isNftMarket] : [styles.active, isNftMarket],
-          [styles.navItemTN, testnet]
-        )}
-        href={NFT_MARKET}
-        onClick={(event) => {
-          event.preventDefault()
-          navigate(NFT_MARKET)
-          window.scrollTo(0, 0)
-        }}
-      >
-        <NftMarketIcon className={styles.icon}/>NFT
-      </a>
+      {/*<a*/}
+      {/*  className={clsx(*/}
+      {/*    styles.navItem,*/}
+      {/*    testnet ? [styles.activeTN, isNftMarket] : [styles.active, isNftMarket],*/}
+      {/*    [styles.navItemTN, testnet]*/}
+      {/*  )}*/}
+      {/*  href={NFT_MARKET}*/}
+      {/*  onClick={(event) => {*/}
+      {/*    event.preventDefault()*/}
+      {/*    navigate(NFT_MARKET)*/}
+      {/*    window.scrollTo(0, 0)*/}
+      {/*  }}*/}
+      {/*>*/}
+      {/*  <NftMarketIcon className={styles.icon}/>NFT*/}
+      {/*</a>*/}
 
       {!testnet &&
           <a

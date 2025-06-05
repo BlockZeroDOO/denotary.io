@@ -149,18 +149,18 @@ export const App = () => {
             path="swap"
             element={<ExchangeSwaps />}
           />
-          <Route
-            path={NFT_MARKET}
-            element={<NftMarketPage />}
-          />
-          <Route
-            path={NFT_COLLECTIONS}
-            element={<NftCollectionsPage />}
-          />
-          <Route
-            path={`${NFT_COLLECTION}/:id`}
-            element={<NftCollectionPage />}
-          />
+          {/*<Route*/}
+          {/*  path={NFT_MARKET}*/}
+          {/*  element={<NftMarketPage />}*/}
+          {/*/>*/}
+          {/*<Route*/}
+          {/*  path={NFT_COLLECTIONS}*/}
+          {/*  element={<NftCollectionsPage />}*/}
+          {/*/>*/}
+          {/*<Route*/}
+          {/*  path={`${NFT_COLLECTION}/:id`}*/}
+          {/*  element={<NftCollectionPage />}*/}
+          {/*/>*/}
           <Route
             path={'changelog'}
             element={<ChangelogPage/>}
