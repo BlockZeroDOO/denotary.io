@@ -5,7 +5,6 @@ import { useNavigate } from "react-router-dom";
 import walletCover from 'img/walletCover.png'
 import appImg from 'img/appImg.png'
 import { ReactComponent as PlayMarket } from 'icons/playMarket.svg'
-import { ReactComponent as AppStore } from 'icons/appStore.svg'
 import { ReactComponent as Apple } from 'icons/apple.svg'
 import { ReactComponent as Windows } from 'icons/windows.svg'
 import { ReactComponent as GalaxyStore } from 'icons/galaxystore.svg'
@@ -83,9 +82,8 @@ export const WalletPage = () => {
               rel="noreferrer noopener"
               className={styles.icon}
             >
-              <AppStore/>
+              <Apple/>
             </a>
-            <a onClick={notify} className={styles.icon}><Apple/></a>
             <a
               href='https://apps.microsoft.com/detail/9mvv1pcs6js7?ocid=pdpshare&hl=en-us&gl=US'
               target="_blank"
