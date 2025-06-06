@@ -22,7 +22,7 @@ export const AccountPage = () => {
   const account = useSelector((state: RootState) => state.account.account)
   const testnet = useSelector((state: RootState) => state.info.testnet)
 
-  const URL = testnet ? 'https://dev-history.globalforce.io/wssbot' : 'https://history.globalforce.io'
+  const URL = testnet ? 'https://dev-history.globalforce.io' : 'https://history.globalforce.io'
 
   const getAccountData = async () => {
     if (id) {
