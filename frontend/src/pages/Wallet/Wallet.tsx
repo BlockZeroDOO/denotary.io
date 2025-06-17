@@ -3,11 +3,13 @@ import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 
 import walletCover from 'img/walletCover.png'
-import appImg from 'img/appImg.png'
-import { ReactComponent as PlayMarket } from 'icons/playMarket.svg'
 import { ReactComponent as Apple } from 'icons/apple.svg'
 import { ReactComponent as Windows } from 'icons/windows.svg'
 import { ReactComponent as GalaxyStore } from 'icons/galaxystore.svg'
+import { ReactComponent as OppoStore } from 'icons/arcticons_oppo-store.svg'
+import { ReactComponent as HuaweiStore } from 'icons/Huawei_AppGallery.svg'
+import { ReactComponent as BZlogo } from 'img/bz_logo.svg'
+import { ReactComponent as GooglePlayBtn } from 'img/get_it_google_play.svg'
 
 import styles from "./Wallet.module.sass";
 
@@ -43,7 +45,6 @@ export const WalletPage = () => {
         <div className={styles.line}/>
 
         <div className={styles.content}>
-          <img className={styles.contentImg} src={appImg} alt='app'/>
 
           <div className={styles.cards}>
             <div className={styles.card}>
@@ -68,58 +69,90 @@ export const WalletPage = () => {
             {/*</div>*/}
           </div>
         </div>
+
+        <div className={styles.line}/>
       </div>
 
       <div className={styles.installBlock}>
-        <div className={styles.apps}>
-          <p className={styles.title}>install the application</p>
+        <div className={styles.appsWrapper}>
+          <div className={styles.apps}>
+            <p className={styles.title}>{'install the\napplication'}</p>
 
-          <div className={styles.iconsBlock}>
-            <a onClick={notify} className={styles.icon}><PlayMarket/></a>
+            <div className={styles.iconsBlock}>
+              <a
+                href='https://apps.apple.com/app/globalforce-wallet/id6470780283'
+                target="_blank"
+                rel="noreferrer noopener"
+                className={styles.icon}
+              >
+                <Apple/>
+              </a>
+              <a
+                href='https://apps.microsoft.com/detail/9mvv1pcs6js7?ocid=pdpshare&hl=en-us&gl=US'
+                target="_blank"
+                rel="noreferrer noopener"
+                className={styles.icon}
+              >
+                <Windows/>
+              </a>
+              <a
+                href='https://apps.samsung.com/appquery/appDetail.as?appId=com.globalforcewallet.app'
+                target="_blank"
+                rel="noreferrer noopener"
+                className={styles.icon}
+              >
+                <GalaxyStore/>
+              </a>
+              <a onClick={notify} className={styles.icon}><OppoStore/></a>
+              <a onClick={notify} className={styles.icon}><HuaweiStore/></a>
+            </div>
+          </div>
+
+          <div className={styles.links}>
             <a
-              href='https://apps.apple.com/app/globalforce-wallet/id6470780283'
+              className={styles.changelogLink}
+              href={'/changelog'}
+              onClick={(event) => {
+                event.preventDefault()
+                navigate('/changelog')
+                window.scrollTo(0, 0)
+              }}
+            >{'GlobalForce Changelog\nWallet Documentation'}</a>
+            <a
+              className={styles.wikiLink}
+              href='https://wiki.globalforce.io/en/'
               target="_blank"
               rel="noreferrer noopener"
-              className={styles.icon}
-            >
-              <Apple/>
-            </a>
-            <a
-              href='https://apps.microsoft.com/detail/9mvv1pcs6js7?ocid=pdpshare&hl=en-us&gl=US'
-              target="_blank"
-              rel="noreferrer noopener"
-              className={styles.icon}
-            >
-              <Windows/>
-            </a>
-            <a
-              href='https://apps.samsung.com/appquery/appDetail.as?appId=com.globalforcewallet.app'
-              target="_blank"
-              rel="noreferrer noopener"
-              className={styles.icon}
-            >
-              <GalaxyStore/>
-            </a>
+            >WIKI</a>
           </div>
         </div>
 
-        <div className={styles.links}>
-          <a
-            className={styles.changelogLink}
-            href={'/changelog'}
-            onClick={(event) => {
-              event.preventDefault()
-              navigate('/changelog')
-              window.scrollTo(0, 0)
-            }}
-          >GlobalForce Changelog Wallet Documentation</a>
-          <a
-            className={styles.wikiLink}
-            href='https://wiki.globalforce.io/en/'
-            target="_blank"
-            rel="noreferrer noopener"
-          >WIKI</a>
-        </div>
+      </div>
+
+      <div className={styles.installBZappBlock}>
+          <div className={styles.logo}>
+            <a
+              href="https://blockzero.rs"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <BZlogo />
+            </a>
+          </div>
+
+          <div className={styles.title}>
+            {'Install our\npartner\'s app'}
+          </div>
+
+          <div className={styles.googlePlayBtn}>
+            <a
+              href="https://play.google.com/store/apps/details?id=com.blockzerowallet.app"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <GooglePlayBtn />
+            </a>
+          </div>
       </div>
     </div>
   )
