@@ -76,25 +76,12 @@
       opacity: .2
 
     .content
-      display: grid
-      grid-template-columns: 1fr
-      grid-template-rows: auto
-      row-gap: 60px
-      margin-top: 30px
-
-      .contentImg
-        width: 288px
-        margin: 0 auto
-
       .cards
         display: flex
         flex-direction: column
-        gap: 10px
+        gap: 30px
 
         .card
-          background: var(--white)
-          border-radius: 14px
-          padding: 12px 10px 16px
           display: flex
           flex-direction: column
           gap: 20px
@@ -114,97 +101,150 @@
             font-size: 0.9375em
             line-height: 16px
             opacity: .7
+            text-align: justify
 
   .installBlock
-    background: var(--activeColor)
+    background-image: url("@img/install_gf_app_mob.png")
+    background-position: top
+    background-repeat: no-repeat
+    background-size: cover
     border-radius: 14px
-    padding: 42px 30px 46px
+    padding: 30px
     display: flex
     flex-direction: column
-    gap: 56px
     align-items: center
-
-    .apps
+    .appsWrapper
       display: flex
       flex-direction: column
-      gap: 46px
-      align-items: center
-      width: 100%
+      gap: 80px
+      margin-top: 130%
 
-      .title
-        color: var(--secondColor)
-        font-weight: 700
-        font-size: 2em
-        line-height: 100%
-        letter-spacing: -0.03em
-        text-align: center
-        text-transform: uppercase
-
-      .iconsBlock
+      .apps
         display: flex
-        gap: 50px
-        width: 200px
-        flex-wrap: wrap
-        justify-content: center
+        flex-direction: column
+        gap: 46px
+        align-items: center
 
-        .icon
-          width: 62px
+        .title
+          color: var(--secondColor)
+          font-weight: 700
+          font-size: 2em
+          line-height: 100%
+          letter-spacing: -0.03em
+          text-transform: uppercase
+          white-space: pre
+
+        .iconsBlock
+          display: flex
+          gap: 50px
+          flex-wrap: wrap
+          justify-content: center
+
+          .icon
+            svg
+              height: 48px
+              width: 48px
+
+            &:hover
+              opacity: .8
+
+      .links
+        display: flex
+        flex-direction: column
+        gap: 30px
+        align-items: center
+        white-space: pre
+
+        .changelogLink
+          color: var(--secondColor)
+          font-size: 1.25em
+          font-weight: 600
+          letter-spacing: -0.03em
+          text-align: center
+          text-transform: uppercase
+
+        .wikiLink
+          width: 100%
+          max-width: 342px
+          padding: 10px 0
+          background: var(--white)
+          border: 1px solid var(--secondColor)
+          border-radius: 42px
+          color: var(--activeColor)
+          display: flex
+          justify-content: center
+          align-items: center
+          font-weight: 600
+          letter-spacing: -0.02em
 
           &:hover
-            opacity: .8
-
-    .links
-      border-top: 1px solid rgba(255, 255, 255, .5)
-      padding-top: 34px
-      display: flex
-      flex-direction: column
-      align-items: center
-      gap: 30px
-      width: 100%
-
-      .changelogLink
-        color: var(--secondColor)
-        font-size: 1.25em
-        font-weight: 600
-        letter-spacing: -0.03em
-        text-align: center
-        text-transform: uppercase
-
-      .wikiLink
-        width: 100%
-        max-width: 342px
-        padding: 10px 0
-        background: var(--white)
-        border: 1px solid var(--secondColor)
-        border-radius: 42px
-        color: var(--activeColor)
-        display: flex
-        justify-content: center
-        align-items: center
-        font-weight: 600
-        letter-spacing: -0.02em
-
+            cursor: pointer
+            transition: .3s
+            opacity: .7
+  .installBZappBlock
+    background-image: url("@img/install_bz_app_mob.png")
+    background-position: center
+    background-repeat: no-repeat
+    background-size: cover
+    border-radius: 14px
+    padding: 30px
+    gap: 30px
+    display: flex
+    flex-direction: column
+    align-items: center
+    height: 900px
+    text-align: center
+    .logo
+      svg
+        height: 40px
+    .title
+      color: var(--secondColor)
+      font-weight: 700
+      font-size: 2em
+      line-height: 100%
+      letter-spacing: -0.03em
+      text-transform: uppercase
+      white-space: pre
+      flex-grow: 0
+    .googlePlayBtn
+      flex-grow: 1
+      align-content: end
+      a
         &:hover
-          cursor: pointer
-          transition: .3s
-          opacity: .7
+          opacity: 100%
+      svg
+        height: 62px
 
 @media screen and (min-width: $tablet)
   .container
     .descBlock
       .content
-        .contentImg
-          width: 60%
+        .cards
+          flex-direction: row
+    .installBlock
+      background-position: bottom
+      .appsWrapper
+        margin-top: 0
+    .installBZappBlock
+      text-align: start
+      background-image: url("@img/install_bz_app.png")
+      height: 600px
+      align-items: start
+      .logo
+        flex-grow: 1
+        svg
+          height: auto
+      .googlePlayBtn
+        flex-grow: 0
+        svg
+          height: auto
 
 @media screen and (min-width: $midWidth)
   .container
     gap: 130px
 
     .coverBlock
-      margin-bottom: 20px
-      grid-template-columns: repeat(2, 1fr)
-      row-gap: 0
-      column-gap: 10px
+      gap: 40px
 
       .textBlock
         padding: 30px 38px 50px
@@ -235,19 +275,9 @@
           font-size: 2em
 
       .content
-        grid-template-columns: repeat(2, 1fr)
-        row-gap: 0
-        column-gap: 10px
-        margin: 0
-
-        .contentImg
-          width: 566px
-
         .cards
+          gap: 60px
           .card
-            padding: 24px 24px 20px
-            gap: 30px
-
             .cardTitle
               font-size: 2em
 
@@ -255,6 +285,20 @@
               font-size: 1.125em
               line-height: 20px
               width: 90%
+    .installBlock
+      background-image: url("@img/install_gf_app.png")
+      background-position: left
+      .appsWrapper
+        margin-top: 0
+        align-self: end
+        gap: 140px
+        .apps
+          align-items: start
+          .iconsBlock
+            flex-wrap: nowrap
+        .links
+          align-items: start
+          white-space: unset
 
 @media screen and (min-width: $bigWidth)
   .container
@@ -262,23 +306,17 @@
 
     .installBlock
       padding: 52px 66px 46px
-      gap: 36px
-
+      .appsWrapper
+        display: flex
+        flex-direction: column
       .apps
-        flex-direction: row
         justify-content: space-between
 
         .title
           font-size: 3.125em
 
-        .iconsBlock
-          flex-wrap: nowrap
-          width: unset
-
       .links
-        flex-direction: row
         justify-content: space-between
-        padding-top: 50px
 
         .changelogLink
           font-size: 1.5em
