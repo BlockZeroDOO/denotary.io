@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Button } from "components/Button";
 import { Input } from "components/Input";
 import { Progress, Select } from 'antd';
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "store/store";
 import { DexConfig, Pool as ClassPool } from 'helpers/calcExchange';
 import { clsx } from "library/clsx";
@@ -21,6 +21,7 @@ import { createDecimalInputHandler } from "../../helpers/createDecimalInputHandl
 import { Label } from "./components";
 import { getTokens, ITokenInfo } from "api/getTokens";
 import { getStake, IStake } from "api/getStake";
+import { clearTransactionResponse } from "store/realtime.slice";
 
 const parseBalanceAmount = (balanceStr: string): number => {
   if (!balanceStr) return 0;
@@ -61,6 +62,8 @@ export const ExchangeSwaps = () => {
   const [error, setError] = useState('')
   const [openModal, setOpenModal] = useState(false)
   const [actionStatus, setActionStatus] = useState<'' | 'sent' | 'success' | 'canceled' | 'error'>('')
+
+  const dispatch = useDispatch()
 
   const info = useSelector((state: RootState) => state.info.info)
   const isConnected = useSelector((state: RootState) => state.realtime.connected)
@@ -294,6 +297,7 @@ export const ExchangeSwaps = () => {
         default:
           setActionStatus('')
       }
+      dispatch(clearTransactionResponse())
     }
   }, [transactionResponse, fetchData])
 
