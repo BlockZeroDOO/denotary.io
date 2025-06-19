@@ -120,7 +120,7 @@ export const WalletPage = () => {
             >{'GlobalForce Changelog\nWallet Documentation'}</a>
             <a
               className={styles.wikiLink}
-              href='https://wiki.globalforce.io/en/'
+              href='https://wiki.globalforce.io'
               target="_blank"
               rel="noreferrer noopener"
             >WIKI</a>

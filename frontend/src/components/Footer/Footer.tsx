@@ -186,7 +186,7 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
                   }}
                 >Producers</a>
                 <a
-                  href='https://wiki.globalforce.io/en/'
+                  href='https://wiki.globalforce.io'
                   target="_blank"
                   rel="noreferrer noopener"
                 >WIKI</a>
