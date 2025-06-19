@@ -12,7 +12,7 @@ const cardsData = [
       "API designed to obtain complete historical data on blocks, transactions and accounts.",
     link: {
       text: "Learn History API",
-      href: "https://wiki.globalforce.io/en/open-api-wiki/hyperion/hyperion-api.html",
+      href: "https://wiki.globalforce.io/open-api-wiki/hyperion/hyperion-api",
     },
   },
   {
@@ -22,7 +22,7 @@ const cardsData = [
       "The NFT API describes the NFT schema, collections, search parameters, and the NFT marketplace.",
     link: {
       text: "Learn NFT API",
-      href: "https://wiki.globalforce.io/en/open-api-wiki/nft/nft-api.html",
+      href: "https://wiki.globalforce.io/open-api-wiki/nft/nft-api",
     },
   },
   {
@@ -32,7 +32,7 @@ const cardsData = [
       "Designed to obtain some statistical information on the blockchain.",
     link: {
       text: "Learn StateApi",
-      href: "https://wiki.globalforce.io/en/open-api-wiki/state/state-api.html",
+      href: "https://wiki.globalforce.io/open-api-wiki/state/state-api",
     },
   },
   {
@@ -42,7 +42,7 @@ const cardsData = [
       "Designed for trading and managing decentralized exchange pools.",
     link: {
       text: "Learn DEX API",
-      href: "https://wiki.globalforce.io/en/open-api-wiki/smart-contract/dex.html",
+      href: "https://wiki.globalforce.io/open-api-wiki/smart-contract/dex",
     },
   },
   // {
@@ -62,7 +62,7 @@ const cardsData = [
       "Basic examples of smart contracts in the GlobalForce blockchain.",
     link: {
       text: "Learn Smart contracts examples",
-      href: "https://wiki.globalforce.io/en/open-api-wiki/examples/index.html",
+      href: "https://wiki.globalforce.io/open-api-wiki/examples",
     },
   },
   // {
@@ -82,7 +82,7 @@ const cardsData = [
       "Designed to use and manage system stake DAPPs and smart contracts.",
     link: {
       text: "Learn Hold API",
-      href: "https://wiki.globalforce.io/en/open-api-wiki/smart-contract/hold.html",
+      href: "https://wiki.globalforce.io/open-api-wiki/smart-contract/hold",
     },
   },
   {
@@ -92,7 +92,7 @@ const cardsData = [
       "Designed for use by smart contracts and DAPPs of the system oracle.",
     link: {
       text: "Learn Price API",
-      href: "https://wiki.globalforce.io/en/open-api-wiki/smart-contract/price.html",
+      href: "https://wiki.globalforce.io/open-api-wiki/smart-contract/price",
     },
   },
   {
@@ -102,7 +102,7 @@ const cardsData = [
       "Designed to allow smart contracts and DAPPs to verify a user's KYC status for regulatory compliance.",
     link: {
       text: "Learn KYC API",
-      href: "https://wiki.globalforce.io/en/open-api-wiki/smart-contract/kyc.html",
+      href: "https://wiki.globalforce.io/open-api-wiki/smart-contract/kyc",
     },
   },
   {
@@ -112,7 +112,7 @@ const cardsData = [
       "Designed for onchain storage of Base64 encoded images.",
     link: {
       text: "Learn Asset API",
-      href: "https://wiki.globalforce.io/en/open-api-wiki/smart-contract/asset.html",
+      href: "https://wiki.globalforce.io/open-api-wiki/smart-contract/asset",
     },
   },
 ];
