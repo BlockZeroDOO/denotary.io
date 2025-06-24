@@ -18,10 +18,12 @@ import { ModalWindow } from "components/Modal";
 import { getStringAfterComma } from "../../helpers";
 import { Config, Pool } from "./ExchangeSwaps.types";
 import { createDecimalInputHandler } from "../../helpers/createDecimalInputHandler";
-import { Label } from "./components";
+import { Label, TradesTable } from "./components";
 import { getTokens, ITokenInfo } from "api/getTokens";
 import { getStake, IStake } from "api/getStake";
 import { clearTransactionResponse } from "store/realtime.slice";
+
+export const TIMEFRAMES = ['1m', '5m', '15m', '30m', '1h', '4h', '12h', '1d', '3d', '1w', '2w', '1mo', '3mo', '6mo', '1y']
 
 const parseBalanceAmount = (balanceStr: string): number => {
   if (!balanceStr) return 0;
@@ -58,6 +60,8 @@ export const ExchangeSwaps = () => {
 
   const [selectedPoolA, setSelectedPoolA] = useState<string>("eosio.token")
   const [selectedPoolB, setSelectedPoolB] = useState<string>("gf.bnb")
+
+  const [timeframe, setTimeframe] = useState('1d');
 
   const [error, setError] = useState('')
   const [openModal, setOpenModal] = useState(false)
@@ -189,6 +193,11 @@ export const ExchangeSwaps = () => {
       )
     }));
   }, [pools, info?.network]);
+
+  const selectTimeframeOptions = TIMEFRAMES?.map((item) => ({
+    value: item,
+    label: item
+  }));
 
   const handlePoolChange = useCallback((type: 'A' | 'B') => (contract: string) => {
     if (type === 'A') {
@@ -350,6 +359,20 @@ export const ExchangeSwaps = () => {
     <div className={styles.container}>
       <h1 className={styles.title}>Exchange swaps</h1>
 
+      <div>
+        <div className={styles.list}>
+          <Select
+            value={timeframe}
+            size="large"
+            style={{ width: '150px', height: '48px' }}
+            onChange={setTimeframe}
+            options={selectTimeframeOptions}
+            optionFilterProp="label"
+            labelInValue={false}
+          />
+        </div>
+      </div>
+
       <div className={styles.info}>
         <div className={styles.chartImg} />
 
@@ -455,6 +478,12 @@ export const ExchangeSwaps = () => {
             </Button>
         </div>
       </div>
+
+      <TradesTable
+        tickerA={selectedPoolA}
+        tickerB={selectedPoolB}
+        timeframe={timeframe}
+      />
 
       <Modal open={openModal}>
         <ModalWindow
