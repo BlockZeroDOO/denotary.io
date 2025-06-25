@@ -1,11 +1,12 @@
 import type { TableColumnsType } from 'antd';
 import { Table } from 'antd';
 import { useEffect, useState } from 'react';
-import styles from "./TradesTable.module.sass";
-import { getStringAfterDot } from "../../../../helpers";
-import { API_DEX_TRADES_BASE_URL } from "../../../../constants/urls";
+import styles from './TradesTable.module.sass';
+import { getStringAfterDot } from 'helpers';
+import { API_DEX_TRADES_BASE_URL } from 'constants/urls';
+import { Tag, TagColor } from 'components/Tag';
+import { v4 as uuidv4 } from 'uuid';
 import { TIMEFRAMES } from "../../ExchangeSwaps";
-import { Tag, TagColor } from "components/Tag";
 
 interface TradeData {
   timestamp: string;
@@ -14,16 +15,19 @@ interface TradeData {
   token_in: string;
   amount_out: string;
   token_out: string;
+  id?: string;
 }
 
 interface TradesTableProps {
   tickerA: string;
   tickerB: string;
   timeframe: string;
+  socket: WebSocket | null;
 }
 
+const processTicker = (ticker: string) => getStringAfterDot(ticker).toLowerCase();
 
-export const TradesTable = ({ tickerA, tickerB, timeframe }: TradesTableProps) => {
+export const TradesTable = ({ tickerA, tickerB, timeframe, socket }: TradesTableProps) => {
   const [tradesDataA, setTradesDataA] = useState<TradeData[]>([]);
   const [tradesDataB, setTradesDataB] = useState<TradeData[]>([]);
   const [loading, setLoading] = useState(false);
@@ -31,44 +35,64 @@ export const TradesTable = ({ tickerA, tickerB, timeframe }: TradesTableProps) =
   const isTableAShowed = tickerA !== 'eosio.token';
   const isTableBShowed = tickerB !== 'eosio.token';
 
-  const fetchTradesData = async (ticker: string, isA: boolean) => {
-    if (!TIMEFRAMES.includes(timeframe)) {
-      console.error('Invalid timeframe provided');
-      return;
-    }
+  useEffect(() => {
+    const fetchTradesData = async (ticker: string, isA: boolean) => {
+      if (!TIMEFRAMES.includes(timeframe)) return;
 
-    try {
-      setLoading(true);
-      const processedTicker = getStringAfterDot(ticker);
-      const response = await fetch(
-        `${API_DEX_TRADES_BASE_URL}/${processedTicker}/${timeframe}`
-      );
-      const data = await response.json();
-      if (isA) {
-        setTradesDataA(data);
-      } else {
-        setTradesDataB(data);
+      try {
+        setLoading(true);
+        const processedTicker = processTicker(ticker);
+        const response = await fetch(`${API_DEX_TRADES_BASE_URL}/${processedTicker}/${timeframe}`);
+        let data = await response.json();
+        data = data.map((item: any) => ({ ...item, id: uuidv4() }));
+
+        if (isA) setTradesDataA(data);
+        else setTradesDataB(data);
+      } catch (e) {
+        console.error('[fetchTradesData] Failed to fetch trades:', e);
+      } finally {
+        setLoading(false);
       }
-    } catch (error) {
-      console.error('Error fetching trades data:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
+    };
+
+    if (isTableAShowed) fetchTradesData(tickerA, true);
+    else setTradesDataA([]);
+
+    if (isTableBShowed) fetchTradesData(tickerB, false);
+    else setTradesDataB([]);
+  }, [tickerA, tickerB, timeframe]);
 
   useEffect(() => {
-    if (isTableAShowed) {
-      fetchTradesData(tickerA, true);
-    } else {
-      setTradesDataA([]);
-    }
+    if (!socket) return;
 
-    if (isTableBShowed) {
-      fetchTradesData(tickerB, false);
-    } else {
-      setTradesDataB([]);
-    }
-  }, [tickerA, tickerB, timeframe]);
+    const handleMessage = (event: MessageEvent) => {
+      try {
+        const message = JSON.parse(event.data);
+        if (message.type !== 'trade') return;
+
+        const newTrade = { ...message.data, id: uuidv4() };
+        const tokenIn = newTrade.token_in.toLowerCase();
+        const tokenOut = newTrade.token_out.toLowerCase();
+        const tickerALower = processTicker(tickerA);
+        const tickerBLower = processTicker(tickerB);
+
+        if (isTableAShowed && (tokenIn === tickerALower || tokenOut === tickerALower)) {
+          setTradesDataA(prev => [newTrade, ...prev].slice(0, 100));
+        }
+
+        if (isTableBShowed && (tokenIn === tickerBLower || tokenOut === tickerBLower)) {
+          setTradesDataB(prev => [newTrade, ...prev].slice(0, 100));
+        }
+      } catch (err) {
+        console.error('[TradesTable] WebSocket message parse error', err);
+      }
+    };
+
+    socket.addEventListener('message', handleMessage);
+    return () => {
+      socket.removeEventListener('message', handleMessage);
+    };
+  }, [socket, tickerA, tickerB]);
 
   const columns: TableColumnsType<TradeData> = [
     {
@@ -81,9 +105,7 @@ export const TradesTable = ({ tickerA, tickerB, timeframe }: TradesTableProps) =
       title: 'Side',
       dataIndex: 'side',
       key: 'side',
-      render: (text) => {
-        return (<Tag color={text === "buy" ? TagColor.Green : TagColor.Red} value={text} />)
-      },
+      render: (text) => <Tag color={text === 'buy' ? TagColor.Green : TagColor.Red} value={text} />,
     },
     {
       title: 'Amount In',
@@ -109,7 +131,7 @@ export const TradesTable = ({ tickerA, tickerB, timeframe }: TradesTableProps) =
 
   return (
     <div className={styles.tradesTableWrapper}>
-      <h2>TRADES</h2>
+      <h2>Trades</h2>
 
       {isTableAShowed && (
         <div className={styles.tableContainer}>
@@ -117,13 +139,9 @@ export const TradesTable = ({ tickerA, tickerB, timeframe }: TradesTableProps) =
           <Table
             columns={columns}
             dataSource={tradesDataA}
-            rowKey="timestamp"
+            rowKey="id"
             loading={loading}
-            pagination={{
-              pageSize: 10,
-              showSizeChanger: false,
-              showTotal: () => null,
-            }}
+            pagination={{ pageSize: 10, showSizeChanger: false }}
             scroll={{ x: true }}
           />
         </div>
@@ -135,13 +153,9 @@ export const TradesTable = ({ tickerA, tickerB, timeframe }: TradesTableProps) =
           <Table
             columns={columns}
             dataSource={tradesDataB}
-            rowKey="timestamp"
+            rowKey="id"
             loading={loading}
-            pagination={{
-              pageSize: 10,
-              showSizeChanger: false,
-              showTotal: () => null,
-            }}
+            pagination={{ pageSize: 10, showSizeChanger: false }}
             scroll={{ x: true }}
           />
         </div>

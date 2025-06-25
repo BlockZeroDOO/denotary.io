@@ -1,6 +1,6 @@
 import styles from "./ExchangeSwaps.module.sass";
 import { getTable } from "api/getTable";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "components/Button";
 import { Input } from "components/Input";
 import { Progress, Select } from 'antd';
@@ -22,6 +22,7 @@ import { Label, TradesTable } from "./components";
 import { getTokens, ITokenInfo } from "api/getTokens";
 import { getStake, IStake } from "api/getStake";
 import { clearTransactionResponse } from "store/realtime.slice";
+import { useWebSocketHistoryListener } from "hooks/useWebSocketHistoryListener";
 
 export const TIMEFRAMES = ['1m', '5m', '15m', '30m', '1h', '4h', '12h', '1d', '3d', '1w', '2w', '1mo', '3mo', '6mo', '1y']
 
@@ -68,6 +69,11 @@ export const ExchangeSwaps = () => {
   const [actionStatus, setActionStatus] = useState<'' | 'sent' | 'success' | 'canceled' | 'error'>('')
 
   const dispatch = useDispatch()
+
+  const wsRef = useRef<WebSocket | null>(null);
+  const handleWsMessage = useCallback(() => {}, []);
+
+  useWebSocketHistoryListener(handleWsMessage, wsRef);
 
   const info = useSelector((state: RootState) => state.info.info)
   const isConnected = useSelector((state: RootState) => state.realtime.connected)
@@ -359,8 +365,8 @@ export const ExchangeSwaps = () => {
     <div className={styles.container}>
       <h1 className={styles.title}>Exchange swaps</h1>
 
-      <div>
-        <div className={styles.list}>
+      {
+        !isTestnet && (
           <Select
             value={timeframe}
             size="large"
@@ -370,8 +376,8 @@ export const ExchangeSwaps = () => {
             optionFilterProp="label"
             labelInValue={false}
           />
-        </div>
-      </div>
+        )
+      }
 
       <div className={styles.info}>
         <div className={styles.chartImg} />
@@ -479,11 +485,16 @@ export const ExchangeSwaps = () => {
         </div>
       </div>
 
-      <TradesTable
-        tickerA={selectedPoolA}
-        tickerB={selectedPoolB}
-        timeframe={timeframe}
-      />
+      {
+        !isTestnet && (
+          <TradesTable
+            tickerA={selectedPoolA}
+            tickerB={selectedPoolB}
+            timeframe={timeframe}
+            socket={wsRef.current}
+          />
+        )
+      }
 
       <Modal open={openModal}>
         <ModalWindow
