@@ -29,16 +29,31 @@ interface PriceWsMessage {
 const parseCandleTime = (iso: string): Time =>
   (Math.floor(new Date(iso).getTime() / 1000)) as Time;
 
+const getIntervalStart = (timestamp: number, intervalSec: number): number =>
+  Math.floor(timestamp / intervalSec) * intervalSec;
+
 export const PriceChart: React.FC<PriceChartProps> = ({
-  tickerA,
-  tickerB,
-  timeframe,
-  socket,
-}) => {
+                                                        tickerA,
+                                                        tickerB,
+                                                        timeframe,
+                                                        socket,
+                                                      }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const seriesMap = useRef<Record<string, ISeriesApi<'Candlestick' | 'Line'>>>({});
+  const candleDataMap = useRef<Record<string, CandlestickData[]>>({});
   const [lastPrices, setLastPrices] = useState<Record<string, number>>({});
+  const timeframeSec = useRef<number>(60);
+
+  useEffect(() => {
+    if (timeframe.endsWith('m')) {
+      timeframeSec.current = parseInt(timeframe) * 60;
+    } else if (timeframe.endsWith('h')) {
+      timeframeSec.current = parseInt(timeframe) * 3600;
+    } else if (timeframe.endsWith('d')) {
+      timeframeSec.current = parseInt(timeframe) * 86400;
+    }
+  }, [timeframe]);
 
   const createCandlestickData = (raw: any[]): CandlestickData[] =>
     raw.map(c => ({
@@ -79,6 +94,7 @@ export const PriceChart: React.FC<PriceChartProps> = ({
         if (series) {
           series.setData(data);
           seriesMap.current[ticker] = series;
+          candleDataMap.current[ticker] = data;
         }
       }
 
@@ -138,9 +154,7 @@ export const PriceChart: React.FC<PriceChartProps> = ({
 
     tickers.forEach((ticker, i) => {
       const color = isSingle
-        ? i === 0
-          ? { up: '#26a69a', down: '#c0392b' }
-          : { up: '#8e44ad', down: '#9b59b6' }
+        ? { up: '#26a69a', down: '#c0392b' }
         : i === 0
           ? { line: '#26a69a' }
           : { line: '#8e44ad' };
@@ -164,15 +178,39 @@ export const PriceChart: React.FC<PriceChartProps> = ({
 
         const t = msg.data.tiker.toLowerCase();
         const p = parseFloat(msg.data.price);
-        const tm = parseCandleTime(msg.data.timestamp);
+        const ts = Math.floor(new Date(msg.data.timestamp).getTime() / 1000);
         const s = seriesMap.current[t];
         if (!s) return;
 
         const opts = s.options?.();
         if ('lineWidth' in opts) {
-          (s as ISeriesApi<'Line'>).update({ time: tm, value: p });
+          (s as ISeriesApi<'Line'>).update({ time: ts as Time, value: p });
         } else {
-          (s as ISeriesApi<'Candlestick'>).update({ time: tm, open: p, high: p, low: p, close: p });
+          const interval = timeframeSec.current;
+          const candles = candleDataMap.current[t] || [];
+          const last = candles[candles.length - 1];
+          const intervalStart = getIntervalStart(ts, interval);
+
+          if (!last || last.time < intervalStart) {
+            const newCandle: CandlestickData = {
+              time: intervalStart as Time,
+              open: last?.close ?? p,
+              high: last?.close ?? p,
+              low: last?.close ?? p,
+              close: last?.close ?? p,
+            };
+            candleDataMap.current[t] = [...candles, newCandle];
+            (s as ISeriesApi<'Candlestick'>).setData(candleDataMap.current[t]);
+          } else {
+            const updatedCandle: CandlestickData = {
+              ...last,
+              high: Math.max(last.high, p),
+              low: Math.min(last.low, p),
+              close: p,
+            };
+            candleDataMap.current[t] = [...candles.slice(0, -1), updatedCandle];
+            (s as ISeriesApi<'Candlestick'>).setData(candleDataMap.current[t]);
+          }
         }
         setLastPrices(prev => ({ ...prev, [t]: p }));
       } catch {
