@@ -33,11 +33,11 @@ const getIntervalStart = (timestamp: number, intervalSec: number): number =>
   Math.floor(timestamp / intervalSec) * intervalSec;
 
 export const PriceChart: React.FC<PriceChartProps> = ({
-                                                        tickerA,
-                                                        tickerB,
-                                                        timeframe,
-                                                        socket,
-                                                      }) => {
+    tickerA,
+    tickerB,
+    timeframe,
+    socket,
+  }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const chartRef = useRef<IChartApi | null>(null);
   const seriesMap = useRef<Record<string, ISeriesApi<'Candlestick' | 'Line'>>>({});
@@ -182,8 +182,8 @@ export const PriceChart: React.FC<PriceChartProps> = ({
         const s = seriesMap.current[t];
         if (!s) return;
 
-        const opts = s.options?.();
-        if ('lineWidth' in opts) {
+        const isLine = (s as any).__type === 'line';
+        if (isLine) {
           (s as ISeriesApi<'Line'>).update({ time: ts as Time, value: p });
         } else {
           const interval = timeframeSec.current;
