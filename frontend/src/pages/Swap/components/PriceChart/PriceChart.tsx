@@ -230,7 +230,7 @@ export const PriceChart: React.FC<PriceChartProps> = ({
       <div className={styles.legend}>
         {tickers.map((t, i) => {
           const color = i === 0 ? '#26a69a' : '#8e44ad';
-          const price = lastPrices[t] ? `: ${lastPrices[t].toFixed(4)}` : '';
+          const price = lastPrices[t] !== undefined ? `: ${lastPrices[t].toFixed(4)}` : '';
           return (
             <span key={t} style={{ color, marginRight: 12 }}>
               ● {t.toUpperCase()} {price}
