@@ -17,7 +17,9 @@
     ],
     "types": [
       "vite/client",
-      "vite-plugin-svgr/client"
+      "vite-plugin-svgr/client",
+      "jest",
+      "@testing-library/jest-dom"
     ],
     "allowJs": false,
     "skipLibCheck": true,
@@ -59,6 +61,9 @@
       ],
       "widgets/*": [
         "widgets/*"
+      ],
+      "constants/*": [
+        "constants/*"
       ]
     },
     "skipDefaultLibCheck": true
