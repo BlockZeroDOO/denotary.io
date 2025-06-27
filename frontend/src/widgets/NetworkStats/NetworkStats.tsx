@@ -68,7 +68,7 @@ export const NetworkStats = forwardRef<HTMLDivElement, TNetworkStatsProps>(
             </div>
 
             <div className={styles.cardText}>
-              <p className={styles.cardTitle}>Total Blocks [Max trx: {info?.network_stats?.max_trx ?? 0}]</p>
+              <p className={styles.cardTitle}>Total Blocks [Max trxpb: {info?.network_stats?.max_trx ?? 0}]</p>
               <p className={styles.cardValue}>{info?.last_block_number ?? 0}</p>
             </div>
           </Card>

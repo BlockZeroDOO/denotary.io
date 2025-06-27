@@ -1,18 +1,40 @@
 import { BrowserRouter } from "react-router-dom";
 import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
-
 import { App } from "./App";
-import { store } from "store";
+import { setInfo, store } from "store";
+import { getInfo } from "api";
 
-const root = ReactDOM.createRoot(
-  document.getElementById('root') as HTMLElement
-);
+async function initializeApp() {
+  try {
+    const info = await getInfo();
+    store.dispatch(setInfo(info));
 
-root.render(
-  <BrowserRouter>
-    <Provider store={store}>
-      <App/>
-    </Provider>
-  </BrowserRouter>
-);
+    const root = ReactDOM.createRoot(
+      document.getElementById('root') as HTMLElement
+    );
+
+    root.render(
+      <BrowserRouter>
+        <Provider store={store}>
+          <App/>
+        </Provider>
+      </BrowserRouter>
+    );
+  } catch (error) {
+    console.error("Failed to initialize app:", error);
+    const root = ReactDOM.createRoot(
+      document.getElementById('root') as HTMLElement
+    );
+
+    root.render(
+      <BrowserRouter>
+        <Provider store={store}>
+          <App/>
+        </Provider>
+      </BrowserRouter>
+    );
+  }
+}
+
+initializeApp();
