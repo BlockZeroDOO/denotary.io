@@ -17,7 +17,7 @@ import { ReactComponent as SwapIcon } from "icons/exchangeSwap.svg";
 import { ReactComponent as NftMarketIcon } from "icons/nftMarket.svg";
 
 import styles from "./NavMobile.module.sass";
-import { NFT_MARKET } from "constants";
+import { NFT_MARKET } from "constants/routes";
 
 export const NavMobile = () => {
   const [open, setOpen] = useState(false)

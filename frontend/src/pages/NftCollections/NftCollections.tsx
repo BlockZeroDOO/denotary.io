@@ -4,7 +4,7 @@ import { Input } from "components/Input";
 import { ReactComponent as SearchIcon } from "icons/searchIcon.svg";
 import { CollectionCard } from "./components";
 import { useNavigate } from "react-router-dom";
-import { NFT_COLLECTION } from "constants";
+import { NFT_COLLECTION } from "constants/routes";
 import { Pagination } from "antd";
 import { NftCollectionSearchItem, searchCollections } from "api/searchCollections";
 import { debounce } from "lodash";
