@@ -18,6 +18,7 @@ import { hideModal, setModalType, setNft, showModal } from "./NFT.slice";
 
 import styles from "./NFT.module.sass";
 import { useScreenSize } from "hooks/useScreenSize";
+import { toast } from "react-toastify";
 
 export const NFTPage = () => {
   const [isOwner, setIsOwner] = useState(false)
@@ -36,6 +37,8 @@ export const NFTPage = () => {
   const transactionResponse = useSelector((state: RootState) => state.realtime.transactionResponse)
 
   const account = localStorage.getItem('account')
+
+  const notify = () => toast.info("Check your phone", { position: 'top-center' });
 
   const getNFTData = async () => {
     if (id) {
@@ -65,6 +68,8 @@ export const NFTPage = () => {
     })
 
     socket?.send(data)
+
+    notify()
   }
 
   useEffect(() => {
