@@ -15,11 +15,14 @@ export const getTokens = async (account) => {
 		if(tokens.tokens){
 			tokens.tokens.forEach((token) => {
 				token.swap_token = false;
+				token.amount = new BigNumber(token.amount).toFixed(token.precision)+' '+token.symbol;
 				var tok = getPriceInfo(token.contract, token.symbol);
-				if(!tok.contract){ return token; }
+				if(!tok.contract){
+					token.usdt = '0 USDT';
+					return token;
+				}
 				if(tok.contract){ token.swap_token = true; }
 				token.usdt = new BigNumber( new BigNumber(token.amount) * new BigNumber(tok.price.split(' ')[0]) ).toFixed(token.precision)+' USDT';
-				token.amount = new BigNumber(token.amount).toFixed(token.precision)+' '+token.symbol;
 				return token;
 			});
 		}
