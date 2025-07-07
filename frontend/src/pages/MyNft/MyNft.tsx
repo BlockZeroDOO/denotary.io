@@ -10,11 +10,14 @@ import { useSelector } from "react-redux";
 import { RootState } from "store/store";
 import { Card } from "components/Card";
 import { Button } from "components/Button";
+import { useNavigate } from "react-router-dom";
+import { CREATE_NFT } from "../../constants";
 
 const NFT_PAGE_SIZE = 11;
 
 export const MyNftPage = () => {
   const isConnected = useSelector((state: RootState) => state.realtime.connected)
+  const navigate = useNavigate()
   const account = localStorage.getItem('account')
 
   const [NFTsLoading, setNFTsLoading] = useState(false)
@@ -46,6 +49,8 @@ export const MyNftPage = () => {
     setCurrentPage(page);
   };
 
+  const goToCreateNft = () => navigate(`/${CREATE_NFT}`)
+
   useEffect(() => {
     if (account) fetchNFTs(account, currentPage);
   }, [account, currentPage]);
@@ -67,7 +72,10 @@ export const MyNftPage = () => {
                   <>
                     <div className={styles.list}>
                       <div className={styles.createNftBlock}>
-                        <Button className={nftTabStyles.button}>
+                        <Button
+                          className={nftTabStyles.button}
+                          onClick={goToCreateNft}
+                        >
                           create NFT
                         </Button>
                       </div>
@@ -97,6 +105,7 @@ export const MyNftPage = () => {
                       marginTop: '44px',
                       width: '216px'
                     }}
+                    onClick={goToCreateNft}
                   >
                     create NFT
                   </Button>
