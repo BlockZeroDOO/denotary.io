@@ -17,7 +17,7 @@ export interface INftCollectionSearchResult {
 }
 
 export const searchCollections = async (
-  by: "cid" | "cname" | "desc" | "full",
+  by: "cowner" |"cid" | "cname" | "desc" | "full",
   query: string,
   limit: number,
   position: number,
