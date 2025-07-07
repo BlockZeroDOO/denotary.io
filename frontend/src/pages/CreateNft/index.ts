@@ -1,0 +1,1 @@
+export { CreateNftPage } from './CreateNft'

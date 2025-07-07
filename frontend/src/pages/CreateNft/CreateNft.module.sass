@@ -1,0 +1,54 @@
+@import 'src/media'
+
+.container
+  display: flex
+  flex-direction: column
+  padding: 44px 10px 60px
+  gap: 40px
+
+  .title
+    font-size: 1.5em
+
+  .formContainer
+    width: 100%
+
+  .formContent
+    display: flex
+    gap: 20px
+
+  .uploadSection
+    flex: 1
+    max-width: 50%
+
+  .dragger
+    height: 300px
+    display: flex
+    flex-direction: column
+    justify-content: center
+    align-items: center
+
+  .fieldsSection
+    flex: 1
+    display: flex
+    flex-direction: column
+    gap: 16px
+
+@media screen and (min-width: $tablet)
+  .container
+    padding: 64px 10px 74px
+
+@media screen and (min-width: $midWidth)
+  .container
+    padding: 70px 10px
+
+    .formContainer
+      width: 50%
+
+@media screen and (min-width: $bigWidth)
+  .container
+    width: 1400px
+    margin: 0 auto
+    padding: 40px 0 130px 0
+
+    .title
+      font-size: 2.5em
