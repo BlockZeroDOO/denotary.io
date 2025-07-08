@@ -23,7 +23,7 @@ import { getTokens, ITokenInfo } from "api/getTokens";
 import { getStake, IStake } from "api/getStake";
 import { clearTransactionResponse } from "store/realtime.slice";
 import { useWebSocketHistoryListener } from "hooks/useWebSocketHistoryListener";
-import { PriceChart } from "./components/PriceChart/PriceChart";
+import { PriceChart } from "./components/PriceChart";
 
 export const TIMEFRAMES = ['1m', '5m', '15m', '30m', '1h', '4h', '12h', '1d', '3d', '1w', '2w', '1mo', '3mo', '6mo', '1y']
 
