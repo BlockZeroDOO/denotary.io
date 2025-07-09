@@ -45,7 +45,7 @@ export const NftCollectionPage = () => {
     setNFTsLoading(true);
     const offset = (page - 1) * PAGE_SIZE;
     try {
-      const response = await searchTokens("cid", id, PAGE_SIZE, offset);
+      const response = await searchTokens("cid", id, PAGE_SIZE, offset, 'desc', true, 'sell', '1');
       if (response.total >= 0) {
         setNFTs(response.result);
         setTotal(response.total);
