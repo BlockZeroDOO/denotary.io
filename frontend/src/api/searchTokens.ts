@@ -12,14 +12,20 @@ export const searchTokens = async (
   query: string,
   limit: number,
   position: number,
-  sort: "asc" | "desc" = "desc"
+  sort: "asc" | "desc" = "desc",
+  asset: boolean = true,
+  sort_key?: "cid" | "towner" | "tcreator" | "asset_id" | "sell" | "tstake" | "tfreezetime" | "tlifetime",
+  sort_value?: string
 ): Promise<INftSearchResult> => {
   const params = new URLSearchParams({
     by,
     query,
     limit: String(limit),
     position: String(position),
-    sort
+    sort,
+    asset: String(asset),
+    ...(sort_key && { sort_key }),
+    ...(sort_value && { sort_value })
   });
 
   const baseUrl = getHistoryApiBaseUrl()

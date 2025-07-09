@@ -55,7 +55,7 @@ export const NftMarketPage = () => {
     setNFTsLoading(true);
     const offset = (page - 1) * NFT_PAGE_SIZE;
     try {
-      const response = await searchTokens('full', query, NFT_PAGE_SIZE, offset);
+      const response = await searchTokens('full', query, NFT_PAGE_SIZE, offset, 'desc', true, 'sell', '1');
       if (response.error) {
         setNFTs([]);
         setTotal(0);

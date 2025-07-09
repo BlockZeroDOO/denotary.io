@@ -55,7 +55,7 @@ export const getActions = async (
   });
 
   if (filter) {
-    params.append(filter, filter)
+    params.append('filter', filter)
   }
 
   const url = `/api/getActions/${id}?${params.toString()}`;
