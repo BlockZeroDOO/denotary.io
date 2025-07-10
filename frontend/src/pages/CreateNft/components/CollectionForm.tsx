@@ -94,10 +94,7 @@ export const CollectionForm: React.FC<CollectionFormProps> = ({ form, onFinish }
         <Button
           type="primary"
           htmlType="submit"
-          disabled={
-            !form.isFieldsTouched(true) ||
-            form.getFieldsError().some(({ errors }) => errors.length > 0)
-          }
+          disabled={form.getFieldsError().some(({ errors }) => errors.length > 0)}
         >
           Create NFT Collection
         </Button>

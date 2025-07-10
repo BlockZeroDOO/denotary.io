@@ -42,10 +42,10 @@ interface NftFormProps {
 }
 
 export const NftForm: React.FC<NftFormProps> = ({
-                                                  form,
-                                                  onFinish,
-                                                  collections
-                                                }) => {
+  form,
+  onFinish,
+  collections
+}) => {
   const {
     preview,
     fileSize,
@@ -57,6 +57,8 @@ export const NftForm: React.FC<NftFormProps> = ({
   const uploadProps = getUploadProps((base64: string) => {
     form.setFieldsValue({ base64 });
   });
+
+  console.log("form.getFieldsError()", form.getFieldsError())
 
   return (
     <Form<NftFormValues>
@@ -199,10 +201,7 @@ export const NftForm: React.FC<NftFormProps> = ({
         <Button
           type="primary"
           htmlType="submit"
-          disabled={
-            !form.isFieldsTouched(true) ||
-            form.getFieldsError().some(({ errors }) => errors.length > 0)
-          }
+          disabled={form.getFieldsError().some(({ errors }) => errors.length > 0)}
         >
           Create NFT
         </Button>

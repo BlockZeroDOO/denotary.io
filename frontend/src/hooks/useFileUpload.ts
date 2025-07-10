@@ -33,7 +33,7 @@ export const useFileUpload = () => {
       reader.onload = () => {
         const result = reader.result as string;
         setPreview(result);
-        onChange(result);
+        onChange(cleanBase64(result));
       };
 
       return false;
