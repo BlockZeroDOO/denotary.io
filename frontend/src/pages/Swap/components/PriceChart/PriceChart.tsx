@@ -1,17 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import {
-  createChart,
-  CrosshairMode,
-  IChartApi,
-  ISeriesApi,
-  Time,
-  CandlestickData,
-  LineData,
-  LineSeries,
-  CandlestickSeries,
-  HistogramData,
-  HistogramSeries,
-} from 'lightweight-charts';
+import Highcharts from 'highcharts/highstock';
+import HighchartsReact from 'highcharts-react-official';
 import { API_DEX_PRICES_BASE_URL } from 'constants/urls';
 import { getStringAfterDot } from 'helpers';
 import styles from './PriceChart.module.sass';
@@ -28,8 +17,8 @@ interface PriceWsMessage {
   data: { tiker: string; price: string; volume: number; timestamp: string };
 }
 
-const parseCandleTime = (iso: string): Time =>
-  (Math.floor(new Date(iso).getTime() / 1000)) as Time;
+const parseCandleTime = (iso: string): number =>
+  new Date(iso).getTime();
 
 const getIntervalStart = (timestamp: number, intervalSec: number): number =>
   Math.floor(timestamp / intervalSec) * intervalSec;
@@ -40,16 +29,12 @@ export const PriceChart: React.FC<PriceChartProps> = ({
   timeframe,
   socket,
 }) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const histogramContainerRef = useRef<HTMLDivElement>(null);
-  const chartRef = useRef<IChartApi | null>(null);
-  const histogramChartRef = useRef<IChartApi | null>(null);
-  const seriesMap = useRef<Record<string, ISeriesApi<'Candlestick' | 'Line'>>>({});
-  const histogramSeriesMap = useRef<Record<string, ISeriesApi<'Histogram'>>>({});
-  const candleDataMap = useRef<Record<string, CandlestickData[]>>({});
-  const histogramDataMap = useRef<Record<string, HistogramData[]>>({});
+  const chartRef = useRef<HighchartsReact.RefObject>(null);
+  const candleDataMap = useRef<Record<string, number[][]>>({});
+  const volumeDataMap = useRef<Record<string, number[][]>>({});
   const [lastPrices, setLastPrices] = useState<Record<string, number>>({});
   const timeframeSec = useRef<number>(60);
+  const [chartOptions, setChartOptions] = useState<Highcharts.Options>({});
 
   useEffect(() => {
     if (timeframe.endsWith('m')) {
@@ -61,191 +46,184 @@ export const PriceChart: React.FC<PriceChartProps> = ({
     }
   }, [timeframe]);
 
-  const createCandlestickData = (raw: any[]): CandlestickData[] =>
+  const createCandlestickData = (raw: any[]): number[][] =>
     raw
-      .map(c => ({
-        time: parseCandleTime(c.time),
-        open: c.open,
-        high: c.high,
-        low: c.low,
-        close: c.close,
-      }))
-      .sort((a, b) => (a.time as number) - (b.time as number));
+      .map(c => [
+        parseCandleTime(c.time),
+        c.open,
+        c.high,
+        c.low,
+        c.close,
+      ])
+      .sort((a, b) => a[0] - b[0]);
 
-  const createLineData = (raw: any[]): LineData[] =>
+  const createLineData = (raw: any[]): number[][] =>
     raw
-      .map(c => ({
-        time: parseCandleTime(c.time),
-        value: c.close,
-      }))
-      .sort((a, b) => (a.time as number) - (b.time as number));
+      .map(c => [
+        parseCandleTime(c.time),
+        c.close,
+      ])
+      .sort((a, b) => a[0] - b[0]);
 
-  const createHistogramData = (raw: any[]): HistogramData[] =>
+  const createVolumeData = (raw: any[]): number[][] =>
     raw
-      .map(c => ({
-        time: parseCandleTime(c.time),
-        value: c.volume || 0,
-      }))
-      .sort((a, b) => (a.time as number) - (b.time as number));
+      .map(c => [
+        parseCandleTime(c.time),
+        c.volume || 0,
+      ])
+      .sort((a, b) => a[0] - b[0]);
 
-  const addSeriesToChart = async (
-    ticker: string,
-    isCandlestick: boolean,
-    color: { up?: string; down?: string; line?: string }
-  ) => {
-    try {
-      const resp = await fetch(`${API_DEX_PRICES_BASE_URL}/${ticker}/${timeframe}`);
-      const raw = await resp.json();
-
-      if (isCandlestick && color.up && color.down) {
-        const data = createCandlestickData(raw);
-        const series = chartRef.current?.addSeries<'Candlestick'>(CandlestickSeries, {
-          upColor: color.up,
-          downColor: color.down,
-          wickUpColor: color.up,
-          wickDownColor: color.down,
-          borderVisible: false,
-          priceLineVisible: true,
-          priceLineColor: color.up,
-          priceLineWidth: 1,
-        });
-        if (series) {
-          series.setData(data);
-          seriesMap.current[ticker] = series;
-          candleDataMap.current[ticker] = data;
-        }
-      }
-
-      if (!isCandlestick && color.line) {
-        const data = createLineData(raw);
-        const series = chartRef.current?.addSeries<'Line'>(LineSeries, {
-          color: color.line,
-          lineWidth: 2,
-        });
-        if (series) {
-          series.setData(data);
-          seriesMap.current[ticker] = series;
-        }
-      }
-    } catch (e) {
-      console.error(`[PriceChart] fetch error (${ticker}):`, e);
-    }
-  };
-
-  const addHistogramSeriesToChart = async (
-    ticker: string,
-    color: string
-  ) => {
-    try {
-      const resp = await fetch(`${API_DEX_PRICES_BASE_URL}/${ticker}/${timeframe}`);
-      const raw = await resp.json();
-
-      const data = createHistogramData(raw);
-      const series = histogramChartRef.current?.addSeries<'Histogram'>(HistogramSeries, {
-        color: color,
-        priceFormat: {
-          type: 'volume',
-        },
-        priceScaleId: '',
-      });
-
-      if (series) {
-        series.setData(data);
-        histogramSeriesMap.current[ticker] = series;
-        histogramDataMap.current[ticker] = data;
-      }
-    } catch (e) {
-      console.error(`[PriceChart] histogram fetch error (${ticker}):`, e);
-    }
-  };
-
-  useEffect(() => {
-    if (!containerRef.current || !histogramContainerRef.current) return;
-
-    const resizeObserver = new ResizeObserver(() => {
-      if (containerRef.current && chartRef.current) {
-        chartRef.current.resize(containerRef.current.clientWidth, 400);
-      }
-      if (histogramContainerRef.current && histogramChartRef.current) {
-        histogramChartRef.current.resize(histogramContainerRef.current.clientWidth, 200);
-      }
-    });
-
-    resizeObserver.observe(containerRef.current);
-    resizeObserver.observe(histogramContainerRef.current);
-
-    // creating main chart
-    chartRef.current = createChart(containerRef.current, {
-      width: containerRef.current.clientWidth,
-      height: 400,
-      layout: { background: { color: '#fff' }, textColor: '#000' },
-      crosshair: { mode: CrosshairMode.Normal },
-      grid: { vertLines: { color: '#eee' }, horzLines: { color: '#eee' } },
-      localization: {
-        locale: 'en-US',
-        dateFormat: 'dd MMM yy',
-      },
-      timeScale: {
-        timeVisible: true,
-      },
-    });
-
-    // creating histogram chart
-    histogramChartRef.current = createChart(histogramContainerRef.current, {
-      width: histogramContainerRef.current.clientWidth,
-      height: 150,
-      layout: { background: { color: '#fff' }, textColor: '#000' },
-      crosshair: { mode: CrosshairMode.Normal },
-      grid: { vertLines: { color: '#eee' }, horzLines: { color: '#eee' } },
-      localization: {
-        locale: 'en-US',
-        dateFormat: 'dd MMM yy',
-      },
-      timeScale: {
-        timeVisible: true,
-      },
-      rightPriceScale: {
-        scaleMargins: {
-          top: 0.1,
-          bottom: 0,
-        },
-      },
-    });
-
-    setTimeout(() => {
-      if (containerRef.current && chartRef.current) {
-        chartRef.current.resize(containerRef.current.clientWidth, 400);
-      }
-      if (histogramContainerRef.current && histogramChartRef.current) {
-        histogramChartRef.current.resize(histogramContainerRef.current.clientWidth, 150);
-      }
-    }, 0);
-
+  const fetchDataAndUpdateChart = async () => {
     const tickers = [tickerA, tickerB]
       .filter(t => t !== 'eosio.token')
       .map(getStringAfterDot);
 
     const isSingle = tickers.length === 1;
+    const series: Highcharts.SeriesOptionsType[] = [];
 
-    tickers.forEach((ticker, i) => {
-      const color = isSingle
-        ? { up: '#26a69a', down: '#c0392b' }
-        : i === 0
-          ? { line: '#26a69a' }
-          : { line: '#8e44ad' };
+    try {
+      for (const [i, ticker] of tickers.entries()) {
+        const resp = await fetch(`${API_DEX_PRICES_BASE_URL}/${ticker}/${timeframe}`);
+        const raw = await resp.json();
 
-      addSeriesToChart(ticker, isSingle, color);
+        const color = i === 0 ? '#26a69a' : '#8e44ad';
 
-      // add histogram for every ticker
-      const histogramColor = i === 0 ? '#26a69a' : '#8e44ad';
-      addHistogramSeriesToChart(ticker, histogramColor);
-    });
+        if (isSingle) {
+          // Для одного тикера показываем свечи
+          const candleData = createCandlestickData(raw);
+          candleDataMap.current[ticker] = candleData;
 
-    return () => {
-      resizeObserver.disconnect();
-      chartRef.current?.remove();
-      histogramChartRef.current?.remove();
-    };
+          series.push({
+            type: 'candlestick',
+            name: ticker.toUpperCase(),
+            data: candleData,
+            yAxis: 0,
+            color: '#c0392b',
+            upColor: '#26a69a',
+            lineColor: '#26a69a',
+            upLineColor: '#26a69a',
+            tooltip: {
+              valueDecimals: 4,
+            },
+          });
+        } else {
+          // Для двух тикеров показываем линии
+          const lineData = createLineData(raw);
+          candleDataMap.current[ticker] = lineData;
+
+          series.push({
+            type: 'line',
+            name: ticker.toUpperCase(),
+            data: lineData,
+            yAxis: 0,
+            color: color,
+            lineWidth: 2,
+            tooltip: {
+              valueDecimals: 4,
+            },
+          });
+        }
+
+        // Добавляем объемы для каждого тикера
+        const volumeData = createVolumeData(raw);
+        volumeDataMap.current[ticker] = volumeData;
+
+        series.push({
+          type: 'column',
+          name: `${ticker.toUpperCase()} Volume`,
+          data: volumeData,
+          yAxis: 1,
+          color: color,
+          tooltip: {
+            valueDecimals: 0,
+          },
+        });
+      }
+
+      const options: Highcharts.Options = {
+        chart: {
+          height: 600,
+          backgroundColor: '#fff',
+        },
+        title: {
+          text: undefined,
+        },
+        xAxis: {
+          type: 'datetime',
+          crosshair: true,
+        },
+        yAxis: [
+          {
+            // Основная ось для цен
+            labels: {
+              align: 'right',
+              x: -3,
+            },
+            title: {
+              text: 'Price',
+            },
+            height: '60%',
+            lineWidth: 2,
+            resize: {
+              enabled: true,
+            },
+          },
+          {
+            // Вторая ось для объемов
+            labels: {
+              align: 'right',
+              x: -3,
+            },
+            title: {
+              text: 'Volume',
+            },
+            top: '65%',
+            height: '35%',
+            offset: 0,
+            lineWidth: 2,
+          },
+        ],
+        legend: {
+          enabled: false,
+        },
+        plotOptions: {
+          candlestick: {
+            lineColor: '#404048',
+          },
+          column: {
+            pointPadding: 0,
+            borderWidth: 0,
+            groupPadding: 0,
+            shadow: false,
+          },
+        },
+        series: series,
+        rangeSelector: {
+          enabled: false,
+        },
+        navigator: {
+          enabled: false,
+        },
+        scrollbar: {
+          enabled: false,
+        },
+        credits: {
+          enabled: false,
+        },
+        tooltip: {
+          shared: true,
+          split: false,
+        },
+      };
+
+      setChartOptions(options);
+    } catch (e) {
+      console.error('[PriceChart] fetch error:', e);
+    }
+  };
+
+  useEffect(() => {
+    fetchDataAndUpdateChart();
   }, [tickerA, tickerB, timeframe]);
 
   useEffect(() => {
@@ -259,66 +237,73 @@ export const PriceChart: React.FC<PriceChartProps> = ({
           const t = msg.data.tiker.toLowerCase();
           const p = parseFloat(msg.data.price);
           const volume = msg.data.volume;
-          const ts = Math.floor(new Date(msg.data.timestamp).getTime() / 1000);
-          const s = seriesMap.current[t];
+          const ts = new Date(msg.data.timestamp).getTime();
+          const chart = chartRef.current?.chart;
 
-          // update main chart
-          if (s) {
-            const isLine = (s as any).__type === 'line';
-            if (isLine) {
-              (s as ISeriesApi<'Line'>).update({ time: ts as Time, value: p });
-            } else {
-              const interval = timeframeSec.current;
-              const candles = candleDataMap.current[t] || [];
-              const last = candles[candles.length - 1];
+          if (chart) {
+            // Обновляем цены
+            const priceSeries = chart.series.find(s =>
+              s.name === t.toUpperCase() &&
+              (s.type === 'candlestick' || s.type === 'line')
+            );
+
+            if (priceSeries) {
+              const interval = timeframeSec.current * 1000;
               const intervalStart = getIntervalStart(ts, interval);
+              const existingData = candleDataMap.current[t] || [];
+              const lastPoint = existingData[existingData.length - 1];
 
-              if (!last || (last.time as number) < intervalStart) {
-                const newCandle: CandlestickData = {
-                  time: intervalStart as Time,
-                  open: last?.close ?? p,
-                  high: last?.close ?? p,
-                  low: last?.close ?? p,
-                  close: last?.close ?? p,
-                };
-                candleDataMap.current[t] = [...candles, newCandle];
-                (s as ISeriesApi<'Candlestick'>).setData(candleDataMap.current[t]);
+              if (priceSeries.type === 'candlestick') {
+                if (!lastPoint || lastPoint[0] < intervalStart) {
+                  const newCandle = [
+                    intervalStart,
+                    lastPoint ? lastPoint[4] : p,
+                    lastPoint ? lastPoint[4] : p,
+                    lastPoint ? lastPoint[4] : p,
+                    lastPoint ? lastPoint[4] : p,
+                  ];
+                  candleDataMap.current[t] = [...existingData, newCandle];
+                  priceSeries.addPoint(newCandle, true, existingData.length > 1000);
+                } else {
+                  const updatedCandle = [
+                    lastPoint[0],
+                    lastPoint[1],
+                    Math.max(lastPoint[2], p),
+                    Math.min(lastPoint[3], p),
+                    p,
+                  ];
+                  candleDataMap.current[t] = [...existingData.slice(0, -1), updatedCandle];
+                  priceSeries.removePoint(priceSeries.data.length - 1, false);
+                  priceSeries.addPoint(updatedCandle, true);
+                }
               } else {
-                const updatedCandle: CandlestickData = {
-                  ...last,
-                  high: Math.max(last.high, p),
-                  low: Math.min(last.low, p),
-                  close: p,
-                };
-                candleDataMap.current[t] = [...candles.slice(0, -1), updatedCandle];
-                (s as ISeriesApi<'Candlestick'>).setData(candleDataMap.current[t]);
+                priceSeries.addPoint([ts, p], true, existingData.length > 1000);
               }
+
+              setLastPrices(prev => ({ ...prev, [t]: p }));
             }
-            setLastPrices(prev => ({ ...prev, [t]: p }));
-          }
 
-          // update volumes histogram
-          const histogramSeries = histogramSeriesMap.current[t];
-          if (histogramSeries) {
-            const histogramData = histogramDataMap.current[t] || [];
-            const interval = timeframeSec.current;
-            const intervalStart = getIntervalStart(ts, interval);
-            const last = histogramData[histogramData.length - 1];
+            // Обновляем объемы
+            const volumeSeries = chart.series.find(s =>
+              s.name === `${t.toUpperCase()} Volume`
+            );
 
-            if (!last || (last.time as number) < intervalStart) {
-              const newHistogramData: HistogramData = {
-                time: intervalStart as Time,
-                value: volume,
-              };
-              histogramDataMap.current[t] = [...histogramData, newHistogramData];
-              histogramSeries.setData(histogramDataMap.current[t]);
-            } else {
-              const updatedHistogramData: HistogramData = {
-                ...last,
-                value: last.value + volume,
-              };
-              histogramDataMap.current[t] = [...histogramData.slice(0, -1), updatedHistogramData];
-              histogramSeries.setData(histogramDataMap.current[t]);
+            if (volumeSeries) {
+              const interval = timeframeSec.current * 1000;
+              const intervalStart = getIntervalStart(ts, interval);
+              const existingVolumeData = volumeDataMap.current[t] || [];
+              const lastVolumePoint = existingVolumeData[existingVolumeData.length - 1];
+
+              if (!lastVolumePoint || lastVolumePoint[0] < intervalStart) {
+                const newVolumePoint = [intervalStart, volume];
+                volumeDataMap.current[t] = [...existingVolumeData, newVolumePoint];
+                volumeSeries.addPoint(newVolumePoint, true, existingVolumeData.length > 1000);
+              } else {
+                const updatedVolumePoint = [lastVolumePoint[0], lastVolumePoint[1] + volume];
+                volumeDataMap.current[t] = [...existingVolumeData.slice(0, -1), updatedVolumePoint];
+                volumeSeries.removePoint(volumeSeries.data.length - 1, false);
+                volumeSeries.addPoint(updatedVolumePoint, true);
+              }
             }
           }
         }
@@ -335,7 +320,13 @@ export const PriceChart: React.FC<PriceChartProps> = ({
 
   return (
     <div className={styles.chartWrapper}>
-      <div ref={containerRef} className={styles.chartContainer} />
+      <HighchartsReact
+        highcharts={Highcharts}
+        constructorType={'stockChart'}
+        options={chartOptions}
+        ref={chartRef}
+        style={{ borderRadius: '10px' }}
+      />
       <div className={styles.legend}>
         {tickers.map((t, i) => {
           const color = i === 0 ? '#26a69a' : '#8e44ad';
@@ -347,7 +338,6 @@ export const PriceChart: React.FC<PriceChartProps> = ({
           );
         })}
       </div>
-      <div ref={histogramContainerRef} className={styles.histogramContainer} />
     </div>
   );
 };

@@ -345,7 +345,7 @@ export const ExchangeSwaps = () => {
           <div className={styles.actionResponse}>
             <ErrorIcon className={styles.iconResponse}/>
             <p className={clsx(styles.textResponse, styles.error)}>
-              Error: {transactionResponse.result.error}
+              Error: {transactionResponse?.result?.error ?? "Unknown error"}
             </p>
           </div>
         );
