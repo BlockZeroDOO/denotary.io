@@ -3,4 +3,6 @@ export { useAsync } from './useAsync'
 export { useObject } from './useObject'
 export { useRerender } from './useRerender'
 export { useInfiniteScroll } from './useInfiniteScroll'
-import { useScreenSize } from './useScreenSize'
+export { useScreenSize } from './useScreenSize'
+export { useWebSocketHistoryListener } from './useWebSocketHistoryListener'
+
