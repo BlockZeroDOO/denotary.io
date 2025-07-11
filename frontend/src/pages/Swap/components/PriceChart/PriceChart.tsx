@@ -144,6 +144,7 @@ export const PriceChart: React.FC<PriceChartProps> = ({
         chart: {
           height: 600,
           backgroundColor: '#fff',
+          borderRadius: 14
         },
         title: {
           text: undefined,
@@ -332,9 +333,17 @@ export const PriceChart: React.FC<PriceChartProps> = ({
           const color = i === 0 ? '#26a69a' : '#8e44ad';
           const price = lastPrices[t] !== undefined ? `: ${lastPrices[t].toFixed(4)}` : '';
           return (
-            <span key={t} style={{ color, marginRight: 12 }}>
-              ● {t.toUpperCase()} {price}
-            </span>
+            <div
+              className={styles.block}
+              key={t}
+              style={{ color }}>
+              <div
+                className={styles.item}
+                style={{ backgroundColor: color }} />
+              <div>
+                {t.toUpperCase()} {price}
+              </div>
+            </div>
           );
         })}
       </div>
