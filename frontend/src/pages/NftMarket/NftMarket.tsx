@@ -13,6 +13,7 @@ import { NftCollectionSearchItem, searchCollections } from "api/searchCollection
 import { searchTokens } from "api/searchTokens";
 import { IResult } from "api/getNFT";
 import { Loader } from "components/Loader";
+import { nftMarket } from "api/nftMarket";
 
 const NFT_COLLECTION_SLIDERS_NUM = 15;
 const NFT_PAGE_SIZE = 12;
@@ -33,7 +34,7 @@ export const NftMarketPage = () => {
   const fetchCollections = async () => {
     setCollectionsLoading(true);
     try {
-      const response = await searchCollections('full', '', NFT_COLLECTION_SLIDERS_NUM, 0);
+      const response = await nftMarket(20, 0);
       if (response.error) {
         setCollections([])
         return
@@ -101,17 +102,17 @@ export const NftMarketPage = () => {
       <div className={styles.sliderBox}>
         <div className={styles.sliderHeader}>
           <h1 className={styles.title}>Collection</h1>
-          <a
-            className={styles.link}
-            href={NFT_COLLECTIONS}
-            onClick={(event) => {
-              event.preventDefault();
-              navigate(`/${NFT_COLLECTIONS}`);
-              window.scrollTo(0, 0);
-            }}
-          >
-            View All
-          </a>
+          {/*<a*/}
+          {/*  className={styles.link}*/}
+          {/*  href={NFT_COLLECTIONS}*/}
+          {/*  onClick={(event) => {*/}
+          {/*    event.preventDefault();*/}
+          {/*    navigate(`/${NFT_COLLECTIONS}`);*/}
+          {/*    window.scrollTo(0, 0);*/}
+          {/*  }}*/}
+          {/*>*/}
+          {/*  View All*/}
+          {/*</a>*/}
         </div>
       </div>
 

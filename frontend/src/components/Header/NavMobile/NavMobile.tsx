@@ -92,18 +92,18 @@ export const NavMobile = () => {
             <TickIcon className={styles.icon}/> Producers
           </a>
 
-          {/*<a*/}
-          {/*  className={clsx(styles.navItem, [styles.dark, isDark])}*/}
-          {/*  href={NFT_MARKET}*/}
-          {/*  onClick={(event) => {*/}
-          {/*    event.preventDefault()*/}
-          {/*    navigate(NFT_MARKET)*/}
-          {/*    window.scrollTo(0, 0)*/}
-          {/*    setOpen(false)*/}
-          {/*  }}*/}
-          {/*>*/}
-          {/*  <NftMarketIcon className={styles.icon}/> NFT*/}
-          {/*</a>*/}
+          <a
+            className={clsx(styles.navItem, [styles.dark, isDark])}
+            href={NFT_MARKET}
+            onClick={(event) => {
+              event.preventDefault()
+              navigate(NFT_MARKET)
+              window.scrollTo(0, 0)
+              setOpen(false)
+            }}
+          >
+            <NftMarketIcon className={styles.icon}/> NFT
+          </a>
 
           {!testnet &&
               <a
