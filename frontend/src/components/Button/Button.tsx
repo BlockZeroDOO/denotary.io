@@ -1,13 +1,13 @@
-import React, { forwardRef } from "react";
+import React, { forwardRef, ButtonHTMLAttributes } from "react";
 
 import { clsx } from "library";
 
 import styles from "./Button.module.sass";
 
-export type TButtonProps = TForwardProps<{
-  isLight?: boolean,
-  disabled?: boolean
-}, 'button'>;
+export type TButtonProps = {
+  isLight?: boolean;
+  disabled?: boolean;
+} & ButtonHTMLAttributes<HTMLButtonElement>;
 
 export const Button = forwardRef<HTMLButtonElement, TButtonProps>((
   {
@@ -16,11 +16,13 @@ export const Button = forwardRef<HTMLButtonElement, TButtonProps>((
     style = {},
     className,
     children,
+    type = "button",
     ...props
   },
   ref
 ) => {
   return <button
+    type={type}
     disabled={disabled}
     ref={ref}
     style={{ ...style }}
