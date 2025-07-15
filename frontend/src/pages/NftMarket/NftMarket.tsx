@@ -3,7 +3,7 @@ import styles from "./NftMarket.module.sass";
 import { Input } from "components/Input";
 import { ReactComponent as SearchIcon } from "icons/searchIcon.svg";
 import { useNavigate } from "react-router-dom";
-import { MY_NFT, NFT_COLLECTION, NFT_COLLECTIONS } from "constants";
+import { MY_NFT, NFT_COLLECTION, NFT_COLLECTIONS } from "constants/routes";
 import { NFTItem } from "../Account/components/NFTTab/NFTItem";
 import ScrollContainer from "react-indiana-drag-scroll";
 import { CollectionCard } from "../NftCollections/components";
@@ -16,6 +16,7 @@ import { Loader } from "components/Loader";
 import { Button } from "components/Button";
 import { useSelector } from "react-redux";
 import { RootState } from "store/store";
+import { nftMarket } from "api/nftMarket";
 
 const NFT_COLLECTION_SLIDERS_NUM = 15;
 const NFT_PAGE_SIZE = 12;
@@ -37,7 +38,7 @@ export const NftMarketPage = () => {
   const fetchCollections = async () => {
     setCollectionsLoading(true);
     try {
-      const response = await searchCollections('full', '', NFT_COLLECTION_SLIDERS_NUM, 0);
+      const response = await nftMarket(20, 0);
       if (response.error) {
         setCollections([])
         return
@@ -116,17 +117,17 @@ export const NftMarketPage = () => {
       <div className={styles.sliderBox}>
         <div className={styles.sliderHeader}>
           <h1 className={styles.title}>Collection</h1>
-          <a
-            className={styles.link}
-            href={NFT_COLLECTIONS}
-            onClick={(event) => {
-              event.preventDefault();
-              navigate(`/${NFT_COLLECTIONS}`);
-              window.scrollTo(0, 0);
-            }}
-          >
-            View All
-          </a>
+          {/*<a*/}
+          {/*  className={styles.link}*/}
+          {/*  href={NFT_COLLECTIONS}*/}
+          {/*  onClick={(event) => {*/}
+          {/*    event.preventDefault();*/}
+          {/*    navigate(`/${NFT_COLLECTIONS}`);*/}
+          {/*    window.scrollTo(0, 0);*/}
+          {/*  }}*/}
+          {/*>*/}
+          {/*  View All*/}
+          {/*</a>*/}
         </div>
       </div>
 

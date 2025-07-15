@@ -1,6 +1,6 @@
 import styles from "./ExchangeSwaps.module.sass";
 import { getTable } from "api/getTable";
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "components/Button";
 import { Input } from "components/Input";
 import { Progress, Select } from 'antd';
@@ -18,10 +18,14 @@ import { ModalWindow } from "components/Modal";
 import { getStringAfterComma } from "../../helpers";
 import { Config, Pool } from "./ExchangeSwaps.types";
 import { createDecimalInputHandler } from "../../helpers/createDecimalInputHandler";
-import { Label } from "./components";
+import { Label, TradesTable } from "./components";
 import { getTokens, ITokenInfo } from "api/getTokens";
 import { getStake, IStake } from "api/getStake";
 import { clearTransactionResponse } from "store/realtime.slice";
+import { useWebSocketHistoryListener } from "hooks/useWebSocketHistoryListener";
+import { PriceChart } from "./components/PriceChart";
+
+export const TIMEFRAMES = ['1m', '5m', '15m', '30m', '1h', '4h', '12h', '1d', '3d', '1w', '2w', '1mo', '3mo', '6mo', '1y']
 
 const parseBalanceAmount = (balanceStr: string): number => {
   if (!balanceStr) return 0;
@@ -59,11 +63,18 @@ export const ExchangeSwaps = () => {
   const [selectedPoolA, setSelectedPoolA] = useState<string>("eosio.token")
   const [selectedPoolB, setSelectedPoolB] = useState<string>("gf.bnb")
 
+  const [timeframe, setTimeframe] = useState('1d');
+
   const [error, setError] = useState('')
   const [openModal, setOpenModal] = useState(false)
   const [actionStatus, setActionStatus] = useState<'' | 'sent' | 'success' | 'canceled' | 'error'>('')
 
   const dispatch = useDispatch()
+
+  const wsRef = useRef<WebSocket | null>(null);
+  const handleWsMessage = useCallback(() => {}, []);
+
+  useWebSocketHistoryListener(handleWsMessage, wsRef);
 
   const info = useSelector((state: RootState) => state.info.info)
   const isConnected = useSelector((state: RootState) => state.realtime.connected)
@@ -189,6 +200,11 @@ export const ExchangeSwaps = () => {
       )
     }));
   }, [pools, info?.network]);
+
+  const selectTimeframeOptions = TIMEFRAMES?.map((item) => ({
+    value: item,
+    label: item
+  }));
 
   const handlePoolChange = useCallback((type: 'A' | 'B') => (contract: string) => {
     if (type === 'A') {
@@ -329,7 +345,7 @@ export const ExchangeSwaps = () => {
           <div className={styles.actionResponse}>
             <ErrorIcon className={styles.iconResponse}/>
             <p className={clsx(styles.textResponse, styles.error)}>
-              Error: {transactionResponse.result.error}
+              Error: {transactionResponse?.result?.error ?? "Unknown error"}
             </p>
           </div>
         );
@@ -350,8 +366,31 @@ export const ExchangeSwaps = () => {
     <div className={styles.container}>
       <h1 className={styles.title}>Exchange swaps</h1>
 
+      {
+        !isTestnet && (
+          <Select
+            value={timeframe}
+            size="large"
+            style={{ width: '150px', height: '48px' }}
+            onChange={setTimeframe}
+            options={selectTimeframeOptions}
+            optionFilterProp="label"
+            labelInValue={false}
+          />
+        )
+      }
+
       <div className={styles.info}>
-        <div className={styles.chartImg} />
+        {
+          isTestnet ?
+            <div className={styles.chartImg} /> :
+            <PriceChart
+              tickerA={selectedPoolA}
+              tickerB={selectedPoolB}
+              timeframe={timeframe}
+              socket={wsRef.current}
+            />
+        }
 
         <div className={styles.exchangeWrapper}>
           <div className={styles.exchangeBox}>
@@ -455,6 +494,17 @@ export const ExchangeSwaps = () => {
             </Button>
         </div>
       </div>
+
+      {
+        !isTestnet && (
+          <TradesTable
+            tickerA={selectedPoolA}
+            tickerB={selectedPoolB}
+            timeframe={timeframe}
+            socket={wsRef.current}
+          />
+        )
+      }
 
       <Modal open={openModal}>
         <ModalWindow
