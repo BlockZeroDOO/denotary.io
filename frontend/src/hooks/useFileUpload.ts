@@ -12,6 +12,12 @@ export const useFileUpload = () => {
     return cost;
   };
 
+  const reset = () => {
+    setPreview('');
+    setFileSize(0);
+    setUploadCost(0);
+  };
+
   const getUploadProps = (onChange: (base64: string) => void) => ({
     accept: 'image/png',
     maxCount: 1,
@@ -39,9 +45,7 @@ export const useFileUpload = () => {
       return false;
     },
     onRemove: () => {
-      setPreview('');
-      setFileSize(0);
-      setUploadCost(0);
+      reset();
       onChange('');
     }
   });
@@ -51,6 +55,7 @@ export const useFileUpload = () => {
     fileSize,
     uploadCost,
     getUploadProps,
+    reset,
     sizeLimits: {
       min: bytesToKB(MIN_FILE_SIZE_BYTES),
       max: bytesToKB(MAX_FILE_SIZE_BYTES)
