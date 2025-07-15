@@ -1,28 +1,32 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { NftCollectionSearchItem, searchCollections } from 'api/searchCollections';
+import { useSelector } from "react-redux";
+import { RootState } from "store/store";
 
 export const useCollections = (account: string | null) => {
   const [collections, setCollections] = useState<NftCollectionSearchItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const isConnected = useSelector((state: RootState) => state.realtime.connected);
+
+  const fetchCollections = useCallback(async () => {
+    if (account && isConnected) {
+      setLoading(true);
+      try {
+        const response = await searchCollections('cowner', account, 1, 0, "desc", false);
+        if (response?.total >= 0) {
+          setCollections(response.result || []);
+        }
+      } catch {
+        console.error("[useCollections]: failed to fetch collections");
+      } finally {
+        setLoading(false);
+      }
+    }
+  }, [account, isConnected]);
 
   useEffect(() => {
-    if (account) {
-      setLoading(true);
-      const loadCollections = async () => {
-        try {
-          const response = await searchCollections('cowner', account, 1, 0);
-          if (response?.total >= 0) {
-            setCollections(response.result);
-          }
-        } catch {
-          console.error("Failed to fetchCollection");
-        } finally {
-          setLoading(false);
-        }
-      };
-      loadCollections();
-    }
-  }, [account]);
+    fetchCollections();
+  }, [fetchCollections]);
 
-  return { collections, loading };
+  return { collections, loading, refetch: fetchCollections };
 };
