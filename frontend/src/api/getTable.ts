@@ -10,13 +10,17 @@ export const getTable = async (
   scope: string,
   limit: string,
   upper_bound?: string,
-  lower_bound?: string
+  lower_bound?: string,
+  index_position?: number,
+  key_type?: string,
 ) => {
   return fetch(`/api/getTable/${code}/${table}/${scope}/${limit}`,
     {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
+        index_position: index_position,
+        key_type: key_type,
         upper_bound: upper_bound,
         lower_bound: lower_bound
       })
