@@ -25,8 +25,8 @@ export const useCollections = (account: string | null) => {
   }, [account, isConnected]);
 
   useEffect(() => {
-    fetchCollections();
-  }, [fetchCollections]);
+    if (collections.length === 0) fetchCollections();
+  }, [fetchCollections, collections.length]);
 
   return { collections, loading, refetch: fetchCollections };
 };
