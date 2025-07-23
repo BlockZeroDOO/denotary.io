@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { Form, Input, Switch, Button as AntdButton, Typography, Image, Upload, message } from "antd";
+import { Form, Input, Switch, Button as AntdButton, Typography, Image, Upload } from "antd";
 import { UploadOutlined } from "@ant-design/icons";
 import { useFileUpload } from "hooks/useFileUpload";
 import TextArea from "antd/es/input/TextArea";
@@ -8,6 +8,7 @@ import { RootState } from "store/store";
 import { getSocket } from "utils/socket";
 import { Button } from "components/Button";
 import styles from "../CreateNft.module.sass";
+import message from 'antd/lib/message'
 
 const { Text } = Typography;
 
@@ -49,11 +50,12 @@ export const CollectionForm: React.FC<CollectionFormProps> = ({ onSuccess }) => 
         action: 'transaction',
         status: 'request',
         args: {
-          account: account,
+          account: 'gf.nft',
           name: 'cncreate',
           data: {
             ...values,
             anybody: values.anybody ? "1" : "0",
+            owner: account,
           }
         },
         result: {}
@@ -66,7 +68,8 @@ export const CollectionForm: React.FC<CollectionFormProps> = ({ onSuccess }) => 
 
   useEffect(() => {
     const actions = ["cncreate"]
-    if (transactionResponse && actions.includes(transactionResponse.args.name)) {
+    const action = transactionResponse?.args?.name
+    if (account && transactionResponse && actions.includes(action)) {
       switch (transactionResponse.status) {
         case 'rejected':
           message.info("Action cancelled")
@@ -87,7 +90,7 @@ export const CollectionForm: React.FC<CollectionFormProps> = ({ onSuccess }) => 
           break
       }
     }
-  }, [transactionResponse])
+  }, [transactionResponse, account])
 
   return (
     <Form form={form} onFinish={onFinish} layout="vertical">
@@ -154,7 +157,7 @@ export const CollectionForm: React.FC<CollectionFormProps> = ({ onSuccess }) => 
           type="submit"
           disabled={form.getFieldsError().some(({ errors }) => errors.length > 0)}
         >
-          Create NFT Collection
+          create NFT Collection
         </Button>
       </Form.Item>
     </Form>
