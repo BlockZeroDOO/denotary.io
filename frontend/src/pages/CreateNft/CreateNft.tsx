@@ -15,7 +15,11 @@ export const CreateNftPage = () => {
 
   const hasCollections = Boolean(collections?.length)
 
-  if ((isConnected === null || loading) && account) {
+  if (!account || !isConnected) {
+    return <div className={styles.container}>Please connect if you want to create NFTs</div>;
+  }
+
+  if (account && loading) {
     return (
       <div className={styles.container}>
         <Loader />
@@ -23,23 +27,19 @@ export const CreateNftPage = () => {
     );
   }
 
-  if (!account || !isConnected) {
-    return <div className={styles.container}>Please connect if you want to create NFTs</div>;
-  }
-
   return (
     <div className={styles.container}>
-      {hasCollections ? (
+      {
+        hasCollections ?
           <div className={styles.formContainer}>
             <h1 className={styles.title}>Create NFT</h1>
             <NftForm collections={collections} />
+          </div> :
+          <div className={styles.formContainer}>
+            <h1 className={styles.title}>First you need to create the collection</h1>
+            <CollectionForm onSuccess={refetch} />
           </div>
-      ) : (
-        <div className={styles.formContainer}>
-          <h1 className={styles.title}>Create NFT Collection</h1>
-          <CollectionForm onSuccess={refetch} />
-        </div>
-      )}
+      }
     </div>
   );
 };
