@@ -5,6 +5,7 @@ import { clsx } from "library";
 import styles from "./Input.module.sass";
 
 interface IInput {
+  id?: string
   value: string
   placeholder?: string
   name?: string
@@ -19,6 +20,7 @@ interface IInput {
 
 export const Input = (
   {
+    id,
     value,
     placeholder,
     name,
@@ -33,6 +35,7 @@ export const Input = (
 
   return (
     <input
+      id={id}
       type={type}
       value={value}
       placeholder={placeholder}
