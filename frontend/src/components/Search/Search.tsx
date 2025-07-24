@@ -1,4 +1,4 @@
-import React, { forwardRef, useState } from "react";
+import React, { forwardRef, useState, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 
@@ -53,6 +53,13 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
       })
   }
 
+  useEffect(() => {
+    const inputElement = document.getElementById('search') as HTMLInputElement;
+    if (inputElement) {
+      inputElement.focus();
+    }
+  }, []);
+
   return (
     <div
       className={clsx(styles.container, [styles.containerTN, testnet])}
@@ -68,6 +75,7 @@ export const Search = forwardRef<HTMLDivElement>(({}, ref) => {
         <SearchIcon className={styles.searchIcon}/>
 
         <Input
+          id="search"
           value={inputValue}
           placeholder='Search...'
           onChange={(e) => {
