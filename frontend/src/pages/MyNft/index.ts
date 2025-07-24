@@ -1,0 +1,1 @@
+export { MyNftPage } from './MyNft'

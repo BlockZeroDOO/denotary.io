@@ -3,7 +3,7 @@ import styles from "./NftMarket.module.sass";
 import { Input } from "components/Input";
 import { ReactComponent as SearchIcon } from "icons/searchIcon.svg";
 import { useNavigate } from "react-router-dom";
-import { NFT_COLLECTION, NFT_COLLECTIONS } from "constants/routes";
+import { MY_NFT, NFT_COLLECTION, NFT_COLLECTIONS } from "constants/routes";
 import { NFTItem } from "../Account/components/NFTTab/NFTItem";
 import ScrollContainer from "react-indiana-drag-scroll";
 import { CollectionCard } from "../NftCollections/components";
@@ -13,6 +13,9 @@ import { NftCollectionSearchItem, searchCollections } from "api/searchCollection
 import { searchTokens } from "api/searchTokens";
 import { IResult } from "api/getNFT";
 import { Loader } from "components/Loader";
+import { Button } from "components/Button";
+import { useSelector } from "react-redux";
+import { RootState } from "store/store";
 import { nftMarket } from "api/nftMarket";
 
 const NFT_COLLECTION_SLIDERS_NUM = 15;
@@ -20,6 +23,7 @@ const NFT_PAGE_SIZE = 12;
 
 export const NftMarketPage = () => {
   const navigate = useNavigate();
+  const isConnected = useSelector((state: RootState) => state.realtime.connected)
 
   const [collectionsLoading, setCollectionsLoading] = useState(false)
   const [NFTsLoading, setNFTsLoading] = useState(false)
@@ -99,6 +103,17 @@ export const NftMarketPage = () => {
 
   return (
     <div className={styles.container}>
+
+      {
+        isConnected && (
+          <div className={styles.goToMyNFTBtn}>
+            <Button onClick={() => navigate(`/${MY_NFT}`)}>
+              Go to My NFT
+            </Button>
+          </div>
+        )
+      }
+
       <div className={styles.sliderBox}>
         <div className={styles.sliderHeader}>
           <h1 className={styles.title}>Collection</h1>

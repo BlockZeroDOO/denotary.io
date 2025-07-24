@@ -17,6 +17,7 @@ export interface ITransaction {
         permission: string;
       }>;
       data: {
+        id: string;
         contract: string;
         price: string;
       };
