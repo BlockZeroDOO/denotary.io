@@ -1,0 +1,8 @@
+# robots.txt
+# Разрешить всем роботам доступ ко всему сайту.
+
+User-agent: *
+Disallow:
+
+# Рекомендуется указать путь к карте сайта (sitemap)
+# Sitemap: https://vash-site.com/sitemap.xml
