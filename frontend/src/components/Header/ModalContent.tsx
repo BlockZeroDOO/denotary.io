@@ -28,7 +28,7 @@ export const Active = (timeoutId: any) => {
           className={styles.modalButton}
           onClick={() => {
             clearTimeout(timeoutId)
-            socket?.close()
+            socket?.close(1000, "UserManualDisconnected")
           }}
           style={{ background: testnet ? 'var(--ruby)' : 'var(--blue)' }}
         >
