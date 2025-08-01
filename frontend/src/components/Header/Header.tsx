@@ -111,6 +111,7 @@ export const Header = forwardRef<HTMLDivElement, THeaderProps>(
             clearSocketData()
             break
 
+          case "UserManualDisconnected":
           case "Dispose":
             clearSocketData()
             existWalletId = null
