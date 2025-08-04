@@ -14,7 +14,6 @@ export { TermsPage } from "./Terms";
 export { DisclaimerPage } from "./Disclaimer";
 export { PolicyPage } from "./Policy";
 export { DeployPage } from "./Deploy";
-export { Develop } from "./Develop";
 export { Bridges } from './Bridges';
 export { ChangelogPage } from './Changelog';
 export { ExchangeSwaps } from './Swap';
