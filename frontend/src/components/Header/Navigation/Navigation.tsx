@@ -25,7 +25,6 @@ export const Navigation = () => {
   const isDashboard = location.pathname === '/dashboard'
   const isProducers = location.pathname === '/producers'
   const isWallet = location.pathname === '/wallet'
-  const isDevelop = location.pathname === '/develop'
   const isBridges = location.pathname === '/bridges'
   const isSwap = location.pathname === '/swap'
   const isNftMarket = location.pathname === `/${NFT_MARKET}`
@@ -125,19 +124,14 @@ export const Navigation = () => {
           >
               <BridgesIcon className={styles.icon}/> Bridges</a>}
 
-      {testnet &&
           <a
-              className={clsx(styles.navItem, styles.navItemTN, [styles.activeTN, isDevelop])}
-              href="/develop"
-              onClick={(event) => {
-                event.preventDefault()
-                navigate('/develop')
-                window.scrollTo(0, 0)
-              }}
+              className={clsx(styles.navItem, styles.navItemTN, [styles.activeTN, !testnet])}
+              target="_blank"
+              rel="noreferrer noopener"
+              href="https://docs.globalforce.io"
           >
               <DevIcon className={styles.icon}/> Develop
           </a>
-      }
 
       <a
         className={clsx(
