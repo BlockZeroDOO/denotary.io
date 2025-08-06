@@ -5,10 +5,59 @@
   width: 100%
 
   .cover
-    display: flex
-    justify-content: center
-    padding-bottom: 62px
-    margin-top: 16px
+    margin: -6.4em 0 8em 0
+    background-image: url("@img/coverImg.svg")
+    background-repeat: no-repeat
+    background-position: center
+    background-size: cover
+    width: 100%
+    .wrapper
+      display: flex
+      flex-direction: column
+      justify-self: center
+      .titleFirst
+        display: flex
+        margin-top: 130px
+        justify-content: center
+        font-weight: 200
+        color: #abafb7
+        padding-top: 120px
+        font-size: 7.5em
+        .svg
+          display: flex
+          align-items: center
+      .titleSecond
+        display: flex
+        align-items: center
+        justify-content: center
+        font-size: 7.5em
+        font-weight: 700
+        color: var(--secondColor)
+      .text
+        font-size: 1.5em
+        display: flex
+        align-items: center
+        justify-content: center
+        font-weight: 400
+        color: var(--secondColor)
+        text-align: center
+        white-space: pre-line
+        margin-top: 1em
+
+    .ctaBtn
+      margin-top: 3em
+      align-self: center
+      background: var(--activeColor)
+      color: var(--secondColor)
+      border: none
+      height: 56px
+      max-width: 400px
+      width: 100%
+      font-size: 1.25em
+      -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
+      &:hover
+        opacity: .8
+        transition: .3s
 
   .content
     display: flex
@@ -24,9 +73,8 @@
 
       .card
         width: 50%
-        height: 354px
-        background-color: var(--secondColor)
-        padding: 30px
+        background-color: #171c27
+        padding: 40px
         display: flex
         flex-direction: column
         justify-content: space-between
@@ -35,28 +83,33 @@
           display: flex
           gap: 30px
 
-          .starIcon
-            margin-top: 5px
-
           .cardInfo
+            width: 80%
             display: flex
             flex-direction: column
             gap: 40px
-            width: 444px
 
             .cardTitle
               text-transform: uppercase
               font-size: 2.5em
               font-weight: 600
               letter-spacing: -3%
-              color: var(--primeColor)
+              color: var(--secondColor)
               line-height: 1em
 
             .cardText
               line-height: 18px
               opacity: 90%
-              color: var(--primeColor)
+              color: var(--secondColor)
               width: 97%
+            .moreBtn
+              background-color: #313643
+              color: var(--secondColor)
+              height: 46px
+              max-width: 328px
+              &:hover
+                opacity: .7
+                transition: .3s
 
     .pic
       background: linear-gradient(90deg, #0EA4F5 0%, rgba(14, 164, 245, 0.5) 22.23%, #234D63 28.79%, #292929 49.76%, #234D63 71.67%, rgba(14, 164, 245, 0.5) 78.01%, #0EA4F5 100%)
@@ -72,17 +125,20 @@
         height: 100%
         border-radius: 14px
 
-@media screen and (min-width: $bigWidth)
-  .container
-    .content
-      .cardContainer
-        .cardContent
-          .starIconSmall
-            display: none
-
 @media screen and (max-width: $bigWidth)
 
   .container
+    .cover
+      margin: -6.4em 0 6em 0
+      .wrapper
+        .titleFirst
+          font-size: 5.75em
+          padding-top: 60px
+          svg
+            width: 90px
+            height: 90px
+        .titleSecond
+          font-size: 5.75em
     .content
       padding: 0 10px 80px
 
@@ -91,8 +147,6 @@
 
         .card
           .cardContent
-            .starIconSmall
-              display: none
 
       .pic
         width: 100%
@@ -100,29 +154,29 @@
 @media screen and (max-width: $midWidth)
   .container
     .cover
-      padding-bottom: 80px
-
-      .coverImg
-        height: 545px
+      .wrapper
+        .titleFirst
+          font-size: 5.75em
+        .titleSecond
+          font-size: 5.75em
+        .text
+          font-size: 1.25em
 
     .content
       gap: 124px
       padding-bottom: 124px
 
       .cardContainer
+        flex-direction: column
         .card
-          height: 300px
+          width: 100%
 
           .cardContent
-            .starIcon
-              display: none
-
             .cardInfo
               gap: 20px
-              width: 340px
 
               .cardTitle
-                font-size: 2em
+                font-size: 1.5em
                 letter-spacing: -1%
 
               .cardText
@@ -135,10 +189,15 @@
 @media screen and (max-width: $tablet)
   .container
     .cover
-      padding: 10px 0 80px
-
-      .coverImg
-        height: 413px
+      .wrapper
+        .titleFirst
+          font-size: 3.55em
+          .svg
+            display: none
+        .titleSecond
+          font-size: 3.55em
+        .text
+          font-size: 1.25em
 
     .content
       gap: 80px
@@ -146,47 +205,35 @@
 
       .cardContainer
         .card
-          height: 300px
           padding: 20px
 
           .cardContent
             gap: 20px
-
             .cardInfo
-              width: 238px
+              width: 100%
+            .starIcon
+              width: 60px
+              height: 60px
 
-              .cardTitle
-                font-size: 1.25em
+            .cardTitle
+              font-size: 1.25em
 
-              .cardText
-                font-size: 0.875em
+            .cardText
+              font-size: 0.875em
 
       .pic
         height: 400px
 
-@media screen and (max-width: 460px)
-  .container
-    .content
-      .cardContainer
-        flex-direction: column
-
-        .card
-          width: 100%
-          align-items: center
-
 @media screen and (max-width: $mobile)
   .container
     .cover
-      padding-bottom: 60px
-
-      .coverImg
-        height: 298px
-
-    .content
-      gap: 60px
-      padding-bottom: 64px
-
-      .cardContainer
-        .card
-          align-items: flex-start
-
+      .wrapper
+        .titleFirst
+          font-size: 2.5em
+        .titleSecond
+          font-size: 2.5em
+        .text
+          font-size: 1em
+      .ctaBtn
+        max-width: 300px
+        font-size: 1em
