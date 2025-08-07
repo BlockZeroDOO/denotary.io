@@ -117,13 +117,12 @@ export const NavMobile = () => {
                   }}
               ><BridgesIcon className={styles.icon}/> Bridges</a>}
 
-          {testnet &&
-              <a className={clsx(styles.navItem, [styles.dark, isDark])} href="/develop" onClick={(event) => {
-                event.preventDefault()
-                navigate('/develop')
-                window.scrollTo(0, 0)
-                setOpen(false)
-              }}><DevIcon className={styles.icon}/> Develop</a>}
+              <a
+                className={clsx(styles.navItem, [styles.dark, isDark])}
+                target="_blank"
+                rel="noreferrer noopener"
+                href="https://docs.globalforce.io"
+              ><DevIcon className={styles.icon}/> Develop</a>
 
           <a
             className={clsx(styles.navItem, [styles.dark, isDark])}

@@ -15,7 +15,6 @@ import {
   BlocksPage, Bridges, ChangelogPage,
   DashboardPage,
   DeployPage,
-  Develop,
   DisclaimerPage,
   MainPage,
   NFTPage,
@@ -33,7 +32,7 @@ import {
 import { CREATE_NFT, MY_NFT, NFT_COLLECTION, NFT_COLLECTIONS, NFT_MARKET } from "./constants";
 import { NftMarketPage } from "./pages/NftMarket";
 import { NftCollectionPage } from "./pages/NftCollection";
-import { MyNftPage } from "./pages/MyNft/MyNft";
+import { MyNftPage } from "./pages/MyNft";
 import { CreateNftPage } from "./pages/CreateNft";
 
 export const App = () => {
@@ -138,10 +137,6 @@ export const App = () => {
           <Route
             path={'policy'}
             element={<PolicyPage/>}
-          />
-          <Route
-            path="develop"
-            element={info?.network !== 'mainnet' ? <Develop/> : <Navigate to={'404'}/>}
           />
           <Route
             path="bridges"
