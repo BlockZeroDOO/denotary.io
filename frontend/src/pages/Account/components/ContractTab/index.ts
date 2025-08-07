@@ -1,1 +1,0 @@
-export { ContractTab } from './ContractTab'

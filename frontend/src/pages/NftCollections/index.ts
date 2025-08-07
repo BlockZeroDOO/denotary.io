@@ -1,1 +1,0 @@
-export { NftCollectionsPage } from './NftCollections'

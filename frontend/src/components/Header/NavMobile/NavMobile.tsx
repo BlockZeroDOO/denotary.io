@@ -17,7 +17,6 @@ import { ReactComponent as SwapIcon } from "icons/exchangeSwap.svg";
 import { ReactComponent as NftMarketIcon } from "icons/nftMarket.svg";
 
 import styles from "./NavMobile.module.sass";
-import { NFT_MARKET } from "constants/routes";
 
 export const NavMobile = () => {
   const [open, setOpen] = useState(false)
@@ -25,114 +24,70 @@ export const NavMobile = () => {
   const location = useLocation()
   const navigate = useNavigate()
 
-  const testnet = useSelector((state: RootState) => state.info.testnet)
-
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : 'auto'
   }, [open])
 
-  const isDark = location.pathname === '/' && !testnet || location.pathname === '/404'
+  const isDark = location.pathname === '/404'
 
   return (
-    <div className={clsx(styles.container, [styles.dark, isDark], [styles.containerTN, testnet])}>
+    <div className={clsx(styles.container, [styles.dark, isDark])}>
 
       <div className={styles.navBox} onClick={() => setOpen(!open)}>
-        <div className={clsx(styles.bar, [styles.barUp, open], [styles.barTN, testnet])}/>
-        <div className={clsx(styles.bar, [styles.barMid, open], [styles.barTN, testnet])}/>
-        <div className={clsx(styles.bar, [styles.barDown, open], [styles.barTN, testnet])}/>
+        <div className={clsx(styles.bar, [styles.barUp, open])}/>
+        <div className={clsx(styles.bar, [styles.barMid, open])}/>
+        <div className={clsx(styles.bar, [styles.barDown, open])}/>
       </div>
 
       <div className={clsx(styles.menu, [styles.openMenu, open], [styles.darkMenu, isDark])}>
         <nav className={styles.nav}>
           <a
             className={clsx(styles.navItem, [styles.dark, isDark])}
-            href={'/dashboard'}
-            onClick={(event) => {
-              event.preventDefault()
-              navigate('/dashboard')
-              window.scrollTo(0, 0)
-              setOpen(false)
-            }}
-          >
-            <DashboardIcon className={styles.icon}/> Dashboard
-          </a>
+            target="_blank"
+            rel="noreferrer noopener"
+            href="https://explorer.globalforce.io/dashboard"
+          ><DashboardIcon className={styles.icon}/> Dashboard</a>
 
-          {
-            testnet
-              ?
-              <a
-                className={clsx(styles.navItem, [styles.dark, isDark])}
-                target="_blank"
-                rel="noreferrer noopener"
-                href="https://globalforce.io/wallet"
-              ><WalletIcon className={styles.icon}/> Wallet</a>
-              :
-              <a
-                className={clsx(styles.navItem, [styles.dark, isDark])}
-                href={'/wallet'}
-                onClick={(event) => {
-                  event.preventDefault()
-                  navigate('/wallet')
-                  window.scrollTo(0, 0)
-                  setOpen(false)
-                }}
-              ><WalletIcon className={styles.icon}/> Wallet</a>
-          }
+            <a
+              className={clsx(styles.navItem, [styles.dark, isDark])}
+              target="_blank"
+              rel="noreferrer noopener"
+              href="https://explorer.globalforce.io/wallet"
+            ><WalletIcon className={styles.icon}/> Wallet</a>
 
           <a
             className={clsx(styles.navItem, [styles.dark, isDark])}
-            href={'/producers'}
-            onClick={(event) => {
-              event.preventDefault()
-              navigate('/producers')
-              window.scrollTo(0, 0)
-              setOpen(false)
-            }}
-          >
-            <TickIcon className={styles.icon}/> Producers
-          </a>
+            target="_blank"
+            rel="noreferrer noopener"
+            href="https://explorer.globalforce.io/producers"
+          ><TickIcon className={styles.icon}/> Producers</a>
 
           <a
             className={clsx(styles.navItem, [styles.dark, isDark])}
-            href={NFT_MARKET}
-            onClick={(event) => {
-              event.preventDefault()
-              navigate(NFT_MARKET)
-              window.scrollTo(0, 0)
-              setOpen(false)
-            }}
-          >
-            <NftMarketIcon className={styles.icon}/> NFT
-          </a>
-
-          {!testnet &&
-              <a
-                  className={clsx(styles.navItem, [styles.dark, isDark])}
-                  href="/bridges"
-                  onClick={(event) => {
-                    event.preventDefault()
-                    navigate('/bridges')
-                    window.scrollTo(0, 0)
-                    setOpen(false)
-                  }}
-              ><BridgesIcon className={styles.icon}/> Bridges</a>}
-
-              <a
-                className={clsx(styles.navItem, [styles.dark, isDark])}
-                target="_blank"
-                rel="noreferrer noopener"
-                href="https://docs.globalforce.io"
-              ><DevIcon className={styles.icon}/> Develop</a>
+            target="_blank"
+            rel="noreferrer noopener"
+            href="https://explorer.globalforce.io/nft-market"
+          ><NftMarketIcon className={styles.icon}/> NFT</a>
 
           <a
             className={clsx(styles.navItem, [styles.dark, isDark])}
-            href="/swap"
-            onClick={(event) => {
-              event.preventDefault()
-              navigate('/swap')
-              window.scrollTo(0, 0)
-              setOpen(false)
-            }}
+            target="_blank"
+            rel="noreferrer noopener"
+            href="https://explorer.globalforce.io/bridges"
+          ><BridgesIcon className={styles.icon}/> Bridges</a>
+
+          <a
+            className={clsx(styles.navItem, [styles.dark, isDark])}
+            target="_blank"
+            rel="noreferrer noopener"
+            href="https://docs.globalforce.io/bridges"
+          ><DevIcon className={styles.icon}/> Bridges</a>
+
+          <a
+            className={clsx(styles.navItem, [styles.dark, isDark])}
+            target="_blank"
+            rel="noreferrer noopener"
+            href="https://explorer.globalforce.io/swap"
           ><SwapIcon className={styles.icon}/> Swap</a>
         </nav>
 
