@@ -42,19 +42,19 @@ export const Slider = () => {
                 records.</p>
             </div>
           </Card></div>
-          <div className={styles.cardBorderWrap}><Card className={styles.card}
-                                                       isCustom={true}>
-            <div className={styles.img}>
-              <SliderIcon2 width={74} height={74} />
-            </div>
-            <div className={styles.cardText}>
-              <h3 className={styles.title}>fiat account</h3>
-              <p className={styles.text}>Open a fiat account for your account, which will allow you to conveniently
-                exchange cryptocurrency
-                for
-                traditional currencies and vice versa.</p>
-            </div>
-          </Card></div>
+          {/*<div className={styles.cardBorderWrap}><Card className={styles.card}*/}
+          {/*                                             isCustom={true}>*/}
+          {/*  <div className={styles.img}>*/}
+          {/*    <SliderIcon2 width={74} height={74} />*/}
+          {/*  </div>*/}
+          {/*  <div className={styles.cardText}>*/}
+          {/*    <h3 className={styles.title}>fiat account</h3>*/}
+          {/*    <p className={styles.text}>Open a fiat account for your account, which will allow you to conveniently*/}
+          {/*      exchange cryptocurrency*/}
+          {/*      for*/}
+          {/*      traditional currencies and vice versa.</p>*/}
+          {/*  </div>*/}
+          {/*</Card></div>*/}
           <div className={styles.cardBorderWrap}><Card className={styles.card}
                                                        isCustom={true}>
             <div className={styles.img}>
@@ -75,10 +75,7 @@ export const Slider = () => {
             </div>
             <div className={styles.cardText}>
               <h3 className={styles.title}>exchange</h3>
-              <p className={styles.text}>Exchange your assets on a decentralized exchange securely and quickly, the user
-                interface of the
-                exchange
-                is integrated into the wallet.</p>
+              <p className={styles.text}>Exchange your assets on a decentralized exchange securely and quickly.</p>
             </div>
           </Card></div>
 

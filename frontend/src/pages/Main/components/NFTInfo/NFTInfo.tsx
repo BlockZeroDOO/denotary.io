@@ -17,7 +17,7 @@ export const NFTInfo = () => {
           <h2 className={styles.title}>Create, trade and receive NFTs (non-fungible tokens) with unique
             characteristics</h2>
           <p className={styles.text}>A unique protocol for creating various types of NFTs and a convenient marketplace
-            built into the wallet with instant purchase and a high level of security.</p>
+            with instant purchase and a high level of security.</p>
         </div>
         <div className={styles.pic}>
           <img className={styles.gridImg} src={memoCardImg} alt="memoCard"/>
@@ -43,7 +43,7 @@ export const NFTInfo = () => {
         </Card>
         <Card isCustom={true} className={clsx(styles.card, styles.cardMarketplace)}>
           <h3 className={styles.cardTitle}>Marketplace</h3>
-          <p className={styles.cardText}>Ease of use, wallet integration, instant buy, instant listing and security</p>
+          <p className={styles.cardText}>Ease of use, instant buy, instant listing and security</p>
         </Card>
       </div>
     </div>

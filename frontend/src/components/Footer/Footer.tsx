@@ -187,7 +187,7 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
                 <a
                   target="_blank"
                   rel="noreferrer noopener"
-                  href="https://explorer.globalforce.io/account/gf.nft"
+                  href="https://explorer.globalforce.io/nft-market"
                 >NFT</a>
                 <a
                   target="_blank"

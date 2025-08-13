@@ -44,7 +44,7 @@ export const MainPage = () => {
                 <p className={styles.cardText}>The Global Force blockchain provides investors with a vast
                   infrastructure for investing in various
                   assets
-                  without trading fees, providing safe storage of savings and opportunities to earn income through
+                  with minimal trading fees, providing safe storage of savings and opportunities to earn income through
                   staking
                   and transactions on the network.</p>
                 <Button
