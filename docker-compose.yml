@@ -1,16 +1,24 @@
-# Development Environment - Hot Module Reload
+# Production Docker Compose - optimized build
 services:
-  frontend:
+  frontend-prod:
     container_name: globalforce-frontend-prod
     build:
       context: .
       dockerfile: frontend/DockerFrontend
     working_dir: /app
-    command: ["npm", "run", "serve"]
+    command: ["npm", "run", "serve"]  # Production SSR server
     ports:
       - "3241:3000"
     environment:
       NODE_ENV: production
       HOST: 0.0.0.0
       PORT: 3000
+      REACT_APP_API_HOST: http://localhost:14701/
+      REACT_APP_DATE_FORMAT: YYYY-MM-DD hh:mm
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
