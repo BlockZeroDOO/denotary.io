@@ -3,17 +3,19 @@ FROM node:18-alpine
 # Set working directory
 WORKDIR /app
 
-ENV NODE_ENV=production
 ENV PORT=3000
  
 # Copy package files first for better caching
 COPY ./frontend/package*.json ./
 
-# Install all dependencies (needed for both dev and build)
-RUN npm install
+# Install all dependencies (including devDependencies needed for build)
+RUN npm ci
 
 # Copy the rest of the application
 COPY ./frontend .
 
 # Build the application for SSR
 RUN npm run build
+
+# Set production environment only after build
+ENV NODE_ENV=production
