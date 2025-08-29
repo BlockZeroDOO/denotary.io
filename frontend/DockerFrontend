@@ -9,7 +9,7 @@ ENV PORT=3000
 COPY ./frontend/package*.json ./
 
 # Install all dependencies (including devDependencies needed for build)
-RUN npm ci
+RUN npm install
 
 # Copy the rest of the application
 COPY ./frontend .
