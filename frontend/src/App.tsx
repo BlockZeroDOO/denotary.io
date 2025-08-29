@@ -14,11 +14,15 @@ import {
 import { mainnetTheme } from "utils/theme";
 
 export const App = () => {
-  const [openCookie, setOpenCookie] = useState(!localStorage.getItem('acceptedCookie'))
+  const [openCookie, setOpenCookie] = useState(
+    typeof window !== 'undefined' ? !localStorage.getItem('acceptedCookie') : false
+  )
 
   const onCloseCookie = () => {
     setOpenCookie(false)
-    localStorage.setItem('acceptedCookie', 'true')
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('acceptedCookie', 'true')
+    }
   }
 
   return (
@@ -38,15 +42,15 @@ export const App = () => {
             element={<MainPage/>}
           />
           <Route
-            path={'terms'}
+            path={'/terms'}
             element={<TermsPage/>}
           />
           <Route
-            path={'disclaimer'}
+            path={'/disclaimer'}
             element={<DisclaimerPage/>}
           />
           <Route
-            path={'policy'}
+            path={'/policy'}
             element={<PolicyPage/>}
           />
           <Route path="/404" element={<NotFoundPage />} />
