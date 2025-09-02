@@ -8,9 +8,6 @@ ENV PORT=3000
 # Copy package files first for better caching
 COPY ./frontend/package*.json ./
 
-# Set production environment only after build
-ENV NODE_ENV=production
-
 # Install all dependencies (including devDependencies needed for build)
 RUN npm install
 
