@@ -29,6 +29,11 @@ export const NavMobile = () => {
   }, [open])
 
   const isDark = location.pathname === '/404'
+  const handleNavigate = (path: string) => {
+    navigate(path);
+    window.scrollTo(0, 0);
+    setOpen(false)
+  };
 
   return (
     <div className={clsx(styles.container, [styles.dark, isDark])}>
@@ -48,12 +53,17 @@ export const NavMobile = () => {
             href="https://explorer.globalforce.io/dashboard"
           ><DashboardIcon className={styles.icon}/> Dashboard</a>
 
-            <a
-              className={clsx(styles.navItem, [styles.dark, isDark])}
-              target="_blank"
-              rel="noreferrer noopener"
-              href="https://explorer.globalforce.io/wallet"
-            ><WalletIcon className={styles.icon}/> Wallet</a>
+          <a
+            className={clsx(
+              styles.navItem,
+              [styles.dark, isDark]
+            )}
+            href={'/wallet'}
+            onClick={(event) => {
+              event.preventDefault();
+              handleNavigate('/wallet');
+            }}
+          ><WalletIcon className={styles.icon}/> Wallet</a>
 
           <a
             className={clsx(styles.navItem, [styles.dark, isDark])}
@@ -75,13 +85,6 @@ export const NavMobile = () => {
             rel="noreferrer noopener"
             href="https://explorer.globalforce.io/bridges"
           ><BridgesIcon className={styles.icon}/> Bridges</a>
-
-          <a
-            className={clsx(styles.navItem, [styles.dark, isDark])}
-            target="_blank"
-            rel="noreferrer noopener"
-            href="https://docs.globalforce.io/bridges"
-          ><DevIcon className={styles.icon}/> Bridges</a>
 
           <a
             className={clsx(styles.navItem, [styles.dark, isDark])}
@@ -131,9 +134,7 @@ export const NavMobile = () => {
             ><LinkedinIcon/></a>
           </div>
         </div>
-
       </div>
-
     </div>
   )
 }
