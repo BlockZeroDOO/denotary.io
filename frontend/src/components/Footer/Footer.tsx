@@ -180,9 +180,12 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
 
               <div className={clsx(styles.navBlock, [styles.darkNav, isDark])}>
                 <a
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  href="https://explorer.globalforce.io/wallet"
+                  href={'/wallet'}
+                  onClick={(event) => {
+                    event.preventDefault()
+                    navigate('/wallet')
+                    window.scrollTo(0, 0)
+                  }}
                 >Wallet</a>
                 <a
                   target="_blank"

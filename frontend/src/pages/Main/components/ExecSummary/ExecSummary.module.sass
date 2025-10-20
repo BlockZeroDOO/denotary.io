@@ -1,0 +1,57 @@
+@import "src/media"
+
+.container
+  width: 1400px
+  margin: 0 auto
+  display: flex
+  gap: 1em
+
+  .wrapper
+    display: flex
+    width: 100%
+    padding: 60px
+    background-image: url("@img/exec.png")
+    background-repeat: no-repeat
+    background-position: center
+    background-size: cover
+    border-radius: 8px
+    color: var(--secondColor)
+    flex-direction: row
+    .titleBlock
+      width: 60%
+    .descriptionBlock
+      width: 40%
+      font-size: 1.1em
+      margin-top: 200px
+      .strongTitle
+        font-size: 1.3em
+        font-weight: bold
+        margin-top: 1em
+        margin-bottom: 4px
+
+
+@media screen and (max-width: $bigWidth)
+  .container
+    width: 100%
+
+@media screen and (max-width: $midWidth)
+  .container
+    .wrapper
+      flex-direction: column
+      .titleBlock
+        width: 100%
+        .title
+          font-size: 2em
+      .descriptionBlock
+        width: 100%
+        margin-top: 0
+
+
+@media screen and (max-width: $tablet)
+  .container
+    .wrapper
+      padding: 30px
+      .descriptionBlock
+        font-size: 1em
+        .strongTitle
+          font-size: 1.1em
