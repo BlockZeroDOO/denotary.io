@@ -1,14 +1,16 @@
 import React from "react";
 
-import { About, Bridges, Exchange, NFTInfo, Wallet } from "./components";
+import { About, Bridges, Exchange, Wallet } from "./components";
 
 import { Button, Card } from "components";
 import { ReactComponent as StarIcon } from "icons/starIcon.svg";
-import { ReactComponent as ConsoleIcon } from "icons/console.svg";
-import GearImg from "img/gearImg.svg";
+import GearImg from "img/gearImg.png";
 
 import styles from "./Main.module.sass";
 import { DEVELOPER_PORTAL_URL } from "constants/urls";
+import { ExecSummary } from "./components/ExecSummary";
+import { Layers } from "./components/Layers";
+import { RwaRevolution } from "./components/RwaRevolution";
 
 export const MainPage = () => {
   return (
@@ -16,10 +18,9 @@ export const MainPage = () => {
       <div className={styles.cover}>
         <div className={styles.wrapper}>
           <div className={styles.titleFirst}>
-            EASY <div className={styles.svg}>&nbsp;<ConsoleIcon />&nbsp;</div>DAPPS
+            THE BLOCKCHAIN <div style={{ fontWeight: 200 }}>&nbsp;BUILT</div>
           </div>
-          <div className={styles.titleSecond}>DEVELOPMENT
-          </div>
+          <div className={styles.titleSecond}>FOR REAL-WORLD ASSETS</div>
           <div className={styles.text}>
             {`Build decentralized apps in minutes —\nfast, intuitive, and secure.`}
           </div>
@@ -28,7 +29,7 @@ export const MainPage = () => {
             className={styles.ctaBtn}
             onClick={() => window.open(DEVELOPER_PORTAL_URL, '_blank', 'noopener,noreferrer')}
           >
-            Launch your first DApp
+            Start Building
           </Button>
         </div>
       </div>
@@ -77,6 +78,12 @@ export const MainPage = () => {
 
         </div>
 
+        <ExecSummary />
+
+        <Layers />
+
+        <RwaRevolution />
+
         <About/>
 
         <Wallet/>
@@ -84,7 +91,6 @@ export const MainPage = () => {
           <img className={styles.gearImg} src={GearImg} alt="gearImg"/>
         </div>
         <Exchange/>
-        <NFTInfo/>
         <Bridges/>
       </div>
     </div>
