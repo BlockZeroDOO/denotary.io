@@ -207,13 +207,7 @@ export const PolicyPage = () => {
         we will share your Personal data with this provider. </p>
 
       <p className={styles.indent}>Please consider that the Privacy Notice of WhatsApp will apply to this processing
-        activities, we recommend you
-        to get acquainted with it at: </p>
-      <p className={styles.indent}><a
-        href='https://www.cnil.fr/en/data-protection-around-the-world' target="_blank" rel="noopener">https://www.cnil.fr/en/data-protection-around-the-world</a>.
-      </p>
-      <p className={styles.indent}><a
-        href='https://www.telegram.com/legal/privacy-policy' target="_blank" rel="noopener">https://www.telegram.com/legal/privacy-policy</a></p>
+        activities, we recommend you to get acquainted with it at: <a href="https://www.whatsapp.com/legal/privacy-policy " target="_blank" rel="noopener">https://www.whatsapp.com/legal/privacy-policy </a> and <a href='https://www.telegram.com/legal/privacy-policy' target="_blank" rel="noopener">https://www.telegram.com/legal/privacy-policy</a></p>
 
       <p><b>5.3</b> Upon having obtained your consent, we may share your Personal data with third parties - marketing
         and analytics vendors, which analyze the activities of our webpage Users, (such as Google LLC providing Google
