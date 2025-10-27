@@ -12,6 +12,7 @@ import { ReactComponent as LinkedinIcon } from "icons/linkedinIcon.svg";
 import { ReactComponent as LogoIcon } from "icons/logoFooterIcon.svg";
 
 import styles from "./Footer.module.sass";
+import { EXPLORER_URL } from "constants/urls";
 
 export type TFooterProps = TForwardProps<{}, 'div'>;
 
@@ -162,12 +163,12 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
             <div className={clsx(styles.nav, [styles.darkNav, isDark])}>
               <div className={clsx(styles.navBlock, [styles.darkNav, isDark])}>
                 <a
-                  href='https://explorer.globalforce.io/dashboard'
+                  href={`${EXPLORER_URL}/dashboard`}
                   target="_blank"
                   rel="noreferrer noopener"
                 >Dashboard</a>
                 <a
-                  href='https://explorer.globalforce.io/producers'
+                  href={`${EXPLORER_URL}/producers`}
                   target="_blank"
                   rel="noreferrer noopener"
                 >Producers</a>
@@ -190,12 +191,12 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
                 <a
                   target="_blank"
                   rel="noreferrer noopener"
-                  href="https://explorer.globalforce.io/nft-market"
+                  href={`${EXPLORER_URL}/nft-market`}
                 >NFT</a>
                 <a
                   target="_blank"
                   rel="noreferrer noopener"
-                  href="https://explorer.globalforce.io/changelog"
+                  href={`${EXPLORER_URL}/changelog`}
                 >Changelog</a>
               </div>
             </div>

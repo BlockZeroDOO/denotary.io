@@ -17,6 +17,7 @@ import { ReactComponent as SwapIcon } from "icons/exchangeSwap.svg";
 import { ReactComponent as NftMarketIcon } from "icons/nftMarket.svg";
 
 import styles from "./NavMobile.module.sass";
+import { EXPLORER_URL } from "constants/urls";
 
 export const NavMobile = () => {
   const [open, setOpen] = useState(false)
@@ -50,7 +51,7 @@ export const NavMobile = () => {
             className={clsx(styles.navItem, [styles.dark, isDark])}
             target="_blank"
             rel="noreferrer noopener"
-            href="https://explorer.globalforce.io/dashboard"
+            href={`${EXPLORER_URL}/dashboard`}
           ><DashboardIcon className={styles.icon}/> Dashboard</a>
 
           <a
@@ -69,28 +70,28 @@ export const NavMobile = () => {
             className={clsx(styles.navItem, [styles.dark, isDark])}
             target="_blank"
             rel="noreferrer noopener"
-            href="https://explorer.globalforce.io/producers"
+            href={`${EXPLORER_URL}/producers`}
           ><TickIcon className={styles.icon}/> Producers</a>
 
           <a
             className={clsx(styles.navItem, [styles.dark, isDark])}
             target="_blank"
             rel="noreferrer noopener"
-            href="https://explorer.globalforce.io/nft-market"
+            href={`${EXPLORER_URL}/nft-market`}
           ><NftMarketIcon className={styles.icon}/> NFT</a>
 
           <a
             className={clsx(styles.navItem, [styles.dark, isDark])}
             target="_blank"
             rel="noreferrer noopener"
-            href="https://explorer.globalforce.io/bridges"
+            href={`${EXPLORER_URL}/bridges`}
           ><BridgesIcon className={styles.icon}/> Bridges</a>
 
           <a
             className={clsx(styles.navItem, [styles.dark, isDark])}
             target="_blank"
             rel="noreferrer noopener"
-            href="https://explorer.globalforce.io/swap"
+            href={`${EXPLORER_URL}/swap`}
           ><SwapIcon className={styles.icon}/> Swap</a>
         </nav>
 
