@@ -109,6 +109,7 @@ export const PolicyPage = () => {
       <p className={styles.indent}>(20) When you are directed to a third-party DApp, the DApp will collect personal
         information from you.
         GlobalForce does not keep the personal information collected by the third-party DApp.</p>
+      <p className={styles.indent}>(21) Data processing is carried out in accordance with the Swiss Data Protection Act (DSG, SR 235.1) and the Ordinance to the DSG (VDSG).</p>
 
       <p><b>2.2</b> You acknowledge that your wallet password, private key, mnemonics, and Keystore on GlobalForce are
         not stored in or uploaded to our servers. We do not provide any service to recover your wallet password, private
