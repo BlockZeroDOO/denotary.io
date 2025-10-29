@@ -4,3 +4,4 @@ export { TermsPage } from "./Terms";
 export { DisclaimerPage } from "./Disclaimer";
 export { PolicyPage } from "./Policy";
 export { WalletPage } from "./Wallet";
+export { ImprintPage } from "./Imprint";

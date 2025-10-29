@@ -11,6 +11,7 @@ import {
   PolicyPage,
   TermsPage,
   WalletPage,
+  ImprintPage
 } from "./pages";
 import { mainnetTheme } from "utils/theme";
 
@@ -57,6 +58,10 @@ export const App = () => {
           <Route
             path={'/wallet'}
             element={<WalletPage/>}
+          />
+          <Route
+            path={'/imprint'}
+            element={<ImprintPage/>}
           />
           <Route path="/404" element={<NotFoundPage />} />
           <Route path="*" element={<Navigate to="/404" replace />} />

@@ -269,6 +269,14 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
                   window.scrollTo(0, 0)
                 }}
               >Disclaimer</a>
+              <a
+                href={'/imprint'}
+                onClick={(event) => {
+                  event.preventDefault()
+                  navigate('/imprint')
+                  window.scrollTo(0, 0)
+                }}
+              >Imprint</a>
             </div>
             <div className={styles.date}>{new FDate().format('YYYY')}</div>
           </div>
@@ -298,6 +306,14 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
                 window.scrollTo(0, 0)
               }}
             >Disclaimer</a>
+            <a
+              href={'/imprint'}
+              onClick={(event) => {
+                event.preventDefault()
+                navigate('/imprint')
+                window.scrollTo(0, 0)
+              }}
+            >Imprint</a>
           </div>
 
         </div>
