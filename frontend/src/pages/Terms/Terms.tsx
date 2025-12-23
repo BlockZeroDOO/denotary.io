@@ -8,7 +8,7 @@ export const TermsPage = () => {
       <h1>Terms and Conditions</h1>
 
       <h2>General:</h2>
-      <p>Thank you for choosing Global Force and Swiss Tech Capital AG, its products and services.</p>
+      <p>Thank you for choosing Global Force and Swiss Tech Corp AG, its products and services.</p>
       <p>Global Force and (hereinafter referred to as "the Service", "Service", "we" or "Platform", “STC”, “the company” or “us”) is a digital asset management service, a trading platform of digital assets, platform for decentralized applications and reliable cross-chain operations. All natural persons or entities that log in to this product count towards users of this product (hereinafter referred to as "you" or "user"). For users' convenience, this Agreement may come in multiple languages. Should conflicts or omissions happen, the English version will prevail.</p>
       <p>We recommend that you read and understand the policies in their entirety before using our product(s) and/or service(s), and important information, including disclaimers, will be displayed in bold. Definitions of keywords from this policy are aligned to those in "Global Force Service Agreement".</p>
 
@@ -229,7 +229,7 @@ export const TermsPage = () => {
       <p className={styles.indent}>12.2 We suggest that parents or legal guardians should provide minors with guidance on the use of Global Force after reading through this Policy, Global Force Service Agreement as well as other rules concerned.</p>
       <p className={styles.indent}>12.3 Global Force shall protect the confidentiality and security of the personal information of minors in compliance with relevant national laws and regulations.</p>
 
-      <p>Global Force and Swiss Tech Capital AG respects and protects the privacy of our users (hereinafter referred to as "you" or "the User") and will collect and use your personal information generated when using Global Force in accordance with the Privacy Policy.</p>
+      <p>Global Force and Swiss Tech Corp AG respects and protects the privacy of our users (hereinafter referred to as "you" or "the User") and will collect and use your personal information generated when using Global Force in accordance with the Privacy Policy.</p>
 
       <h3>X. Disclaimer</h3>
 
@@ -318,7 +318,7 @@ export const TermsPage = () => {
       <h3>XIII. Contact us</h3>
       <p><b>13.1</b> In order to resolve a complaint regarding the Site or to receive further information regarding use
         of the Service, please contact us at: <a href='mailto:cmo@swisstechcapital.com'>cmo@swisstechcapital.com</a> or
-        a sending a letter to Swiss Tech Capital AG, Bann 7, 6312 Steinhausen, Switzerland.
+        a sending a letter to Swiss Tech Corp AG, Bann 7, 6312 Steinhausen, Switzerland.
       </p>
     </div>
   )

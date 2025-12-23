@@ -19,19 +19,19 @@ export const PolicyPage = () => {
 
       <p>When you visit our pages and use our products, you entrust us with your personal data. </p>
       <p>We are absolutely committed to treating your personal data with care and respect.</p>
-      <p>This Privacy Policy describes how Swiss Tech Capital and Global Force collects and uses your personal data in
+      <p>This Privacy Policy describes how Swiss Tech Corp and Global Force collects and uses your personal data in
         relation to our websites, services, events, and experiences that reference this Privacy Policy (together, the
         "Services").</p>
       <p>This Notice does not apply to job applicants. If you are a job-applicant, please ask directly for our
         candidates' privacy policy.</p>
       <p>This Privacy Notice also does not apply to any products, services or content that are offered by third parties
-        having their own privacy policies, including other entities of the Swiss Tech Capital AG.</p>
-      <p>When you use Swiss Tech Capital and Global Force, the controller of the personal data you provide is Swiss Tech
-        Capital AG, an enterprise incorporated under the laws of Switzerland, with the registered office at Bann 7, 6312
+        having their own privacy policies, including other entities of the Swiss Tech Corp AG.</p>
+      <p>When you use Swiss Tech Corp and Global Force, the controller of the personal data you provide is Swiss Tech
+        Corp AG, an enterprise incorporated under the laws of Switzerland, with the registered office at Bann 7, 6312
         Steinhausen, Switzerland. Place of jurisdiction is Zug, Switzerland and Swiss Law is bindingly and irrevocably
         agreed. </p>
       <p>In the following referred to as: "STC", “Global Force”, “us”, “we”, “our”.</p>
-      <p>How to contact us: Swiss Tech Capital Privacy Office: <a
+      <p>How to contact us: Swiss Tech Corp Privacy Office: <a
         href='mailto:privacy@swisstechcapital.com'>privacy@swisstechcapital.com</a></p>
 
       <p>Be clear that from the following there applicable parts for Switzerland and EEA and other parts of the world, and different applicable parts for US and Canada users.</p>
@@ -482,7 +482,7 @@ export const PolicyPage = () => {
 
       <h3>XV. Questions?</h3>
       <p>If you have any query or question about this Privacy Notice or about the manner we process Personal data,
-        please contact our Office at Swiss Tech Capital, Bann 7, 6312 Steinhausen, Kanton Zug, Switzerland&nbsp;
+        please contact our Office at Swiss Tech Corp, Bann 7, 6312 Steinhausen, Kanton Zug, Switzerland&nbsp;
         <a href='mailto:privacy@swisstechcapital.com'>privacy@swisstechcapital.com</a>.
       </p>
     </div>

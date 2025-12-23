@@ -8,7 +8,7 @@ export const DisclaimerPage = () => {
       <h1>Disclaimer</h1>
       <h3>DISCLAIMER AND LIMITATION OF LIABILITY</h3>
 
-      <p><b>1.1</b> The Company (Swiss Tech Capital AG, Global Force and associated entities, and their employees) is liable only for the obligations according the terms and conditions and user agreements and other legal documents the company provides. Please read carefully this document. By using our services and products you agree in the following:</p>
+      <p><b>1.1</b> The Company (Swiss Tech Corp AG, Global Force and associated entities, and their employees) is liable only for the obligations according the terms and conditions and user agreements and other legal documents the company provides. Please read carefully this document. By using our services and products you agree in the following:</p>
 
       <p><b>1.2</b> You understand and agree that to the extent permitted by law, the Company can only provide the Service based on our existing technology and conditions. The Company is not liable for the failure of GlobalForce to provide services and loss of assets due to any of the following reasons:</p>
       <p className={styles.indent}>(1) The system is down for maintenance or upgrades;</p>

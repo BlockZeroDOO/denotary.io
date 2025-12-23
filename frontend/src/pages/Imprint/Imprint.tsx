@@ -6,7 +6,7 @@ export const ImprintPage = () => {
   return (
     <div className={styles.container}>
       <h1>Imprint</h1>
-      <p>Swiss Tech Capital AG<br />
+      <p>Swiss Tech Corp AG<br />
         Bann 7<br />
         CH-6312 Steinhausen<br />
         Canton of Zug, Switzerland</p>
@@ -20,10 +20,10 @@ export const ImprintPage = () => {
         Place of Jurisdiction: Zug, Switzerland<br />
         Applicable Law: Swiss law only (Obligationenrecht and Data Protection Act DSG).</p>
 
-      <p>Swiss Tech Capital AG is a company limited by shares under Swiss law (Aktiengesellschaft)<br />
+      <p>Swiss Tech Corp AG is a company limited by shares under Swiss law (Aktiengesellschaft)<br />
         pursuant to Articles 620 et seq. of the Swiss Code of Obligations (OR).</p>
 
-      <p>Note: Swiss Tech Capital AG is not a bank and does not provide financial intermediation<br />
+      <p>Note: Swiss Tech Corp AG is not a bank and does not provide financial intermediation<br />
         services within the meaning of the Swiss Banking Act (BA)</p>
     </div>
   )
