@@ -17,13 +17,7 @@ import { EXPLORER_URL } from "constants/urls";
 
 export const Navigation = () => {
   const location = useLocation()
-  const navigate = useNavigate()
   const isDark = location.pathname === '/404'
-  const isWallet = location.pathname === '/wallet';
-  const handleNavigate = (path: string) => {
-    navigate(path);
-    window.scrollTo(0, 0);
-  };
 
   return (
     <nav
@@ -40,15 +34,10 @@ export const Navigation = () => {
       ><DashboardIcon className={styles.icon}/> Dashboard</a>
 
         <a
-          className={clsx(
-            styles.navItem,
-            [styles.active, isWallet]
-          )}
-          href={'/wallet'}
-          onClick={(event) => {
-            event.preventDefault();
-            handleNavigate('/wallet');
-          }}
+          className={clsx(styles.navItem)}
+          target="_blank"
+          rel="noreferrer noopener"
+          href={`${EXPLORER_URL}/wallet`}
         ><WalletIcon className={styles.icon}/> Wallet</a>
 
       <a

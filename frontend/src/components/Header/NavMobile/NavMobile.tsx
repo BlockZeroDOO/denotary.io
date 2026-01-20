@@ -59,11 +59,9 @@ export const NavMobile = () => {
               styles.navItem,
               [styles.dark, isDark]
             )}
-            href={'/wallet'}
-            onClick={(event) => {
-              event.preventDefault();
-              handleNavigate('/wallet');
-            }}
+            target="_blank"
+            rel="noreferrer noopener"
+            href={`${EXPLORER_URL}/wallet`}
           ><WalletIcon className={styles.icon}/> Wallet</a>
 
           <a

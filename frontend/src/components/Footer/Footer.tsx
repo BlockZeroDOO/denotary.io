@@ -181,12 +181,9 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
 
               <div className={clsx(styles.navBlock, [styles.darkNav, isDark])}>
                 <a
-                  href={'/wallet'}
-                  onClick={(event) => {
-                    event.preventDefault()
-                    navigate('/wallet')
-                    window.scrollTo(0, 0)
-                  }}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  href={`${EXPLORER_URL}/wallet`}
                 >Wallet</a>
                 <a
                   target="_blank"
