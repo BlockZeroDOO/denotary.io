@@ -9,7 +9,9 @@ import {
   DisclaimerPage,
   MainPage, NotFoundPage,
   PolicyPage,
+  PolicyOldPage,
   TermsPage,
+  TermsOldPage,
   ImprintPage
 } from "./pages";
 import { mainnetTheme } from "utils/theme";
@@ -47,12 +49,20 @@ export const App = () => {
             element={<TermsPage/>}
           />
           <Route
+            path={'/terms-old'}
+            element={<TermsOldPage/>}
+          />
+          <Route
             path={'/disclaimer'}
             element={<DisclaimerPage/>}
           />
           <Route
             path={'/policy'}
             element={<PolicyPage/>}
+          />
+          <Route
+            path={'/policy-old'}
+            element={<PolicyOldPage/>}
           />
           <Route
             path={'/imprint'}

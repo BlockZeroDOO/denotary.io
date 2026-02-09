@@ -9,16 +9,13 @@ export const PolicyPage = () => {
       <h2>General</h2>
 
       <p>Thank you for visiting our webpages, which are at least <a
-        href='https://swisstechcapital.com' target="_blank" rel="noopener">https://swisstechcapital.com</a>,&nbsp;
-        <a href='https://globalforce.io' target="_blank" rel="noopener">https://globalforce.io</a>,&nbsp;<a
-          href='https://dev.globalforce.io' target="_blank" rel="noopener">https://dev.globalforce.io</a>,&nbsp;<a
-          href='https://wiki.globalforce.io' target="_blank" rel="noopener">https://wiki.globalforce.io</a> and also
+        href='https://swisstechcorp.com' target="_blank" rel="noopener">https://swisstechcorp.com</a>,&nbsp;
+        <a href='https://swisstechcorp.ch' target="_blank" rel="noopener">https://swisstechcorp.ch</a>,&nbsp;<a
+          href='https://globalforce.io' target="_blank" rel="noopener">https://globalforce.io</a> and associated pages and also
         additional ones and
-        using our Services.
+        using our Services. When you visit our pages and use our products, you entrust us with your personal data. We are absolutely committed to treating your personal data with care and respect.
       </p>
 
-      <p>When you visit our pages and use our products, you entrust us with your personal data. </p>
-      <p>We are absolutely committed to treating your personal data with care and respect.</p>
       <p>This Privacy Policy describes how Swiss Tech Corp and Global Force collects and uses your personal data in
         relation to our websites, services, events, and experiences that reference this Privacy Policy (together, the
         "Services").</p>
@@ -480,11 +477,17 @@ export const PolicyPage = () => {
         Privacy Notice from time to time and publish a new version on our websites. We recommend you keep an eye on
         possible updates. If we plan any material changes, we will – of course – inform you.</p>
 
-      <h3>XV. Questions?</h3>
+      <h3>XIV. Questions?</h3>
       <p>If you have any query or question about this Privacy Notice or about the manner we process Personal data,
         please contact our Office at Swiss Tech Corp, Bann 7, 6312 Steinhausen, Kanton Zug, Switzerland&nbsp;
         <a href='mailto:privacy@swisstechcapital.com'>privacy@swisstechcapital.com</a>.
       </p>
+
+      <p><em>Publication date: July 25th, 2024</em></p>
+      <p><em>Web address: <a href='https://globalforce.io/policy'>https://globalforce.io/policy</a></em></p>
+
+      <h3>Previous Versions</h3>
+      <p><a href='/policy-old'>Privacy Policy (Previous Version)</a></p>
     </div>
   )
 }

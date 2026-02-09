@@ -247,7 +247,7 @@ export const TermsPage = () => {
 
       <p><b>10.3</b> The company is not liable for any of the following cases:</p>
       <p className={styles.indent}>(1) Loss of digital tokens due to you losing mobile device, deleting Global Force or the wallet that has not been backed up, or forgetting the wallet password, private key, mnemonic or Keystore that has not been backed up;</p>
-      <p className={styles.indent}>(2) Loss of digital tokens due to your own disclosure of your wallet password, private key, mnemonic or Keystore, or borrowing, transferring or authorizing others to use your mobile device or GlobalForce, or failure to download the GlobalForce application from our official channels, or using the application in any other insecure manner;</p>
+      <p className={styles.indent}>(2) Loss of digital tokens due to your own disclosure of your wallet password, private key, mnemonic or Keystore, or borrowing, transferring or authorizing others to use your mobile device or Global Force, or failure to download the Global Force application from our official channels, or using the application in any other insecure manner;</p>
       <p className={styles.indent}>(3) Loss of digital tokens due to your misoperation (including but not limited to entering a wrong transfer address and choosing a wrong transfer node server);</p>
       <p className={styles.indent}>(4) Loss of digital tokens due to your misoperation caused by your lack of understanding of blockchain technology;</p>
       <p className={styles.indent}>(5) Deviation in the copy of user transaction records of the Company on the blockchain caused by system lag, instability of the blockchain system, and other reasons;</p>
@@ -272,7 +272,7 @@ export const TermsPage = () => {
       <p><b>10.9</b> You understand that the Company may change the user access standards from time to time to limit the scope and manner of provision of the services provided for particular groups of users as required by applicable laws, regulations, and policies.</p>
 
       <h3>XI. Protection of intellectual property rights</h3>
-      <p><b>11.1</b> The intellectual property rights, including trademarks, patents, copyrights and trade secrets, of all contents on the Platform, including the writings, images, files, information, materials, Platform architecture, Platform screen layout, Platform design, texts and graphics, software compilation, source code and software application, etc., shall be owned by the Platform or other right owners pursuant to the law. Urheberrechte gelten ausschliesslich nach schweizerischem URG.</p>
+      <p><b>11.1</b> The intellectual property rights, including trademarks, patents, copyrights and trade secrets, of all contents on the Platform, including the writings, images, files, information, materials, Platform architecture, Platform screen layout, Platform design, texts and graphics, software compilation, source code and software application, etc., shall be owned by the Platform or other right owners pursuant to the law. Copyrights apply exclusively under Swiss copyright law (URG).</p>
 
       <p><b>11.2</b> Without the written consent of the Platform or other rights holders, no one shall use, modify, reproduce, publicly transmit, change, distribute, issue or publicly publish the program or content of the Platform without authorization.</p>
 
@@ -290,7 +290,7 @@ export const TermsPage = () => {
       <p><b>12.1</b> You must fully understand and comply with all laws, regulations and rules related to the use of our services in your jurisdiction. If any provision of this Agreement is determined as unenforceable, invalid or illegal by any authority of competent jurisdiction, the validity of the remaining provisions shall not be affected thereby.</p>
 
       <p><b>12.2</b> If you encounter any problems with the use of personal information in the course of using our services, you can contact us by submitting feedback on Global Force by email sending to&nbsp;
-        <a href='mailto:cmo@swisstechcapital.com'>cmo@swisstechcapital.com</a>. You acknowledge and agree to contact the
+        <a href='mailto:cms@swisstechcapital.com'>cms@swisstechcapital.com</a>. You acknowledge and agree to contact the
         Platform for informal resolution before
         raising a dispute or claim, and we will attempt to resolve your dispute internally as soon as possible; the
         parties agree to negotiate in good faith to resolve their dispute (the discussion shall be confidential,
@@ -304,7 +304,7 @@ export const TermsPage = () => {
         the Policy, the English version shall prevail. Global Force reserves the right of final interpretation of this
         Agreement.</p>
 
-      <p><b>12.5</b> These rules shall be effective as of October 24th, 2025.</p>
+      <p><b>12.5</b> These rules shall be effective as of February 1st, 2025.</p>
 
       <p><b>12.6</b> Any matter not covered herein shall be governed by announcements and relevant rules updated by us.
       </p>
@@ -320,6 +320,9 @@ export const TermsPage = () => {
         of the Service, please contact us at: <a href='mailto:cmo@swisstechcapital.com'>cmo@swisstechcapital.com</a> or
         a sending a letter to Swiss Tech Corp AG, Bann 7, 6312 Steinhausen, Switzerland.
       </p>
+
+      <h3>Previous Versions</h3>
+      <p><a href='/terms-old'>Terms and Conditions (Previous Version)</a></p>
     </div>
   )
 }
