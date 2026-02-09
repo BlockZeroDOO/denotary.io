@@ -477,7 +477,7 @@ export const PolicyPage = () => {
         Privacy Notice from time to time and publish a new version on our websites. We recommend you keep an eye on
         possible updates. If we plan any material changes, we will – of course – inform you.</p>
 
-      <h3>XIV. Questions?</h3>
+      <h3>XV. Questions?</h3>
       <p>If you have any query or question about this Privacy Notice or about the manner we process Personal data,
         please contact our Office at Swiss Tech Corp, Bann 7, 6312 Steinhausen, Kanton Zug, Switzerland&nbsp;
         <a href='mailto:privacy@swisstechcapital.com'>privacy@swisstechcapital.com</a>.
