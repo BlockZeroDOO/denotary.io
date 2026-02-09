@@ -322,7 +322,7 @@ export const TermsPage = () => {
       </p>
 
       <h3>Previous Versions</h3>
-      <p><a href='/terms-old'>Terms and Conditions (Previous Version)</a></p>
+      <p><a href='/terms-old'>Terms and Conditions (Previous Version)</a> - 24th/25th of October 2025</p>
     </div>
   )
 }

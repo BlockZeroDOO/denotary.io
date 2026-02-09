@@ -487,7 +487,7 @@ export const PolicyPage = () => {
       <p><em>Web address: <a href='https://globalforce.io/policy'>https://globalforce.io/policy</a></em></p>
 
       <h3>Previous Versions</h3>
-      <p><a href='/policy-old'>Privacy Policy (Previous Version)</a></p>
+      <p><a href='/policy-old'>Privacy Policy (Previous Version)</a> - 24th/25th of October 2025</p>
     </div>
   )
 }
