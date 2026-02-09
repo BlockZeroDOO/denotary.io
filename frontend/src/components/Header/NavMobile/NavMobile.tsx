@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useLocation } from "react-router-dom";
 
 import { clsx } from "library";
-import { RootState } from "store";
 import { ReactComponent as DashboardIcon } from "icons/dashboardIcon.svg";
 import { ReactComponent as WalletIcon } from "icons/walletIcon.svg";
 import { ReactComponent as TickIcon } from "icons/tickIcon.svg";
@@ -15,26 +13,23 @@ import { ReactComponent as XIcon } from "icons/xIcon.svg";
 import { ReactComponent as LinkedinIcon } from "icons/linkedinIcon.svg";
 import { ReactComponent as SwapIcon } from "icons/exchangeSwap.svg";
 import { ReactComponent as NftMarketIcon } from "icons/nftMarket.svg";
+import { HolderOutlined } from "@ant-design/icons";
 
 import styles from "./NavMobile.module.sass";
-import { EXPLORER_URL } from "constants/urls";
+import { DEPLOY_URL, DEVELOPER_PORTAL_URL, EXPLORER_URL, TESTNET_EXPLORER_URL } from "constants/urls";
 
 export const NavMobile = () => {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const [developOpen, setDevelopOpen] = useState(false);
 
-  const location = useLocation()
-  const navigate = useNavigate()
+  const location = useLocation();
 
   useEffect(() => {
-    document.body.style.overflow = open ? 'hidden' : 'auto'
-  }, [open])
+    document.body.style.overflow = open ? "hidden" : "auto";
+  }, [open]);
 
-  const isDark = location.pathname === '/404'
-  const handleNavigate = (path: string) => {
-    navigate(path);
-    window.scrollTo(0, 0);
-    setOpen(false)
-  };
+  const isDark = location.pathname === "/404";
 
   return (
     <div className={clsx(styles.container, [styles.dark, isDark])}>
@@ -52,7 +47,7 @@ export const NavMobile = () => {
             target="_blank"
             rel="noreferrer noopener"
             href={`${EXPLORER_URL}/dashboard`}
-          ><DashboardIcon className={styles.icon}/> Dashboard</a>
+          ><DashboardIcon className={styles.icon}/> Explorer</a>
 
           <a
             className={clsx(
@@ -71,26 +66,67 @@ export const NavMobile = () => {
             href={`${EXPLORER_URL}/producers`}
           ><TickIcon className={styles.icon}/> Producers</a>
 
-          <a
-            className={clsx(styles.navItem, [styles.dark, isDark])}
-            target="_blank"
-            rel="noreferrer noopener"
-            href={`${EXPLORER_URL}/nft-market`}
-          ><NftMarketIcon className={styles.icon}/> NFT</a>
+          {/* Services accordion */}
+          <div className={styles.dropdownSection}>
+            <div
+              className={clsx(styles.navItem, styles.dropdownHeader, [styles.dark, isDark])}
+              onClick={() => setServicesOpen(!servicesOpen)}
+            >
+              <HolderOutlined className={styles.icon}/> Services
+              <span className={clsx(styles.arrow, [styles.arrowOpen, servicesOpen])}>&#9662;</span>
+            </div>
+            <div className={clsx(styles.dropdownBody, [styles.dropdownBodyOpen, servicesOpen])}>
+              <a
+                className={clsx(styles.subItem, [styles.dark, isDark])}
+                target="_blank"
+                rel="noreferrer noopener"
+                href={`${EXPLORER_URL}/nft-market`}
+              ><NftMarketIcon className={styles.subIcon}/> NFT</a>
+              <a
+                className={clsx(styles.subItem, [styles.dark, isDark])}
+                target="_blank"
+                rel="noreferrer noopener"
+                href={`${EXPLORER_URL}/bridges`}
+              ><BridgesIcon className={styles.subIcon}/> Bridges</a>
+              <a
+                className={clsx(styles.subItem, [styles.dark, isDark])}
+                target="_blank"
+                rel="noreferrer noopener"
+                href={`${EXPLORER_URL}/swap`}
+              ><SwapIcon className={styles.subIcon}/> Swap</a>
+            </div>
+          </div>
 
-          <a
-            className={clsx(styles.navItem, [styles.dark, isDark])}
-            target="_blank"
-            rel="noreferrer noopener"
-            href={`${EXPLORER_URL}/bridges`}
-          ><BridgesIcon className={styles.icon}/> Bridges</a>
-
-          <a
-            className={clsx(styles.navItem, [styles.dark, isDark])}
-            target="_blank"
-            rel="noreferrer noopener"
-            href={`${EXPLORER_URL}/swap`}
-          ><SwapIcon className={styles.icon}/> Swap</a>
+          {/* Develop accordion */}
+          <div className={styles.dropdownSection}>
+            <div
+              className={clsx(styles.navItem, styles.dropdownHeader, [styles.dark, isDark])}
+              onClick={() => setDevelopOpen(!developOpen)}
+            >
+              <DevIcon className={styles.icon}/> Develop
+              <span className={clsx(styles.arrow, [styles.arrowOpen, developOpen])}>&#9662;</span>
+            </div>
+            <div className={clsx(styles.dropdownBody, [styles.dropdownBodyOpen, developOpen])}>
+              <a
+                className={clsx(styles.subItem, [styles.dark, isDark])}
+                target="_blank"
+                rel="noreferrer noopener"
+                href={DEVELOPER_PORTAL_URL}
+              > Docs</a>
+              <a
+                className={clsx(styles.subItem, [styles.dark, isDark])}
+                target="_blank"
+                rel="noreferrer noopener"
+                href={TESTNET_EXPLORER_URL}
+              > Testnet</a>
+              <a
+                className={clsx(styles.subItem, [styles.dark, isDark])}
+                target="_blank"
+                rel="noreferrer noopener"
+                href={DEPLOY_URL}
+              > Deploy</a>
+            </div>
+          </div>
         </nav>
 
         <div className={styles.links}>
@@ -135,5 +171,5 @@ export const NavMobile = () => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};

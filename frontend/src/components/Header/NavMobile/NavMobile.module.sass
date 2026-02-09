@@ -90,6 +90,54 @@
         &:hover
           opacity: 50%
 
+      .dropdownSection
+        display: flex
+        flex-direction: column
+        align-items: center
+        gap: 0
+
+        .dropdownHeader
+          user-select: none
+
+          .arrow
+            display: inline-block
+            margin-left: 4px
+            transition: transform 0.2s
+            font-size: 0.8em
+
+            &.arrowOpen
+              transform: rotate(180deg)
+
+        .dropdownBody
+          display: none
+          flex-direction: column
+          align-items: center
+          gap: 16px
+          padding-top: 16px
+
+          &.dropdownBodyOpen
+            display: flex
+
+        .subItem
+          display: flex
+          align-items: center
+          gap: 8px
+          cursor: pointer
+          font-weight: 400
+          font-size: 0.85em
+          color: var(--primeColor)
+          fill: var(--primeColor)
+
+          &.dark
+            color: var(--secondColor)
+            fill: var(--secondColor)
+
+          .subIcon
+            width: 18px
+
+          &:hover
+            opacity: 50%
+
     .links
       display: flex
       flex-direction: column

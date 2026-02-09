@@ -11,7 +11,7 @@
   top: 50%
   left: 50%
   transform: translate(-50%, -50%)
-
+  align-items: center
 
   &.dark
     background: var(--secondColor)
@@ -26,6 +26,7 @@
     font-size: 0.875em
     color: var(--primeColor)
     letter-spacing: -5%
+    white-space: nowrap
 
     &.navItemTN
       color: var(--white)
@@ -34,12 +35,12 @@
     .icon
       width: 16px
 
-      &:hover
-        opacity: 50%
-
     &.active
       color: var(--activeColor)
       fill: var(--activeColor)
+
+  .dropdownTrigger
+    user-select: none
 
 @media screen and (min-width: $midWidth)
   .container
