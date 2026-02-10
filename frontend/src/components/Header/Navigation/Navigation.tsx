@@ -11,10 +11,10 @@ import { ReactComponent as BridgesIcon } from "icons/bridgesIcon.svg";
 import { ReactComponent as DevIcon } from "icons/devIcon.svg";
 import { ReactComponent as SwapIcon } from "icons/exchangeSwap.svg";
 import { ReactComponent as NftMarketIcon } from "icons/nftMarket.svg";
-import { HolderOutlined } from "@ant-design/icons";
+import { BookOutlined, HolderOutlined } from "@ant-design/icons";
 
 import styles from "./Navigation.module.sass";
-import { DEPLOY_URL, DEVELOPER_PORTAL_URL, EXPLORER_URL, TESTNET_EXPLORER_URL } from "constants/urls";
+import { DEPLOY_URL, DEVELOPER_PORTAL_URL, EXPLORER_URL, TESTNET_EXPLORER_URL, WIKI_URL } from "constants/urls";
 
 const servicesItems: MenuProps["items"] = [
   {
@@ -113,6 +113,13 @@ export const Navigation = () => {
           <DevIcon className={styles.icon}/> Develop
         </span>
       </Dropdown>
+
+      <a
+        className={clsx(styles.navItem)}
+        target="_blank"
+        rel="noreferrer noopener"
+        href={WIKI_URL}
+      ><BookOutlined className={styles.icon}/> WIKI</a>
     </nav>
   );
 };

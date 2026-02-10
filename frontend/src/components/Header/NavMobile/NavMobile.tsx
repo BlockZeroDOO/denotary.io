@@ -13,10 +13,10 @@ import { ReactComponent as XIcon } from "icons/xIcon.svg";
 import { ReactComponent as LinkedinIcon } from "icons/linkedinIcon.svg";
 import { ReactComponent as SwapIcon } from "icons/exchangeSwap.svg";
 import { ReactComponent as NftMarketIcon } from "icons/nftMarket.svg";
-import { HolderOutlined } from "@ant-design/icons";
+import { BookOutlined, HolderOutlined } from "@ant-design/icons";
 
 import styles from "./NavMobile.module.sass";
-import { DEPLOY_URL, DEVELOPER_PORTAL_URL, EXPLORER_URL, TESTNET_EXPLORER_URL } from "constants/urls";
+import { DEPLOY_URL, DEVELOPER_PORTAL_URL, EXPLORER_URL, TESTNET_EXPLORER_URL, WIKI_URL } from "constants/urls";
 
 export const NavMobile = () => {
   const [open, setOpen] = useState(false);
@@ -127,6 +127,13 @@ export const NavMobile = () => {
               > Deploy</a>
             </div>
           </div>
+
+          <a
+            className={clsx(styles.navItem)}
+            target="_blank"
+            rel="noreferrer noopener"
+            href={WIKI_URL}
+          ><BookOutlined className={styles.icon}/> WIKI</a>
         </nav>
 
         <div className={styles.links}>

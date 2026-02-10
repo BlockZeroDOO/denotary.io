@@ -1,103 +1,99 @@
 @import 'src/media'
 
 .container
-  overflow-x: hidden
+  margin: 0 auto
+  max-width: 1400px
+  position: relative
 
-  .slider
-    margin: 0 auto
-    max-width: 1400px
-    overflow: visible
+  .swiper
+    padding-bottom: 50px
 
-    .scrollContainer
+    // Pagination dots
+    :global(.swiper-pagination)
+      bottom: 0
+
+    :global(.swiper-pagination-bullet)
+      width: 10px
+      height: 10px
+      background: rgba(255, 255, 255, 0.3)
+      opacity: 1
+      transition: background 0.3s, transform 0.3s
+
+    :global(.swiper-pagination-bullet-active)
+      background: #fff
+      transform: scale(1.2)
+
+  .cardBorderWrap
+    background: linear-gradient(90deg, #0EA4F5 0%, rgba(14, 164, 245, 0.5) 22.23%, #234D63 28.79%, #292929 49.76%, #234D63 71.67%, rgba(14, 164, 245, 0.5) 78.01%, #0EA4F5 100%)
+    padding: 1px
+    width: 100%
+    height: 400px
+    border-radius: 14px
+
+    .card
+      background: var(--black)
+      padding: 30px 24px
+      width: 100%
+      height: 100%
       display: flex
-      gap: 10px
+      flex-direction: column
+      justify-content: space-between
+      border-radius: 14px
 
-      .cardBorderWrap
-        background: linear-gradient(90deg, #0EA4F5 0%, rgba(14, 164, 245, 0.5) 22.23%, #234D63 28.79%, #292929 49.76%, #234D63 71.67%, rgba(14, 164, 245, 0.5) 78.01%, #0EA4F5 100%)
-        padding: 1px
-        width: 343px
-        height: 400px
-        border-radius: 14px
-        flex-shrink: 0
+      .textBlock
+        display: flex
+        flex-direction: column
+        justify-content: space-between
+        height: 216px
 
-        .card
-          background: var(--black)
-          padding: 30px 24px
-          width: 100%
-          height: 100%
-          display: flex
-          flex-direction: column
-          justify-content: space-between
-          border-radius: 14px
+        .cardTitle
+          text-transform: uppercase
+          font-weight: 600
+          font-size: 1.625em
+          line-height: 1em
 
-          .textBlock
-            display: flex
-            flex-direction: column
-            justify-content: space-between
-            height: 216px
+        .cardText
+          line-height: 1.125em
+          opacity: 70%
 
-            .cardTitle
-              text-transform: uppercase
-              font-weight: 600
-              font-size: 1.625em
-              line-height: 1em
+      .picBox
+        display: flex
+        justify-content: space-between
+        width: 100%
+        align-items: center
 
-            .cardText
-              line-height: 1.125em
-              opacity: 70%
+        .num
+          font-size: 5.625em
+          line-height: 1em
 
-          .picBox
-            display: flex
-            justify-content: space-between
-            width: 100%
-            align-items: center
-
-            .num
-              font-size: 5.625em
-              line-height: 1em
-
-@media screen and (min-width: $bigWidth)
+@media screen and (min-width: 1400px)
   .container
-    overflow-x: unset
-
-    .slider
-      overflow: unset
-
-      .scrollContainer
-        overflow: unset
+    .swiper
+      padding-bottom: 0
 
 @media screen and (max-width: $bigWidth)
   .container
-    .slider
-      width: 100%
+    width: 100%
 
 @media screen and (max-width: $midWidth)
   .container
-    .slider
-      cursor: url(../../../../../assets/icons/cursorIcon.png) 50 50, auto
+    .cardBorderWrap
+      height: 354px
 
-      .scrollContainer
-        .cardBorderWrap
-          height: 354px
+      .card
+        .textBlock
+          height: 170px
 
-          .card
-            .textBlock
-              height: 170px
+          .cardTitle
+            font-size: 1.5em
 
-              .cardTitle
-                font-size: 1.5em
-
-              .cardText
-                font-size: 0.875em
+          .cardText
+            font-size: 0.875em
 
 @media screen and (max-width: $tablet)
   .container
-    .slider
-      .scrollContainer
-        .cardBorderWrap
-          width: 306px
-
-          .card
-            .textBlock
-              .cardTitle
-                font-size: 1.25em
+    .cardBorderWrap
+      .card
+        .textBlock
+          .cardTitle
+            font-size: 1.25em
