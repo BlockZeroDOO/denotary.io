@@ -50,8 +50,9 @@
       z-index: 9999
       width: 100vw
       height: calc(100vh - 68px)
+      height: calc(100dvh - 68px)
       background: var(--lightThemeColor)
-      padding: 80px 10px 30px
+      padding: 80px 10px calc(30px + env(safe-area-inset-bottom))
       top: 68px
       left: 0
       flex-direction: column
