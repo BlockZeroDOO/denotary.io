@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 import styles from "./Terms.module.sass";
 
@@ -6,7 +7,7 @@ export const TermsOldPage = () => {
   return (
     <div className={styles.container}>
       <h1>Terms and Conditions</h1>
-      <p><em>Previous Version - Effective until February 1st, 2025</em></p>
+      <p><em>This is the previous version - effective until February 1st, 2025</em></p>
 
       <h2>General:</h2>
       <p>Thank you for choosing Global Force and Swiss Tech Corp AG, its products and services.</p>
@@ -321,6 +322,8 @@ export const TermsOldPage = () => {
         of the Service, please contact us at: <a href='mailto:cmo@swisstechcapital.com'>cmo@swisstechcapital.com</a> or
         a sending a letter to Swiss Tech Corp AG, Bann 7, 6312 Steinhausen, Switzerland.
       </p>
+      <p><Link to="/terms">Current Terms and Conditions</Link></p>
+      <p><Link to="/">Main page</Link></p>
     </div>
   )
 }

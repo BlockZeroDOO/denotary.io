@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 import styles from "./Disclaimer.module.sass";
 
@@ -45,6 +46,7 @@ export const DisclaimerPage = () => {
       <p><b>1.8</b> You understand that GlobalForce is only used as a tool for digital token management and transaction information display. The Company does not provide legal, tax or investment advice or other services. You should seek advice from professionals in law, tax, and investment. The Company is not responsible for any investment or data losses you may suffer in the course of using the services of the Company.</p>
 
       <p><b>1.9</b> You understand that the Company may change the user access standards from time to time to limit the scope and manner of provision of the services provided for particular groups of users as required by applicable laws, regulations, and policies.</p>
+      <p><Link to="/">Main page</Link></p>
     </div>
   )
 }

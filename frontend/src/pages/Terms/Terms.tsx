@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 import styles from "./Terms.module.sass";
 
@@ -323,6 +324,7 @@ export const TermsPage = () => {
 
       <h3>Previous Versions</h3>
       <p><a href='/terms-old'>Terms and Conditions (Previous Version)</a> - 24th/25th of October 2025</p>
+      <p><Link to="/">Main page</Link></p>
     </div>
   )
 }

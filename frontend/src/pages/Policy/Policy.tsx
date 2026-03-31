@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 import styles from "./Policy.module.sass";
 
@@ -488,6 +489,7 @@ export const PolicyPage = () => {
 
       <h3>Previous Versions</h3>
       <p><a href='/policy-old'>Privacy Policy (Previous Version)</a> - 24th/25th of October 2025</p>
+      <p><Link to="/">Main page</Link></p>
     </div>
   )
 }

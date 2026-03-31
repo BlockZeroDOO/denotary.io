@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 import styles from "./Policy.module.sass";
 
@@ -6,7 +7,7 @@ export const PolicyOldPage = () => {
   return (
     <div className={styles.container}>
       <h1>Privacy Policy</h1>
-      <p><em>Previous Version - Effective until July 25th, 2024</em></p>
+      <p><em>This is the previous version - effective until July 25th, 2024</em></p>
       <h2>General</h2>
 
       <p>Thank you for visiting our webpages, which are at least <a
@@ -486,6 +487,8 @@ export const PolicyOldPage = () => {
         please contact our Office at Swiss Tech Corp, Bann 7, 6312 Steinhausen, Kanton Zug, Switzerland&nbsp;
         <a href='mailto:privacy@swisstechcapital.com'>privacy@swisstechcapital.com</a>.
       </p>
+      <p><Link to="/policy">Current Privacy Policy</Link></p>
+      <p><Link to="/">Main page</Link></p>
     </div>
   )
 }

@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 import styles from "./Imprint.module.sass";
 
@@ -25,6 +26,7 @@ export const ImprintPage = () => {
 
       <p>Note: Swiss Tech Corp AG is not a bank and does not provide financial intermediation<br />
         services within the meaning of the Swiss Banking Act (BA)</p>
+      <p><Link to="/">Main page</Link></p>
     </div>
   )
 }
