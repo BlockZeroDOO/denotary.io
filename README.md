@@ -18,7 +18,7 @@ docker stop globalforceio-front-1
 
 ##### manual run
 
-API_HOST=127.0.0.1 API_PORT=14701 REACT_APP_SYSTEM_ACCOUNT=eosio REACT_APP_VOTER_ACCOUNT=eosio REACT_APP_SYSTEM_TOKEN_ACCOUNT=eosio.token REACT_APP_SYSTEM_TOKEN_DECIMAL=10000. REACT_APP_SYSTEM_TOKEN_NAME=GFL REACT_APP_NODE_API_URI="https://history.globalforce.io" REACT_APP_MARKET_CHART="https://api.pancakeswap.info/api/v2/tokens/0xd7e1a99f1e0794195a532cb0cb641ddf51ddaf51" REACT_APP_MARKET_CHART_MAIN="https://history.globalforce.io/v1/chain/get_table_rows?code=gf.dex&scope=gf.dex&table=pools&lower_bound=gf.usd&limit=10&json=true" node index.js
+API_HOST=127.0.0.1 API_PORT=14701 REACT_APP_SYSTEM_ACCOUNT=eosio REACT_APP_VOTER_ACCOUNT=eosio REACT_APP_SYSTEM_TOKEN_ACCOUNT=eosio.token REACT_APP_SYSTEM_TOKEN_DECIMAL=10000. REACT_APP_SYSTEM_TOKEN_NAME=GFL REACT_APP_NODE_API_URI="https://history.denotary.io" REACT_APP_MARKET_CHART="https://api.pancakeswap.info/api/v2/tokens/0xd7e1a99f1e0794195a532cb0cb641ddf51ddaf51" REACT_APP_MARKET_CHART_MAIN="https://history.denotary.io/v1/chain/get_table_rows?code=gf.dex&scope=gf.dex&table=pools&lower_bound=gf.usd&limit=10&json=true" node index.js
 
 # Для запуска
 

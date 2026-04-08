@@ -12,7 +12,7 @@ export const PolicyPage = () => {
       <p>Thank you for visiting our webpages, which are at least <a
         href='https://swisstechcorp.com' target="_blank" rel="noopener">https://swisstechcorp.com</a>,&nbsp;
         <a href='https://swisstechcorp.ch' target="_blank" rel="noopener">https://swisstechcorp.ch</a>,&nbsp;<a
-          href='https://globalforce.io' target="_blank" rel="noopener">https://globalforce.io</a> and associated pages and also
+          href='https://denotary.io' target="_blank" rel="noopener">https://denotary.io</a> and associated pages and also
         additional ones and
         using our Services. When you visit our pages and use our products, you entrust us with your personal data. We are absolutely committed to treating your personal data with care and respect.
       </p>
@@ -485,7 +485,7 @@ export const PolicyPage = () => {
       </p>
 
       <p><em>Publication date: July 25th, 2024</em></p>
-      <p><em>Web address: <a href='https://globalforce.io/policy'>https://globalforce.io/policy</a></em></p>
+      <p><em>Web address: <a href='https://denotary.io/policy'>https://denotary.io/policy</a></em></p>
 
       <h3>Previous Versions</h3>
       <p><a href='/policy-old'>Privacy Policy (Previous Version)</a> - 24th/25th of October 2025</p>

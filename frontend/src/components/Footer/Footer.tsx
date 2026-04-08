@@ -64,7 +64,7 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
 
         }
 
-        await fetch('https://globalforce.io/mailapi/SendMail', {
+        await fetch('https://denotary.io/mailapi/SendMail', {
           method: "POST",
           body: JSON.stringify(data),
           headers: {
@@ -173,7 +173,7 @@ export const Footer = forwardRef<HTMLDivElement, TFooterProps>(
                   rel="noreferrer noopener"
                 >Producers</a>
                 <a
-                  href='https://wiki.globalforce.io'
+                  href='https://wiki.denotary.io'
                   target="_blank"
                   rel="noreferrer noopener"
                 >WIKI</a>

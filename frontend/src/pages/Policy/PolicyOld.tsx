@@ -12,9 +12,9 @@ export const PolicyOldPage = () => {
 
       <p>Thank you for visiting our webpages, which are at least <a
         href='https://swisstechcapital.com' target="_blank" rel="noopener">https://swisstechcapital.com</a>,&nbsp;
-        <a href='https://globalforce.io' target="_blank" rel="noopener">https://globalforce.io</a>,&nbsp;<a
-          href='https://dev.globalforce.io' target="_blank" rel="noopener">https://dev.globalforce.io</a>,&nbsp;<a
-          href='https://wiki.globalforce.io' target="_blank" rel="noopener">https://wiki.globalforce.io</a> and also
+        <a href='https://denotary.io' target="_blank" rel="noopener">https://denotary.io</a>,&nbsp;<a
+          href='https://dev.denotary.io' target="_blank" rel="noopener">https://dev.denotary.io</a>,&nbsp;<a
+          href='https://wiki.denotary.io' target="_blank" rel="noopener">https://wiki.denotary.io</a> and also
         additional ones and
         using our Services.
       </p>

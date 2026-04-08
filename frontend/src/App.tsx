@@ -17,14 +17,29 @@ import {
 import { mainnetTheme } from "utils/theme";
 
 export const App = () => {
-  const [openCookie, setOpenCookie] = useState(
-    typeof window !== 'undefined' ? !localStorage.getItem('acceptedCookie') : false
-  )
+  const [openCookie, setOpenCookie] = useState(false)
+
+  useEffect(() => {
+    if (typeof window === 'undefined') {
+      return
+    }
+
+    try {
+      setOpenCookie(!window.localStorage.getItem('acceptedCookie'))
+    } catch {
+      // Keep the page interactive even when storage is blocked in the browser.
+      setOpenCookie(true)
+    }
+  }, [])
 
   const onCloseCookie = () => {
     setOpenCookie(false)
     if (typeof window !== 'undefined') {
-      localStorage.setItem('acceptedCookie', 'true')
+      try {
+        window.localStorage.setItem('acceptedCookie', 'true')
+      } catch {
+        // Ignore storage write failures and just close the banner in-memory.
+      }
     }
   }
 
